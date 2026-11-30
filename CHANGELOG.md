@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3v.1 · 11/29/2026
+
+Web only, nothing on screen changes: removed styles for the full app’s Photos tab (scrubber strip, photo glow, Photo | Compare pill, black full-screen photo) that came along with 0.3v but are not used here, since this version has no Photos tab. Removed: those unused styles.
+
 ## 0.3v · 11/29/2026
 
 New version letter, matching the full app Ver 0.3v, which gathers its 0.3u.1 to 0.3u.19 updates into one version (here they came as Web 0.3u.1 and 0.3u.19 below): diet plans from the diet guide with resting-burn targets, the carb cycle for Lose fat and Get fitter, locked finished days, green on-plan dots with a key, My foods tiles in your theme colours, a faster Food tab, nearly solid scroll bars and the Library body figure fix. New in this version: when the app makes a new person’s food Sheet, My foods starts with an updated list of 46 foods: added Seed-berry milkshake, Potato (unboiled), Apple juice (small), La’mian noodle, Kirkland ice cream bar, Beef NY strip shabu slices (Costco), Tortilla (soft taco) and Beef hot dog (Kirkland, sausage only). Food Sheets you already have are not changed. Removed from the starter list: Noodles (cooked) and Mantou.

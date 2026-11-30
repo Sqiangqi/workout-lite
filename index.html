@@ -2311,52 +2311,6 @@ body.testing #ltBar { display: none; }
 #view .card[data-id]:not(.closed) .pic:not(.sm) { border-radius: var(--r); }
 .lightbox.xp { background: #000; padding: 0; place-items: stretch; animation: xpIn .22s ease-out; }
 @keyframes xpIn { from { opacity: 0; } }
-/* Ver 0.3u.19: Photos tab scrubber strip. The strip scrolls sideways; the half-width spacers let the first and the last photo reach the centre box.
-   Photos sit at their dates (13 px a day, at least 38 px apart); dashed cards after the newest one keep the strip full when it is in the middle. */
-.scr { position: relative; touch-action: pan-x; min-width: 0; max-width: 100%; overflow: hidden; }
-.scr-st { display: flex; width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; height: 82px; cursor: grab; -webkit-user-select: none; user-select: none; }
-.scr-st.down { cursor: grabbing; }
-.scr-st::-webkit-scrollbar { display: none; }
-.scr-st::before, .scr-st::after { content: ""; flex: none; width: 50%; }
-.scr-lane { position: relative; flex: none; height: 100%; }
-.scr-th { position: absolute; top: 6px; width: 34px; height: 46px; margin-left: -17px; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: var(--line); opacity: .55; cursor: inherit; transition: opacity .15s; }
-.scr-th.on { opacity: 1; }
-.scr-th img, #bigPh img, .lightbox.phx img { -webkit-user-drag: none; }
-.scr-th img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.scr-ph0 { position: absolute; top: 6px; width: 34px; height: 46px; margin-left: -17px; border-radius: 6px; border: 1.5px dashed var(--line); box-sizing: border-box; pointer-events: none; }
-.scr-base { position: absolute; left: 0; right: 0; top: 60px; height: 1px; background: var(--line); }
-.scr-tk { position: absolute; top: 60px; width: 1px; height: 6px; background: var(--muted); opacity: .5; }
-.scr-tk.w { height: 10px; opacity: .8; }
-.scr-tk.m { width: 2px; height: 14px; background: var(--gold); opacity: 1; }
-.scr-ml { position: absolute; top: 68px; margin-left: 5px; font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
-.scr-box { position: absolute; left: 50%; top: 1px; width: 42px; height: 56px; margin-left: -21px; border: 2.5px solid var(--gold); border-radius: 9px; box-shadow: 0 0 12px rgba(var(--gold-rgb), .45); pointer-events: none; box-sizing: border-box; }
-.scr-line { position: absolute; left: 50%; top: 56px; width: 2px; height: 20px; margin-left: -1px; border-radius: 1px; background: var(--gold); box-shadow: 0 0 8px rgba(var(--gold-rgb), .7); pointer-events: none; }
-.scr-lab { display: flex; justify-content: space-between; margin-top: -2px; padding: 0 2px; font-size: 12px; color: var(--muted); }
-.scr-lab b { color: var(--ink); }
-/* the big photo: a thin soft dark edge, and two gold glows going round it clockwise (one lap 16 s) from the upper left and the lower right corner */
-@property --ga { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-#view .phbig.ph-hero { height: clamp(220px, calc(100dvh - var(--tabbar-h) - 228px), 640px); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); cursor: grab; }   /* the strip is shorter than the old thumbnails + timeline, so the photo gets the room */
-#bigPh::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; box-shadow: inset 0 0 0 3px rgba(8, 14, 24, .55), inset 0 0 10px 2px rgba(8, 14, 24, .35); }
-#bigPh::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 3;
-  background: conic-gradient(from calc(var(--ga) - 40deg), transparent 0deg 110deg, rgba(var(--gold-rgb), .15) 140deg, rgba(var(--gold-rgb), .9) 175deg, transparent 182deg 290deg, rgba(var(--gold-rgb), .15) 320deg, rgba(var(--gold-rgb), .9) 355deg, transparent 362deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  filter: drop-shadow(0 0 4px rgba(var(--gold-rgb), .6)); animation: phGlow 16s linear infinite; animation-delay: var(--gd, 0s); }
-@keyframes phGlow { to { --ga: 360deg; } }
-#bigPh .ph-shade { z-index: 1; align-items: center; }
-#bigPh .ph-shade small { margin: 0; font-size: 13px; opacity: .92; }
-/* Photo | Compare: one pill slides under the chosen option */
-.mx-seg.sl { position: relative; }
-.mx-seg.sl .btn, .mx-seg.sl .btn.on { position: relative; z-index: 1; background: none; transition: color .25s; }
-.mx-seg .pill { position: absolute; top: 2px; bottom: 2px; left: 0; border-radius: 999px; transition: left .32s cubic-bezier(.3, .8, .25, 1), width .32s cubic-bezier(.3, .8, .25, 1); }
-/* full-screen progress photo: black, the full width, date and weight in one line just above it, top and bottom edges fading into the black */
-.lightbox.phx { background: #000; padding: 0; place-items: center; animation: xpIn .22s ease-out; }
-.lightbox.phx .frame { width: min(100%, calc((100dvh - 80px) * .75)); background: none; border-radius: 0; overflow: visible; display: block; }
-.lightbox.phx .frame img { width: 100%; max-height: calc(100dvh - 80px); object-fit: contain; background: none;
-  -webkit-mask-image: linear-gradient(transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(transparent, #000 3%, #000 97%, transparent); }
-.phx-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 14px 8px; color: #fff; font-size: 16px; }
-.phx-top b { font-weight: 700; }
-.phx-top span { font-weight: 600; color: rgba(255, 255, 255, .8); }
-@media (prefers-reduced-motion: reduce) { #bigPh::after { animation: none; } .mx-seg .pill, .mx-seg.sl .btn { transition: none; } }
 .lightbox.xp .frame { position: relative; width: 100%; max-width: 640px; margin: 0 auto; height: 100%; border-radius: 0; background: none; display: flex; flex-direction: column; justify-content: center; overflow: visible; }
 .lightbox.xp .frame > img, .lightbox.xp .frame > svg { max-height: 60vh; object-fit: contain; }
 .xp-top { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; z-index: 3; }
@@ -7089,6 +7043,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3v.1', '11292026', 'Web only, nothing on screen changes: removed styles for the full app’s Photos tab (scrubber strip, photo glow, Photo | Compare pill, black full-screen photo) that came along with 0.3v but are not used here, since this version has no Photos tab. Removed: those unused styles.'],
   ['0.3v', '11292026', 'New version letter, matching the full app Ver 0.3v, which gathers its 0.3u.1 to 0.3u.19 updates into one version (here they came as Web 0.3u.1 and 0.3u.19 below): diet plans from the diet guide with resting-burn targets, the carb cycle for Lose fat and Get fitter, locked finished days, green on-plan dots with a key, My foods tiles in your theme colours, a faster Food tab, nearly solid scroll bars and the Library body figure fix. New in this version: when the app makes a new person’s food Sheet, My foods starts with an updated list of 46 foods: added Seed-berry milkshake, Potato (unboiled), Apple juice (small), La’mian noodle, Kirkland ice cream bar, Beef NY strip shabu slices (Costco), Tortilla (soft taco) and Beef hot dog (Kirkland, sausage only). Food Sheets you already have are not changed. Removed from the starter list: Noodles (cooked) and Mantou.'],
   ['0.3u.19', '11292026', 'Matches the full app Ver 0.3u.19 (its 0.3u.2 to 0.3u.19). Food: diet plans from the diet guide. The Food tab shows Current plan (tap to change) and a Guide button above the calorie ring; the Diet plan sheet has Lose fat, Get fitter and Build muscle, with rows for Weight, Height and Body type. Targets start from your resting burn (height, age and sex, set on wheels in the new Weight and height sheet, also on your Profile and in Get started) plus daily life and workouts, and never go below your resting burn. Lose fat and Get fitter use the carb cycle (high, mid and low days that follow your workouts; carbs per kg from your body type, fat 1 g/kg, protein 1.5 g/kg); Build muscle keeps the guide’s training and rest days. Every finished day is locked: its plan, day type, body weight and targets are saved once in your food Sheet. A finished day within 10% of its calories gets the green dot (over red, under grey); a line under the week counts the days on plan, with a small ? that folds open the key. Food and diet screens use the usual text sizes, and rest-day colours follow your theme. The Food tab is faster. The title bar that appears when you scroll and the bottom bar in the Studio style are nearly solid instead of blurred, so scrolling stays smooth. Library: the body figure no longer flashes several bodies stacked on top of each other on the iPhone. Code tidy-ups. (The full app’s Photos tab changes and its version history file are full app only; here the full history stays in CHANGELOG.md.) Removed: the blur behind the title bar and the Studio bottom bar.'],
   ['0.3u.1', '11262026', 'Matches the full app Ver 0.3u.1. Food tab, My foods tiles: the colours now suit the colour theme. Each macro colour (amber carbs, green protein, coral fat) is blended a little with the theme’s own colour and shown slightly stronger, with a soft highlight along the top, so the tiles look like part of Navy, Forest, Steel and the other themes; you still see at a glance whether a food is mostly carbs, protein or fat. Removed: the painted texture (brush dabs) on the tiles.'],
