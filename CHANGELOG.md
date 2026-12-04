@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3v.24.2 · 12/04/2026
+
+Web only: new Home Screen icon, the gold S holding a dumbbell on a lighter navy background (QS Workout icon C5). If you added the app to your Home Screen before, remove it and add it again to get it. Removed: the navy and gold ring emblem icon from 0.3v.24.1.
+
 ## 0.3v.24.1 · 12/04/2026
 
 Web only: the Home Screen icon is back. Since 0.3u.19 the page had lost the lines that give the phone its icon, the Workout Lite name and full-screen mode, so adding it to the Home Screen showed a plain picture. They are back, and the icon is now the navy and gold QS emblem from the start screen, in place of the old gold S with a dumbbell. If you added the app to your Home Screen before, remove it and add it again to get the new icon. Removed: the old S and dumbbell icon.
