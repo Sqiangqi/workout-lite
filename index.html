@@ -1089,6 +1089,13 @@ html.sheet-kb .fadd-sheet:has(#qfQ:focus) > :is(.fadd-body, .fadd-done) { displa
 html.sheet-kb .fadd-sheet:has(#qfQ:focus) > .fadd-pick { flex: 0 1 auto; }
 html.sheet-kb .fadd-sheet:has(#foodText:focus) > :is(.fadd-tray, .fadd-srch, .fadd-pick) { display: none; }
 html.sheet-kb .fadd-sheet:has(#foodText:focus) > .fadd-body { flex: 0 1 auto; }
+/* Ver 0.3v.26/27: Describe food (text box + Photo / Estimate calories / Enter myself) always in view. The food tiles box gives
+   up height first (down to 2 rows of tiles), the Add food body keeps its full height, and the Describe food panel sticks to the
+   bottom of its scroll box. Once the food box has text (or focus) the tiles may shrink further. */
+.fadd-sheet > .fadd-pick { flex: 0 100 auto; min-height: calc(2 * 61px + 6px + 10px); }
+.fadd-sheet > .fadd-body { flex: 1 1 auto; min-height: 0; }
+.fadd-body > .panel:last-child { position: sticky; bottom: 0; z-index: 2; background: var(--surface); padding-top: 4px; }
+.fadd-sheet:has(#foodText:focus, #foodText:not(:placeholder-shown)) > .fadd-pick { min-height: 70px; }
 .fadd-tray { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 2px 2px 8px; margin-bottom: 2px; border-bottom: 1px solid var(--line, color-mix(in srgb, var(--ink) 12%, transparent)); scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 .ftr-l { flex: none; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .ftr-t { flex: none; display: inline-flex; align-items: center; gap: 5px; max-width: 220px; height: 28px; padding: 0 7px 0 10px; border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; }
@@ -5702,8 +5709,21 @@ function rolling(points, days) {
   points.forEach((p, i) => { sum += p.v; while (t(points[lo]) <= t(p) - days * 864e5) { sum -= points[lo].v; lo++; } out.push({ iso: p.iso, v: sum / (i - lo + 1) }); });
   return out;
 }
-function planFill(room, T, maxFoods) {
-  const foods = S.qf.filter(q => q.kcal > 0);
+// Ver 0.3v.25: the day's suggestion always starts with the milkshake and the eggs (user 2026-12-01: "they are likely the start
+// of my day"), at their usual amounts, unless that food is already eaten on this day or already in the Adding list.
+// Then toast (user 13:41: "after first adding, suggest toast"), same rule. The other suggested foods (up to 2) fill what is
+// left after them and never repeat these three. Matched by name: "toast";: "milkshake" / "milk shake"; "egg" but not egg whites.
+function planAnchors(day) {
+  const pend = (S.est && S.est.items) || [], eaten = S.food.filter(x => x.iso === day);
+  const isShake = q => /milk ?shake/i.test(q.name), isEgg = q => /\begg/i.test(q.name) && !/white/i.test(q.name), isToast = q => /toast/i.test(q.name);
+  const out = []; out.names = new Set();
+  [isShake, isEgg, isToast].forEach(t => { const q = S.qf.find(f => f.kcal > 0 && t(f)); if (!q) return; out.names.add(q.name);
+    if (pend.some(x => x.qf === q.name) || eaten.some(x => x.name === q.name || x.name.indexOf(q.name + ' ') === 0 || x.name.indexOf(q.name + ',') === 0)) return;
+    out.push(qfCalc(q, +q.usual || qfStep(q))); });
+  return out;
+}
+function planFill(room, T, maxFoods, skip) {
+  const foods = S.qf.filter(q => q.kcal > 0 && !(skip && skip.has(q.name)));
   const amt = foods.map(() => 0), cur = { c: 0, p: 0, f: 0 };
   const err = x => ['c', 'p', 'f'].reduce((a, m) => { const d = (room[m] - x[m]) / Math.max(T[m], 1); return a + (d < 0 ? 3 * d * d : d * d); }, 0);
   const stepOf = q => qfStep(q), capOf = q => qfBulk(q) ? (+q.max || 400) : q.unit === 'each' ? Math.max(1, +q.max || +q.usual || 1) : (+q.max || Math.max(1, +q.usual || 1) * 3);
@@ -5792,7 +5812,8 @@ function viewPlan(T, got, mid, info) {
   if (room.kcal < 50 && room.p < 5) return h + '<p class="hint">You have reached the day\'s targets.</p>' + madjButton();
   if (!S.qf.length) return h + '<p class="hint">Add foods to My foods to get suggestions.</p>' + madjButton();
   if (foodFuture()) return h;
-  const sug = planFill(room, T, 2);
+  const anc = planAnchors(S.foodDay), left = anc.reduce((r, x) => ({ kcal: r.kcal - x.kcal, c: r.c - x.c, p: r.p - x.p, f: r.f - x.f }), Object.assign({}, room));
+  const sug = anc.concat(planFill(left, T, 2, anc.names));
   if (!sug.length) return h + '<p class="hint">Nothing from your Quick foods fits the room left' + (room.p > 5 ? '; a lean protein would help most' : '') + '.</p>' + madjButton();
   h += '<p class="section-sub">Suggested to fill the day</p><div class="qfl sugl">' + sug.map((x, i) => { const q = S.qf.find(f => f.name === x.qf);
     return qfTile(x, q ? q.name : x.name, q ? qfAmtLabel(q, x.amt) : '', 'sugt', 'data-act="plan-one" data-i="' + i + '"'); }).join('') + '</div>' + madjButton();
@@ -6325,6 +6346,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3v.28', '12042026', 'Matches the full app Ver 0.3v.28 (its 0.3v.25 to 0.3v.28), so the full app and this web version share the same number again. Food: Suggested to fill the day always starts with your milkshake and eggs, then toast, at their usual amounts, when those foods are in My foods; each one shows unless you have already eaten it that day or picked it, and up to 2 other foods then fill what is left. Add food: Enter myself always stays in view without scrolling; the food tiles box gets shorter instead (down to 2 rows) and scrolls as before.'],
   ['0.3v.24.2', '12042026', 'Web only: new Home Screen icon, the gold S holding a dumbbell on a lighter navy background (QS Workout icon C5). If you added the app to your Home Screen before, remove it and add it again to get it. Removed: the navy and gold ring emblem icon from 0.3v.24.1.'],
   ['0.3v.24.1', '12042026', 'Web only: the Home Screen icon is back. Since 0.3u.19 the page had lost the lines that give the phone its icon, the Workout Lite name and full-screen mode, so adding it to the Home Screen showed a plain picture. They are back, and the icon is now the navy and gold QS emblem from the start screen, in place of the old gold S with a dumbbell. If you added the app to your Home Screen before, remove it and add it again to get the new icon. Removed: the old S and dumbbell icon.'],
   ['0.3v.24', '11302026', 'Matches the full app Ver 0.3v.24 (its 0.3v.2 to 0.3v.24). Add food: the search bar stays on top (with Full list); the foods you picked show as small name tiles across the top (tap one to take it out, with Undo; Cancel all empties the list); the food tiles sit in their own box of 8 that scrolls, with the Protein / Carbs / Fat buttons under it and none of them chosen when Add food opens; long food names wrap onto two lines in a smaller font. Typing in the search keeps the search box and the keyboard, and the food box scrolls on the first swipe, also right after opening the app. Faster and steadier: background updates no longer rebuild a page that did not change, so charts do not replay and lists keep their place, and the Food tab redraws faster. The Food shortcut on Home opens Food at the top. The weight and reps strips in the set picker sit higher, away from the iPhone home bar. If the phone opens the app slightly zoomed so the bottom bar is cut off, the bar is lifted back into view.'],
