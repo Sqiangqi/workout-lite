@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3v.24.1 · 12/04/2026
+
+Web only: the Home Screen icon is back. Since 0.3u.19 the page had lost the lines that give the phone its icon, the Workout Lite name and full-screen mode, so adding it to the Home Screen showed a plain picture. They are back, and the icon is now the navy and gold QS emblem from the start screen, in place of the old gold S with a dumbbell. If you added the app to your Home Screen before, remove it and add it again to get the new icon. Removed: the old S and dumbbell icon.
+
 ## 0.3v.24 · 11/30/2026
 
 Matches the full app Ver 0.3v.24 (its 0.3v.2 to 0.3v.24). Add food: the search bar stays on top (with Full list); the foods you picked show as small name tiles across the top (tap one to take it out, with Undo; Cancel all empties the list); the food tiles sit in their own box of 8 that scrolls, with the Protein / Carbs / Fat buttons under it and none of them chosen when Add food opens; long food names wrap onto two lines in a smaller font. Typing in the search keeps the search box and the keyboard, and the food box scrolls on the first swipe, also right after opening the app. Faster and steadier: background updates no longer rebuild a page that did not change, so charts do not replay and lists keep their place, and the Food tab redraws faster. The Food shortcut on Home opens Food at the top. The weight and reps strips in the set picker sit higher, away from the iPhone home bar. If the phone opens the app slightly zoomed so the bottom bar is cut off, the bar is lifted back into view.
