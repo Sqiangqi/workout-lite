@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3v.30 · 12/05/2026
+
+Matches the full app Ver 0.3v.30 (its 0.3v.29 and 0.3v.30), so the full app and this web version share the same number again. Nothing changes here: the change in the full app was to its Body chart (older dates squeezed, recent weeks spread out), and this web version has no Body chart.
+
 ## 0.3v.28 · 12/04/2026
 
 Matches the full app Ver 0.3v.28 (its 0.3v.25 to 0.3v.28), so the full app and this web version share the same number again. Food: Suggested to fill the day always starts with your milkshake and eggs, then toast, at their usual amounts, when those foods are in My foods; each one shows unless you have already eaten it that day or picked it, and up to 2 other foods then fill what is left. Add food: Enter myself always stays in view without scrolling; the food tiles box gets shorter instead (down to 2 rows) and scrolls as before.
