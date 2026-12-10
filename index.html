@@ -810,6 +810,13 @@ a.btn { text-decoration: none; color: inherit; display: inline-block; }
 #view .swiping { position: relative; transition: none; touch-action: pan-y; }
 #view .swiping::after { content: 'Remove'; position: absolute; top: -1px; bottom: -1px; left: calc(100% - 1px); width: calc(var(--dx, 0px) + 2px); border-radius: 0 var(--r) var(--r) 0; background: var(--bad); color: transparent; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; opacity: calc(.7 + var(--sw, 0) * .3); pointer-events: none; }
 #view [data-rm].swiping::after { top: 0; bottom: 0; }
+/* Ver 0.3v.33: swipe a planned food right to log just that one (green Log shape grows out of its left edge) */
+#view .swiping-r { position: relative; transition: none; touch-action: pan-y; background: var(--surface); z-index: 2; }
+#view .swiping-r::before { content: 'Log'; position: absolute; top: 0; bottom: 0; right: calc(100% - 1px); width: calc(var(--dx, 0px) + 2px); border-radius: var(--r) 0 0 var(--r); background: var(--good); color: transparent; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; opacity: calc(.7 + var(--sw, 0) * .3); pointer-events: none; }
+#view .swiping-r.lbl::before { color: #fff; } #view .swiping-r.past::before { opacity: 1; }
+#view .sw-back::before { transition: width .22s ease; }
+#view .card[data-id].focus .set.sprow .spb { font-size: .8em; font-weight: 600; color: var(--muted); }
+.panel p.hint.pend-hint { margin: -4px 0 2px; font-size: 12px; }
 #view .card[data-id].swiping { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-color: var(--bad); }
 #view .swiping.lbl::after { color: #fff; }
 #view .swiping.past::after { opacity: 1; }
@@ -3206,6 +3213,11 @@ const EX_RULES = [
 ];
 function exRule(name, k) { const n = String(name || ''); for (const [re, t] of EX_RULES) if (k in t && re.test(n)) return t[k]; return undefined; }
 function noBand(name) { return exRule(name, 'band') === false; }
+/* Ver 0.3v.31: band per set. s.bo / s.b = this set's own band (on, lbs); unset = the card's band (it.band), which is what the next sets get */
+function sBandOn(it, s) { return !noBand(it.name) && (s && s.bo != null ? !!s.bo : !!(it.band && it.band.on)); }
+function sBandLbs(it, s) { return s && s.b != null ? String(s.b) : String((it.band && it.band.lbs) || ''); }
+function sBand(it, s) { return sBandOn(it, s) && +sBandLbs(it, s) > 0 ? +sBandLbs(it, s) : 0; }
+function pinBands(it) { if (!it || !it.sets) return; it.sets.forEach(s => { if (s.bo == null && String(s.w == null ? '' : s.w).trim() !== '') { s.bo = sBandOn(it, s); s.b = sBandLbs(it, s); } }); }
 function bwFor(iso) {
   const c = [], m = store.get(K_MKG);
   if (m && m.kg > 0) c.push({ iso: m.at || todayIso(), kg: +m.kg, src: 'typed', st: (m.at || todayIso()) + ' ' + (m.tm || '00:00') });
@@ -4333,8 +4345,52 @@ async function addFoodManual() {
   }
   render();
 }
-async function saveFood() { if (NU) { toast('Test: nothing is saved in the new-user walkthrough.'); return; }
-  const E = S.est; if (!E || S.foodSaving || !S.mcp) return;
+/* Ver 0.3v.32: food plan. The picked foods (S.est) belong to the day shown and are kept on the phone (and in the Food settings tab)
+   until they are logged or removed, so a day's plan survives closing the app. fplanSync() runs at the start of every render. */
+const K_FPLAN = 'qsapp.fplan.v1';
+let fpDay = null, fpSig = '[]';
+function fpClean(xs) { return (xs || []).filter(x => x && (String(x.name || '').trim() || x.kcal || x.c || x.p || x.f)); }
+function fpWrite(all, day, sig) {
+  const lo = isoOf(new Date(Date.now() - 21 * 864e5)); Object.keys(all).forEach(k => { if (k < lo) delete all[k]; });
+  if (sig === '[]') delete all[day]; else all[day] = JSON.parse(sig);
+  try { store.set(K_FPLAN, all); } catch (e) {}
+}
+function fplanSync() {
+  if (S.est && S.est.status === 'working') return;
+  const day = S.foodDay || todayIso(), all = Object.assign({}, store.get(K_FPLAN) || {});
+  const cur = JSON.stringify(fpClean(S.est && S.est.items));
+  const load = xs => { S.est = xs.length ? { status: 'ready', items: xs.map(x => Object.assign({}, x)), note: '', src: 'Quick foods' } : null; };
+  if (fpDay !== day) {
+    if (fpDay !== null) fpWrite(all, fpDay, cur);
+    const had = fpDay === null && cur !== '[]';
+    fpDay = day;
+    if (had) { fpWrite(all, day, cur); fpSig = cur; return; }
+    const xs = Array.isArray(all[day]) ? all[day] : []; fpSig = JSON.stringify(xs); load(xs); return;
+  }
+  const st = JSON.stringify(Array.isArray(all[day]) ? all[day] : []);
+  if (cur !== fpSig) { fpWrite(all, day, cur); fpSig = cur; }
+  else if (st !== fpSig) { const xs = JSON.parse(st); fpSig = st; load(xs); }
+}
+let fpT = 0;
+function fpSaveSoon() { clearTimeout(fpT); fpT = setTimeout(() => { try { fplanSync(); } catch (e) {} }, 600); }
+async function saveFood(one) { if (NU) { toast('Test: nothing is saved in the new-user walkthrough.'); if (one) render(); return; }
+  const E = S.est; if (!E || S.foodSaving || !S.mcp) { if (one) { if (!S.mcp) toast('Logging needs the Google Sheets connection.'); render(); } return; }
+  if (one && foodFuture()) { toast(usOf(S.foodDay) + ' is still ahead: it stays in the plan. Log it on the day.'); render(); return; }
+  if (one) { const x = one; if (!(String(x.name || '').trim() && (x.kcal || x.c || x.p || x.f))) { toast('Give it a name and some numbers first.'); render(); return; }
+    const i = E.items.indexOf(x); if (i < 0) { render(); return; }
+    S.foodSaving = true; E.items.splice(i, 1); if (!E.items.length) S.est = null; render();
+    let wrote = false;
+    try {
+      const now = new Date(), time = "'" + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+      wrote = true;
+      await call('append_values', { spreadsheetId: PRIV_ID, range: "'" + FOOD_TAB + "'!A1:J", values: [[usOf(S.foodDay), time, '', x.name, x.kcal, x.c, x.p, x.f, x.src || E.src || 'Manual', +x.fib || 0]] });
+      toast(x.name + ' logged.');
+      await readFood();
+    } catch (err) {
+      if (!wrote) { if (!S.est) S.est = E; S.est.items.splice(Math.min(i, S.est.items.length), 0, x); }
+      S.problem = { text: (wrote ? 'The food may or may not have been logged; check the Food log tab before logging it again. ' : 'Not logged; it is back in your plan. ') + codeText(err).text, retry: false };
+    }
+    S.foodSaving = false; render(); return; }
   const items = E.items.filter(x => x.name.trim() && (x.kcal || x.c || x.p || x.f));
   if (!items.length) { toast('Nothing to add: each item needs a name and some numbers.'); return; }
   S.foodSaving = true; render();
@@ -4434,8 +4490,7 @@ function buildEntries(draft) {
     if (!sets.length) return;
     const timed = isTimed(it.name);
     if (isCount(it.name)) {
-      const b = it.band || {}, band = b.on && +b.lbs > 0 ? String(+b.lbs) : '0';
-      sets.forEach(s => entries.push({ name: it.name, w: band, r: String(s.w).trim() }));
+      sets.forEach(s => entries.push({ name: it.name, w: String(sBand(it, s)), r: String(s.w).trim() }));
       return;
     }
     let row = null;
@@ -4632,6 +4687,7 @@ function render() { if (shTouch) { shPend = true; return; } if (tchDown && !wind
 const DOCK_ADD = '<button class="dock-add" id="dockAdd" data-act="fadd-open" hidden><span class="da-c" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M3 11h18a9 9 0 0 1-18 0Z M8 7c0-2 2-2 2-4 M12 7c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="da-t">Add food</span></button>';
 let dayLockSig = '', hmAutoT = [0, 0];
 function render0() {
+  try { fplanSync(); } catch (e) {}
   if (S.tab === 'test' && !S.testMode) S.tab = 'settings';
   if (S.tab !== 'test' || !S.testMode) { S.tmLook = false; S.tmWb = false; }
   if (S.tab !== 'me' && S.wbOpen) { S.wbOpen = false; S.wb = null; }
@@ -5313,7 +5369,7 @@ function cardToday(it, idx) {
   if (timed && !cnt && !isStopwatch(it.name)) h += cdBlock(it, unit);
   h += '<div class="fx-body' + (warm ? ' no-rt' : '') + '"><div class="sets' + (noBw ? ' pu-off' : '') + '">';
   if (!timed) h += '<div class="set sethead" aria-hidden="true"><span>Set</span><span>' + esc(unit) + '</span><span>reps</span><span></span></div>';
-  else if (cnt) h += '<div class="set sethead" aria-hidden="true"><span>Set</span><span>reps</span><span></span><span></span></div>';
+  else if (cnt) h += '<div class="set sethead" aria-hidden="true"><span>Set</span><span>reps</span><span>' + (noBand(it.name) ? '' : 'band') + '</span><span></span></div>';
   if (!timed) { const t = topSet(it.name); it.sets.forEach(s => { s.pw = t.w; s.pr = t.r; }); }
   const sw = isStopwatch(it.name);
   if (sw) it.sets.forEach((s, i) => {
@@ -5328,7 +5384,7 @@ function cardToday(it, idx) {
     const v = x => '<span class="spv' + (x === '' ? ' nil' : '') + '">' + (x === '' ? '–' : esc(x)) + '</span>';
     const fill = s.w !== '' && s.w != null && (cnt || s.r !== '' && s.r != null);
     h += '<button class="set sprow' + (act ? ' act' : '') + (fill ? ' fill' : '') + '" data-act="sp-open" data-i="' + i + '"' + (noBw ? ' disabled' : '') + ' aria-label="Set ' + (i + 1) + (fill ? ', done' : '') + ', tap to choose ' + (cnt ? 'reps' : 'weight and reps') + '"><span class="n">' + (fill ? '<i class="sck"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i>' : (i + 1)) + '</span>' +
-      v(s.w) + (cnt ? '<span></span>' : v(s.r)) + '<span class="rec" id="' + it.id + '-rec' + i + '" title="' + recTitle(rec) + '">' + recBadge(rec) + '</span></button>';
+      v(s.w) + (cnt ? (noBand(it.name) ? '<span></span>' : '<span class="spv spb' + (sBand(it, s) ? '' : ' nil') + '">' + (sBand(it, s) ? esc(fmt(sBand(it, s))) : 'none') + '</span>') : v(s.r)) + '<span class="rec" id="' + it.id + '-rec' + i + '" title="' + recTitle(rec) + '">' + recBadge(rec) + '</span></button>';
   });
   else it.sets.forEach((s, i) => {
     const hasLast = !!(s.pw || s.pr);
@@ -5750,13 +5806,13 @@ function fitAmt(i) {
 }
 function pendingHtml() {
   const E = S.est; if (!E || !E.items.length) return '';
-  let h = '<div class="pend"><p class="section-sub">Adding</p>';
+  let h = '<div class="pend"><p class="section-sub">Plan · kept until you log it</p><p class="hint pend-hint">Swipe a food right to log just that one, left to take it out.</p>';
   if (E.note) h += '<p class="hint">' + esc(E.note) + '</p>';
   h += '<div class="fitems">' + E.items.map((x, i) => x.qf && S.qf.some(f => f.name === x.qf) ? qfItemRow(x, i) : '<div class="fitem" data-rm="f-rm" data-i="' + i + '"><input class="fname" data-fi="' + i + '" data-fk="name" value="' + esc(x.name) + '" aria-label="Food">' +
     [['kcal', 'kcal'], ['c', 'carbs g'], ['p', 'protein g'], ['f', 'fat g'], ['fib', 'fiber g']].map(([k, l]) => '<label class="fnum"><input inputmode="decimal" data-fi="' + i + '" data-fk="' + k + '" value="' + (x[k] || '') + '"><span>' + l + '</span></label>').join('') +
     '</div>').join('') + '</div>';
   const tot = E.items.reduce((a, x) => ({ kcal: a.kcal + (+x.kcal || 0), c: a.c + (+x.c || 0), p: a.p + (+x.p || 0), f: a.f + (+x.f || 0) }), { kcal: 0, c: 0, p: 0, f: 0 });
-  h += '<div class="row-acts"><button class="btn primary" data-act="f-save"' + (S.foodSaving || !S.mcp || E.status === 'working' ? ' disabled' : '') + '>' + (S.foodSaving ? 'Saving…' : 'Add ' + Math.round(tot.kcal) + ' kcal to ' + (S.foodDay === todayIso() ? 'today' : usOf(S.foodDay))) + '</button>' +
+  h += '<div class="row-acts"><button class="btn primary" data-act="f-save"' + (S.foodSaving || !S.mcp || E.status === 'working' ? ' disabled' : '') + '>' + (S.foodSaving ? 'Saving…' : 'Log all · ' + Math.round(tot.kcal) + ' kcal to ' + (S.foodDay === todayIso() ? 'today' : usOf(S.foodDay))) + '</button>' +
     '<button class="btn" data-act="f-cancel">Cancel</button></div></div>';
   return h;
 }
@@ -6346,6 +6402,11 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3v.36', '12092026', 'Matches the full app Ver 0.3v.36, so the full app and this web version share the same number again. Its 0.3v.35 and 0.3v.36 changes are full app only: they put the app inside an iPhone-sized frame when it runs on a desktop in the Claude app, and this web version already runs in your own browser. Removed: nothing.'],
+  ["0.3v.34", "12092026", "Food: the thin green line on the left edge of planned foods is gone; swiping right to log one food works as before. Removed: that green line."],
+  ["0.3v.33", "12092026", "Food: swipe a food in your plan to the right to log just that one food (a green Log shape grows from its left edge); swipe left still takes it out. Log all logs the rest at once, as before. Removed: nothing."],
+  ["0.3v.32", "12092026", "Food: plan mode. The foods you pick for a day now stay as that day's plan until you log them or take them out, even after you close the app; each day keeps its own plan (switch days with the arrows), and the plan is also kept in your Food settings tab. The list is called Plan, its button is Log all, and Cancel can be undone. Removed: nothing."],
+  ["0.3v.31", "12092026", "Pull Up: each set keeps its own band. Set 1 can be 10 reps with a 135 lbs band and set 2 4 reps with a 35 lbs band: in the set picker, the Band button and the band number apply to that set only, and the next sets start from the band you used last. Changing the Band switch or number on the card only changes sets not done yet. The set rows show each set's band, and each set is saved with its own band. Removed: nothing."],
   ['0.3v.30', '12052026', 'Matches the full app Ver 0.3v.30 (its 0.3v.29 and 0.3v.30), so the full app and this web version share the same number again. Nothing changes here: the change in the full app was to its Body chart (older dates squeezed, recent weeks spread out), and this web version has no Body chart.'],
   ['0.3v.28', '12042026', 'Matches the full app Ver 0.3v.28 (its 0.3v.25 to 0.3v.28), so the full app and this web version share the same number again. Food: Suggested to fill the day always starts with your milkshake and eggs, then toast, at their usual amounts, when those foods are in My foods; each one shows unless you have already eaten it that day or picked it, and up to 2 other foods then fill what is left. Add food: Enter myself always stays in view without scrolling; the food tiles box gets shorter instead (down to 2 rows) and scrolls as before.'],
   ['0.3v.24.2', '12042026', 'Web only: new Home Screen icon, the gold S holding a dumbbell on a lighter navy background (QS Workout icon C5). If you added the app to your Home Screen before, remove it and add it again to get it. Removed: the navy and gold ring emblem icon from 0.3v.24.1.'],
@@ -7391,13 +7452,13 @@ function rtFly(from) {
 }
 const SP_W = 60;
 function spItem() { return S.sp && S.draft ? S.draft.items.find(x => x.id === S.sp.id && x.open) : null; }
-function spRows(it) { return isCount(it.name) ? [['w', 'Reps']].concat(it.band && it.band.on && !noBand(it.name) ? [['b', 'Band help · lbs']] : []) : [['w', 'Weight · ' + unitOf(it.name)], ['r', 'Reps']]; }
-function spGet(it, i, k) { return k === 'b' ? ((it.band && it.band.lbs) || '') : it.sets[i][k]; }
+function spRows(it, i) { return isCount(it.name) ? [['w', 'Reps']].concat(sBandOn(it, it.sets[i == null ? (S.sp ? S.sp.i : 0) : i]) ? [['b', 'Band help · lbs']] : []) : [['w', 'Weight · ' + unitOf(it.name)], ['r', 'Reps']]; }
+function spGet(it, i, k) { return k === 'b' ? sBandLbs(it, it.sets[i]) : it.sets[i][k]; }
 function spGuess(it, i, k) {
   const cur = spGet(it, i, k); if (cur !== '') return cur;
   if (k !== 'b') for (let j = i - 1; j >= 0; j--) if (it.sets[j][k] !== '') return it.sets[j][k];
   const s = it.sets[i];
-  if (k === 'b') return '20';
+  if (k === 'b') { const lb = lastBand(it.name); return lb > 0 ? String(lb) : '20'; }
   if (isCount(it.name)) return ((String(lastTime(it.name) || '')).match(/\d+/) || ['8'])[0];
   return k === 'w' ? (s.pw || '20') : (s.pr || '8');
 }
@@ -7409,14 +7470,14 @@ function spVals(it, i, k) {
 function spSum(it, i, over) {
   const g = k => over && over[0] === k ? String(over[1]) : spGet(it, i, k);
   const num = (x, u) => x === '' ? '<span class="nil">–</span><small>' + u + '</small>' : esc(fmt(+x)) + '<small>' + u + '</small>';
-  if (isCount(it.name)) return num(g('w'), 'reps') + (it.band && it.band.on ? '<span class="bd">band help ' + (g('b') === '' ? '–' : esc(fmt(+g('b')))) + ' lbs</span>' : '');
+  if (isCount(it.name)) return num(g('w'), 'reps') + (sBandOn(it, it.sets[i]) ? '<span class="bd">band help ' + (g('b') === '' ? '–' : esc(fmt(+g('b')))) + ' lbs</span>' : noBand(it.name) ? '' : '<span class="bd">no band</span>');
   return num(g('w'), esc(unitOf(it.name))) + '<span class="x">×</span>' + num(g('r'), 'reps');
 }
 function renderSetPick() {
   const box = $('#setPick'); if (!box) return;
   const it = S.tab === 'today' ? spItem() : null;
   if (!it || S.sp.i >= it.sets.length) { S.sp = null; if (box.firstChild) box.innerHTML = ''; if (box.dataset.sig) box.dataset.sig = ''; return; }
-  const i = S.sp.i, cnt = isCount(it.name), sig = it.id + '|' + i + '|' + !!(it.band && it.band.on);
+  const i = S.sp.i, cnt = isCount(it.name), sig = it.id + '|' + i + '|' + sBandOn(it, it.sets[i]);
   if (box.dataset.sig === sig) {
     const sm = $('#spSum'); if (sm) sm.innerHTML = spSum(it, i);
     box.querySelectorAll('.sp-strip').forEach(st => st.classList.toggle('set', spGet(it, i, st.dataset.k) !== ''));
@@ -7427,10 +7488,10 @@ function renderSetPick() {
   let h = '<div class="sheet-bg" data-act="sp-close"><div class="sheet sp" role="dialog" aria-label="Set ' + (i + 1) + '" data-act="noop">' +
     '<div class="sp-h"><button class="sp-nav" data-act="sp-go" data-d="-1" aria-label="Set before"' + (i ? '' : ' disabled') + '>‹</button><b>Set ' + (i + 1) + '</b>' +
     '<button class="sp-nav" data-act="sp-go" data-d="1" aria-label="Next set"' + (i < it.sets.length - 1 ? '' : ' disabled') + '>›</button><span class="sp-gap"></span>' +
-    (cnt && !noBand(it.name) ? '<button class="sp-band' + (it.band && it.band.on ? ' on' : '') + '" data-act="sp-band" aria-pressed="' + !!(it.band && it.band.on) + '">Band</button>' : '') +
+    (cnt && !noBand(it.name) ? '<button class="sp-band' + (sBandOn(it, it.sets[i]) ? ' on' : '') + '" data-act="sp-band" aria-pressed="' + sBandOn(it, it.sets[i]) + '">Band</button>' : '') +
     '<button class="btn sm primary" data-act="sp-close">Done</button></div>' +
     '<div class="sp-sum" id="spSum" aria-live="polite">' + spSum(it, i) + '</div>';
-  spRows(it).forEach(([k, lab]) => {
+  spRows(it, i).forEach(([k, lab]) => {
     const vals = spVals(it, i, k), c = Math.max(0, vals.indexOf(parseFloat(spGuess(it, i, k))));
     h += '<div class="sp-lab">' + esc(lab) + '</div><div class="sp-wrap"><div class="sp-strip' + (spGet(it, i, k) !== '' ? ' set' : '') + '" data-k="' + k + '" data-c="' + c + '"><span class="sp-pad"></span>' +
       vals.map(n => '<button class="sp-it" data-act="sp-pick" data-v="' + n + '">' + esc(fmt(n)) + '</button>').join('') + '<span class="sp-pad"></span></div></div>';
@@ -7452,8 +7513,8 @@ function renderSetPick() {
 let spSaveT = 0;
 function spCommit(k, v, light) {
   const it = spItem(); if (!it) return;
-  const i = S.sp.i; if (k === 'b') { it.band = it.band || { on: true, lbs: '' }; it.band.lbs = String(v); } else it.sets[i][k] = String(v);
-  if (k !== 'b') spRows(it).forEach(([q]) => { if (q === 'b' || q === k || it.sets[i][q] !== '') return;
+  const i = S.sp.i; if (k === 'b') { pinBands(it); it.sets[i].bo = true; it.sets[i].b = String(v); it.band = { on: true, lbs: String(v) }; } else { const st = it.sets[i]; if (isCount(it.name) && st.bo == null) { st.bo = sBandOn(it, st); st.b = sBandLbs(it, st); } st[k] = String(v); }
+  if (k !== 'b') spRows(it, i).forEach(([q]) => { if (q === 'b' || q === k || it.sets[i][q] !== '') return;
     for (let j = i - 1; j >= 0; j--) if (it.sets[j][q] !== '') { it.sets[i][q] = it.sets[j][q]; break; } });
   S.active = { id: it.id, i };
   if (!light) { saveDraft(); render(); return; }
@@ -8033,7 +8094,7 @@ const ACTIONS = {
   'fa-cancel'(b, it, e, act) { if (!S.faBusy) { S.addFood = null; S.faOpen = false; S.faMsg = ''; render(); } },
   'fa-save'(b, it, e, act) { addFoodManual(); },
   'fa-manual'(b, it, e, act) { { const t = $('#foodText'); if (t) S.foodText = t.value; S.fAddOpen = false; if (!S.addFood) S.addFood = faBlank(S.foodText.trim().slice(0, 120)); else if (!S.addFood.name) S.addFood.name = S.foodText.trim().slice(0, 120); S.faOpen = true; S.faMsg = ''; S.faFocus = S.addFood.name ? 'fa-kcal' : 'fa-name'; render(); return; } },
-  'f-cancel'(b, it, e, act) { S.est = null; render(); },
+  'f-cancel'(b, it, e, act) { const est = S.est; S.est = null; render(); if (est && est.items && est.items.length) toastUndo('Plan cleared.', () => { S.est = est; render(); }); },
   'madj-open'(b, it, e, act) { S.madjOpen = true; S.fAddOpen = false; if (!S.manualAdj) S.manualAdj = madjBlank(); render(); },
   'madj-hide'(b, it, e, act) { S.madjOpen = false; render(); },
   'madj-cancel'(b, it, e, act) { S.madjOpen = false; S.manualAdj = null; render(); },
@@ -8176,7 +8237,8 @@ const ACTIONS = {
   'sp-go'(b, it, e, act) { const c = spItem(); if (c) { S.sp.i = Math.max(0, Math.min(c.sets.length - 1, S.sp.i + +b.dataset.d)); S.active = { id: c.id, i: S.sp.i }; render(); } },
   'sp-pick'(b, it, e, act) { const st = b.closest('.sp-strip'); if (!st) return; const its = [...st.querySelectorAll('.sp-it')], n = its.indexOf(b);
     const pt = st._pitch || SP_W; st._u = true; if (Math.abs(st.scrollLeft - n * pt) < 2) spCommit(st.dataset.k, b.dataset.v, true); else st.scrollTo({ left: n * pt, behavior: 'smooth' }); },
-  'sp-band'(b, it, e, act) { const c = spItem(); if (c) { c.band = c.band || { on: false, lbs: '' }; c.band.on = !c.band.on; saveDraft(); render(); } },
+  'sp-band'(b, it, e, act) { const c = spItem(); if (c) { const st = c.sets[S.sp.i], on = !sBandOn(c, st); pinBands(c);
+    const lbs = sBandLbs(c, st) || (lastBand(c.name) > 0 ? String(lastBand(c.name)) : ''); st.bo = on; st.b = lbs; c.band = { on, lbs }; saveDraft(); render(); } },
   'sp-top'(b, it, e, act) { const c = spItem(); if (c) { const t = topSet(c.name), st = c.sets[S.sp.i]; st.w = t.w; if (t.r) st.r = t.r; $('#setPick').dataset.sig = ''; saveDraft(); render(); } },
   'sp-clear'(b, it, e, act) { const c = spItem(); if (c) { const st = c.sets[S.sp.i]; st.w = ''; st.r = ''; $('#setPick').dataset.sig = ''; saveDraft(); render(); } },
   't120'(b, it, e, act) { startTimer(120); },
@@ -8213,8 +8275,9 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('input', e => {
   const el = e.target; if (!el.dataset || !el.dataset.pulbs) return;
-  const it = itemOf(el); if (!it) return; it.band = it.band || { on: true, lbs: '' };
+  const it = itemOf(el); if (!it) return; pinBands(it); it.band = it.band || { on: true, lbs: '' };
   const v = el.value.replace(/[^\d.]/g, ''); if (v !== el.value) el.value = v; it.band.lbs = v;
+  const cd = el.closest('[data-id]'); if (cd) cd.querySelectorAll('.sprow').forEach(r => { const st = it.sets[+r.dataset.i], x = r.querySelector('.spb'); if (st && x && st.bo == null) { const n = sBand(it, st); x.textContent = n ? fmt(n) : 'none'; x.classList.toggle('nil', !n); } });
   const fl = el.closest('.field'); if (fl) fl.classList.toggle('ghost', v === ''); saveDraft();
 });
 document.addEventListener('input', e => {
@@ -8238,7 +8301,7 @@ document.addEventListener('input', e => {
   if (el.id === 'qfQ') { S.qfQ = el.value; qfFilter(); return; }
   if (el.dataset && el.dataset.qo && S.foodCard && S.foodCard.d) { S.foodCard.d[el.dataset.qo] = el.value; if (S.foodCard.msg) { S.foodCard.msg = ''; const nt = document.querySelector('.qfsheet .notice'); if (nt) nt.remove(); } return; }
   if (el.dataset && el.dataset.qi != null && S.qfEdit) { const q = S.qfEdit[+el.dataset.qi], k = el.dataset.qk; q[k] = (k === 'name' || k === 'unit') ? el.value : el.value; if (k === 'unit' && !q.per) q.per = el.value === 'each' ? 1 : 100; return; }
-  if (el.dataset && el.dataset.fi != null && S.est) { const it = S.est.items[+el.dataset.fi]; const k = el.dataset.fk; it[k] = k === 'name' ? el.value : (parseFloat(el.value) || 0); }
+  if (el.dataset && el.dataset.fi != null && S.est) { const it = S.est.items[+el.dataset.fi]; const k = el.dataset.fk; it[k] = k === 'name' ? el.value : (parseFloat(el.value) || 0); fpSaveSoon(); }
 });
 document.addEventListener('change', e => { const el = e.target; if (el.dataset && el.dataset.ai != null && S.est) { setAmt(+el.dataset.ai, parseFloat(el.value) || 0); render(); } });
 document.addEventListener('change', e => { const el = e.target; if (!el.dataset || !el.dataset.madj || !S.manualAdj) return;
@@ -8269,7 +8332,7 @@ document.addEventListener('focusin', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'pickSel') { S.pick = el.value; render(); return; }
-  if (el.dataset && el.dataset.puband) { const it = itemOf(el); if (it) { it.band = it.band || { on: false, lbs: '' }; it.band.on = el.checked; if (el.checked && !it.band.lbs) { const lb = lastBand(it.name); if (lb > 0) it.band.lbs = String(lb); } saveDraft(); render(); if (el.checked && !it.band.lbs) setTimeout(() => { const c = document.querySelector('[data-id="' + it.id + '"] [data-pulbs]'); if (c) c.focus(); }, 50); } return; }
+  if (el.dataset && el.dataset.puband) { const it = itemOf(el); if (it) { pinBands(it); it.band = it.band || { on: false, lbs: '' }; it.band.on = el.checked; if (el.checked && !it.band.lbs) { const lb = lastBand(it.name); if (lb > 0) it.band.lbs = String(lb); } saveDraft(); render(); if (el.checked && !it.band.lbs) setTimeout(() => { const c = document.querySelector('[data-id="' + it.id + '"] [data-pulbs]'); if (c) c.focus(); }, 50); } return; }
   if (el.id === 'bwToggle') { S.showBW = el.checked; store.set(K_BW, S.showBW); render(); return; }
   if (el.id === 'metricSel') { S.metric = el.value; render(); return; }
   if (el.id === 'faQf' && S.addFood) { S.addFood.qf = el.checked; render(); return; }
@@ -8533,17 +8596,21 @@ function cswStart(tg, x, y, n) {
   const card = tg.closest('#view .card[data-id]:not(.focus), #view [data-rm]');
   if (!card || tg.closest('input, textarea, select, .wph')) return;
   if (S.tab === 'me' && !card.matches('.wprow')) return;
-  csw = { card, x, y, on: false, dx: 0, w: card.getBoundingClientRect().width };
+  csw = { card, x, y, on: false, dx: 0, dir: -1, rt: card.matches('[data-rm="f-rm"]') && S.tab === 'food', w: card.getBoundingClientRect().width };
 }
 function cswMove(cx, cy, e) {
   if (!csw || drag) return;
   const dx = cx - csw.x, dy = cy - csw.y;
   if (!csw.on) {
     if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { csw = null; return; }
-    if (dx > -12 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
-    csw.on = true; cancelPress(); wCancelPress(); tabSw = null; csw.card.classList.remove('sw-back'); csw.card.classList.add('swiping');
+    if (Math.abs(dx) < 12 || Math.abs(dx) < 1.5 * Math.abs(dy) || (dx > 0 && !csw.rt)) return;
+    csw.dir = dx > 0 ? 1 : -1;
+    csw.on = true; cancelPress(); wCancelPress(); tabSw = null; csw.card.classList.remove('sw-back'); csw.card.classList.add(csw.dir > 0 ? 'swiping-r' : 'swiping');
   }
   e.preventDefault();
+  if (csw.dir > 0) { const x = Math.max(0, dx - 12); csw.dx = x; const p = Math.min(1, x / (csw.w * 0.4));
+    csw.card.style.transform = 'translateX(' + x + 'px)'; csw.card.style.setProperty('--sw', p.toFixed(3)); csw.card.style.setProperty('--dx', x + 'px');
+    csw.card.classList.toggle('past', p >= 1); csw.card.classList.toggle('lbl', x >= 70); return; }
   const x = Math.min(0, dx + 12); csw.dx = x;
   const p = Math.min(1, -x / (csw.w * 0.4));
   csw.card.style.transform = 'translateX(' + x + 'px)';
@@ -8562,6 +8629,12 @@ function cardSwipeEnd() {
   if (!c.on) return;
   justDragged = true; setTimeout(() => { justDragged = false; }, 400);
   const card = c.card, id = card.dataset.id;
+  if (c.dir > 0) {
+    if (c.dx >= c.w * 0.4) { card.classList.add('sw-gone'); card.style.transform = 'translateX(' + (c.w + 40) + 'px)'; setTimeout(() => logRowBySwipe(card), 200); }
+    else { card.classList.add('sw-back'); card.classList.remove('past', 'lbl'); card.style.transform = ''; card.style.setProperty('--sw', '0'); card.style.setProperty('--dx', '0px');
+      setTimeout(() => { card.classList.remove('swiping-r', 'sw-back'); }, 240); }
+    return;
+  }
   if (-c.dx >= c.w * 0.4) {
     card.classList.add('sw-gone'); card.style.transform = 'translateX(' + (-c.w - 40) + 'px)';
     setTimeout(() => { if (card.matches('.card[data-id]')) removeCardBySwipe(id); else removeRowBySwipe(card); }, 200);
@@ -8572,6 +8645,7 @@ function cardSwipeEnd() {
 }
 document.addEventListener('touchend', cardSwipeEnd);
 document.addEventListener('touchcancel', cardSwipeEnd);
+function logRowBySwipe(row) { const i = +row.dataset.i, x = S.est && S.est.items[i]; if (!x) { render(); return; } saveFood(x); }
 function removeRowBySwipe(row) {
   const act = row.dataset.rm, i = +row.dataset.i;
   if (act === 'f-rm' && S.est && S.est.items[i]) {

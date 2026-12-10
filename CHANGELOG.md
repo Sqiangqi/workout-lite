@@ -2,6 +2,26 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3v.36 · 12/09/2026
+
+Matches the full app Ver 0.3v.36, so the full app and this web version share the same number again. Its 0.3v.35 and 0.3v.36 changes are full app only: they put the app inside an iPhone-sized frame when it runs on a desktop in the Claude app, and this web version already runs in your own browser. Removed: nothing.
+
+## 0.3v.34 · 12/09/2026
+
+Food: the thin green line on the left edge of planned foods is gone; swiping right to log one food works as before. Removed: that green line.
+
+## 0.3v.33 · 12/09/2026
+
+Food: swipe a food in your plan to the right to log just that one food (a green Log shape grows from its left edge); swipe left still takes it out. Log all logs the rest at once, as before. Removed: nothing.
+
+## 0.3v.32 · 12/09/2026
+
+Food: plan mode. The foods you pick for a day now stay as that day's plan until you log them or take them out, even after you close the app; each day keeps its own plan (switch days with the arrows), and the plan is also kept in your Food settings tab. The list is called Plan, its button is Log all, and Cancel can be undone. Removed: nothing.
+
+## 0.3v.31 · 12/09/2026
+
+Pull Up: each set keeps its own band. Set 1 can be 10 reps with a 135 lbs band and set 2 4 reps with a 35 lbs band: in the set picker, the Band button and the band number apply to that set only, and the next sets start from the band you used last. Changing the Band switch or number on the card only changes sets not done yet. The set rows show each set's band, and each set is saved with its own band. Removed: nothing.
+
 ## 0.3v.30 · 12/05/2026
 
 Matches the full app Ver 0.3v.30 (its 0.3v.29 and 0.3v.30), so the full app and this web version share the same number again. Nothing changes here: the change in the full app was to its Body chart (older dates squeezed, recent weeks spread out), and this web version has no Body chart.
