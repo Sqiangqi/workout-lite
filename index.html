@@ -149,6 +149,27 @@ body.testing::after { content: ""; position: fixed; inset: 0; border: 3px solid 
 #view svg .c-pt { transition: opacity .25s ease; }
 #view svg .c-last { transition: opacity .4s ease; }
 #view svg .c-wait { opacity: 0; transition: none; }
+/* Ver 0.3v.37: chart highlights (grey before, shining gold from the highlight day) */
+:root { --ms-grey: #b3bac6; --ms-grey-f: #dde1e8; }
+#view svg .c-shine { animation: cShine 2.4s ease-in-out infinite; }
+@keyframes cShine { 0%, 100% { filter: drop-shadow(0 0 2px rgba(var(--gold-rgb), .55)); } 50% { filter: drop-shadow(0 0 8px rgba(var(--gold-rgb), 1)); } }
+#view svg .ms-mk { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#view svg .ms-star { filter: drop-shadow(0 0 4px rgba(var(--gold-rgb), .9)); }
+.chartbox .pu-leg { gap: 6px 16px; margin-top: 0; padding-top: 12px; font-size: 12px; }
+.chartbox .pu-leg span { display: inline-flex; align-items: center; white-space: nowrap; }
+.chartbox .pu-leg i { flex: none; }
+.chartbox .pu-leg i.ms-gg { background: var(--ms-grey-f); box-shadow: 0 0 0 2px var(--ms-grey); }
+.chartbox .pu-leg i.pu-dash { width: 16px; height: 0; border-radius: 0; border-top: 2px dashed var(--gold); margin-right: 5px; }
+.chartbox p.pu-note { margin: -4px 0 0; font-size: 11px; line-height: 1.35; color: var(--muted); }
+.ms-gi { background: var(--gold); box-shadow: 0 0 0 2px var(--accent), 0 0 7px 2px rgba(var(--gold-rgb), .9); }
+.ms-sheet .ms-vid { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ms-sheet .ms-vid::-webkit-media-controls { display: none !important; }
+.ms-sheet .ms-vid { display: block; width: min(100%, 300px); aspect-ratio: 4 / 5; margin: 0 auto; border-radius: 14px; background: #000; object-fit: cover; box-shadow: 0 0 0 2px var(--gold), 0 0 16px rgba(var(--gold-rgb), .45); }
+.ms-sheet { max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 16px); overflow-y: auto; overscroll-behavior: contain; }
+.ms-sheet .ms-l { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.ms-sheet input { font: inherit; font-size: 16px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.ms-sheet .ms-play { text-align: center; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { #view svg .c-shine { animation: none; filter: drop-shadow(0 0 5px rgba(var(--gold-rgb), .9)); } }
 #view svg .c-dot { fill: var(--gold); stroke: var(--accent); stroke-width: 2.5; filter: drop-shadow(0 0 5px rgba(var(--gold-rgb), .9)); transition: opacity .5s ease; }
 #view svg .c-dot.c-dot-end { opacity: 0; }
 .ob-look { display: grid; gap: 8px; } .ob-look .setlab:first-child, .tm-look .setlab:first-of-type { margin-top: 0; }
@@ -775,10 +796,6 @@ html.lockscroll, html.lockscroll body { overflow: hidden; overscroll-behavior: n
 .lib-st { width: 26px; height: 24px; padding: 0; border: 0; background: none; color: inherit; display: grid; place-items: center; border-radius: 8px; -webkit-tap-highlight-color: transparent; }
 .lib-st:active { background: var(--accent-soft); color: var(--muted); }
 .lib-pos { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted); opacity: .8; min-width: 30px; text-align: center; }
- .lib-body.inl { animation: libInL .26s cubic-bezier(.22,.61,.36,1); }
-@keyframes libInR { from { transform: translateX(28px); opacity: .2; } to { transform: none; opacity: 1; } }
-@keyframes libInL { from { transform: translateX(-28px); opacity: .2; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .lib-body.inr, .lib-body.inl { animation: none; } }
 .wp-grps { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .wp-grps::-webkit-scrollbar { display: none; }
 .wp-grp { flex: none; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
@@ -1331,7 +1348,7 @@ body.home main .wrap { padding-top: 4px; }
 .mx-card.hold * { animation-play-state: paused !important; }
 @keyframes mxIn { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .mx-area { animation: none; } }
-body.home main .wrap { padding-bottom: calc(var(--tabbar-h) + 20px); }
+body.home main .wrap { padding-bottom: calc(var(--tabbar-h) + 20px - var(--hm-cut, 0px)); }
 .hm-rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
 .hm-ring { display: grid; justify-items: center; gap: 1px; text-align: center; min-width: 0; background: none; border: 0; padding: 0; color: var(--ink); font: inherit; }
 .hm-rbg { fill: none; stroke: var(--line); stroke-width: 9; }
@@ -1660,6 +1677,8 @@ body.wb-dragging { -webkit-user-select: none; user-select: none; }
 .wb-copy { display: grid; gap: 8px; }
 .wb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .wb-chips.scroll { flex-wrap: nowrap; overflow-x: auto; padding: 6px 0; }
+.wb-q { display: block; width: 100%; box-sizing: border-box; height: 38px; margin: 8px 0 2px; padding: 0 12px; border: 0; border-radius: 10px; background: rgba(120,120,128,.16); color: var(--ink); font: inherit; font-size: 15px; }
+.wb-q:focus { outline: 2px solid rgba(var(--gold-rgb), .5); }
 .wb-chips.scroll .wb-chip { flex: 0 0 auto; height: 32px; padding: 0 12px; font-size: 13px; }
 .wb-title { display: flex; align-items: center; gap: 8px; margin: 6px 4px 10px; }
 .wb-title b { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
@@ -1692,22 +1711,14 @@ body.wb-dragging { -webkit-user-select: none; user-select: none; }
 .wb-sh span { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .wb-link { border: 0; background: none; padding: 4px 2px; color: #0a84ff; font-size: 15px; font-weight: 500; line-height: 1.2; font-family: inherit; cursor: pointer; }
 .wb-link:disabled { color: var(--muted); opacity: .5; }
-.wb-list2 { overflow: hidden; }
-.wb-tp { display: flex; align-items: center; gap: 4px; min-height: 56px; padding-right: 10px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: pan-y; background: var(--surface); }
-.wb-tp:last-child { border-bottom: 0; }
-.wb-tp.sel { background: rgba(var(--gold-rgb), .14); }
-.wb-tp-m { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-.wb-tp-m span { display: grid; min-width: 0; } .wb-tp-m b { font-size: 15px; font-weight: 500; } .wb-tp-m small { font-size: 13px; color: var(--muted); }
 .wb-dot { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: var(--wbc, var(--brand)); } .wb-dot.rest { background: rgba(120,120,128,.35); }
-.wb-tp-e { border: 0; background: none; color: #0a84ff; font-size: 15px; font-family: inherit; padding: 8px 6px; cursor: pointer; }
-.wb-grip2 { flex: 0 0 auto; width: 18px; height: 12px; margin-left: 4px; background: linear-gradient(var(--muted), var(--muted)) 0 0 / 100% 1.5px no-repeat, linear-gradient(var(--muted), var(--muted)) 0 50% / 100% 1.5px no-repeat, linear-gradient(var(--muted), var(--muted)) 0 100% / 100% 1.5px no-repeat; opacity: .55; }
 .wb-tp-new { display: grid; gap: 2px; padding: 12px; border: 1.5px dashed var(--line); border-radius: 12px; background: none; color: var(--ink); font: inherit; text-align: center; cursor: pointer; }
 .wb-tp-new b { color: #0a84ff; font-weight: 500; } .wb-tp-new small { color: var(--muted); font-size: 13px; }
 .wb-tip { margin: -2px 16px 6px; font-size: 13px; color: var(--muted); }
 .wb-acts2 { display: grid; gap: 4px; margin-top: 6px; } .wb-acts2 .btn.primary { width: 100%; min-height: 48px; border-radius: 13px; font-size: 17px; }
 .wb-links { display: flex; justify-content: space-between; padding: 0 6px; }
 .wb-ghost { border-radius: 12px; }
-:root[data-theme="dark"] .wb-link, :root[data-theme="dark"] .wb-tp-e, :root[data-theme="dark"] .wb-tp-new b { color: #4ea1ff; }
+:root[data-theme="dark"] .wb-link, :root[data-theme="dark"] .wb-tp-new b { color: #4ea1ff; }
 .wb-chip { min-width: 28px; height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 500; line-height: 1; font-family: inherit; cursor: pointer; }
 .wb-chip.on { background: var(--brand); border-color: var(--brand); color: var(--gold); }
 .wb-chip.big { height: 36px; padding: 0 14px; font-size: 15px; border-radius: 18px; }
@@ -1729,6 +1740,31 @@ body.wb-dragging { -webkit-user-select: none; user-select: none; }
 .wb-r { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 9px 14px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; position: relative; }
 .wb-r + .wb-r::before { content: ""; position: absolute; top: 0; right: 0; left: 50px; border-top: .5px solid var(--line); }
 .wb-r:active:not(.st) { background: rgba(120,120,128,.12); } .wb-r.st { cursor: default; }
+.wp-card.wp-sw { position: relative; display: block; padding: 0; touch-action: pan-y; }
+.wp-in { position: relative; z-index: 1; padding: 10px; background: var(--bg); transition: transform .2s; }
+.wp-rm { position: absolute; top: 0; right: 0; bottom: 0; width: 88px; border: 0; background: #ff453a; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.wb-r.wb-sw { display: block; padding: 0; overflow: hidden; touch-action: pan-y; }
+.wb-in { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 9px 14px; background: var(--surface); transition: transform .2s; }
+.wb-rm { position: absolute; top: 0; right: 0; bottom: 0; width: 88px; border: 0; background: #ff453a; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.wb-r.wb-sw + .wb-r.wb-sw::before { z-index: 2; }
+.wb-tcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.wb-tc { position: relative; display: flex; align-items: flex-start; background: var(--surface); border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.05); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: pan-y; }
+.wb-tc.sel { box-shadow: 0 0 0 2px var(--gold); background: rgba(var(--gold-rgb), .1); }
+.wb-tc-m { flex: 1; min-width: 0; display: grid; gap: 3px; padding: 10px 0 10px 12px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.wb-tc-m span { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.wb-tc-m b { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wb-tc-m small { font-size: 12.5px; color: var(--muted); padding-left: 17px; }
+.wb-tc-e { border: 0; background: none; color: #0a84ff; font: inherit; font-size: 13.5px; padding: 10px 10px 6px 4px; cursor: pointer; }
+:root[data-theme="dark"] .wb-tc-e { color: #4ea1ff; }
+.wb-tcs .wb-tp-new { grid-column: 1 / -1; width: 100%; margin: 0; }
+.wb-grip { flex: 0 0 auto; width: 34px; height: 30px; margin: -4px -8px -4px 0; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; background: linear-gradient(var(--muted), var(--muted)) center 9px / 16px 2px no-repeat, linear-gradient(var(--muted), var(--muted)) center 14px / 16px 2px no-repeat, linear-gradient(var(--muted), var(--muted)) center 19px / 16px 2px no-repeat; opacity: .8; }
+.wb-grp .wb-r.st { transition: transform .15s; }
+.wb-grp .wb-r.wb-mv { transition: none; z-index: 2; background: var(--surface); border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.sh-link { width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: 13px/1.4 ui-monospace, monospace; word-break: break-all; resize: none; }
+.sh-prev { display: grid; gap: 6px; margin: 10px 0; }
+.sh-d { display: flex; gap: 10px; align-items: baseline; }
+.sh-d i { font-style: normal; flex: 0 0 22px; color: var(--muted); font-weight: 700; }
+.sh-d small { display: block; color: var(--muted); }
 .wb-rt { flex: 1; min-width: 0; display: grid; gap: 1px; } .wb-rt b { font-size: 17px; font-weight: 400; } .wb-rt small { font-size: 13px; color: var(--muted); line-height: 1.3; }
 .wb-ic { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: #fff; background: var(--wbc, var(--brand)); }
 .wb-r .wb-dot { margin: 0 9px; }
@@ -1761,9 +1797,6 @@ body.wb-dragging { -webkit-user-select: none; user-select: none; }
 .wb-sheet .wb-chip.on { background: var(--brand); color: var(--gold); }
 .wb-grid2 { border-top: 0; row-gap: 4px; } .wb-c { border-bottom: 0; border-radius: 10px; }
 .wb-wk { padding-bottom: 6px; border-bottom: .5px solid var(--line); margin-bottom: 6px; }
-.wb-list2 { padding: 0; }
-.wb-tp { position: relative; padding-left: 14px; border-bottom: 0; }
-.wb-tp + .wb-tp::before { content: ""; position: absolute; top: 0; right: 0; left: 38px; border-top: .5px solid var(--line); }
 .wb-tp-new { width: calc(100% - 28px); margin: 10px 14px; }
 .wu-tabs { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
 .wu-tabs::-webkit-scrollbar { display: none; }
@@ -1953,6 +1986,7 @@ body.testing #ltBar { display: none; }
 #view .card[data-id]:not(.closed) .pic:not(.sm) { border-radius: var(--r); }
 .lightbox.xp { background: #000; padding: 0; place-items: stretch; animation: xpIn .22s ease-out; }
 @keyframes xpIn { from { opacity: 0; } }
+
 .lightbox.xp .frame { position: relative; width: 100%; max-width: 640px; margin: 0 auto; height: 100%; border-radius: 0; background: none; display: flex; flex-direction: column; justify-content: center; overflow: visible; }
 .lightbox.xp .frame > img, .lightbox.xp .frame > svg { max-height: 60vh; object-fit: contain; }
 .xp-top { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; z-index: 3; }
@@ -3059,8 +3093,7 @@ const TZ_SEL = '.card[data-id], [data-rm], [data-drag], .wprow[data-wi], #plWhee
 function tzBind() { let l; try { l = document.querySelectorAll(TZ_SEL); } catch (e) { l = document.querySelectorAll('.card[data-id], [data-rm], [data-drag], .wprow[data-wi], #plWheel, .uwheel, .cwheel, .az-idx, .lib-sheet, #bigPh, .sheet-bg'); }
   l.forEach(el => { if (el.__tz) return; el.__tz = 1; el.addEventListener('touchstart', tsAll, { passive: false }); el.addEventListener('touchmove', tmAll, { passive: false }); }); }
 { let r = 0; new MutationObserver(() => { if (!r) r = requestAnimationFrame(() => { r = 0; tzBind(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
-const K_ACCT =    'wlite.acct.v1',
-      K_ANIM =    'wlite.anim.v1',
+const K_ANIM =    'wlite.anim.v1',
       K_BODY =    'wlite.body.v1',
       K_BW =      'wlite.showbw.v1',
       K_CACHE =   'wlite.cache.v1',
@@ -3071,6 +3104,7 @@ const K_ACCT =    'wlite.acct.v1',
       K_ICONP =   'wlite.iconpre.v1',
       K_LOOKAT =  'wlite.lookat.v1',
       K_MKG =     'wlite.manualkg.v1',
+      K_PBW =     'wlite.pullbw.v1',
       K_PAL =     'wlite.pal.v1',
       K_HMFIT =   'wlite.hmfit.v1',
       K_PLAN =    'wlite.plan.v1',
@@ -3109,7 +3143,7 @@ const BODY_TAB = 'Body metrics';
 const BODY_RANGE = "'" + BODY_TAB + "'!A1:U";
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SYNC_KEYS = ['wlite.dphist.v1', 'wlite.height.v1', 'wlite.hunit.v1', 'wlite.byear.v1', 'wlite.sex.v1', 'wlite.cooldown.v1', 'wlite.lookat.v1', 'wlite.chdef.v1', 'wlite.picok.v1', 'wlite.iconpre.v1', 'wlite.warmup.v1', 'wlite.name.v1', 'wlite.onboard.v1', 'wlite.obanswers.v1', 'wlite.style.v1', 'wlite.pal.v1', 'wlite.theme.v1',
+const SYNC_KEYS = ['wlite.dphist.v1', 'wlite.pullbw.v1', 'wlite.height.v1', 'wlite.hunit.v1', 'wlite.byear.v1', 'wlite.sex.v1', 'wlite.cooldown.v1', 'wlite.lookat.v1', 'wlite.chdef.v1', 'wlite.picok.v1', 'wlite.iconpre.v1', 'wlite.warmup.v1', 'wlite.name.v1', 'wlite.onboard.v1', 'wlite.obanswers.v1', 'wlite.style.v1', 'wlite.pal.v1', 'wlite.theme.v1',
   'wlite.anim.v1', 'wlite.wmode.v1', 'wlite.showbw.v1', 'wlite.range.v1', 'wlite.plan.v1', 'wlite.donut.v1', 'wlite.mxdays.v1', 'wlite.tidyhide.v2'];
 var appSync = { on: false, quiet: false };
 var fsApp = {}, fsDel = new Set(), fsTry = 0;
@@ -3227,6 +3261,18 @@ function bwFor(iso) {
   let best = c[0]; c.forEach(x => { const d = dist(x.iso), bd = dist(best.iso); if (d < bd || (d === bd && x.st > best.st)) best = x; });
   return best;
 }
+/* Ver 0.3v.54: each Pull Up day keeps the body weight of that day. Once the day is over it is saved (and synced) and never changes. */
+function pullBw(iso) {
+  const f = (store.get(K_PBW) || {})[iso]; if (f > 0) return { kg: +f };
+  const kg = weightOn(iso); return kg ? { kg } : bwFor(iso);
+}
+function freezeBw() {
+  if (!S.isOwner || S.wp.state !== 'ok' || S.bodyState !== 'ok') return;
+  const td = todayIso(), f = store.get(K_PBW) || {}; let ch = false;
+  S.history.forEach((rows, name) => { if (!isCount(name)) return;
+    (rows || []).forEach(r => { if (!r.iso || r.iso >= td || f[r.iso] > 0) return; const b = pullBw(r.iso); if (b && b.kg > 0) { f[r.iso] = Math.round(b.kg * 100) / 100; ch = true; } }); });
+  if (ch) { store.set(K_PBW, f); saveFoodSet(); }
+}
 function countRows(name) {
   return (S.history.get(name) || []).map(r => {
     const rs = String(r.reps == null ? '' : r.reps).trim();
@@ -3265,7 +3311,7 @@ function splitReps(s, farmer) {
 const S = {
   tab: 'home',
   wp: { plans: [], favs: new Set(), state: 'wait', err: '' },
-  wpEdit: null, wpDay: null, wpAsk: false, wpArm: null, wpMsg: '', wpSaving: false,
+  wpEdit: null, wpDay: null, wpAsk: false, wpDelAsk: null, wpMsg: '', wpSaving: false,
   exercises: [],
   archive: [],
   history: new Map(),
@@ -3289,6 +3335,8 @@ const S = {
   photos: null,
   photoMsg: '',
   photoUrls: new Map(),
+  clipUrls: new Map(),
+  phItem: null,
   pending: null,
   uploading: false,
   cmp: [null, null],
@@ -4443,25 +4491,31 @@ async function deleteFood(row) {
     toast('Removed from the Food log.'); await readFood();
   } catch (err) { S.problem = { text: 'Not removed. ' + codeText(err).text, retry: false }; render(); }
 }
+
 async function downloadUrl(fileId) {
   const res = await S.mcp.callTool(DRIVE, 'download_file_content', { fileId }, { cache: { staleTime: 6048e5, gcTime: 6048e5 } });
   const b = blobFromResult(res); if (!b) throw new Error('no image data');
+  const f = phFind(fileId); if (f && f.clip && f.mimeType) b.mime = f.mimeType;
   const bin = atob(b.data); const arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
   return URL.createObjectURL(new Blob([arr], { type: b.mime }));
 }
 const fullBusy = new Map();
+function phFind(id) { for (const d of S.photos || []) { const f = (d.items || [d]).find(x => x.id === id); if (f) return f; } return null; }
+function phDayIdx(id) { return (S.photos || []).findIndex(d => (d.items || [d]).some(x => x.id === id)); }
+function ensureClip(id) {
+  if (S.clipUrls.has(id)) return Promise.resolve(S.clipUrls.get(id));
+  if (fullBusy.has(id)) return fullBusy.get(id);
+  const pr = downloadUrl(id).then(u => u, () => '').then(u => { S.clipUrls.set(id, u); fullBusy.delete(id); render(); return u; });
+  fullBusy.set(id, pr); return pr;
+}
 function ensureFull(id) {
+  const cf = phFind(id); if (cf && cf.clip) return Promise.resolve(S.thumbUrls.get(id) || '');
   if (S.photoUrls.has(id)) return Promise.resolve(S.photoUrls.get(id));
   if (fullBusy.has(id)) return fullBusy.get(id);
   const pr = downloadUrl(id).then(u => u, () => '').then(u => { S.photoUrls.set(id, u); fullBusy.delete(id); render(); return u; });
   fullBusy.set(id, pr); return pr;
 }
-const thumbDB = (() => {
-  let dbp = null;
-  const open = () => dbp || (dbp = new Promise((ok) => { try { const r = indexedDB.open('qsapp-thumbs', 1); r.onupgradeneeded = () => r.result.createObjectStore('t'); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch (e) { ok(null); } }));
-  const tx = async (mode, fn) => { const db = await open(); if (!db) return null; return new Promise(ok => { try { const t = db.transaction('t', mode); const q = fn(t.objectStore('t')); t.oncomplete = () => ok(q && q.result); t.onerror = () => ok(null); } catch (e) { ok(null); } }); };
-  return { get: k => tx('readonly', st => st.get(k)), put: (k, v) => tx('readwrite', st => st.put(v, k)) };
-})();
+
 function blobFromResult(res) {
   const pick = (data, mime) => data ? { data: String(data).replace(/^data:[^,]*,/, ''), mime: mime || 'image/jpeg' } : null;
   for (const c of (res && res.content) || []) {
@@ -4482,6 +4536,7 @@ function drawCanvas(img, rect, maxSide) {
   c.getContext('2d').drawImage(img, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height);
   return c;
 }
+
 function buildEntries(draft) {
   const entries = [];
   draft.items.forEach(it => {
@@ -4683,7 +4738,7 @@ function vpApply() {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') dockCheck(600); });
   if (window.visualViewport) visualViewport.addEventListener('resize', () => dockCheck(300));
 }
-function render() { if (shTouch) { shPend = true; return; } if (tchDown && !window.event) { bgPend = true; return; } const rf = rtSpot(); EAT_IDX = null; EAT_ON = true; try { render0(); } finally { EAT_ON = false; EAT_IDX = null; renderTimer(); rtFly(rf); } }
+function render() { if (shTouch) { shPend = true; return; } shArrive(); if (tchDown && !window.event) { bgPend = true; return; } const rf = rtSpot(); EAT_IDX = null; EAT_ON = true; try { render0(); } finally { EAT_ON = false; EAT_IDX = null; renderTimer(); rtFly(rf); } }
 const DOCK_ADD = '<button class="dock-add" id="dockAdd" data-act="fadd-open" hidden><span class="da-c" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M3 11h18a9 9 0 0 1-18 0Z M8 7c0-2 2-2 2-4 M12 7c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="da-t">Add food</span></button>';
 let dayLockSig = '', hmAutoT = [0, 0];
 function render0() {
@@ -4726,9 +4781,9 @@ function render0() {
   // Ver 0.3v.20: drew = the tab's markup was really put on screen; the fitting / animation steps after it only run then
   let drew = true;
   if (S.tab === 'home' && S.hmCal) drew = viewPut(v, 'cal', viewCal());
-  else if (S.tab === 'home') { drew = viewPut(v, 'home', viewHome()); if (drew) { hmFitMus(); mxFit(); hmFitScreen(); if (!S.hmAnim) hmStart(); snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 400), setTimeout(a2hsAuto, 1600)]; }
+  else if (S.tab === 'home') { drew = viewPut(v, 'home', viewHome()); if (drew) { hmFitMus(); mxFit(); hmFitScreen(); hmFitLater(); if (!S.hmAnim) hmStart(); snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 400), setTimeout(a2hsAuto, 1600)]; }
   else if (S.tab === 'today') { drew = viewPut(v, 'today', viewToday() + wcSheet()); renderTimer(); renderSetPick(); if (drew) tcFit(); setPop(); if (drew) fxFit(); }
-  else if (S.tab === 'progress') drew = viewPut(v, 'progress', viewProgress());
+  else if (S.tab === 'progress') drew = viewPut(v, 'progress', viewProgress() + msSheet());
   else if (S.tab === 'food') { v._vk = 'food'; drew = false; const keep = ['.fadd-pick', '.fadd-body'].map(q => { const b = document.querySelector(q); return b ? b.scrollTop : 0; }); const fh = viewFood() + dietSheets() + addFoodSheet() + qfSheet() + qfTableSheet();
     // Ver 0.3v.13: nothing changed (e.g. a background Sheet read that matches the saved copy) -> leave the page as it is
     if (!(fh === v._fh && v._fhNode && v.firstElementChild === v._fhNode)) { drew = true; faddPut(v, fh); v._fh = fh; v._fhNode = v.firstElementChild; qfFilter(); ['.fadd-pick', '.fadd-body'].forEach((q, k) => { const b = document.querySelector(q); if (b && keep[k]) b.scrollTop = keep[k]; }); } const fi = S.faFocus && document.getElementById(S.faFocus); if (fi) { fi.focus(); S.faFocus = null; } }
@@ -4741,7 +4796,7 @@ function render0() {
   document.documentElement.classList.toggle('lockscroll', S.tab === 'library' && !!S.libSel && !!document.querySelector('.lib-sheet'));
   if (S.tab === 'food' && drew) { fdInit(); foodBarsAnim(); }
   try { if (appSync.on) { const sg = [todayIso(), dpKey(), S.wp.state, S.foodState, S.bodyState, S.ownerKnown, S.isOwner, S.food.length, (S.body || []).length, rawGet(K_MKG), (rawGet(K_DPH) || '').length].join('|');
-      if (sg !== dayLockSig) { dayLockSig = sg; dpMark(); lockDays(); } } } catch (e) {}
+      if (sg !== dayLockSig) { dayLockSig = sg; dpMark(); lockDays(); freezeBw(); } } } catch (e) {}
   wheelsInit();
   if (drew) startGlows();
   if (drew && (S.tab === 'progress' || S.tab === 'body')) { drInit(); fitPicks(); chartAnim(); if (S.azQ) azFilter(); }
@@ -5581,7 +5636,7 @@ function chart(name, ctl) {
   const t = s => new Date(s + 'T12:00:00').getTime();
   let t0 = t(ser[0].iso), t1 = t(ser[ser.length - 1].iso);
   const span = Math.max(t1 - t0, 7 * 864e5); const padT = span * 0.06;
-  t0 -= padT; t1 = t0 + span + padT * 2;
+  t0 -= padT; t1 = t0 + (span + padT) / 0.75;
   const vals = []; ser.forEach(d => { vals.push(d.top.weight); d.lighter.forEach(l => vals.push(l.weight)); });
   let y0 = Math.min.apply(null, vals), y1 = Math.max.apply(null, vals);
   const ypad = Math.max((y1 - y0) * 0.18, 2.5); y0 = Math.max(0, y0 - ypad); y1 = y1 + ypad;
@@ -5597,6 +5652,7 @@ function chart(name, ctl) {
   ser.forEach((d, i) => { if (i % every === 0 || i === ser.length - 1) {
     const md = usOf(d.iso).replace(/\/\d{4}$/, '');
     svg += '<text x="' + X(t(d.iso)) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12" fill="var(--muted)">' + md + '</text>'; } });
+  svg += chartFut(t(ser[ser.length - 1].iso), t1, X, T, H, B);
   let bwNote = '';
   if (bwOn) {
     const bw = rolling(dailyBody('Weight(kg)'), 7).filter(p => t(p.iso) >= t0 && t(p.iso) <= t1);
@@ -5638,10 +5694,50 @@ function chart(name, ctl) {
       d.lighter.map(l => '<span class="drl">' + fmt(l.weight) + ' · ' + esc(splitReps(l.reps, farmer).join('/')) + '</span>').join('') })), cnt ? 'All sets added up; the sets under it.' : 'Heaviest set of the day first, lighter sets under it.');
   return h;
 }
+/* Ver 0.3v.37: highlights (milestones) on the Pull Up chart. Before the first highlight the line and points are light grey,
+   from that day on shining gold. Stored in wlite.milestones.v1 (synced to Food settings): [{id, ex, iso, title, url}] */
+const K_MILE = 'wlite.milestones.v1';
+function miles() { let m = store.get(K_MILE); if (m == null && S.isOwner) m = [{ id: 'm1', ex: 'Pull Up', iso: '2026-12-11', title: 'First pull-up without a band', url: '' }]; return Array.isArray(m) ? m : []; }
+/* Ver 0.3v.46: a highlight plays the clip saved on the Photos tab for that day (one copy, in Drive) */
+function msClip(m) { const d = (S.photos || []).find(x => x.iso === m.iso), c = d && (d.items || []).find(x => x.clip); return c ? c.id : ''; }
+function msVid(id) { const u = S.clipUrls.get(id), p = S.thumbUrls.get(id);
+  if (!u) { ensureClip(id); return '<div class="ms-vid ms-load">Loading clip…</div>'; }
+  return '<video class="ms-vid" src="' + u + '"' + (p ? ' poster="' + p + '"' : '') + ' data-act="ms-vtog" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>'; }
+function milesFor(name) { const b = bareName(name); return miles().filter(m => m.ex === b).sort((x, y) => x.iso < y.iso ? -1 : x.iso > y.iso ? 1 : 0); }
+/* Ver 0.3v.51: the highlight's clip as a small card on the chart, beside its day's line */
+function msThumb(m, x, right, yb, uid) {
+  const id = msClip(m); if (!id) return '';
+  const w = 56, h = 70, x0 = right ? x - 8 - w : x + 8, y0 = yb - h - 6, u = S.thumbUrls.get(id);
+  return '<clipPath id="' + uid + 'c"><rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="8"/></clipPath>' +
+    '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="8" fill="var(--surface)"/>' +
+    (u ? '<image href="' + u + '" x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + uid + 'c)"/>' : '') +
+    '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="8" fill="none" stroke="var(--gold)" stroke-width="2" style="filter:drop-shadow(0 0 4px rgba(var(--gold-rgb),.7))"/>' +
+    '<path d="M' + (x0 + w / 2 - 7) + ' ' + (y0 + h / 2 - 9) + 'l16 9-16 9z" fill="#fff" fill-opacity=".9"/>';
+}
+function msSaveList(list) { store.set(K_MILE, list.map(m => Object.assign({}, m))); }
+function msSheet() {
+  const m = S.msOpen && miles().find(x => x.id === S.msOpen); if (!m) return '';
+  return '<div class="sheet-bg" data-act="ms-close"><div class="sheet ms-sheet" role="dialog" aria-label="Highlight" data-act="noop"><div class="sheet-h"><b>★ ' + esc(m.title) + '</b><button class="btn sm" data-act="ms-close">Close</button></div>' +
+    '<p class="hint fsh-note">' + esc(bareName(m.ex)) + ' · ' + esc(usOf(m.iso)) + '. On the chart, days before it are grey and days from it on are gold.</p>' +
+    (msClip(m) ? msVid(msClip(m)) : '') +
+    (m.url ? '<a class="btn' + (msClip(m) ? '' : ' primary') + ' ms-play" href="' + esc(m.url) + '" target="_blank" rel="noopener">▶ ' + (msClip(m) ? 'Open the full video' : 'Play the video') + '</a>' : '') +
+    '<label class="ms-l">Title<input id="msTitle" type="text" maxlength="60" value="' + esc(m.title) + '"></label>' +
+    '<label class="ms-l">' + (msClip(m) ? 'Link to the full video (optional)' : 'Video link') + '<input id="msUrl" type="url" inputmode="url" placeholder="https://photos.app.goo.gl/…" value="' + esc(m.url || '') + '"></label>' +
+    (msClip(m) ? '' : '<p class="hint fsh-note">The iPhone Photos app has no shareable link. Open the video in Google Photos (or put it in Google Drive), tap Share › Create link, and paste the link here.</p>') +
+    '<div class="row-acts"><button class="btn primary" data-act="ms-save">Save</button><button class="btn" data-act="ms-del">Remove highlight</button></div></div></div>';
+}
+/* Ver 0.3v.53: the newest point sits at 3/4 of the width; the last quarter shows faint dashed future days */
+function chartFut(tl, t1, X, T, H, B) {
+  let o = '';
+  [0.5, 1].forEach(k => { const v = tl + (t1 - tl) * k, x = X(v), iso = new Date(v).toISOString().slice(0, 10);
+    o += '<line x1="' + x + '" x2="' + x + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--muted)" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 5"/>' +
+      '<text x="' + x + '" y="' + (H - 12) + '" text-anchor="' + (k === 1 ? 'end' : 'middle') + '" font-size="12" fill="var(--muted)" fill-opacity=".5">' + usOf(iso).replace(/\/\d{4}$/, '') + '</text>'; });
+  return o;
+}
 function chartCount(name, ctl) {
   const head = ctl.head || '', foot = typeof ctl === 'string' ? ctl : ctl.foot || '';
   const days = new Map(); countRows(name).forEach(x => { if (!days.has(x.iso)) days.set(x.iso, []); days.get(x.iso).push(x); });
-  const all = [...days.keys()].sort().map(iso => { const rows = days.get(iso), bw = bwFor(iso), bs = rows.filter(r => r.band != null).map(r => r.band);
+  const all = [...days.keys()].sort().map(iso => { const rows = days.get(iso), bw = pullBw(iso), bs = rows.filter(r => r.band != null).map(r => r.band);
     const band = bs.length ? Math.min.apply(null, bs) : null, bwl = bw ? bw.kg * LB : null;
     return { iso, band, bwl, pulled: bwl != null && band != null ? bwl - band : null, reps: rows.map(r => r.reps), tot: rows.reduce((a, r) => a + r.reps, 0) }; });
   const ser = all.filter(d => inRange(d.iso)), pts0 = ser.filter(d => d.pulled != null), now = bwFor(todayIso()), goal = now ? now.kg * LB : null;
@@ -5650,7 +5746,8 @@ function chartCount(name, ctl) {
   if (!pts0.length) h += '<div class="empty">' + (now ? 'No pull-ups with a band setting in this range yet.' : 'Enter your body weight on the Pull Up card to see this chart.') + '</div>';
   else {
     const W = 640, H = 300, L = 22, R = 54, T = 26, B = 36, t = s => new Date(s + 'T12:00:00').getTime();
-    let t0 = t(pts0[0].iso), t1 = t(pts0[pts0.length - 1].iso); const span = Math.max(t1 - t0, 7 * 864e5), padT = span * 0.06; t0 -= padT; t1 = t0 + span + padT * 2;
+    const msAll = milesFor(name), ms = msAll.filter(m => inRange(m.iso) || pts0.some(d => d.iso >= m.iso)), gIso = msAll.length ? msAll[0].iso : null;
+    let t0 = t(pts0[0].iso), t1 = t(pts0[pts0.length - 1].iso); ms.forEach(m => { t0 = Math.min(t0, t(m.iso)); t1 = Math.max(t1, t(m.iso)); }); const span = Math.max(t1 - t0, 7 * 864e5), padT = span * 0.06; t0 -= padT; t1 = t0 + (span + padT) / 0.75;
     const vals = pts0.map(d => d.pulled); if (goal) vals.push(goal);
     let y0 = Math.min.apply(null, vals), y1 = Math.max.apply(null, vals); const ypad = Math.max((y1 - y0) * 0.18, 5); y0 = Math.max(0, y0 - ypad); y1 += ypad;
     const step = niceStep((y1 - y0) / 4); y0 = Math.floor(y0 / step) * step; y1 = Math.ceil(y1 / step) * step;
@@ -5659,15 +5756,24 @@ function chartCount(name, ctl) {
     for (let v = y0; v <= y1 + 1e-9; v += step) svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)" stroke-width="1"/><text x="' + (W - R + 8) + '" y="' + (Y(v) + 4) + '" font-size="15" fill="var(--muted)">' + fmt(v) + '</text>';
     const every = Math.ceil(pts0.length / 6);
     pts0.forEach((d, i) => { if (i % every === 0 || i === pts0.length - 1) svg += '<text x="' + X(t(d.iso)) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12" fill="var(--muted)">' + usOf(d.iso).replace(/\/\d{4}$/, '') + '</text>'; });
-    if (goal) svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(goal) + '" y2="' + Y(goal) + '" stroke="var(--gold)" stroke-width="2" stroke-dasharray="7 5"/>' +
-      '<text x="' + (W - R) + '" y="' + (Y(goal) - 6) + '" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--muted)">Body weight ' + fmt(goal) + ' · no band</text>';
-    const pts = pts0.map(d => [X(t(d.iso)), Y(d.pulled)]);
-    svg += '<path class="c-line" d="' + smooth(pts) + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>';
-    pts0.forEach((d, i) => { const [x, y] = pts[i], up = i % 2 === 0;
-      svg += '<circle class="c-pt" data-x="' + x + '" cx="' + x + '" cy="' + y + '" r="' + (d.band === 0 ? 6.5 : 5) + '" fill="var(--gold)" stroke="var(--accent)" stroke-width="2"/>' +
-        '<text class="c-pt" data-x="' + x + '" x="' + x + '" y="' + (up ? y - 10 : y + 18) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">' + esc(d.reps.join('/')) + '</text>'; });
+    svg += chartFut(Math.max(t(pts0[pts0.length - 1].iso), ...ms.map(m => t(m.iso))), t1, X, T, H, B);
+    if (goal) svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(goal) + '" y2="' + Y(goal) + '" stroke="var(--gold)" stroke-width="2" stroke-dasharray="7 5"/>';
+    const pts = pts0.map(d => [X(t(d.iso)), Y(d.pulled)]), pre = d => gIso != null && d.iso < gIso;
+    let stroke = 'var(--accent)';
+    if (gIso != null) { const f = Math.max(0, Math.min(1, (X(t(gIso)) - L) / (W - L - R))), uid = 'msg' + (++msUid);
+      svg += '<defs><linearGradient id="' + uid + '" gradientUnits="userSpaceOnUse" x1="' + L + '" y1="0" x2="' + (W - R) + '" y2="0"><stop offset="' + f + '" stop-color="var(--ms-grey)"/><stop offset="' + f + '" stop-color="var(--gold)"/></linearGradient></defs>';
+      stroke = 'url(#' + uid + ')';
+      ms.forEach(m => { const x = X(t(m.iso)), right = x > (W - R) - 150;
+        svg += '<g class="ms-mk" data-act="ms-open" data-id="' + esc(m.id) + '" role="button" aria-label="' + esc(m.title) + '"><rect x="' + (x - 14) + '" y="' + (T - 22) + '" width="28" height="' + (H - B - T + 22) + '" fill="transparent"/>' +
+          '<line x1="' + x + '" x2="' + x + '" y1="' + (T - 4) + '" y2="' + (H - B) + '" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="3 4"/>' +
+          '<text class="ms-star" x="' + x + '" y="' + (T - 6) + '" text-anchor="middle" font-size="17" fill="var(--gold)">★</text>' + msThumb(m, x, right, H - B, uid + m.id) +
+          '<text x="' + (right ? x - 12 : x + 12) + '" y="' + (T - 10) + '" text-anchor="' + (right ? 'end' : 'start') + '" font-size="11.5" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round">' + esc(m.title.length > 28 ? m.title.slice(0, 27) + '…' : m.title) + (m.url || msClip(m) ? ' ▶' : '') + '</text></g>'; }); }
+    svg += '<path class="c-line" d="' + smooth(pts) + '" fill="none" stroke="' + stroke + '" stroke-width="2.5" stroke-linejoin="round"/>';
+    pts0.forEach((d, i) => { const [x, y] = pts[i], up = i % 2 === 0, g = pre(d);
+      svg += '<circle class="c-pt' + (g ? '' : gIso != null ? ' c-shine' : '') + '" data-x="' + x + '" cx="' + x + '" cy="' + y + '" r="' + (g ? 4.5 : d.band === 0 ? 6.5 : 5) + '" fill="' + (g ? 'var(--ms-grey-f)' : 'var(--gold)') + '" stroke="' + (g ? 'var(--ms-grey)' : 'var(--accent)') + '" stroke-width="2"/>' +
+        '<text class="c-pt" data-x="' + x + '" x="' + x + '" y="' + (up ? y - 10 : y + 18) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + (g ? 'var(--muted)' : 'var(--ink)') + '">' + esc(d.reps.join('/')) + '</text>'; });
     svg += chartLast(pts[pts.length - 1], (pts0.length - 1) % 2 === 0, fmt(pts0[pts0.length - 1].pulled) + ' lbs', T, H - B);
-    h += '<div class="legend"><span><i style="background:var(--gold);box-shadow:0 0 0 2px var(--accent)"></i>Weight you pulled (lbs): body weight − band help · labels = reps</span>' + (goal ? '<span><i style="background:var(--gold);height:3px;border-radius:0"></i>Dashed: your body weight now = no band</span>' : '') + '</div>';
+    { h += '<div class="legend pu-leg">' + (gIso != null ? '<span><i class="ms-gg"></i>With band</span><span><i class="ms-gi"></i>No band</span>' : '<span><i style="background:var(--gold);box-shadow:0 0 0 2px var(--accent)"></i>Lbs pulled</span>') + (goal ? '<span><i class="pu-dash"></i>Body weight ' + fmt(goal) + '</span>' : '') + '</div>' + '<p class="pu-note">Lbs pulled = body weight − band · numbers = reps</p>'; }
     h += '<div style="overflow-x:auto">' + svg + '</svg></div>';
   }
   h += foot + '</div>' + drHtml('p|' + name + '|' + S.range, ser.map(d => ({ iso: d.iso, html: '<b>' + (d.pulled != null ? fmt(d.pulled) + '<small>lbs</small>' : '–') + '</b><span>' + esc(d.reps.join('/')) + ' (' + d.tot + ')</span>' +
@@ -5678,7 +5784,7 @@ function chartLast(pt, repsUp, txt, top, bot) {
   const [x, y] = pt; let ty = repsUp ? y + 22 : y - 12; if (ty < top + 4) ty = y + 22; if (ty > bot - 2) ty = y - 12;
   return '<text class="c-last" x="' + (x - 9) + '" y="' + ty + '" text-anchor="end" font-size="14" font-weight="700" fill="var(--accent)" paint-order="stroke" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round">' + esc(txt) + '</text>';
 }
-let chAnimTab = '', chAnimSeen = new Set();
+let chAnimTab = '', chAnimSeen = new Set(), msUid = 0;
 function bezEase(x1, y1, x2, y2) {
   const bx = t => 3 * x1 * t * (1 - t) * (1 - t) + 3 * x2 * t * t * (1 - t) + t * t * t, by = t => 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t;
   return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x; for (let i = 0; i < 24; i++) { t = (lo + hi) / 2; if (bx(t) < x) lo = t; else hi = t; } return by(t); };
@@ -5744,14 +5850,22 @@ function foodBarsAnim() {
 function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const n = raw / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
 function fmt(v) { return Math.round(v * 10) / 10; }
 function smooth(p) {
-  if (p.length < 2) return 'M' + p[0][0] + ' ' + p[0][1];
-  let d = 'M' + p[0][0] + ' ' + p[0][1];
-  for (let i = 0; i < p.length - 1; i++) {
-    const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    d += ' C' + c1[0] + ' ' + c1[1] + ' ' + c2[0] + ' ' + c2[1] + ' ' + p2[0] + ' ' + p2[1];
+  /* Ver 0.3v.38: monotone curve (as d3 curveMonotoneX). The old Catmull-Rom curve could run backwards past a point when two
+     workouts were close together after a long gap (Pull Up 12/8 -> 12/9 after 11/25), and could overshoot above or below
+     the points. This one always moves forward in time and never bulges past a point. */
+  const n = p.length; if (n < 2) return 'M' + p[0][0] + ' ' + p[0][1];
+  const dx = [], sl = [], m = [];
+  for (let i = 0; i < n - 1; i++) { dx[i] = p[i + 1][0] - p[i][0]; sl[i] = dx[i] ? (p[i + 1][1] - p[i][1]) / dx[i] : 0; }
+  m[0] = sl[0]; m[n - 1] = sl[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    if (sl[i - 1] * sl[i] <= 0) m[i] = 0;
+    else { const w1 = 2 * dx[i] + dx[i - 1], w2 = dx[i] + 2 * dx[i - 1]; m[i] = (w1 + w2) / (w1 / sl[i - 1] + w2 / sl[i]); }
   }
+  if (n > 2) { m[0] = sl[0] * m[1] <= 0 ? 0 : Math.min(Math.abs(sl[0]) * 1.5, Math.abs((3 * sl[0] - m[1]) / 2)) * Math.sign(sl[0]);
+    m[n - 1] = sl[n - 2] * m[n - 2] <= 0 ? 0 : Math.min(Math.abs(sl[n - 2]) * 1.5, Math.abs((3 * sl[n - 2] - m[n - 2]) / 2)) * Math.sign(sl[n - 2]); }
+  let d = 'M' + p[0][0] + ' ' + p[0][1];
+  for (let i = 0; i < n - 1; i++) { const h = dx[i] / 3;
+    d += ' C' + (p[i][0] + h) + ' ' + (p[i][1] + m[i] * h) + ' ' + (p[i + 1][0] - h) + ' ' + (p[i + 1][1] - m[i + 1] * h) + ' ' + p[i + 1][0] + ' ' + p[i + 1][1]; }
   return d;
 }
 function dailyBody(col) {
@@ -6402,6 +6516,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3w', '12122026', 'Matches the full app Ver 0.3w (its 0.3v.37 to 0.3w). Pull Up chart: a gold star marks a highlight day (your first pull-up without a band), days before it are grey (With band) and from it on gold (No band); tap the star to add a video link, rename or remove it. Each Pull Up day keeps your body weight of that day, saved once the day is over, so later weigh-ins no longer move old points. Charts: the curve never bends backwards, the newest point sits three quarters across with two faint future days after it. Home fits the screen without scrolling. Week plan builder: every day starts as a rest day; workday templates are short cards; in a day, drag the grip to reorder and swipe left to remove; exercise pictures follow your Moving / Still setting; Edit workday has a search box. Week plans: swipe a plan left to delete it (you confirm first); Share makes a short link with only the plan name, days and exercises; tapping a link opens the app on Profile with the plan to add, and Add a shared plan takes a pasted link. Test mode: Open a shared plan link. Not here: the Photos clips and strip changes and the desktop frame (full app only). Code tidy-up: code and styles left over that nothing used any more are gone. Removed: the Delete button on plan cards, the Rest day template, Clear this day, the highlight chips under the Pull Up chart.'],
   ['0.3v.36', '12092026', 'Matches the full app Ver 0.3v.36, so the full app and this web version share the same number again. Its 0.3v.35 and 0.3v.36 changes are full app only: they put the app inside an iPhone-sized frame when it runs on a desktop in the Claude app, and this web version already runs in your own browser. Removed: nothing.'],
   ["0.3v.34", "12092026", "Food: the thin green line on the left edge of planned foods is gone; swiping right to log one food works as before. Removed: that green line."],
   ["0.3v.33", "12092026", "Food: swipe a food in your plan to the right to log just that one food (a green Log shape grows from its left edge); swipe left still takes it out. Log all logs the rest at once, as before. Removed: nothing."],
@@ -6703,6 +6818,7 @@ function tmList() {
   const nRv = PIC_NEW.filter(n => picReview(n)).length;
   return (S.isOwner ? b('tm-pics', 'New pictures to review' + (nRv ? ' (' + nRv + ')' : ''), nRv ? 'Drawn 2026-11-20. Tap Looks good on each one you are happy with; tell Claude about the rest' : 'All reviewed') : '') +
     b('tm-wb', 'Week builder (new)', 'Build days by muscle with the assistant or by hand, then drag them onto a calendar') +
+    b('tm-link', 'Open a shared plan link', 'What a friend sees after tapping your plan link: the app opens on Profile with the plan to add. Nothing is saved') +
     b('tm-look', 'Look and loading screen', 'Try styles and colors on one page and play the loading screen in them') +
     b('tm-newuser', 'New user: first open', 'Everything a new person sees, in order: loading screen, Sign in with Google, Create my folder, their first Home, Get started, then the Add to Home Screen guide. Nothing is saved') +
     b('prob-test', 'Show a problem', 'Red pill and the problem sheet; Retry clears it') +
@@ -6904,6 +7020,64 @@ function wbOpenPlan(p, iso) {
       W.days.push({ id: 'd' + (W.nid++), name: wbName(pd.name || WB_TYPE_NAME[pd.type] || 'Full body'), items, type: pd.type, custom: !!pd.name }); })); }
   S.wbOpen = true; S.meDay = null; S.wpEdit = null; S.wpDay = null;
 }
+/* Ver 0.3v.55: share a week plan as a short link. The link holds only the plan name, its days and their exercises.
+   SH_EX gives each common exercise a code (its place in the list). Never reorder or remove entries: only add new ones at the end. */
+const SH_B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', SH_TYPES = ['Upper', 'Push', 'Pull', 'Lower', 'Custom'], SH_NAME = 24, GH_APP = 'https://sqiangqi.github.io/workout-lite/';
+const SH_EX = ["Warm-up", "Bench Press", "Incline Bench Press", "Dumbbell Bench Press", "Incline Dumbbell Press", "Chest Fly", "Cable Crossover", "Push Up", "Dip", "Overhead Press", "Seated Dumbbell Press", "Arnold Press", "Dumbbell Lateral Raise", "Cable Lateral Raise", "Front Raise", "Triceps Pushdown", "Overhead Triceps Extension", "Skull Crusher", "Close-Grip Bench Press", "Negative Pull-up", "Australian Pull-up", "Pull Up", "Chin Up", "Lat Pulldown", "Seated Cable Row", "Barbell Row", "One-Arm Dumbbell Row", "Face Pull", "Rear Delt Fly", "Straight-Arm Pulldown", "Deadlift", "Barbell Curl", "Dumbbell Curl", "Hammer Curl", "Preacher Curl", "Cable Curl", "Wrist Curl", "Farmer Walk", "Dead Hang", "Barbell Back Squat", "Front Squat", "Goblet Squat", "Leg Press", "Bulgarian Split Squat", "Walking Lunge", "Romanian Deadlift", "Leg Extension", "Seated Leg Curl", "Lying Leg Curl", "Hip Thrust", "Standing Calf Raise", "Seated Calf Raise", "Plank", "Cable Crunch", "Hanging Leg Raise", "Russian Twist", "Ab Wheel Rollout", "Treadmill", "Stationary Bike", "Rowing Machine", "Battle Ropes", "Stair Climber", "Cable Face Pull", "Cable Hammer Curl", "Cable Overhead Triceps Extension", "Core Trainer"];
+function shEnc(t) { return encodeURIComponent(t).replace(/[.~*!'()]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase()).replace(/%20/g, '+'); }
+function shDec(t) { t = t.replace(/\+/g, ' '); try { return decodeURIComponent(t); } catch (e) { return t; } }
+function shCode(n) { const k = wbNorm(String(n).replace(/\s*\(.*\)$/, '')), i = SH_EX.findIndex(x => wbNorm(x) === k); if (i < 0) return '*' + shEnc(bareName(n)) + '*';
+  return i < 48 ? SH_B64[i] : SH_B64[48 + ((i - 48) >> 6)] + SH_B64[(i - 48) & 63]; }
+function planLink(p) {
+  const seen = {}, days = planKeys(p).map((k, j) => { const d = p.days[k]; if (!d) return ''; if (d.type === 'Rest') return 'r';
+    const t = SH_TYPES.indexOf(d.type), b = (t < 0 ? 4 : t) + (d.name ? '.' + shEnc(d.name.slice(0, SH_NAME)) + '.' : '') + d.items.map(shCode).join('');
+    if (seen[b] != null) return '=' + SH_B64[seen[b]]; seen[b] = j; return b; });
+  return GH_APP + '#plan=1' + SH_B64[planLen(p)] + SH_B64[(p.warm ? 1 : 0) | (p.once ? 2 : 0)] + shEnc(String(p.name || '').slice(0, SH_NAME)) + ('~' + days.join('~')).replace(/~+$/, '');
+}
+/* Ver 0.3w: a plan link that opened the app is kept until your plans have loaded, then the Add a shared plan sheet opens */
+const K_SHIN = 'wlite.shin.v1';
+(function shFromUrl() { try { const m = /#plan=1[^&\s]*/.exec(location.hash || ''); if (!m) return; store.set(K_SHIN, GH_APP + m[0]); history.replaceState(null, '', location.pathname + location.search); } catch (e) {   } })();
+function shArrive() {
+  if (S.shIn || S.wp.state !== 'ok' || (S.testMode && !S.shTest)) return; const txt = store.get(K_SHIN); if (!txt) return;
+  store.del(K_SHIN); S.shIn = { txt, test: !!S.shTest }; S.shTest = false; S.shOut = null; S.tab = 'me'; S.wpEdit = null; S.wpDay = null; S.wb = null; S.wbOpen = false;
+}
+function planFromLink(txt) {
+  const m = /#plan=1([A-Za-z0-9_-])([A-Za-z0-9_-])([^~\s]*)((?:~[^~\s]*)*)/.exec(String(txt || '')); if (!m) return null;
+  const len = SH_B64.indexOf(m[1]), fl = SH_B64.indexOf(m[2]); if (len < PL_MIN || len > PL_MAX) return null;
+  const mine = pickable(), exName = n => { const f = mine.find(e => wbNorm(e.name) === wbNorm(n)) || mine.find(e => wbNorm(e.name.replace(/\s*\(.*\)$/, '')) === wbNorm(n)); return f ? f.name : n; };
+  const parts = m[4].split('~').slice(1), days = {};
+  for (let j = 0; j < len; j++) { const t = parts[j] || '', k = ALLKEYS[j];
+    if (!t) continue; if (t === 'r') { days[k] = { type: 'Rest', items: [] }; continue; }
+    if (t[0] === '=') { const src = days[ALLKEYS[SH_B64.indexOf(t[1])]]; if (src) days[k] = { type: src.type, name: src.name, items: src.items.slice() }; continue; }
+    let i = 1, name = ''; const items = [];
+    if (t[1] === '.') { const e = t.indexOf('.', 2); if (e > 0) { name = shDec(t.slice(2, e)).slice(0, SH_NAME); i = e + 1; } }
+    while (i < t.length) { const c = t[i];
+      if (c === '*') { const e = t.indexOf('*', i + 1); if (e < 0) break; items.push(exName(shDec(t.slice(i + 1, e)))); i = e + 1; continue; }
+      let x = SH_B64.indexOf(c); if (x < 0) break; if (x >= 48) { x = 48 + (x - 48) * 64 + SH_B64.indexOf(t[i + 1]); i += 2; } else i++;
+      if (SH_EX[x]) items.push(exName(SH_EX[x])); }
+    days[k] = { type: SH_TYPES[+t[0]] || 'Custom', name, items };
+  }
+  return { name: shDec(m[3]).slice(0, SH_NAME).trim() || 'Shared plan', len, warm: !!(fl & 1), once: !!(fl & 2), days };
+}
+function shPrev(sp) {
+  if (!sp) return '<p class="hint">Paste the plan link your friend sent you.</p>';
+  let h = '<p><b>' + esc(sp.name) + '</b> · ' + sp.len + '-day plan</p><div class="sh-prev">';
+  for (let j = 0; j < sp.len; j++) { const d = sp.days[ALLKEYS[j]];
+    h += '<div class="sh-d"><i>' + DAY_LETTER[j % 7] + '</i><span>' + (!d ? 'Not set' : d.type === 'Rest' ? 'Rest day' : '<b>' + esc(d.name || typeLabel(d.type)) + '</b><small>' + esc(d.items.map(bareName).join(' · ')) + '</small>') + '</span></div>'; }
+  const full = S.wp.plans.length >= MAX_PLANS && !(S.shIn && S.shIn.test);
+  return h + '</div>' + (full ? '<p class="hint">You can keep up to 3 plans; delete one to add this one.</p>' : '') +
+    '<div class="row-acts"><button class="btn primary" data-act="sh-add"' + (full || !S.mcp ? ' disabled' : '') + '>Add to my plans</button></div>';
+}
+function shSheet() {
+  if (S.shOut) { const p = planById(S.shOut); if (!p) { S.shOut = null; return ''; }
+    return '<div class="sheet-bg" data-act="sh-close"><div class="sheet" role="dialog" aria-label="Share plan" data-act="noop"><div class="sheet-h"><b>Share ' + esc(p.name) + '</b><button class="btn sm" data-act="sh-close">Close</button></div>' +
+      '<p class="hint">Only the days and exercises are shared, no weights or reps.</p><textarea id="shLink" class="sh-link" readonly rows="3">' + esc(planLink(p)) + '</textarea>' +
+      '<div class="row-acts"><button class="btn primary" data-act="sh-copy">Copy link</button>' + (navigator.share ? '<button class="btn" data-act="sh-send">Share…</button>' : '') + '</div></div></div>'; }
+  if (S.shIn) return '<div class="sheet-bg" data-act="sh-close"><div class="sheet" role="dialog" aria-label="Add a shared plan" data-act="noop"><div class="sheet-h"><b>Add a shared plan</b><button class="btn sm" data-act="sh-close">Close</button></div>' +
+    (S.shIn.test ? '<p class="hint">Test: this is what a friend sees after tapping your plan link. Nothing is saved.</p>' : '') +
+    '<textarea id="shIn" class="sh-link" rows="3" placeholder="Paste the link here">' + esc(S.shIn.txt || '') + '</textarea><div id="shPrev">' + shPrev(planFromLink(S.shIn.txt)) + '</div></div></div>';
+  return '';
+}
 function wbSavePlan() {
   const W = S.wb; if (!W || !W.real) return;
   const start = mondayOf(todayIso()), off = Math.round((new Date(todayIso() + 'T12:00:00') - new Date(start + 'T12:00:00')) / 864e5), days = {};
@@ -6930,23 +7104,22 @@ function viewWb() {
   for (let i = 0; i < n; i++) {
     const dt = wbDate(i), iso = isoOf(dt), v = W.cal[i], d = v && v !== 'rest' ? wbDay(v) : null;
     const num = '<i class="wb-n' + (iso === td ? ' td' : '') + '">' + dt.getDate() + '</i>';
-    const body = d ? '<em class="wb-ev c-' + wbCol(d) + '">' + esc(wbShort(d)) + '<small>' + wbDur(wbTime(d.items, pool)) + '</small></em>' : v === 'rest' ? '<em class="wb-ev rest">Rest</em>' : '<em class="wb-ev add">+</em>';
-    h += '<button class="wb-slot wb-c' + (W.sel ? ' drop' : '') + '" data-act="wb-slot" data-i="' + i + '" data-slot="' + i + '"' + (v ? ' data-drag="slot:' + i + '"' : '') + ' aria-label="' + esc(WEEKDAYS[dt.getDay()] + ' ' + md(dt)) + '">' + num + body + '</button>';
+    const body = d ? '<em class="wb-ev c-' + wbCol(d) + '">' + esc(wbShort(d)) + '<small>' + wbDur(wbTime(d.items, pool)) + '</small></em>' : '<em class="wb-ev rest">Rest</em>';
+    h += '<button class="wb-slot wb-c' + (W.sel ? ' drop' : '') + '" data-act="wb-slot" data-i="' + i + '" data-slot="' + i + '"' + (d ? ' data-drag="slot:' + i + '"' : '') + ' aria-label="' + esc(WEEKDAYS[dt.getDay()] + ' ' + md(dt)) + '">' + num + body + '</button>';
   }
   for (let k = 0, t = (lead + n) % 7 ? 7 - (lead + n) % 7 : 0; k < t; k++) h += outDay(n + k);
   const loop = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
   const flame = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 3-3 4-3 4s-1-3-3-5c0 4-4 6-4 10a7 7 0 0 0 7 7z"/></svg>';
   h += '</div>' + wbPills(W.rep, 'wb-rep', W.wu !== false, 'wb-wu') +
     '<p class="wb-foot">' + (work ? work + ' workout' + (work === 1 ? '' : 's') + ' · ' + wbTimeTxt(mins).replace('~', 'about ') + (W.wu !== false ? ' with warm-ups' : '') : 'No workouts yet') + (W.rep ? ' · repeats every ' + n + ' days' : ' · runs once') + '</p></div>';
-  h += '<div class="wb-sh"><span>Workday templates</span><button class="wb-link" data-act="wb-new">New</button></div><div class="wb-cardx wb-list2">' +
-    W.days.map(d => '<div class="wb-tp' + (W.sel === d.id ? ' sel' : '') + '" data-drag="' + d.id + '"><button class="wb-tp-m" data-act="wb-sel" data-id="' + d.id + '"><i class="wb-dot c-' + wbCol(d) + '"></i><span><b>' + esc(d.name) + '</b><small>' + d.items.length + ' exercises · ' + wbTimeTxt(wbTime(d.items, pool)) + '</small></span></button><button class="wb-tp-e" data-act="wb-edit" data-id="' + d.id + '" aria-label="Edit ' + esc(d.name) + '">Edit</button><i class="wb-grip2" aria-hidden="true"></i></div>').join('') +
-    '<div class="wb-tp' + (W.sel === 'rest' ? ' sel' : '') + '" data-drag="rest"><button class="wb-tp-m" data-act="wb-sel" data-id="rest"><i class="wb-dot rest"></i><span><b>Rest day</b><small>Recover</small></span></button><i class="wb-grip2" aria-hidden="true"></i></div>' +
+  h += '<div class="wb-sh"><span>Workday templates</span><button class="wb-link" data-act="wb-new">New</button></div><div class="wb-tcs">' +
+    W.days.map(d => '<div class="wb-tc' + (W.sel === d.id ? ' sel' : '') + '" data-drag="' + d.id + '"><button class="wb-tc-m" data-act="wb-sel" data-id="' + d.id + '"><span><i class="wb-dot c-' + wbCol(d) + '"></i><b>' + esc(d.name) + '</b></span><small>' + d.items.length + ' ex · ' + wbDur(wbTime(d.items, pool)) + '</small></button><button class="wb-tc-e" data-act="wb-edit" data-id="' + d.id + '" aria-label="Edit ' + esc(d.name) + '">Edit</button></div>').join('') +
     (W.days.length ? '' : '<button class="wb-tp-new" data-act="wb-new"><b>+ Build your first workday</b><small>With the assistant or by picking yourself</small></button>') + '</div>' +
-    '<p class="wb-tip">' + (W.sel ? 'Now tap a day in the calendar.' : 'Hold a template and drag it onto a day, or tap it, then tap a day.') + '</p>';
+    '<p class="wb-tip">' + (W.sel ? 'Now tap a day in the calendar.' : 'Days start as rest days. Hold a template and drag it onto a day, or tap it, then tap a day.') + '</p>';
   h += '<div class="wb-acts2"><button class="btn primary" data-act="wb-save"' + (work ? '' : ' disabled') + '>' + (W.real ? 'Save plan' : 'Save as week plan') + '</button>' +
     '<div class="wb-links"><button class="wb-link" data-act="wb-clear"' + (Object.keys(W.cal).length ? '' : ' disabled') + '>Clear calendar</button>' + (W.real ? '<button class="wb-link" data-act="wb-cancel">Cancel</button>' : '<button class="wb-link" data-act="tm-list">Back to tests</button>') + '</div></div></div>';
   if (W.sheet) h += wbSheet(pool);
-  return (W.real ? '<div class="wb-title real"><input id="wbName" class="wb-pname" value="' + esc(W.pname || '') + '" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="Plan name" placeholder="Plan name"></div>'
+  return (W.real ? '<div class="wb-title real"><input id="wbName" class="wb-pname" value="' + esc(W.pname || '') + '" maxlength="24" autocomplete="off" enterkeyhint="done" aria-label="Plan name" placeholder="Plan name"></div>'
     : '<div class="wb-title"><b>Week builder</b><span class="wb-tag">TEST</span></div>') + h;
 }
 const WB_IC = {
@@ -6969,12 +7142,14 @@ function wbSheet(pool) {
   if (sh.k === 'slot') {
     const v = W.cal[sh.i], d = v && v !== 'rest' ? wbDay(v) : null, dt = wbDate(sh.i);
     let h = open(dt.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }), '<span></span>', done);
+    if (!d) h += '<div class="wb-hero"><i class="wb-dot big rest"></i><b>Rest day</b><small>Pick a workday below to train on this day</small></div>';
     if (d) {
       h += '<div class="wb-hero"><i class="wb-dot big c-' + wbCol(d) + '"></i><b>' + esc(d.name) + '</b><small>' + d.items.length + ' exercises · ' + wbTimeTxt(wbTime(d.items, pool)) + '</small></div>' +
-        '<div class="wb-grp">' + d.items.map((x, i) => '<div class="wb-r st"><i class="wb-num">' + (i + 1) + '</i><span class="wb-rt"><b>' + esc(bareName(x)) + '</b></span></div>').join('') + '</div>' +
-        '<div class="wb-grp">' + wbRow('wb-edit', ' data-id="' + d.id + '"', '', '<span class="wb-blue">Edit workout</span>', '', '') + wbRow('wb-put', ' data-v="rest"', '', '<span class="wb-blue">Make it a rest day</span>', '', '') + wbRow('wb-put', ' data-v=""', '', '<span class="wb-red">Clear this day</span>', '', '') + '</div>';
+        '<div class="wb-grp">' + d.items.map((x, i) => '<div class="wb-r st wb-sw"><button class="wb-rm" data-act="wb-rm" data-i="' + i + '" tabindex="-1">Remove</button><div class="wb-in"><i class="wb-num">' + (i + 1) + '</i><span class="wb-rt"><b>' + esc(bareName(x)) + '</b></span>' + (d.items.length > 1 ? '<i class="wb-grip" aria-label="Drag to move ' + esc(bareName(x)) + '"></i>' : '') + '</div></div>').join('') + '</div>' +
+        (d.items.length ? '<p class="wb-tip">Swipe an exercise left to remove it, or drag ≡ to move it.</p>' : '') +
+        '<div class="wb-grp">' + wbRow('wb-edit', ' data-id="' + d.id + '"', '', '<span class="wb-blue">Edit workout</span>', '', '') + wbRow('wb-put', ' data-v=""', '', '<span class="wb-red">Make it a rest day</span>', '', '') + '</div>';
     } else {
-      h += '<div class="wb-grp">' + wbRow('wb-new', '', wbIc('plus', 'up'), 'New workday', 'Build it with help or pick yourself') + wbRow('wb-put', ' data-v="rest"', wbIc('rest', 'cu'), 'Rest day', 'Recover') + '</div>';
+      h += '<div class="wb-grp">' + wbRow('wb-new', '', wbIc('plus', 'up'), 'New workday', 'Build it with help or pick yourself') + '</div>';
       const cp = W.days.map(x => ['b:' + x.id, x.name, x.items, wbCol(x)]);
       const ap = activePlan(); if (ap) planKeys(ap).forEach(k => { const pd = ap.days[k]; if (pd && pd.type !== 'Rest' && pd.items.length) cp.push(['p:' + k, pdLabel(pd) + ' · ' + dayTitle(k).replace(/^Day \d+ · /, ''), pd.items, 'cu']); });
       if (cp.length) h += '<p class="wb-gh">Use a workday you have</p><div class="wb-grp">' + cp.map(([k, nm, it, c]) => wbRow('wb-copy', ' data-k="' + esc(k) + '"', '<i class="wb-dot c-' + c + '"></i>', esc(nm), it.length + ' exercises · ' + wbTimeTxt(wbTime(it, pool)), '')).join('') + '</div>';
@@ -7008,17 +7183,25 @@ function wbSheet(pool) {
     }
     return h + '</div></div>';
   }
-  const f = b.filt || 'Chest', list = pool.filter(e => e.mus.includes(f)).sort((x, y) => (y.mine - x.mine) || bareName(x.name).localeCompare(bareName(y.name)));
+  const f = b.filt || 'Chest';
   let h = open(b.editId ? 'Edit workday' : 'Pick exercises', b.editId ? cancel : back(''), '<button class="wb-navb b" data-act="wb-done"' + (b.pick.length ? '' : ' disabled') + '>Done</button>') +
     '<label class="wb-dn"><span>Name</span><input id="wbDayName" value="' + esc(b.name != null ? b.name : (b.editId ? (wbDay(b.editId) || {}).name || '' : '')) + '" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="' + esc(b.pick.length ? wbFocusName(b.pick, pool) : 'Workday name') + '" aria-label="Workday name"><i class="wb-dn-pen" aria-hidden="true"></i></label>' +
     '<p class="wb-sum2">' + (b.pick.length ? '<b>' + b.pick.length + ' picked</b> · about ' + wbTime(b.pick, pool) + ' min' : 'Tap exercises to add them') + '</p>' +
     (b.pick.length ? '<div class="wb-pk" aria-label="Picked exercises">' + b.pick.map((n, i) => '<button class="wb-pk-i" data-act="wb-tog" data-n="' + esc(n) + '" aria-label="Remove ' + esc(bareName(n)) + '">' + wbThumb(n) + '<span class="wb-pk-n"><em>' + (i + 1) + '</em>' + esc(bareName(n)) + '</span><i class="wb-pk-x" aria-hidden="true"></i></button>').join('') + '</div>' : '') +
-    '<div class="wb-chips scroll">' + WB_ALLMUS.map(m => '<button class="wb-chip' + (m === f ? ' on' : '') + '" data-act="wb-filt" data-v="' + m + '">' + m + '</button>').join('') + '</div>' +
-    '<div class="wb-grp">' + list.map(e => { const on = b.pick.includes(e.name);
-      return wbRow('wb-tog', ' data-n="' + esc(e.name) + '"', wbThumb(e.name), esc(bareName(e.name)) + (e.mine ? '' : '<em class="wb-new">New</em>'), esc(wbMusTxt(e)), '<i class="wb-add' + (on ? ' on' : '') + '" aria-hidden="true"></i>'); }).join('') + '</div>';
+    '<input id="wbQ" class="wb-q" type="search" value="' + esc(b.q || '') + '" placeholder="Search exercises" autocomplete="off" enterkeyhint="search" aria-label="Search exercises">' +
+    '<div class="wb-chips scroll">' + WB_ALLMUS.map(m => '<button class="wb-chip' + (m === f && !b.q ? ' on' : '') + '" data-act="wb-filt" data-v="' + m + '">' + m + '</button>').join('') + '</div>' +
+    '<div id="wbList">' + wbPickList(b, pool) + '</div>';
   return h + '</div></div>';
 }
-function wbThumb(name) { const k = exKeyCI(name), u = EX_IMG[k] || schemUri(k); return '<i class="wb-th' + (u && picReview(name) ? ' rv' : '') + '">' + (u ? '<img src="' + u + '" alt="" loading="lazy">' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' + WB_IC.gym + '</svg>') + '</i>'; }
+/* Ver 0.3v.58: the Edit workday list, by muscle key or, while there is a search, by name across all exercises */
+function wbPickList(b, pool) {
+  const q = String(b.q || '').trim().toLowerCase(), f = b.filt || 'Chest';
+  const list = pool.filter(e => q ? (bareName(e.name) + ' ' + wbMusTxt(e)).toLowerCase().includes(q) : e.mus.includes(f)).sort((x, y) => (y.mine - x.mine) || bareName(x.name).localeCompare(bareName(y.name)));
+  if (!list.length) return '<p class="wb-sub">No exercise matches \u201c' + esc(b.q) + '\u201d.</p>';
+  return '<div class="wb-grp">' + list.map(e => { const on = b.pick.includes(e.name);
+    return wbRow('wb-tog', ' data-n="' + esc(e.name) + '"', wbThumb(e.name), esc(bareName(e.name)) + (e.mine ? '' : '<em class="wb-new">New</em>'), esc(wbMusTxt(e)), '<i class="wb-add' + (on ? ' on' : '') + '" aria-hidden="true"></i>'); }).join('') + '</div>';
+}
+function wbThumb(name) { const u = exImg(name); return '<i class="wb-th' + (u && picReview(name) ? ' rv' : '') + '">' + (u ? '<img src="' + u + '" alt="" loading="lazy">' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' + WB_IC.gym + '</svg>') + '</i>'; }
 function wbMusTxt(e) { const m = String(e.muscle || '').trim(); return m ? m.charAt(0).toUpperCase() + m.slice(1) : e.mus.join(', '); }
 function wbName(base, skip) { const W = wbState(), have = new Set(W.days.filter(d => d.id !== skip).map(d => d.name)); if (!have.has(base)) return base; for (let i = 2; ; i++) if (!have.has(base + ' ' + 'ABCDEFGHIJ'[i - 1])) return base + ' ' + 'ABCDEFGHIJ'[i - 1]; }
 function wbFocusName(items, pool) {
@@ -7034,6 +7217,8 @@ function wbAddDay(name, items) {
   return d;
 }
 const WB_ACTIONS = {
+  'tm-link'() { const p = activePlan() || S.wp.plans[0], L = p ? planLink(p) : GH_APP + '#plan=1HBPush+Pull+Legs~1BCNPm~2TXwO~3ovqlm~r~=A~=B~=C';
+    store.set(K_SHIN, L); S.shTest = true; S.shIn = null; goTab('me'); },
   'tm-wb'() { if (S.wb && S.wb.real) S.wb = null; wbState(); S.tmWb = true; render(); window.scrollTo(0, 0); },
   'wb-new'() { const W = wbState(), slot = W.sheet && W.sheet.k === 'slot' ? W.sheet.i : null; W.b = { mode: null, step: 'focus', focus: null, mus: [], place: null, time: null, pick: [], slot }; W.sheet = { k: 'build' }; render(); },
   'wb-close'() { const W = wbState(); W.sheet = null; W.b = null; render(); },
@@ -7046,7 +7231,7 @@ const WB_ACTIONS = {
   'wb-shuffle'() { const B = S.wb.b; B.shuf = (B.shuf || 0) + 3; const all = wbOptions(B); B.opts = all.length ? all : B.opts; B.oi = 0; render(); },
   'wb-oi'(b) { S.wb.b.oi = +b.dataset.v; render(); },
   'wb-use'() { const B = S.wb.b, o = B.opts[B.oi]; if (!o) return; const d = wbAddDay(WB_FOCUS.find(f => f[0] === B.focus)[1], o.map(e => e.name)); render(); toast(d.name + ' built. ' + (S.wb.sel ? 'Drag it onto a date, or tap a date.' : 'Added to the calendar.')); },
-  'wb-filt'(b) { S.wb.b.filt = b.dataset.v; render(); },
+  'wb-filt'(b) { S.wb.b.filt = b.dataset.v; S.wb.b.q = ''; render(); },
   'wb-tog'(b) { const B = S.wb.b, n = b.dataset.n, i = B.pick.indexOf(n); if (i < 0) B.pick.push(n); else B.pick.splice(i, 1); render(); },
   'wb-done'() { const W = S.wb, B = W.b, pool = wbPool(); if (!B.pick.length) return;
     const nm = String(B.name || '').trim().replace(/\s+/g, ' ');
@@ -7055,6 +7240,20 @@ const WB_ACTIONS = {
   'wb-edit'(b) { const W = S.wb, d = wbDay(b.dataset.id); if (!d) return; W.b = { mode: 'me', pick: d.items.slice(), editId: d.id, filt: (wbPool().find(e => e.name === d.items[0]) || { mus: ['Chest'] }).mus[0] || 'Chest' }; W.sheet = { k: 'build' }; render(); },
   'wb-sel'(b) { const W = wbState(), id = b.dataset.id; W.sel = W.sel === id ? null : id; render(); },
   'wb-slot'(b) { const W = wbState(), i = +b.dataset.i; if (W.sel) { W.cal[i] = W.sel; W.sel = null; render(); return; } W.sheet = { k: 'slot', i }; render(); },
+  'sh-out'(b) { S.shOut = b.dataset.id; S.shIn = null; render(); },
+  'sh-in'() { S.shIn = { txt: '' }; S.shOut = null; render(); setTimeout(() => { const t = $('#shIn'); if (t) t.focus(); }, 60); },
+  'sh-close'() { S.shOut = null; S.shIn = null; render(); },
+  'sh-copy'() { const t = $('#shLink'); if (!t) return; const v = t.value;
+    const ok = () => toast('Link copied. Paste it in a message to your friend.'), no = () => { t.focus(); t.select(); toast('Press and hold the link, then tap Copy.'); };
+    try { navigator.clipboard.writeText(v).then(ok, no); } catch (e) { no(); } },
+  'sh-send'() { const t = $('#shLink'), p = planById(S.shOut); if (!t || !p) return; navigator.share({ title: p.name, text: 'My workout plan: ' + p.name, url: t.value }).catch(() => {}); },
+  'sh-add'() { const sp = S.shIn && planFromLink(S.shIn.txt); if (!sp) return;
+    if (S.shIn.test) { S.shIn = null; render(); toast('Test: nothing saved. In the app, ' + sp.name + ' would now be in your plans.'); return; }
+    if (S.wp.plans.length >= MAX_PLANS) { toast('You can keep up to 3 plans. Delete one first.'); return; }
+    let nm = sp.name, k = 2; while (S.wp.plans.some(p => p.name === nm)) nm = sp.name.slice(0, SH_NAME - 2) + ' ' + k++;
+    const p = { id: 'p' + Date.now().toString(36), active: false, name: nm, len: sp.len, start: mondayOf(todayIso()), days: sp.days, warm: sp.warm, once: sp.once, updated: stampNow() };
+    S.wp.plans.push(p); S.shIn = null; render(); toast(nm + ' added to your plans. Tap Use this plan to follow it.'); savePlans('The shared plan'); },
+  'wb-rm'(b) { const W = S.wb, v = W && W.sheet && W.cal[W.sheet.i], d = v && v !== 'rest' ? wbDay(v) : null; if (!d) return; const i = +b.dataset.i, n = d.items[i]; d.items.splice(i, 1); render(); toast(bareName(n) + ' removed from ' + d.name + '.'); },
   'wb-put'(b) { const W = S.wb, i = W.sheet.i; if (b.dataset.v) W.cal[i] = b.dataset.v; else delete W.cal[i]; W.sheet = null; render(); },
   'wb-copy'(b) { const W = S.wb, k = b.dataset.k, i = W.sheet.i;
     if (k.startsWith('b:')) W.cal[i] = k.slice(2);
@@ -7067,6 +7266,36 @@ const WB_ACTIONS = {
   'wb-save'() { if (S.wb && S.wb.real) { wbSavePlan(); return; } toast('Test: nothing is saved. In the app this becomes a week plan.'); },
   'wb-cancel'() { S.wbOpen = false; S.wb = null; render(); window.scrollTo(0, 0); }
 };
+/* Ver 0.3v.55: drag the grip on a row of the day sheet to change the exercise order */
+/* Ver 0.3v.56: swipe an exercise row left to show Remove; a long swipe removes it */
+(function wbSwipe() {
+  let G = null; const IN = '.wb-in, .wp-in', inner = el => el.querySelector(IN), close = el => { const n = el && inner(el); if (n) n.style.transform = ''; if (el) el.classList.remove('open'); };
+  document.addEventListener('pointerdown', e => { const row = e.target.closest && e.target.closest('.wb-sw, .wp-sw'); if (!row || e.target.closest('.wb-grip') || e.target.closest('.wb-rm, .wp-rm')) return;
+    document.querySelectorAll('.wb-sw.open, .wp-sw.open').forEach(r => { if (r !== row) close(r); });
+    G = { row, x0: e.clientX, y0: e.clientY, base: row.classList.contains('open') ? -88 : 0, on: false, id: e.pointerId, dx: 0 }; });
+  document.addEventListener('pointermove', e => { if (!G || e.pointerId !== G.id) return; const dx = e.clientX - G.x0, dy = e.clientY - G.y0;
+    if (!G.on) { if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 10) G = null; return; } G.on = true; inner(G.row).style.transition = 'none'; }
+    G.dx = Math.min(0, G.base + dx); inner(G.row).style.transform = 'translateX(' + G.dx + 'px)'; });
+  const end = e => { if (!G || e.pointerId !== G.id) return; const g = G; G = null; if (!g.on) return; const n = inner(g.row); n.style.transition = '';
+    window.__wbJust = Date.now();
+    if (g.dx < -g.row.offsetWidth * 0.55) { const b = g.row.querySelector('.wb-rm, .wp-rm'); n.style.transform = 'translateX(-100%)'; setTimeout(() => { if (b) ACTIONS[b.dataset.act](b); }, 160); return; }
+    if (g.dx < -44) { n.style.transform = 'translateX(-88px)'; g.row.classList.add('open'); } else close(g.row); };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', e => { if (G && e.pointerId === G.id) { const g = G; G = null; if (g.on) close(g.row); } });
+})();
+(function wbReorder() {
+  let R = null;
+  document.addEventListener('pointerdown', e => { const g = e.target.closest && e.target.closest('.wb-grip'); if (!g) return;
+    const row = g.closest('.wb-r'), list = [...row.parentElement.children]; e.preventDefault();
+    R = { row, list, from: list.indexOf(row), to: list.indexOf(row), y0: e.clientY, h: row.getBoundingClientRect().height, id: e.pointerId };
+    try { g.setPointerCapture(e.pointerId); } catch (er) {   } row.classList.add('wb-mv'); if (navigator.vibrate) try { navigator.vibrate(8); } catch (er) {   } });
+  document.addEventListener('pointermove', e => { if (!R || e.pointerId !== R.id) return; e.preventDefault();
+    const dy = e.clientY - R.y0, to = Math.max(0, Math.min(R.list.length - 1, R.from + Math.round(dy / R.h))); R.to = to; R.row.style.transform = 'translateY(' + dy + 'px)';
+    R.list.forEach((r, j) => { if (r === R.row) return; const sh = R.from < to && j > R.from && j <= to ? -R.h : R.from > to && j >= to && j < R.from ? R.h : 0; r.style.transform = sh ? 'translateY(' + sh + 'px)' : ''; }); }, { passive: false });
+  const end = e => { if (!R || e.pointerId !== R.id) return; const from = R.from, to = R.to; R.list.forEach(r => { r.style.transform = ''; }); R.row.classList.remove('wb-mv'); R = null;
+    const W = S.wb, v = W && W.sheet && W.cal[W.sheet.i], d = v && v !== 'rest' ? wbDay(v) : null;
+    if (d && from !== to) { const [x] = d.items.splice(from, 1); d.items.splice(to, 0, x); } render(); };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+})();
 (function wbDrag() {
   let D = null;
   const slotAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('.wb-slot'); };
@@ -7260,16 +7489,21 @@ function weekPlansPanel() {
   if (S.wp.state === 'wait' && !n) h += '<p>Reading your plans…</p>';
   if (S.wp.state === 'err' && !n) h += '<p>Could not read the Plan tab. ' + esc(S.wp.err || '') + '</p>';
   S.wp.plans.forEach(p => {
-    const arm = S.wpArm === p.id;
-    h += '<div class="wp-card wp-one' + (p.active ? ' act' : '') + '"><div class="wp-ch"><b>' + esc(p.name) + '</b>' + (p.active ? '<span class="wp-badge" title="In use" aria-label="In use">★</span>' : '') +
+    h += '<div class="wp-card wp-one wp-sw' + (p.active ? ' act' : '') + '"><button class="wp-rm" data-act="wp-del-ask" data-id="' + esc(p.id) + '" tabindex="-1">Delete</button><div class="wp-in"><div class="wp-ch"><b>' + esc(p.name) + '</b>' + (p.active ? '<span class="wp-badge" title="In use" aria-label="In use">★</span>' : '') +
       '<span class="wp-acts"><button class="btn sm" data-act="wp-edit" data-id="' + esc(p.id) + '">Edit</button>' +
       (p.active ? '<button class="btn sm" data-act="wp-stop">Stop using</button>' : '<button class="btn sm" data-act="wp-use" data-id="' + esc(p.id) + '">Use this plan</button>') +
-      '<button class="btn sm' + (arm ? ' danger' : '') + '" data-act="wp-del" data-id="' + esc(p.id) + '">' + (arm ? 'Delete?' : 'Delete') + '</button></span></div></div>';
+      '<button class="btn sm" data-act="sh-out" data-id="' + esc(p.id) + '">Share</button></span></div></div></div>';
   });
-  h += '<div class="row-acts"><button class="btn primary" data-act="wp-new"' + (n >= MAX_PLANS || !S.mcp || S.wp.state === 'wait' ? ' disabled' : '') + '>+ New plan</button></div>' +
+  h += '<div class="row-acts"><button class="btn primary" data-act="wp-new"' + (n >= MAX_PLANS || !S.mcp || S.wp.state === 'wait' ? ' disabled' : '') + '>+ New plan</button><button class="btn" data-act="sh-in"' + (S.wp.state === 'wait' ? ' disabled' : '') + '>Add a shared plan</button></div>' +
     (n ? '' : '<p class="hint">Make a plan for your week: pick a day type and exercises for each day.</p>') +
+    (n ? '<p class="hint">Swipe a plan left to delete it.</p>' : '') +
     (n >= MAX_PLANS ? '<p class="hint">You can keep up to 3 plans; delete one to make a new one.</p>' : '') +
     '<p class="hint">' + (ap ? 'Planned workout days fill in on Today from ' + esc(ap.name) + '.' : 'No plan in use: Today starts empty. Tap Use this plan on a plan above.') + '</p></div>';
+  h += shSheet();
+  { const dp = S.wpDelAsk && planById(S.wpDelAsk);
+    if (dp) h += '<div class="sheet-bg" data-act="wp-del-no"><div class="sheet" role="alertdialog" aria-label="Delete plan" data-act="noop"><div class="sheet-h"><b>Delete ' + esc(dp.name) + '?</b></div>' +
+      '<p class="wpq">This removes the plan and all its days from your Sheet' + (dp.active ? ', and Today stops following it' : '') + '. Your logged workouts stay. This cannot be undone.</p>' +
+      '<div class="nxfoot"><button class="btn danger" data-act="wp-del" data-id="' + esc(dp.id) + '">Delete plan</button><button class="btn" data-act="wp-del-no">Cancel</button></div></div></div>'; }
   if (S.wpAsk) h += '<div class="sheet-bg" data-act="wp-ask-cancel"><div class="sheet wpask" role="dialog" aria-label="New week plan" data-act="noop">' +
     '<div class="sheet-h"><b>New week plan</b><button class="btn sm" data-act="wp-ask-cancel">Cancel</button></div>' +
     '<p class="wpq">Add a warm-up to every workout day in this schedule?</p>' +
@@ -7283,7 +7517,7 @@ function viewPlanEdit() {
   if (S.wpDay) { const out = dayPage(p); Promise.resolve().then(libFilter); return out; }
   let h = wpMsgBox();
   h += '<div class="wp-top"><button class="btn sm" data-act="wp-back">‹ Week plans</button>' + (p.active ? '<span class="wp-badge">★ In use</span>' : '<button class="btn sm" data-act="wp-use" data-id="' + esc(p.id) + '">Use this plan</button>') + '</div>';
-  h += '<div class="panel"><label class="fld"><span>Plan name</span><input id="wpName" class="tin" value="' + esc(p.name) + '" autocomplete="off" maxlength="40" enterkeyhint="done"></label>' +
+  h += '<div class="panel"><label class="fld"><span>Plan name</span><input id="wpName" class="tin" value="' + esc(p.name) + '" autocomplete="off" maxlength="24" enterkeyhint="done"></label>' +
     '<label class="switch"><span>Warm-up &amp; cool-down on every workout day</span><input type="checkbox" role="switch" id="wpWarm"' + (p.warm ? ' checked' : '') + '><i aria-hidden="true"></i></label>' +
     (p.warm ? '<button class="wu-row" data-act="wc-open"><span>Warm-up &amp; cool-down</span><b>Choose</b><i class="wb-chev" aria-hidden="true"></i></button>' : '') + '</div>';
   const n = planLen(p), keys = planKeys(p), ti = p.active ? planIndex(p, todayIso()) : -1;
@@ -7554,12 +7788,21 @@ function mxFit() {
   document.querySelectorAll('.mx-card svg').forEach(svg => { try { const b = svg.getBBox(); if (b.width > 50) svg.setAttribute('viewBox', [b.x - 3, b.y - 3, b.width + 6, b.height + 6].map(x => x.toFixed(1)).join(' ')); } catch (e) {} });
 }
 function hmFitScreen() {
-  const svg = document.querySelector('body.home .mx-card svg'); if (!svg || S.tab !== 'home') return;
-  svg.style.maxWidth = '';
-  const over = document.documentElement.scrollHeight - window.innerHeight; if (over <= 2) return;
-  const r = svg.getBoundingClientRect(); if (!r.width || !r.height) return;
-  svg.style.maxWidth = Math.max(160, Math.floor(r.width - (over + 4) * r.width / r.height)) + 'px';
+  if (S.tab !== 'home') return;
+  const root = document.documentElement, svg = document.querySelector('body.home .mx-card svg'), st = document.querySelector('body.home .hm-start'), dock = $('#dock');
+  root.style.removeProperty('--hm-cut'); if (svg) svg.style.maxWidth = ''; window.scrollTo(0, 0);
+  const over = () => { if (!st || !dock || !st.previousElementSibling) return root.scrollHeight - innerHeight;
+    return st.previousElementSibling.getBoundingClientRect().bottom + (parseFloat(getComputedStyle(st).marginTop) || 0) + st.offsetHeight + 6 - dock.getBoundingClientRect().top; };
+  for (let k = 0; svg && k < 4; k++) {
+    const o = over(); if (o <= 1) break;
+    const r = svg.getBoundingClientRect(); if (!r.width || !r.height) break;
+    const w = Math.max(140, Math.floor(r.width - (o + 4) * r.width / r.height)); if (w >= r.width) break;
+    svg.style.maxWidth = w + 'px';
+  }
+  const cut = root.scrollHeight - innerHeight; if (cut > 0 && over() <= 1) root.style.setProperty('--hm-cut', cut + 'px');
 }
+function hmFitLater() { requestAnimationFrame(hmFitScreen); clearTimeout(window.__hfl); window.__hfl = setTimeout(hmFitScreen, 500); }
+try { document.fonts && document.fonts.ready.then(() => hmFitLater()); } catch (x) {}
 window.addEventListener('resize', () => { clearTimeout(window.__hfs); window.__hfs = setTimeout(hmFitScreen, 150); });
 function hmFitMus(fresh) {
   const gs = [...document.querySelectorAll('.hm-mus')]; if (!gs.length) return;
@@ -7580,7 +7823,7 @@ function hmFitMus(fresh) {
 }
 try { document.fonts && document.fonts.ready.then(() => hmFitMus()); window.addEventListener('resize', () => hmFitMus(true)); } catch (x) {}
 function tabFresh() {
-  ['setPage', 'hmCal', 'hmCalSel', 'libSel', 'tidySel', 'foodSetOpen', 'meDay', 'wpArm', 'phDelArm', 'iconSheet', 'wuPick', 'puEdit', 'qfEdit', 'wpEdit', 'wpDay', 'foodDay'].forEach(k => { S[k] = null; });
+  ['setPage', 'hmCal', 'hmCalSel', 'libSel', 'tidySel', 'foodSetOpen', 'meDay', 'wpDelAsk', 'phDelArm', 'iconSheet', 'wuPick', 'puEdit', 'qfEdit', 'wpEdit', 'wpDay', 'foodDay'].forEach(k => { S[k] = null; });
   ['wkOpen', 'pickOpen', 'metricOpen', 'ppOpen', 'nameOpen', 'faOpen', 'addOpen', 'tidyOpen', 'probOpen', 'fAddOpen', 'newExOpen', 'madjOpen', 'qfAll', 'wpAsk', 'wbOpen'].forEach(k => { S[k] = false; });
   S.azQ = ''; S.libGrp = ''; S.libQ = ''; if (S.wb && S.wb.real) S.wb = null;
   { const d = chDef(); if (d.pick) S.pick = d.pick; if (d.metric) S.metric = d.metric; }
@@ -7978,6 +8221,7 @@ const ACTIONS = {
   'pic'(b, it, e, act) { openPic(b.dataset.name); },
   'pic-mode'(b, it, e, act) { openPic(b.dataset.name, b.dataset.m); },
   'close-pic'(b, it, e, act) { $('#lightbox').hidden = true; S.lightboxId = null; },
+
   'fd-go'(b, it, e, act) { S.foodDay = b.dataset.iso; render(); },
   'ver-all'(b) {
     if (S.verAll === 'open') { S.verAll = null; render(); return; }
@@ -8020,8 +8264,8 @@ const ACTIONS = {
   'wheel-open'(b, it, e, act) { openWheel(); },
   'dock-back'(b, it, e, act) { if (S.tab === 'home' && S.hmCal) { S.hmCal = null; S.hmCalSel = null; render(); window.scrollTo(0, 0); pageAnim('back'); return; }
     if (S.tab === 'settings' && S.setPage) { S.setPage = null; render(); window.scrollTo(0, 0); pageAnim('back'); return; }
-    if (S.tab === 'me' && S.planFrom !== 'today' && S.meFrom) { const t = S.meFrom; S.meFrom = null; S.wpEdit = null; S.wpDay = null; S.wpArm = null; S.wpAsk = false; goTab(t, null, 'back'); return; }
-    if (S.tab === 'me' && S.planFrom === 'today') { S.planFrom = null; S.wpEdit = null; S.wpDay = null; S.wpArm = null; S.wpAsk = false; goTab('today', null, 'back'); return; } const o = S.draft && S.draft.items.find(x => x.open); if (o) { S.sp = null; ACTIONS['focus-back'](b, o, e, act); } },
+    if (S.tab === 'me' && S.planFrom !== 'today' && S.meFrom) { const t = S.meFrom; S.meFrom = null; S.wpEdit = null; S.wpDay = null; S.wpDelAsk = null; S.wpAsk = false; goTab(t, null, 'back'); return; }
+    if (S.tab === 'me' && S.planFrom === 'today') { S.planFrom = null; S.wpEdit = null; S.wpDay = null; S.wpDelAsk = null; S.wpAsk = false; goTab('today', null, 'back'); return; } const o = S.draft && S.draft.items.find(x => x.open); if (o) { S.sp = null; ACTIONS['focus-back'](b, o, e, act); } },
   'name-edit'(b, it, e, act) { S.nameOpen = true; renderNameSheet(); },
   'me-open'(b, it, e, act) { if (S.tab !== 'me') S.meFrom = S.tab; S.meDay = null; S.wpEdit = null; S.wpDay = null; goTab('me', null, 'in'); },
   'me-day'(b, it, e, act) { S.meDay = b.dataset.iso; render(); },
@@ -8110,6 +8354,14 @@ const ACTIONS = {
   'pick-close'(b, it, e, act) { S.pickOpen = false; render(); },
   'pick-set'(b, it, e, act) { S.pick = b.dataset.name; S.pickOpen = false; render(); },
   'noop'(b, it, e, act) {  },
+  'ms-open'(b, it, e, act) { S.msOpen = b.dataset.id; render(); },
+  'ms-vtog'(b, it, e, act) { try { b.muted = true; if (b.paused) b.play(); else b.pause(); } catch (x) {} },
+  'ms-close'(b, it, e, act) { S.msOpen = null; render(); },
+  'ms-save'(b, it, e, act) {
+    const ti = $('#msTitle'), ui = $('#msUrl'), url = ui ? ui.value.trim() : '', title = (ti && ti.value.trim()) || 'Highlight';
+    if (url && !/^https?:\/\//i.test(url)) { toast('The video link should start with https://'); return; }
+    msSaveList(miles().map(m => m.id === S.msOpen ? Object.assign({}, m, { title, url }) : m)); S.msOpen = null; render(); toast(url ? 'Saved. Tap the gold star to play the video.' : 'Saved.'); },
+  'ms-del'(b, it, e, act) { const old = miles(); msSaveList(old.filter(m => m.id !== S.msOpen)); S.msOpen = null; render(); toastUndo('Highlight removed.', () => { msSaveList(old); render(); }); },
   'fav'(b, it, e, act) { toggleFav(b.dataset.name); },
   'pp-open'(b, it, e, act) { S.ppOpen = true; render(); },
   'pp-close'(b, it, e, act) { S.ppOpen = false; render(); },
@@ -8126,8 +8378,8 @@ const ACTIONS = {
   },
   'pp-new'(b, it, e, act) { S.ppOpen = false; if (S.wp.plans.length >= MAX_PLANS) { toast('You can keep up to 3 plans. Delete one first.'); return; } S.planFrom = S.tab === 'today' ? 'today' : null; S.tab = 'me'; wbOpenPlan(null); render(); window.scrollTo(0, 0); },
   'go-plan'(b, it, e, act) {
-    const ap = activePlan(); S.ppOpen = false; S.planFrom = S.tab === 'today' ? 'today' : null; S.tab = 'me'; S.wpArm = null; if (ap) wbOpenPlan(ap); render(); window.scrollTo(0, 0); pageAnim('in'); },
-  'wp-new'(b, it, e, act) { S.wpArm = null; if (S.wp.plans.length >= MAX_PLANS) { toast('You can keep up to 3 plans. Delete one first.'); return; } wbOpenPlan(null); render(); window.scrollTo(0, 0); },
+    const ap = activePlan(); S.ppOpen = false; S.planFrom = S.tab === 'today' ? 'today' : null; S.tab = 'me'; S.wpDelAsk = null; if (ap) wbOpenPlan(ap); render(); window.scrollTo(0, 0); pageAnim('in'); },
+  'wp-new'(b, it, e, act) { S.wpDelAsk = null; if (S.wp.plans.length >= MAX_PLANS) { toast('You can keep up to 3 plans. Delete one first.'); return; } wbOpenPlan(null); render(); window.scrollTo(0, 0); },
   'wp-ask-cancel'(b, it, e, act) { S.wpAsk = false; render(); },
   'wp-ask'(b, it, e, act) {
     {
@@ -8137,18 +8389,18 @@ const ACTIONS = {
       S.wp.plans.push(p); S.wpEdit = p.id; S.wpDay = null; render(); window.scrollTo(0, 0);
       savePlans('The new plan'); return; }
   },
-  'wp-edit'(b, it, e, act) { const p = planById(b.dataset.id); if (!p) return; S.wpArm = null; wbOpenPlan(p); render(); window.scrollTo(0, 0); },
+  'wp-edit'(b, it, e, act) { const p = planById(b.dataset.id); if (!p) return; S.wpDelAsk = null; wbOpenPlan(p); render(); window.scrollTo(0, 0); },
   'wp-back'(b, it, e, act) { S.wpEdit = null; S.wpDay = null; S.wpFromMe = false; render(); window.scrollTo(0, 0); },
   'wp-use'(b, it, e, act) { { const p = planById(b.dataset.id); if (!p) return; S.wp.plans.forEach(x => { x.active = x === p; }); todayFollowPlan(); render(); toast(p.name + ' is in use. Today follows it.'); savePlans('The plan in use'); return; } },
   'wp-stop'(b, it, e, act) { S.wp.plans.forEach(x => { x.active = false; }); todayFollowPlan(); render(); toast('No plan in use: Today starts empty.'); savePlans('The plan change'); },
   'wp-del'(b, it, e, act) {
     {
-      const id = b.dataset.id;
-      if (S.wpArm !== id) { S.wpArm = id; render(); setTimeout(() => { if (S.wpArm === id) { S.wpArm = null; render(); } }, 4000); return; }
-      S.wpArm = null; const p = planById(id); if (!p) return;
+      const id = b.dataset.id; S.wpDelAsk = null; const p = planById(id); if (!p) { render(); return; }
       S.wp.plans = S.wp.plans.filter(x => x !== p); if (S.wpEdit === id) { S.wpEdit = null; S.wpDay = null; }
       todayFollowPlan(); render(); toast(p.name + ' deleted.'); savePlans('The delete'); return; }
   },
+  'wp-del-ask'(b) { S.wpDelAsk = b.dataset.id; render(); },
+  'wp-del-no'() { S.wpDelAsk = null; render(); },
   'wp-day'(b, it, e, act) {
     { const p = planById(S.wpEdit); if (!p) return; const d = p.days[b.dataset.k]; S.wpGrp = ''; S.wpQ = '';
       S.wpDay = { k: b.dataset.k, type: d ? d.type : null, items: d ? d.items.slice() : [] }; render(); window.scrollTo(0, 0); return; }
@@ -8221,7 +8473,6 @@ const ACTIONS = {
   'qo-cancel'(b, it, e, act) { if (!S.qfSaving) { S.foodCard = S.foodCard && S.foodCard.i >= 0 ? { i: S.foodCard.i, edit: false } : null; render(); } },
   'qo-save'(b, it, e, act) { qfSaveCard(); },
   'qo-rm'(b, it, e, act) { qfRemoveCard(); },
-  'fa-unit'(b, it, e, act) { if (S.addFood) { S.addFood.unit = b.dataset.u; render(); } },
   'uw-tap'(b, it, e, act) { { const r = b.getBoundingClientRect(), mid = r.top + r.height / 2; if (e.clientY < mid - WH_H / 2) uwStep(b, -1); else if (e.clientY > mid + WH_H / 2) uwStep(b, 1); return; } },
   'plan-one'(b, it, e, act) {
     { const x = S.planSug && S.planSug[+b.dataset.i]; if (!x) return; const t = $('#foodText'); if (t) S.foodText = t.value;
@@ -8270,6 +8521,8 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const el = e.target; if (el.id === 'azQ') { S.azQ = el.value; azFilter(); return; }
   if (el.id === 'wbName') { if (S.wb) S.wb.pname = el.value; return; }
+  if (el.id === 'shIn') { if (S.shIn) { S.shIn.txt = el.value; const pv = $('#shPrev'); if (pv) pv.innerHTML = shPrev(planFromLink(el.value)); } return; }
+  if (el.id === 'wbQ') { if (S.wb && S.wb.b) { S.wb.b.q = el.value; const L = $('#wbList'); if (L) L.innerHTML = wbPickList(S.wb.b, wbPool()); document.querySelectorAll('.wb-chips.scroll .wb-chip').forEach(c => c.classList.toggle('on', !el.value.trim() && c.dataset.v === (S.wb.b.filt || 'Chest'))); } return; }
   if (el.id === 'wbDayName') { if (S.wb && S.wb.b) S.wb.b.name = el.value; return; }
   if (el.id === 'wpQ') { S.wpQ = el.value; if (S.wpGrp) { S.wpGrp = ''; document.querySelectorAll('.lib-find .wp-grp.on').forEach(x => x.classList.remove('on')); } libFilter(); } else if (el.id === 'libQ') { S.libQ = el.value; if (S.libGrp) { S.libGrp = ''; const pos = el.selectionStart; render(); const n = document.getElementById('libQ'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } return; } libFilter(); }
 });
@@ -8398,13 +8651,13 @@ function openPic(name, mode) {
 }
 function lbPreload() { const i = (S.photos || []).findIndex(f => f.id === S.lightboxId); [i - 1, i + 1].forEach(k => { const f = S.photos[k]; if (f) ensureFull(f.id); }); }
 function lbGo(d) {
-  const i = (S.photos || []).findIndex(f => f.id === S.lightboxId), f = S.photos[i + d]; if (!f) return false;
+  const i = phDayIdx(S.lightboxId), f = S.photos[i + d]; if (!f || f.clip) return false;
   const lb = $('#lightbox'), img = lb.querySelector('.frame img'), W = (img && img.offsetWidth) || 300;
   if (img) { img.style.transition = 'transform .18s ease-in, opacity .18s'; img.style.transform = 'translateX(' + (d > 0 ? -W : W) + 'px)'; img.style.opacity = '0'; }
-  const show = () => { S.lightboxId = f.id; S.sel = f.id; S.recrop = null; renderLB(); const ni = lb.querySelector('.frame img'); lbPreload();
+  const show = () => { S.lightboxId = f.id; S.sel = f.id; S.phItem = null; S.recrop = null; renderLB(); const ni = lb.querySelector('.frame img'); lbPreload();
     if (ni) { ni.style.transition = 'none'; ni.style.transform = 'translateX(' + (d > 0 ? W * .4 : -W * .4) + 'px)'; ni.style.opacity = '0'; void ni.offsetWidth;
       ni.style.transition = 'transform .22s ease-out, opacity .22s'; ni.style.transform = ''; ni.style.opacity = ''; setTimeout(() => { ni.style.transition = ''; }, 260); }
-    if (S.tab === 'photos') render(); };
+    if (S.tab === 'photos' || S.tab === 'progress') render(); };
   setTimeout(() => { if (S.photoUrls.get(f.id)) show(); else { const cap = lb.querySelector('.cap span'); if (cap) cap.firstChild.textContent = 'Loading ' + usOf(f.iso) + '…'; ensureFull(f.id).then(u => { if (u && !lb.hidden) show(); }); } }, 170);
   return true;
 }
@@ -8704,7 +8957,7 @@ document.addEventListener('input', e => {
   const a = $('#slA'), l = $('#slLine'); if (a) a.style.clipPath = 'inset(0 ' + (100 - S.slider) + '% 0 0)'; if (l) l.style.left = S.slider + '%';
 });
 function renderLB() {
-  const f = (S.photos || []).find(x => x.id === S.lightboxId); const url = S.photoUrls.get(S.lightboxId); if (!f || !url) return;
+  const f = phFind(S.lightboxId); const url = S.photoUrls.get(S.lightboxId); if (!f || !url) return;
   const w = phKgOf(f.iso);
   $('#lightbox').innerHTML = '<div class="frame"><div class="phx-top"><b>' + esc(new Date(f.iso + 'T12:00:00').toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })) + '</b><span>' + (w != null ? fmt1(w) + ' kg' : '') + '</span></div>' +
     '<img src="' + url + '" alt="Progress photo ' + esc(usOf(f.iso)) + '" draggable="false"></div>';
@@ -8751,7 +9004,7 @@ function pzCenter(st) { const r = st.el.getBoundingClientRect(); return { x: r.l
     if (!pz) return; e.preventDefault(); const st = pz.st;
     if (pz.mode === 'swipe') { if (e.touches.length !== 1) return; const t = e.touches[0], dx = t.clientX - pz.x0, dy = t.clientY - pz.y0;
       if (!pz.on) { if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return; pz.on = true; }
-      const i = S.photos.findIndex(f => f.id === S.lightboxId), end = (dx > 0 && i <= 0) || (dx < 0 && i >= S.photos.length - 1);
+      const i = phDayIdx(S.lightboxId), end = (dx > 0 && i <= 0) || (dx < 0 && i >= S.photos.length - 1);
       pz.dx = end ? dx / 3 : dx; st.el.style.transition = 'none'; st.el.style.transform = 'translateX(' + pz.dx + 'px)'; st.el.style.opacity = String(1 - Math.min(.5, Math.abs(pz.dx) / 600)); return; }
     if (pz.mode === 'pinch' && e.touches.length === 2) {
       const [a, b] = e.touches, d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), mx = (a.clientX + b.clientX) / 2, my = (a.clientY + b.clientY) / 2;

@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3w · 12/12/2026
+
+Matches the full app Ver 0.3w (its 0.3v.37 to 0.3w). Pull Up chart: a gold star marks a highlight day (your first pull-up without a band), days before it are grey (With band) and from it on gold (No band); tap the star to add a video link, rename or remove it. Each Pull Up day keeps your body weight of that day, saved once the day is over, so later weigh-ins no longer move old points. Charts: the curve never bends backwards, the newest point sits three quarters across with two faint future days after it. Home fits the screen without scrolling. Week plan builder: every day starts as a rest day; workday templates are short cards; in a day, drag the grip to reorder and swipe left to remove; exercise pictures follow your Moving / Still setting; Edit workday has a search box. Week plans: swipe a plan left to delete it (you confirm first); Share makes a short link with only the plan name, days and exercises; tapping a link opens the app on Profile with the plan to add, and Add a shared plan takes a pasted link. Test mode: Open a shared plan link. Not here: the Photos clips and strip changes and the desktop frame (full app only). Code tidy-up: code and styles left over that nothing used any more are gone. Removed: the Delete button on plan cards, the Rest day template, Clear this day, the highlight chips under the Pull Up chart.
+
 ## 0.3v.36 · 12/09/2026
 
 Matches the full app Ver 0.3v.36, so the full app and this web version share the same number again. Its 0.3v.35 and 0.3v.36 changes are full app only: they put the app inside an iPhone-sized frame when it runs on a desktop in the Claude app, and this web version already runs in your own browser. Removed: nothing.
