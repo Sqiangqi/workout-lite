@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3z.7 · 12/15/2026
+
+Matches the full app Ver 0.3z.7. Before wider testing: "Back" on buttons (Get started, photo crop, plan builder) now reads 返回 in Chinese and رجوع in Arabic, not the muscle. Get started skips its language question when the first screen already offered the language buttons, so a new person is not asked twice. Test mode › Look page: tapping a style right after opening the tab wheel no longer causes an error. The app now keeps notes on its last few errors on the phone. Web only: Settings › Feedback also sends those error notes, so a reported bug can be traced; and an expired Google sign-in now renews quietly (also a few minutes before it runs out while the app is open) instead of showing the sign-in screen. Removed: nothing.
+
 ## 0.3z.6 · 12/15/2026
 
 Matches the full app Ver 0.3z.6. First open: a new person can pick the app language right away: English, 中文 or العربية buttons sit at the top of the first screen (Create my folder; on the web also the Google sign-in screen), and Get started now begins with Choose your language (it changes right away). The sample data pop-up now waits until Get started is finished or skipped. Test mode › New user: first open shows all of it in order, language buttons, Get started's language step, the sample data pop-up, then the Add to Home Screen guide, and puts your own language back when the test ends. A few Add to Home Screen texts now show in Chinese and Arabic too. Removed: nothing.

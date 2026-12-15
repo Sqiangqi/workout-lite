@@ -2714,6 +2714,8 @@ function needFull() {
 }
 const SIGNED_OUT = 'Sign in with Google to continue. Your unsaved sets are kept.';
 function needSignIn(why) {
+  /* Ver 0.3z.7: an expired sign-in is renewed quietly (Google remembers the person) instead of showing the sign-in screen */
+  if (!why && ls.get(K_EMAIL) && Date.now() - (ls.get(K_BOUNCE) || 0) > 30000) { signIn(true); const e = new Error(SIGNED_OUT); e.signin = true; return e; }
   showGate(why);
   const e = new Error(SIGNED_OUT); e.signin = true; return e;
 }
@@ -2721,6 +2723,7 @@ function showGate(why) {
   let g = document.getElementById('wwebGate');
   if (!g) {
     g = document.createElement('div'); g.id = 'wwebGate';
+    window.__langOffered = true;
     g.innerHTML = '<div class="wg-box">' + '<div class="lang-row" role="group" aria-label="Language" translate="no">' + [['en', 'English'], ['zh', '中文'], ['ar', 'العربية']].map(([k, n]) => { let on = false; try { on = (JSON.parse(localStorage.getItem('qsapp.lang.v1') || '"en"')) === k; } catch (e) {} return '<button type="button" class="lang-chip' + (on ? ' on' : '') + '" data-act="lang" data-k="' + k + '">' + n + '</button>'; }).join('') + '</div>' + '<div class="wg-logo"></div><h1>Workout Lite</h1><p class="wg-why"></p>' +
       '<button class="wg-btn" type="button">Sign in with Google</button>' +
       '<p class="wg-small">Your workouts stay in your own Google Sheet. Signing in lasts about an hour; the app asks again after that.</p></div>';
@@ -3229,6 +3232,12 @@ document.addEventListener('visibilitychange', () => {
   const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
   if (minutesLeft() < 10 && !typing && Date.now() - (ls.get(K_BOUNCE) || 0) > 30000) signIn(true);
 });
+/* Ver 0.3z.7: while the app stays open, renew the sign-in a few minutes before it runs out (not while typing) */
+setInterval(() => {
+  if (document.visibilityState !== 'visible' || !ls.get(K_EMAIL) || !token()) return;
+  const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+  if (minutesLeft() < 4 && !typing && !document.querySelector('.sheet-bg') && Date.now() - (ls.get(K_BOUNCE) || 0) > 30000) signIn(true);
+}, 60000);
 })();
 </script>
 <script>
@@ -3241,6 +3250,18 @@ document.addEventListener('visibilitychange', () => {
    Weekday and month names are turned into Chinese first (i18nDate). Exercise and food names are data and stay as they are.
    Anything inside translate="no" is left alone. Switching back to English restores the original texts. */
 const K_LANG = 'qsapp.lang.v1';
+/* Ver 0.3z.7: the app keeps its last 8 errors (time, version, tab, message) on this phone; on the web they go along with
+   Settings > Feedback so a bug can be traced even when the tester cannot say what happened. */
+const ERRLOG_K = 'wlite.errlog.v1';
+function errNote(msg) {
+  try { let l = JSON.parse(localStorage.getItem(ERRLOG_K) || '[]'); if (!Array.isArray(l)) l = [];
+    const tab = (typeof S !== 'undefined' && S && S.tab) || '', v = (typeof APP_VERSIONS !== 'undefined' && APP_VERSIONS[0] && APP_VERSIONS[0][0]) || '';
+    const m = String(msg || '').replace(/\s+/g, ' ').slice(0, 300); if (!m || (l[0] && l[0].m === m)) return;
+    l.unshift({ t: new Date().toISOString().slice(0, 16).replace('T', ' '), v, tab, m }); localStorage.setItem(ERRLOG_K, JSON.stringify(l.slice(0, 8))); } catch (e) {}
+}
+function errLog() { try { const l = JSON.parse(localStorage.getItem(ERRLOG_K) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+window.addEventListener('error', e => errNote((e.message || 'Error') + (e.error && e.error.stack ? ' @ ' + String(e.error.stack).split('\n').slice(1, 3).join(' ').trim() : e.lineno ? ' @ line ' + e.lineno : '')));
+window.addEventListener('unhandledrejection', e => { const r = e.reason; errNote('Promise: ' + (r && (r.message || r.code) ? (r.message || r.code) : String(r)) + (r && r.stack ? ' @ ' + String(r.stack).split('\n').slice(1, 3).join(' ').trim() : '')); });
 /* Ver 0.3z.3: a third language, Arabic (العربية). Each language has its own table (mkTab) built from its own dictionary:
    I18N.load(dict) fills Chinese (as before), I18N.load(dict, 'ar') fills Arabic. The swap on the page works the same way for
    both. Arabic: weekday and month names in Arabic, Western digits kept (weights and reps read the same), and every text block
@@ -3362,7 +3383,9 @@ const I18N = (() => {
     const p = n.parentElement; if (skip(p)) return;
     const v = n.nodeValue, o = ORIG.get(n);
     if (o && o.zh === v) return;
-    const t = tr(v);
+    /* Ver 0.3z.7: "Back" on a navigation button means go back (返回 / رجوع), not the muscle */
+    const nb = lang !== 'en' && v.trim() === 'Back' && p.closest('button[data-act]'), na = nb && nb.dataset.act;
+    const t = nb && (/-back$|^(ob-back|ph-crop-cancel|wb-step|wb-mode)$/.test(na)) ? v.replace('Back', { zh: '返回', ar: 'رجوع' }[lang]) : tr(v);
     if (t !== v) { ORIG.set(n, { en: o && o.zh === v ? o.en : v, zh: t }); n.nodeValue = t; } else if (o) ORIG.delete(n);
   }
   function doAttrs(el) {
@@ -3424,6 +3447,8 @@ I18N.load({"Home": "الرئيسية", "Today": "اليوم", "Progress": "ال�
 I18N.load({"Triceps push down": "绳索下压", "Low-to-High Cable Chest Flye": "低位绳索夹胸", "Cable lateral raises": "绳索侧平举"});
 I18N.load({"Triceps push down": "دفع الترايسبس للأسفل", "Low-to-High Cable Chest Flye": "تفتيح الصدر بالكابل من الأسفل للأعلى", "Cable lateral raises": "الرفرفة الجانبية بالكابل"}, 'ar');
 /* Ver 0.3z.6: language step texts */
+I18N.load({"Notes on recent app errors on this phone are added, to help find the bug.": "会附上这部手机上最近的应用错误记录，帮助找到问题。"});
+I18N.load({"Notes on recent app errors on this phone are added, to help find the bug.": "تُضاف ملاحظات عن أخطاء التطبيق الأخيرة على هذا الهاتف، للمساعدة في إيجاد الخلل."}, 'ar');
 I18N.load({"Signed in as": "已登录：", "Use a different account": "使用其他账号", "Connecting to Google…": "正在连接 Google…"});
 I18N.load({"Signed in as": "مسجّل الدخول باسم", "Use a different account": "استخدم حسابًا آخر", "Connecting to Google…": "جارٍ الاتصال بـ Google…"}, 'ar');
 I18N.load({"In the bar at the bottom of Safari (on some iPhones, tap": "在 Safari 底部的栏里（有些 iPhone 要先点", "first).": "）。", "Scroll down and tap \"Add to Home Screen\"": "向下滑动，点\"添加到主屏幕\"", "Test mode: on this device it would show as *.": "测试模式：在这台设备上会显示为*。", "a computer (the iPhone steps are shown)": "电脑（这里显示 iPhone 的步骤）", "an in-app browser": "应用内浏览器", "Android Chrome": "安卓 Chrome", "another iPhone browser": "其他 iPhone 浏览器", "Safari on iPhone": "iPhone 上的 Safari"});
@@ -5364,6 +5389,7 @@ function nmWeightHint() {
 }
 const K_ONB = 'wlite.onboard.v1';
 const OB_DAYS = [['Mon', 1], ['Tue', 2], ['Wed', 3], ['Thu', 4], ['Fri', 5], ['Sat', 6], ['Sun', 0]];
+function obS() { return (S.ob && S.ob.steps) || OB_STEPS; } // Ver 0.3z.7: the language step is left out when the first screen already offered languages
 const OB_STEPS = ['lang', 'hi', 'name', 'weight', 'height', 'mode', 'style', 'theme', 'days', 'exp', 'goal', 'build', 'trend', 'sum'];
 const OB_SKIP = { exp: 'some', goal: 'fit', build: 'same', trend: 'same' };
 const K_OBA = 'wlite.obanswers.v1';
@@ -5378,7 +5404,7 @@ function obStart() {
     days: days.length ? days : ['Mon', 'Wed', 'Fri'], plan: !ap && S.wp.plans.length < MAX_PLANS };
   S.mh = null;
   LOOK_PV = { style: styleOf(), pal: palOf().k, theme: store.get(K_THEME) || 'auto', src: 'ob' };
-  S.ob = { step: 0, a, look: Object.assign({}, LOOK_PV), init: { name: a.name, kg: a.kg, unit: a.unit, goal: a.goal, build: a.build, trend: a.trend, days: days.slice().sort().join(','), soma, hasWeek: !!store.get(K_WEEK), hasPlan: !!ap } };
+  S.ob = { step: 0, steps: OB_STEPS.filter(x => x !== 'lang' || !(S.langOffered || window.__langOffered || (NU && NU.langOffered))), a, look: Object.assign({}, LOOK_PV), init: { name: a.name, kg: a.kg, unit: a.unit, goal: a.goal, build: a.build, trend: a.trend, days: days.slice().sort().join(','), soma, hasWeek: !!store.get(K_WEEK), hasPlan: !!ap } };
   renderOb();
 }
 function obSame(a, what) {
@@ -5430,7 +5456,7 @@ function obOpts(key) { const a = S.ob.a; return OB_TXT[key].map(([v, t, sub]) =>
 function renderOb() {
   const box = $('#obSheet'); if (!box) return;
   if (!S.ob) { box.innerHTML = ''; if (LOOK_PV && LOOK_PV.src === 'ob') lookEnd(false); return; }
-  const st = OB_STEPS[S.ob.step], a = S.ob.a, u = a.unit || wUnit(), lw = foodWeight();
+  const st = obS()[S.ob.step], a = S.ob.a, u = a.unit || wUnit(), lw = foodWeight();
   let q = '', sub = '', body = '', next = 'Next', ok = true;
   if (st === 'lang') { q = 'Choose your language'; sub = 'It changes right away. Change it any time in Settings › Language.'; body = [['en', 'English', ''], ['zh', '中文', '简体中文 · Simplified Chinese'], ['ar', 'العربية', 'Arabic']].map(([k, n, x]) => '<button class="ob-opt' + (I18N.lang === k ? ' on' : '') + '" data-act="lang" data-k="' + k + '" aria-pressed="' + (I18N.lang === k) + '" translate="no"><b>' + n + '</b>' + (x ? '<span>' + x + '</span>' : '') + '</button>').join(''); }
   if (st === 'hi') { q = 'Let\'s set up your app'; sub = 'About a minute: your name, weight, look, week plan and food plan. Your current answers are filled in, so change only what you want. Skip any question, or skip it all for now and come back from Profile › Redo setup. Nothing is saved until the last step.'; next = 'Start'; }
@@ -5466,9 +5492,9 @@ function renderOb() {
       (S.wp.plans.length >= MAX_PLANS && !activePlan() ? '<p>You already have 3 week plans, so no new one is made.</p>' :
         '<button class="ob-opt' + (a.plan ? ' on' : '') + '" data-act="ob-plan" aria-pressed="' + !!a.plan + '"><b>' + (a.plan ? '✓ ' : '') + 'Make this my week plan</b><span>' + (activePlan() ? (a.plan ? 'Your plan in use now (' + esc(activePlan().name) + ') is kept and switched off; you can switch back in Settings.' : 'Off: you keep ' + esc(activePlan().name) + ' (shown above). Tap to use a new plan from your answers instead.') : 'Start workout then lists each day\'s exercises. Edit it any time in Settings › Week plan.') + '</span></button>') + '</div></div>';
   }
-  const n = OB_STEPS.length;
+  const n = obS().length;
   box.innerHTML = '<div class="sheet-bg" data-act="noop"><div class="sheet ob-sheet" role="dialog" aria-label="Get started" data-act="noop">' +
-    '<div class="ob-top"><div class="ob-dots" aria-hidden="true">' + OB_STEPS.map((x, i) => '<i class="' + (i <= S.ob.step ? 'on' : '') + '"></i>').join('') + '</div><button class="ob-x" data-act="ob-close" aria-label="Quit without saving"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Skip for now</button></div>' +
+    '<div class="ob-top"><div class="ob-dots" aria-hidden="true">' + obS().map((x, i) => '<i class="' + (i <= S.ob.step ? 'on' : '') + '"></i>').join('') + '</div><button class="ob-x" data-act="ob-close" aria-label="Quit without saving"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Skip for now</button></div>' +
     '<div><p class="ob-q">' + q + '</p>' + (sub ? '<p class="ob-sub">' + sub + '</p>' : '') + '</div>' +
     '<div class="ob-body">' + body + '</div>' +
     '<div class="ob-foot">' + (S.ob.step ? '<button class="btn" data-act="ob-back">Back</button>' : '') + (st !== 'lang' && st !== 'hi' && st !== 'sum' ? '<button class="btn ob-skip" data-act="ob-skip">Skip</button>' : '') + '<button class="btn primary' + (S.ob.step ? '' : ' only') + '" data-act="ob-next"' + (ok ? '' : ' disabled') + '>' + next + '</button></div></div></div>';
@@ -7048,6 +7074,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3z.7', '12152026', 'Matches the full app Ver 0.3z.7. Before wider testing: "Back" on buttons (Get started, photo crop, plan builder) now reads 返回 in Chinese and رجوع in Arabic, not the muscle. Get started skips its language question when the first screen already offered the language buttons, so a new person is not asked twice. Test mode › Look page: tapping a style right after opening the tab wheel no longer causes an error. The app now keeps notes on its last few errors on the phone. Web only: Settings › Feedback also sends those error notes, so a reported bug can be traced; and an expired Google sign-in now renews quietly (also a few minutes before it runs out while the app is open) instead of showing the sign-in screen. Removed: nothing.'],
   ['0.3z.6', '12152026', 'Matches the full app Ver 0.3z.6. First open: a new person can pick the app language right away: English, 中文 or العربية buttons sit at the top of the first screen (Create my folder; on the web also the Google sign-in screen), and Get started now begins with Choose your language (it changes right away). The sample data pop-up now waits until Get started is finished or skipped. Test mode › New user: first open shows all of it in order, language buttons, Get started\'s language step, the sample data pop-up, then the Add to Home Screen guide, and puts your own language back when the test ends. A few Add to Home Screen texts now show in Chinese and Arabic too. Removed: nothing.'],
   ['0.3z.5', '12152026', 'Matches the full app Ver 0.3z.5. It also brings the full app\'s 0.3z.4: two exercises with older names and the A-Z letter index now show correctly in Chinese and Arabic. Sample data, so someone new can see what every tab does before logging anything. Settings › Sample data (just above About) turns it on: about six weeks of workouts following a 4-day sample plan made from your own exercise list, two weeks of food from your Quick foods, and a weight if none is set. It stays on the phone only: nothing goes to the Google Sheet and nothing done while it is on is saved. A small gold flag beside the page title (top right on Home) shows it is on, with Back to my data; it sits in the title row, so pages keep their height (a long title such as Start workout gets a little smaller to fit). Someone with nothing logged also gets a one-time pop-up pointing to it, and an empty Home shows a card to try it. In English, Chinese and Arabic. Removed: nothing.'],
   ['0.3z.3', '12152026', 'Matches the full app Ver 0.3z.3. Settings › Language: Arabic (العربية) is now a third app language. Everything in the app shows in Arabic, exercise and food names included; days and months are in Arabic, numbers stay as digits, and each Arabic line reads right to left while the layout stays the same. Search finds exercises and foods by their English, Chinese or Arabic name, and in Arabic, lists sort in Arabic letter order with an Arabic letter index. It also brings the full app\'s 0.3z.1 and 0.3z.2 Library fixes: holding a card no longer flashes a small copy of the picture first, and on the iPhone the details sheet no longer shows a dark box with a lifted copy of the picture. Removed: nothing.'],
@@ -7276,7 +7303,7 @@ function fbCard() {
       : '<div class="row-acts"><label class="btn" for="fbPic">Add a picture</label><input type="file" id="fbPic" accept="image/*" hidden></div>') +
     '<div class="row-acts"><button class="btn primary" data-act="fb-send"' + (F.busy ? ' disabled' : '') + '>' + (F.busy ? 'Sending…' : 'Send feedback') + '</button></div>' +
     (F.msg ? '<p class="hint' + (F.ok ? ' upd-msg ok' : '') + '">' + esc(F.msg) + '</p>' : '') +
-    '<p class="hint">Sent with your Gmail and name so we can reply.</p></div>';
+    '<p class="hint">Sent with your Gmail and name so we can reply.</p>' + (errLog().length ? '<p class="hint">Notes on recent app errors on this phone are added, to help find the bug.</p>' : '') + '</div>';
 }
 function fbShrink(file) {
   return new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image();
@@ -7361,6 +7388,7 @@ function nuGate() {
   const old = document.getElementById('nuGate'); if (old) old.remove();
   const g = document.createElement('div'); g.id = 'nuGate';
   g.style.cssText = 'position:fixed;inset:0;z-index:100;background:#14284b;color:#fff;display:grid;place-items:center;padding:24px;font-family:var(--font-body,system-ui)';
+  if (NU) NU.langOffered = true;
   g.innerHTML = '<div style="max-width:360px;width:100%;display:grid;gap:14px;justify-items:center;text-align:center">' + langRow() + '<div style="width:84px;height:84px;background:center/contain no-repeat url(&quot;' + esc(iconSrc()) + '&quot;)"></div>' +
     '<h1 style="margin:0;font-family:var(--font-display,system-ui);font-size:30px;letter-spacing:.03em;text-transform:uppercase;color:#d8b072">Workout Lite</h1>' +
     '<p style="margin:0;color:#c9d3e0;font-size:15px;line-height:1.45">Sign in with your Google account to open your workout log.</p>' +
@@ -8129,6 +8157,7 @@ function viewSettings() {
 }
 function langRow() { return '<div class="lang-row" role="group" aria-label="Language" translate="no">' + [['en', 'English'], ['zh', '中文'], ['ar', 'العربية']].map(([k, n]) => '<button type="button" class="lang-chip' + (I18N.lang === k ? ' on' : '') + '" data-act="lang" data-k="' + k + '" aria-pressed="' + (I18N.lang === k) + '">' + n + '</button>').join('') + '</div>'; } // Ver 0.3z.6: language choice on a new person's first screens
 function viewSetup() {
+  S.langOffered = true; if (NU) NU.langOffered = true;
   const busy = !!S.setupBusy;
   let h = (S.setupTest ? '<div class="tm-bar"><b>Test: first open</b><button class="btn sm" data-act="tm-setup-end">Leave test</button></div>' : '') + langRow() + '<div class="setup-hero"><h1>Workout Lite</h1><p>Log your sets, see your progress, and keep everything in a Google Sheet in your own Drive.</p></div>';
   if (S.setupMsg) h += '<div class="notice err" role="alert"><div>' + esc(S.setupMsg) + '</div></div>';
@@ -8938,8 +8967,8 @@ const ACTIONS = {
     if (!t && !F.img) { F.msg = 'Write a few words or add a picture first.'; F.ok = false; render(); return; }
     if (!USAGE_URL) { F.msg = 'Feedback is not connected yet.'; render(); return; }
     F.busy = true; F.msg = ''; render();
-    fetch(USAGE_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ kind: 'feedback', text: t, img: F.img || '', email: S.email || '', name: userName() || S.defName || '', v: APP_VERSIONS[0][0], id: (store.get(K_PING) || {}).id || '', lang: I18N.lang }) })
-      .then(() => { S.fb = { msg: 'Sent. Thank you!', ok: true }; render(); })
+    fetch(USAGE_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ kind: 'feedback', text: t + (errLog().length ? '\n\n--- Recent app errors (added automatically) ---\n' + errLog().map(x => x.t + ' · ' + x.v + ' · ' + x.tab + ' · ' + x.m).join('\n') : ''), img: F.img || '', email: S.email || '', name: userName() || S.defName || '', v: APP_VERSIONS[0][0], id: (store.get(K_PING) || {}).id || '', lang: I18N.lang }) })
+      .then(() => { S.fb = { msg: 'Sent. Thank you!', ok: true }; try { localStorage.removeItem(ERRLOG_K); } catch (x) {} render(); })
       .catch(() => { F.busy = false; F.msg = 'Not sent: no connection. Your text is still here; try again in a moment.'; F.ok = false; render(); });
   },
   'upd-check'(b, it, e, act) {
@@ -9076,7 +9105,7 @@ const ACTIONS = {
   'ob-hu'(b) { const m = S.mh || mhInit(), cm = mhCm(m), t = Math.round(cm / 2.54); m.hu = b.dataset.k; m.cm = cm; m.ft = Math.floor(t / 12); m.inch = t % 12; renderOb(); },
   'ob-sex'(b) { (S.mh || mhInit()).sex = b.dataset.k; renderOb(); },
   'ob-skip'(b, it, e, act) {
-    if (!S.ob) return; obKeep(); const st = OB_STEPS[S.ob.step], a = S.ob.a, i = S.ob.init;
+    if (!S.ob) return; obKeep(); const st = obS()[S.ob.step], a = S.ob.a, i = S.ob.init;
     if (st === 'name') a.name = i.name; if (st === 'weight') { a.kg = i.kg; a.unit = i.unit; }
     if ((st === 'mode' || st === 'style' || st === 'theme') && LOOK_PV) { const k = { mode: 'theme', style: 'style', theme: 'pal' }[st]; LOOK_PV[k] = S.ob.look[k]; applyLook(); render(); }
     if (st === 'days' && !a.days.length) a.days = ['Mon', 'Wed', 'Fri'];
@@ -9085,7 +9114,7 @@ const ACTIONS = {
   },
   'ob-back'(b, it, e, act) { obKeep(); if (S.ob && S.ob.step > 0) { S.ob.step--; renderOb(); } },
   'ob-next'(b, it, e, act) {
-    if (!S.ob) return; obKeep(); const st = OB_STEPS[S.ob.step];
+    if (!S.ob) return; obKeep(); const st = obS()[S.ob.step];
     if (st === 'weight' && S.ob.a.kg) { const u = S.ob.a.unit || wUnit(); let kg = parseFloat(S.ob.a.kg); if (u === 'lbs') kg = kg / LB; if (!(kg >= 30 && kg <= 250)) { toast('Type your weight in ' + u + (u === 'lbs' ? ', e.g. 153.' : ', e.g. 69.5.')); return; } }
     if (st === 'height' && S.mh) S.mh.ok = true;
     if (st === 'sum') { obApply(); return; }
@@ -9851,7 +9880,7 @@ function splashSave() {
 }
 function lookTry(k, v, from) {
   if (!LOOK_PV) return; if (LOOK_PV[k] === v) return;
-  themeSwap(() => { LOOK_PV[k] = v; applyLook(); if (S.ob) renderOb(); render(); }, from);
+  themeSwap(() => { if (!LOOK_PV) return; LOOK_PV[k] = v; applyLook(); if (S.ob) renderOb(); render(); }, from);
 }
 function lookEnd(keep) {
   const pv = LOOK_PV; if (!pv) return;
