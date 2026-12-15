@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3x.2 · 12/14/2026
+
+Web only. Library search also finds the app’s common exercises that are not in your own list yet, such as Australian Pull-up, Deadlift or Plank, by English or Chinese name; they show as Not in your list, and tapping one opens Add exercise with the name, category, muscles and unit filled in. Removed: nothing.
+
 ## 0.3x.1 · 12/14/2026
 
 Web only. Search finds exercises by their English or Chinese name in either app language (Lat Pulldown also comes up for 高位下拉), and spaces and dashes no longer matter (latpull finds Lat Pulldown). This works in every exercise search: Library, the plan builder, the workday picker and the Progress exercise list; food search also takes both names. The plan builder search used to look at English names only, with the words in order, so a Chinese search there found nothing. Removed: nothing.
