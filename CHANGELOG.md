@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3x.7 · 12/14/2026
+
+Web only. Library: a Full list button next to the search box opens every exercise in one sheet (yours and the app’s common ones), with a search box and the A–Z index, in alphabetical order in English and pinyin order in Chinese. Each row shows the muscles worked. Tapping one of yours jumps to it in the Library; tapping one not in your list yet opens Add exercise filled in. Removed: nothing.
+
 ## 0.3x.6 · 12/14/2026
 
 Web only. Add an exercise: the + list tag is gone, so every exercise in the list looks the same. Tapping one that is not in your list yet still opens Add exercise filled in, then adds it to your list and today. Removed: the + list tag.
