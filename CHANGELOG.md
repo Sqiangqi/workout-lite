@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3y.1 · 12/14/2026
+
+Web only. Settings › Feedback: write what went wrong or what would make the app better, add a picture if you like (a screenshot helps), and send; it reaches the app’s maker with your Gmail, name and app version. The once-a-day usage note now also carries your Gmail and name, so the maker can see who uses the app (the privacy page says so). Removed: nothing.
+
 ## 0.3y · 12/14/2026
 
 Matches the full app Ver 0.3y, so both share the same number again. It gathers the web updates 0.3x.1 to 0.3x.11 (search by English or Chinese name, pinyin order in Chinese, the search box in Add an exercise, Library › Full list, Negative Pull-Up and Australian Pull-Up in everyone’s list, updates that stick when the app is reopened). Code tidy: leftovers from the common-exercise list that was tried and taken out today, and a few small helpers nothing used any more, are gone. Removed: that unused code.
