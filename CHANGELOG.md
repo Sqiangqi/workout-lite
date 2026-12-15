@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3x.1 · 12/14/2026
+
+Web only. Search finds exercises by their English or Chinese name in either app language (Lat Pulldown also comes up for 高位下拉), and spaces and dashes no longer matter (latpull finds Lat Pulldown). This works in every exercise search: Library, the plan builder, the workday picker and the Progress exercise list; food search also takes both names. The plan builder search used to need the exact words in order, so exercises like Pull Up were missed for some searches. Removed: nothing.
+
 ## 0.3x · 12/14/2026
 
 Matches the full app Ver 0.3x (its 0.3w.38 to 0.3w.41). Settings > Language: choose English or 中文 (Simplified Chinese). In Chinese the whole app is in Chinese: buttons, titles, hints, messages, charts, dates, the range buttons, and food and exercise names (foods and exercises you add yourself stay as you typed them). Search finds foods and exercises by either name, and the suggestions show the Chinese name. Add food: tapping a food in the search suggestions adds it, and taps on foods are faster. Holding a food card opens its details right away, while your finger is still down. Library fits one screen: smaller search box, figure and tabs, and the figure credit sits above the bottom bar, so only the exercise cards scroll. Removed: the notes on food cards (on the details card and the Note box when editing; the next save of My foods clears the Note column in your food Sheet).

@@ -3355,6 +3355,7 @@ const I18N = (() => {
     set(l) { lang = l === 'zh' ? 'zh' : 'en'; try { localStorage.setItem(K_LANG, JSON.stringify(lang)); } catch (e) {} apply(); },
     apply,
     t: s => (lang === 'zh' ? tr(String(s)) : String(s)),
+    zh: s => tr(String(s)), // Ver 0.3x.1: the Chinese name whatever the app language (search finds both names)
     missing: () => [...miss]
   };
 })();
@@ -4480,7 +4481,7 @@ function viewQuick(noSearch) {
     if (!sel && ids.length > QF_PER_GROUP) hidden += ids.length - QF_PER_GROUP;
     return '<section class="qfg" data-g="' + g + '"><div class="qfl">' + ids.map((i, n) => { const q = S.qf[i];
       const amt = q.usual || (qfBulk(q) ? 100 : 1), x = qfCalc(q, amt);
-      return qfTile(x, q.name, qfAmtLabel(q, amt), 'qfr' + (n >= QF_PER_GROUP ? ' more' : ''), 'data-qn="' + esc((q.name + (I18N.lang === 'zh' ? ' ' + I18N.t(q.name) : '')).toLowerCase()) + '" data-act="qf-pick" data-hold="qf-open" data-i="' + i + '"'); }).join('') + '</div></section>'; }).join('') +
+      return qfTile(x, q.name, qfAmtLabel(q, amt), 'qfr' + (n >= QF_PER_GROUP ? ' more' : ''), 'data-qn="' + esc((q.name + ' ' + I18N.zh(q.name)).toLowerCase()) + '" data-act="qf-pick" data-hold="qf-open" data-i="' + i + '"'); }).join('') + '</div></section>'; }).join('') +
     '<p class="qfl-none" id="qfNone" hidden>No food matches.</p></div>';
   /* Ver 0.3w.31: the tip and + New food share one row */
   let foot = '<div class="qfl-foot one"><p class="qfl-tip">Tap to add · hold to see or edit</p><span class="qfl-r">' + (!inSheet && !sel && hidden ? '<button class="lnk" data-act="qf-all" id="qfAllBtn">' + (S.qfAll ? 'Show fewer' : 'Show all ' + S.qf.length) + '</button>' : '') +
@@ -5830,7 +5831,7 @@ function azFilter() {
     if (el.classList.contains('az-none')) return;
     if (el.classList.contains('az-sep')) { close(); sep = el; sepN = 0; return; }
     if (!el.classList.contains('sheet-it')) return;
-    const t = norm(el.textContent), ok = words.every(w => t.includes(w)); el.hidden = !ok; if (ok) { n++; sepN++; }
+    const t = norm(el.textContent + ' ' + (el.dataset.q || '')), ok = words.every(w => t.includes(w)); el.hidden = !ok; if (ok) { n++; sepN++; }
   });
   close();
   const none = list.querySelector('.az-none'); if (none) none.hidden = !words.length || n > 0;
@@ -5878,7 +5879,7 @@ function viewProgress() {
   const ctl = { head: chHead('pick-open', !!S.pickOpen, S.pick ? bareName(S.pick) : 'No exercises yet', S.pick ? (isCount(S.pick) ? 'lbs pulled' : isRepsOnly(S.pick) ? 'reps' : unitOf(S.pick)) : ''), foot: chFoot(bwChip) };
   h += chart(S.pick, ctl);
   if (S.pickOpen) {
-    const df = chDef().pick, item = n => '<div class="sheet-it sh-row' + (n === S.pick ? ' on' : '') + '" role="option" aria-selected="' + (n === S.pick) + '"><button class="sh-nm" data-act="pick-set" data-name="' + esc(n) + '">' + esc(bareName(n)) + '</button>' + chStar('pick', n, n === df, bareName(n)) + '</div>';
+    const df = chDef().pick, item = n => '<div class="sheet-it sh-row' + (n === S.pick ? ' on' : '') + '" data-q="' + esc(bothNames(n)) + '" role="option" aria-selected="' + (n === S.pick) + '"><button class="sh-nm" data-act="pick-set" data-name="' + esc(n) + '">' + esc(bareName(n)) + '</button>' + chStar('pick', n, n === df, bareName(n)) + '</div>';
     h += '<div class="sheet-bg" data-act="pick-close"><div class="sheet" role="listbox" aria-label="Exercise to chart" data-act="noop"><div class="sheet-h"><b>Choose exercise</b><button class="btn sm" data-act="pick-close">Close</button></div>' +
       (withData.length ? azBlock(withData, item, null, { q: 'azQ', ph: 'Search exercises' }) : '<div class="sheet-list" id="sheetList"><div class="sheet-sep">No entries yet: exercises show here once you log them</div></div>') + '</div></div>';
   }
@@ -6790,7 +6791,7 @@ function sugShow(inp) {
   if (!q) { sugHide(); return; }
   const ql = q.toLowerCase(), rank = t => { t = t.toLowerCase(); return t.startsWith(ql) ? 0 : t.split(/[\s-]+/).some(w => w.startsWith(ql)) ? 1 : t.includes(ql) ? 2 : 3; };
   const seen = new Set(); sugList = f(q).filter(x => x.t && !seen.has(x.t) && seen.add(x.t)).sort((a, b) => rank(a.t) - rank(b.t) || a.t.localeCompare(b.t)).slice(0, 6);
-  const exact = inp.id === 'qfQ' ? -1 : sugList.findIndex(x => x.t.toLowerCase() === ql || (I18N.lang === 'zh' && I18N.t(x.t) === q)); // a food is only added by a tap or Enter
+  const exact = inp.id === 'qfQ' ? -1 : sugList.findIndex(x => x.t.toLowerCase() === ql || I18N.zh(x.t) === q); // a food is only added by a tap or Enter
   if (exact >= 0) { sugPick(exact); return; }
   if (!sugBox) { sugBox = document.createElement('div'); sugBox.className = 'sug'; sugBox.setAttribute('role', 'listbox'); document.body.appendChild(sugBox);
     sugBox.addEventListener('pointerdown', e => e.preventDefault());
@@ -6917,6 +6918,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3x.1', '12142026', 'Web only. Search finds exercises by their English or Chinese name in either app language (Lat Pulldown also comes up for 高位下拉), and spaces and dashes no longer matter (latpull finds Lat Pulldown). This works in every exercise search: Library, the plan builder, the workday picker and the Progress exercise list; food search also takes both names. The plan builder search used to need the exact words in order, so exercises like Pull Up were missed for some searches. Removed: nothing.'],
   ['0.3x', '12142026', 'Matches the full app Ver 0.3x (its 0.3w.38 to 0.3w.41). Settings > Language: choose English or 中文 (Simplified Chinese). In Chinese the whole app is in Chinese: buttons, titles, hints, messages, charts, dates, the range buttons, and food and exercise names (foods and exercises you add yourself stay as you typed them). Search finds foods and exercises by either name, and the suggestions show the Chinese name. Add food: tapping a food in the search suggestions adds it, and taps on foods are faster. Holding a food card opens its details right away, while your finger is still down. Library fits one screen: smaller search box, figure and tabs, and the figure credit sits above the bottom bar, so only the exercise cards scroll. Removed: the notes on food cards (on the details card and the Note box when editing; the next save of My foods clears the Note column in your food Sheet).'],
   ['0.3w.37', '12132026', 'Matches the full app Ver 0.3w.37 (its 0.3w.1 to 0.3w.37). Plans is now its own tab (after Start workout): each plan is a card you swipe through (or drag with the mouse on a computer) with its own small dashboard: hours a week, minutes a workout, workouts, a radar of sets per body area, pull vs push and minutes per day, plus its on/off switch and Edit, Share and Delete. Plan builder: the days are a calendar from Monday like My week overview; each day has its own Warm-up and Cool-down switch and page; My workouts cards (saved workouts with an automatic tag such as Pull, Push or Lower) sit under the calendar and can be dragged onto a day; exercises are picked from Library-style tabs and cards; + Save as template keeps a workout. Profile: My week overview shows this week as day columns with a plan picker, Height and Body type share the middle tile, the right tile is Diet plan. Library redesigned: search with suggestions under it, muscle tabs down the left and exercise cards two per row; tapping a card keeps the list where it was; hold a card to see its details (moving picture, muscles worked on a front and back figure, your last entry). Every search box shows the same suggestion list. Exercise pictures are recoloured for the dark look and always move. Progress: a pinned chart now opens every time. Food: Add food shows only the food list; Enter myself sits in its header next to Done; tapping a food adds it right away; Suggested to fill the day shows at most 2 cards; the tip and + New food share one row; Eaten is now Food logged for the day; the weekly targets line stays on one line. The full app’s Describe food page (Claude estimates) and its body chart pin fix are full app only. Removed: the Exercise pictures Moving / Still setting, the Review N to add button, the Describe food section in Add food (Enter myself moved to the header), the This day is chips and Copy from your current plan, START / END tags on moving pictures, the Repeat switch in the builder (it is on My week overview).'],
   ['0.3w', '12122026', 'Matches the full app Ver 0.3w (its 0.3v.37 to 0.3w). Pull Up chart: a gold star marks a highlight day (your first pull-up without a band), days before it are grey (With band) and from it on gold (No band); tap the star to add a video link, rename or remove it. Each Pull Up day keeps your body weight of that day, saved once the day is over, so later weigh-ins no longer move old points. Charts: the curve never bends backwards, the newest point sits three quarters across with two faint future days after it. Home fits the screen without scrolling. Week plan builder: every day starts as a rest day; workday templates are short cards; in a day, drag the grip to reorder and swipe left to remove; exercise pictures follow your Moving / Still setting; Edit workday has a search box. Week plans: swipe a plan left to delete it (you confirm first); Share makes a short link with only the plan name, days and exercises; tapping a link opens the app on Profile with the plan to add, and Add a shared plan takes a pasted link. Test mode: Open a shared plan link. Not here: the Photos clips and strip changes and the desktop frame (full app only). Code tidy-up: code and styles left over that nothing used any more are gone. Removed: the Delete button on plan cards, the Rest day template, Clear this day, the highlight chips under the Pull Up chart.'],
@@ -7610,7 +7612,7 @@ function wbSheet(pool) {
 /* Ver 0.3w.15: the exercises of the picked tab (or of a search) as Library cards, two per row; a picked card has a gold edge and its number */
 function wbPickList(b, pool) {
   const q = String(b.q || '').trim().toLowerCase(), f = b.filt;
-  const list = pool.filter(e => q ? (bareName(e.name) + ' ' + wbMusTxt(e) + ' ' + groupsOf(e).join(' ')).toLowerCase().includes(q) : groupsOf(e).includes(f)).sort((x, y) => (y.mine - x.mine) || lxByName(x, y));
+  const list = pool.filter(e => q ? qMatch(q, bothNames(e.name) + ' ' + wbMusTxt(e) + ' ' + groupsOf(e).join(' ')) : groupsOf(e).includes(f)).sort((x, y) => (y.mine - x.mine) || lxByName(x, y));
   if (!list.length) return '<p class="wb-sub wb-none">' + (q ? 'No exercise matches “' + esc(b.q) + '”.' : 'No exercises here.') + '</p>';
   return list.map(e => { const i = b.pick.indexOf(e.name), u = exImg(e.name);
     return '<button class="lx-card' + (i >= 0 ? ' on' : '') + '" data-act="wb-tog" data-n="' + esc(e.name) + '" aria-pressed="' + (i >= 0) + '"><span class="lx-th">' + (u ? '<img src="' + u + '" alt="" loading="lazy">' : '') + (i >= 0 ? '<i class="wb-pcn">' + (i + 1) + '</i>' : '') + '</span>' +
@@ -8055,8 +8057,12 @@ const BODY_GROUPS = [
   ['Biceps', /bicep|brachialis/i], ['Triceps', /tricep/i], ['Forearms & grip', /forearm|grip|wrist/i],
   ['Legs', /quad|glute|hamstring|calf|calves|leg/i], ['Core', /abdom|core|oblique/i], ['Cardio', /cardio/i]
 ];
-function qMatch(q, text) { q = String(q || '').trim().toLowerCase(); if (!q) return true; const t = String(text || '').toLowerCase(); return q.split(/\s+/).every(w => t.includes(w)); }
-function exQ(e) { return bareName(e.name) + ' ' + (I18N.lang === 'zh' ? I18N.t(bareName(e.name)) + ' ' : '') + (e.muscle || '') + ' ' + (e.cat || '') + ' ' + groupsOf(e).join(' '); }
+/* Ver 0.3x.1 (a GitHub user could not find exercises by search): every search matches the English AND the Chinese name, whatever
+   the app language, and spaces, dashes and dots are ignored, so "latpull", "lat pull" and "高位下拉" all find Lat Pulldown. */
+function qNorm(x) { return String(x || '').toLowerCase().replace(/[\s\-_.,()'’·:/]+/g, ''); }
+function qMatch(q, text) { q = String(q || '').trim().toLowerCase(); if (!q) return true; const t = String(text || '').toLowerCase(), tn = qNorm(t); if (tn.includes(qNorm(q))) return true; return q.split(/\s+/).every(w => t.includes(w) || tn.includes(qNorm(w))); }
+function bothNames(n) { const en = bareName(String(n || '')), zh = I18N.zh(en); return zh && zh !== en ? en + ' ' + zh : en; }
+function exQ(e) { return bothNames(e.name) + ' ' + (e.muscle || '') + ' ' + (e.cat || '') + ' ' + groupsOf(e).join(' '); }
 function searchBox(id, val, ph) { return '<label class="srch"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="' + id + '" value="' + esc(val || '') + '" placeholder="' + esc(ph) + '" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="srch-x" data-act="srch-x" aria-label="Clear the search"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button></label>'; }
 function groupsOf(e) { const c = catClass(e.cat), m = (e.muscle || '') + ' ' + (c === 'legs' ? 'legs' : '') + ' cat:' + c; const g = BODY_GROUPS.filter(([, re]) => re.test(m)).map(([n]) => n); return g.length ? g : ['Other']; }
 const T = { end: 0, total: 0, tick: null };
