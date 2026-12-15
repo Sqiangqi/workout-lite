@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3z.10 · 12/15/2026
+
+Matches the full app Ver 0.3z.10. Get started now speaks as a helper, from your side: My language, My picture, My name, My weight, My info (height and age: "This helps to suggest the workout and diet plan."), My main goal, What days would you like to train?, My training experience, and the look steps (My look, My style, My color theme). The last page offers "a suggested setup". The same wording in Chinese and Arabic. Removed: nothing.
+
 ## 0.3z.9 · 12/15/2026
 
 Matches the full app Ver 0.3z.9. Get started: a new step right after your name, Pick your picture: the app logo or one of the ready pictures (gym, cute animals, cars, aircraft). It is used when you tap Use this setup at the end (Skip keeps your current picture; your own uploaded photo stays unless you pick another). Test mode › New user: first open shows the new step too, and your own picture comes back when the test ends. Removed: nothing.
