@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3x.5 · 12/14/2026
+
+Web only. The starter exercise list a new person gets now matches the full app’s list: added Front Squat, Negative Pull-Up, Australian Pull-Up, Stationary Bike, Elliptical and Stair Climber (all with pictures and Chinese names). Exercises still waiting for review stay out; they can be added from Add an exercise (+ list). People who already set up keep their own list. Removed: nothing.
+
 ## 0.3x.4 · 12/14/2026
 
 Web only. Start workout › Add an exercise: a search box at the top (English or Chinese names), and the app’s common exercises that are not in your list yet, such as Australian Pull-up, are in the same A–Z list marked + list. Tapping one opens Add exercise with everything filled in; once it is added to your list it is also added to today. Removed: nothing.
