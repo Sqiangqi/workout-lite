@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3y · 12/14/2026
+
+Matches the full app Ver 0.3y, so both share the same number again. It gathers the web updates 0.3x.1 to 0.3x.11 (search by English or Chinese name, pinyin order in Chinese, the search box in Add an exercise, Library › Full list, Negative Pull-Up and Australian Pull-Up in everyone’s list, updates that stick when the app is reopened). Code tidy: leftovers from the common-exercise list that was tried and taken out today, and a few small helpers nothing used any more, are gone. Removed: that unused code.
+
 ## 0.3x.11 · 12/14/2026
 
 Web only. Updates stick: reopening the app from the Home Screen no longer brings back an older version after you updated. A few seconds after the app opens (and when you come back to it), it quietly refreshes the copy the phone keeps, so the next open is the newest version; nothing reloads while you use it. Check for updates and Update now refresh that copy too. Removed: nothing.
