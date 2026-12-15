@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3z.6 · 12/15/2026
+
+Matches the full app Ver 0.3z.6. First open: a new person can pick the app language right away: English, 中文 or العربية buttons sit at the top of the first screen (Create my folder; on the web also the Google sign-in screen), and Get started now begins with Choose your language (it changes right away). The sample data pop-up now waits until Get started is finished or skipped. Test mode › New user: first open shows all of it in order, language buttons, Get started's language step, the sample data pop-up, then the Add to Home Screen guide, and puts your own language back when the test ends. A few Add to Home Screen texts now show in Chinese and Arabic too. Removed: nothing.
+
 ## 0.3z.5 · 12/15/2026
 
 Matches the full app Ver 0.3z.5. It also brings the full app's 0.3z.4: two exercises with older names and the A-Z letter index now show correctly in Chinese and Arabic. Sample data, so someone new can see what every tab does before logging anything. Settings › Sample data (just above About) turns it on: about six weeks of workouts following a 4-day sample plan made from your own exercise list, two weeks of food from your Quick foods, and a weight if none is set. It stays on the phone only: nothing goes to the Google Sheet and nothing done while it is on is saved. A small gold flag beside the page title (top right on Home) shows it is on, with Back to my data; it sits in the title row, so pages keep their height (a long title such as Start workout gets a little smaller to fit). Someone with nothing logged also gets a one-time pop-up pointing to it, and an empty Home shows a card to try it. In English, Chinese and Arabic. Removed: nothing.
