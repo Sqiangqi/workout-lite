@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3z.9 · 12/15/2026
+
+Matches the full app Ver 0.3z.9. Get started: a new step right after your name, Pick your picture: the app logo or one of the ready pictures (gym, cute animals, cars, aircraft). It is used when you tap Use this setup at the end (Skip keeps your current picture; your own uploaded photo stays unless you pick another). Test mode › New user: first open shows the new step too, and your own picture comes back when the test ends. Removed: nothing.
+
 ## 0.3z.8 · 12/15/2026
 
 Web only. A small feedback button (a speech bubble) sits at the bottom of every page, between Go to and Home. It opens one simple sheet: a text box, Add a screenshot, and Send. Testers can take a screenshot, tap the bubble, add it and say what went wrong; the page they were on and any recent app error notes go along. It still arrives in the Workout Lite feedback folder (pictures) and the Feedback tab of the usage Sheet (text). Settings › Feedback now opens the same sheet. Removed: the feedback form inside Settings (the button there opens the new sheet instead).
