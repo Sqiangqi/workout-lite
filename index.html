@@ -2332,7 +2332,6 @@ const STARTER_EXERCISES = [
   ["", "legs", "Leg Press", "quads, glutes", "器械倒蹬-功能重复，与杠铃深蹲作为起始和结束即可。下蹲时下背部和屁股必须紧贴靠垫。", "lbs"],
   ["", "legs", "Farmer Walk (weight per hand)", "grip, traps, core", "", "lbs"],
   ["", "legs", "Barbell Back Squat", "quads, glutes", "杠铃深蹲-功能重复。起始阶段建议杠铃架在斜方肌上肉垫作为保护", "lbs"],
-  ["", "legs", "Front Squat", "quads, glutes, core", "", "lbs"],
   ["", "push", "Chest Fly", "chest", "", "lbs"],
   ["", "pull", "Incline Bench Rear Delt Raise (face down)", "shoulder", "", "lbs"],
   ["", "core & cardio", "Battle Ropes", "cardio", "战绳。全力甩绳 20 秒 / 彻底休息 40 秒，快速燃脂。可选", "seconds"],
@@ -2350,9 +2349,6 @@ const STARTER_EXERCISES = [
   ["", "pull", "Pull Up", "lats, biceps, upper back, grip", "", "reps"],
   ["", "pull", "Negative Pull-Up", "lats, biceps, upper back, grip", "离心引体向上。跳上横杠下巴过杠，顶端停 2 秒，用 3 秒慢慢放下到悬垂。每次放下算 1 次。", "reps"],
   ["", "pull", "Australian Pull-Up", "upper back, lats, rear shoulder, biceps, core", "澳式引体（反向划船）。横杠约髋部高度，身体从脚跟到头保持一条直线，把下胸拉到横杠。", "reps"],
-  ["", "core & cardio", "Stationary Bike", "cardio, quads, glutes", "", "mins"],
-  ["", "core & cardio", "Elliptical", "cardio, legs, arms", "", "mins"],
-  ["", "core & cardio", "Stair Climber", "cardio, glutes, quads, calves", "", "mins"],
   ["", "", "End Workout", "", "", ""],
   ["", "", "No entry", "", "", ""]
 ];
@@ -5563,12 +5559,10 @@ function viewToday() {
        not in your list yet sit in the same A-Z list marked + list; tapping one opens Add exercise filled in, and once it is
        added to your list it is also added to today. */
     const names = pickable().map(e => e.name).filter((n, i, a) => a.indexOf(n) === i);
-    const have = new Set(names.map(n => nxNorm(bareName(n)))), common = NX_COMMON.filter(c => !have.has(nxNorm(c[0])) && !/warm.?up/i.test(c[0]));
-    const cset = new Set(common.map(c => c[0]));
+    const cset = new Set(); // Ver 0.3x.9: only the person's own list here (the common exercises were taken out again)
     const item = n => cset.has(n)
       ? '<button class="sheet-it az-more" role="option" data-act="add-common" data-name="' + esc(n) + '" data-q="' + esc(bothNames(n)) + '">' + esc(n) + '</button>'
       : '<button class="sheet-it" role="option" data-act="add-ex" data-name="' + esc(n) + '" data-q="' + esc(bothNames(n)) + '">' + esc(bareName(n)) + (isFav(n) ? ' <i class="az-fav" aria-label="favourite">★</i>' : '') + '</button>';
-    names.push(...common.map(c => c[0]));
     const favs = names.filter(isFav).sort((a, b) => nmCmp(a, b)), other = names.slice();
     h += '<div class="sheet-bg" data-act="add-close"><div class="sheet" role="listbox" aria-label="Add an exercise" data-act="noop"><div class="sheet-h"><b>Add an exercise</b><button class="btn sm" data-act="add-close">Close</button></div>' +
       azBlock(other, item, null, { q: 'azQ', ph: 'Search exercises' }) + '</div></div>';
@@ -6826,7 +6820,7 @@ function lxAddCommon(c) {
 function lxAllSheet() {
   if (!S.lxAllOpen) return '';
   const mine = lxAll(), names = mine.map(e => e.name), have = new Set(names.map(n => nxNorm(bareName(n))));
-  const common = NX_COMMON.filter(c => !have.has(nxNorm(c[0])) && !/warm.?up/i.test(c[0])), cmap = new Map(common.map(c => [c[0], c]));
+  const common = [], cmap = new Map(); // Ver 0.3x.9: your own list only
   const mus = n => { const e = mine.find(x => x.name === n), c = cmap.get(n), m = e ? e.muscle : c ? c[2] : ''; return m ? '<span class="pp-sub">' + esc(m.charAt(0).toUpperCase() + m.slice(1)) + '</span>' : ''; };
   const item = n => '<button class="sheet-it" role="option" data-act="' + (cmap.has(n) ? 'lx-all-add' : 'lx-all-go') + '" data-name="' + esc(n) + '" data-q="' + esc(bothNames(n) + ' ' + ((mine.find(x => x.name === n) || {}).muscle || (cmap.get(n) || [])[2] || '')) + '">' + esc(bareName(n)) + mus(n) + '</button>';
   const all = names.concat(common.map(c => c[0]));
@@ -6844,7 +6838,7 @@ function lxGo(name) {
    Enter (first match) or typing a full name goes to it: the Library jumps to the exercise, lists scroll to the item and flash it. */
 function sugRows(els, lab, sub) { return els.map(el => ({ t: lab(el), s: sub ? sub(el) : '', go: () => sugFlash(el) })); }
 const SRCH_SUG = {
-  libQ: q => lxSugList(q).map(e => ({ t: bareName(e.name), s: e.muscle || '', go: () => lxGo(e.name) })).concat(lxCommonSug(q)),
+  libQ: q => lxSugList(q).map(e => ({ t: bareName(e.name), s: e.muscle || '', go: () => lxGo(e.name) })),
   azQ: () => sugRows([...document.querySelectorAll('#sheetList .sheet-it:not([hidden])')], el => (el.querySelector('.sh-nm') || el).textContent.trim()),
   /* Ver 0.3w.38: in Add food a suggestion adds the food, the same as tapping its tile (was: scroll to it and flash) */
   qfQ: () => [...document.querySelectorAll('#qfList .qfr:not(.miss)')].map(el => ({ t: (el.querySelector('.qft-n') || el).textContent.trim(), s: (el.querySelector('.qft-a') || {}).textContent || '', go: () => qfSugAdd(el) })),
@@ -6983,6 +6977,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3x.9', '12142026', 'Web only. Today’s exercise list changes are undone: Add an exercise, Library search and Full list show only the exercises in your own list again (no common exercises to add), and the starter list is back to before, except that Negative Pull-Up and Australian Pull-Up are now in everyone’s list, ready to use. Lists made earlier get those two added once, automatically. The search boxes, Chinese and English search and pinyin order stay. Removed: the common exercises in those lists; Front Squat, Stationary Bike, Elliptical and Stair Climber from the starter list.'],
   ['0.3x.8', '12142026', 'Web only. The long list of common exercises is gone: Full list, Add an exercise, Library search and the plan builder now show only the exercises in your own list. Negative Pull-Up and Australian Pull-Up are part of everyone’s list, as in the full app: a list made before they were added gets both once, automatically, the next time the app opens. Removed: the other common exercises (Deadlift, Plank, Push Up and so on) that were offered but not in your list.'],
   ['0.3x.7', '12142026', 'Web only. Library: a Full list button next to the search box opens every exercise in one sheet (yours and the app’s common ones), with a search box and the A–Z index, in alphabetical order in English and pinyin order in Chinese. Each row shows the muscles worked. Tapping one of yours jumps to it in the Library; tapping one not in your list yet opens Add exercise filled in. Removed: nothing.'],
   ['0.3x.6', '12142026', 'Web only. Add an exercise: the + list tag is gone, so every exercise in the list looks the same. Tapping one that is not in your list yet still opens Add exercise filled in, then adds it to your list and today. Removed: the + list tag.'],
