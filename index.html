@@ -3470,6 +3470,8 @@ I18N.load({"Home": "الرئيسية", "Today": "اليوم", "Progress": "ال�
 I18N.load({"Triceps push down": "绳索下压", "Low-to-High Cable Chest Flye": "低位绳索夹胸", "Cable lateral raises": "绳索侧平举"});
 I18N.load({"Triceps push down": "دفع الترايسبس للأسفل", "Low-to-High Cable Chest Flye": "تفتيح الصدر بالكابل من الأسفل للأعلى", "Cable lateral raises": "الرفرفة الجانبية بالكابل"}, 'ar');
 /* Ver 0.3z.6: language step texts */
+I18N.load({"My week plan": "我的周计划", "Change it any time in the Plans tab.": "随时可以在计划标签页修改。", "Help me set up a plan draft": "帮我做一个计划草稿", "A draft week plan from my days and training experience.": "根据我的训练日和训练经验生成的周计划草稿。", "Skip, I'll decide my own plan later": "跳过，我之后自己决定计划", "No plan is made now. The Plans tab can help whenever I am ready.": "现在不做计划。等我准备好时，计划标签页可以帮忙。"});
+I18N.load({"My week plan": "خطتي الأسبوعية", "Change it any time in the Plans tab.": "غيّرها في أي وقت من تبويب الخطط.", "Help me set up a plan draft": "ساعدني في إعداد مسودة خطة", "A draft week plan from my days and training experience.": "مسودة خطة أسبوعية من أيامي وخبرتي في التمرين.", "Skip, I'll decide my own plan later": "تخطَّ، سأقرر خطتي بنفسي لاحقًا", "No plan is made now. The Plans tab can help whenever I am ready.": "لا تُنشأ خطة الآن. يمكن لتبويب الخطط المساعدة متى كنت مستعدًا."}, 'ar');
 I18N.load({"I'll make my own plan later": "我之后自己做计划", "Welcome": "欢迎", "Welcome, *": "欢迎，*", "Your week plan and food targets are ready. Change anything whenever you like.": "你的周计划和饮食目标已准备好。随时都可以调整。", "Your food targets are ready. Whenever you want a week plan, the Plans tab can help you make one.": "你的饮食目标已准备好。想要周计划时，计划标签页可以帮你做一个。", "Tap to continue": "点击继续"});
 I18N.load({"I'll make my own plan later": "سأضع خطتي بنفسي لاحقًا", "Welcome": "مرحبًا بك", "Welcome, *": "مرحبًا بك يا *", "Your week plan and food targets are ready. Change anything whenever you like.": "خطتك الأسبوعية وأهداف طعامك جاهزة. غيّر ما تشاء متى أردت.", "Your food targets are ready. Whenever you want a week plan, the Plans tab can help you make one.": "أهداف طعامك جاهزة. متى أردت خطة أسبوعية، يمكن لتبويب الخطط مساعدتك في وضعها.", "Tap to continue": "اضغط للمتابعة"}, 'ar');
 I18N.load({"My language": "我的语言", "My picture": "我的头像", "My look: light or dark": "我的外观：浅色还是深色", "My style": "我的风格", "My color theme": "我的配色", "My name": "我的名字", "From your sign-in email. Change it to the name you like.": "来自你的登录邮箱。可以改成你喜欢的名字。", "My weight": "我的体重", "This helps to suggest your daily food targets. A rough number is fine.": "这能帮助建议你每天的饮食目标。大概的数字就可以。", "My info": "我的信息", "This helps to suggest the workout and diet plan. Scroll the wheels.": "这能帮助建议训练和饮食计划。滑动转轮选择。", "My main goal": "我的主要目标", "This helps to suggest your diet plan. Change it any time on the Food tab or your Profile.": "这能帮助建议你的饮食计划。随时可以在饮食标签页或个人页更改。", "What days would you like to train?": "你想在哪几天训练？", "# days a week. Pick the days that usually work for you.": "每周 # 天。选你通常方便的日子。", "# day a week. Pick the days that usually work for you.": "每周 # 天。选你通常方便的日子。", "My training experience": "我的训练经验", "How my body usually responds to food": "我的身体通常对饮食的反应", "Eating the way I do now, my weight this past week has been…": "按我现在的饮食方式，我过去一周的体重…", "*, here is a suggested setup": "*，这是建议的设置", "Here is a suggested setup": "这是建议的设置"});
@@ -5421,7 +5423,7 @@ function nmWeightHint() {
 const K_ONB = 'wlite.onboard.v1';
 const OB_DAYS = [['Mon', 1], ['Tue', 2], ['Wed', 3], ['Thu', 4], ['Fri', 5], ['Sat', 6], ['Sun', 0]];
 function obS() { return (S.ob && S.ob.steps) || OB_STEPS; } // Ver 0.3z.7: the language step is left out when the first screen already offered languages
-const OB_STEPS = ['lang', 'hi', 'name', 'pic', 'weight', 'height', 'mode', 'style', 'theme', 'days', 'exp', 'goal', 'build', 'trend', 'sum'];
+const OB_STEPS = ['lang', 'hi', 'name', 'pic', 'weight', 'height', 'mode', 'style', 'theme', 'days', 'pq', 'exp', 'goal', 'build', 'trend', 'sum'];
 const OB_SKIP = { exp: 'some', goal: 'fit', build: 'same', trend: 'same' };
 const K_OBA = 'wlite.obanswers.v1';
 function obStart() {
@@ -5436,7 +5438,7 @@ function obStart() {
   S.mh = null;
   LOOK_PV = { style: styleOf(), pal: palOf().k, theme: store.get(K_THEME) || 'auto', src: 'ob' };
   { const ic = store.get(K_ICON); a.icon = ic && ic.data ? (ic.preset || 'own') : 'logo'; }
-  S.ob = { step: 0, steps: OB_STEPS.filter(x => x !== 'lang' || !(S.langOffered || window.__langOffered || (NU && NU.langOffered))), a, look: Object.assign({}, LOOK_PV), init: { icon: a.icon, name: a.name, kg: a.kg, unit: a.unit, goal: a.goal, build: a.build, trend: a.trend, days: days.slice().sort().join(','), soma, hasWeek: !!store.get(K_WEEK), hasPlan: !!ap } };
+  S.ob = { step: 0, steps: OB_STEPS.filter(x => (x !== 'lang' || !(S.langOffered || window.__langOffered || (NU && NU.langOffered))) && (x !== 'pq' || S.wp.plans.length < MAX_PLANS)), a, look: Object.assign({}, LOOK_PV), init: { icon: a.icon, name: a.name, kg: a.kg, unit: a.unit, goal: a.goal, build: a.build, trend: a.trend, days: days.slice().sort().join(','), soma, hasWeek: !!store.get(K_WEEK), hasPlan: !!ap } };
   renderOb();
 }
 function obSame(a, what) {
@@ -5491,6 +5493,8 @@ function renderOb() {
   const st = obS()[S.ob.step], a = S.ob.a, u = a.unit || wUnit(), lw = foodWeight();
   let q = '', sub = '', body = '', next = 'Next', ok = true;
   if (st === 'lang') { q = 'My language'; sub = 'It changes right away. Change it any time in Settings › Language.'; body = [['en', 'English', ''], ['zh', '中文', '简体中文 · Simplified Chinese'], ['ar', 'العربية', 'Arabic']].map(([k, n, x]) => '<button class="ob-opt' + (I18N.lang === k ? ' on' : '') + '" data-act="lang" data-k="' + k + '" aria-pressed="' + (I18N.lang === k) + '" translate="no"><b>' + n + '</b>' + (x ? '<span>' + x + '</span>' : '') + '</button>').join(''); }
+  if (st === 'pq') { q = 'My week plan'; sub = 'Change it any time in the Plans tab.';
+    body = [[1, 'Help me set up a plan draft', 'A draft week plan from my days and training experience.'], [0, 'Skip, I\'ll decide my own plan later', 'No plan is made now. The Plans tab can help whenever I am ready.']].map(([v, t, x]) => '<button class="ob-opt' + (!!a.plan === !!v ? ' on' : '') + '" data-act="ob-pq" data-v="' + v + '" aria-pressed="' + (!!a.plan === !!v) + '"><b>' + t + '</b><span>' + x + '</span></button>').join(''); }
   if (st === 'pic') { q = 'My picture'; sub = 'It shows on Home and your Profile. You can upload your own photo later: tap the picture on your Profile.';
     const pb = (k, src, n) => '<button class="ic-pb' + (a.icon === k ? ' on' : '') + '" data-act="ob-ic" data-k="' + k + '" aria-pressed="' + (a.icon === k) + '"><img src="' + esc(src) + '" alt="" loading="lazy">' + esc(n) + '</button>';
     body = '<div class="ob-pic"><div class="ic-pre">' + (a.icon === 'own' || S.ob.init.icon === 'own' ? pb('own', (store.get(K_ICON) || {}).data || defaultLogoSrc(), 'My photo') : '') + pb('logo', defaultLogoSrc(), 'App logo') + '</div>' +
@@ -5534,7 +5538,7 @@ function renderOb() {
     '<div><p class="ob-q">' + q + '</p>' + (sub ? '<p class="ob-sub">' + sub + '</p>' : '') + '</div>' +
     '<div class="ob-body">' + body + '</div>' +
     '<div class="ob-foot">' + (S.ob.step ? '<button class="btn" data-act="ob-back">Back</button>' : '') + (st !== 'lang' && st !== 'hi' && st !== 'sum' ? '<button class="btn ob-skip" data-act="ob-skip">Skip</button>' : '') + '<button class="btn primary' + (S.ob.step ? '' : ' only') + '" data-act="ob-next"' + (ok ? '' : ' disabled') + '>' + next + '</button></div>' +
-    (st === 'sum' && a.plan && S.wp.plans.length < MAX_PLANS ? '<button class="btn ob-later" data-act="ob-noplan">I\'ll make my own plan later</button>' : '') + '</div></div>';
+    '</div></div>';
   wheelsInit();
   const inp = $('#obName') || $('#obKg'); if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ACTIONS['ob-next'](); } });
 }
@@ -7134,6 +7138,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3z.14', '12152026', 'Matches the full app Ver 0.3z.14. Get started: the plan choice moved earlier. Right after What days would you like to train? comes My week plan, with Help me set up a plan draft or Skip, I\'ll decide my own plan later; then My training experience. The last page no longer has the extra I\'ll make my own plan later button (the choice was already made; the plan card there still lets you change it). Removed: that button on the last page (moved to its own step).'],
   ['0.3z.13', '12152026', 'Matches the full app Ver 0.3z.13. Get started\'s last page has a third choice, I\'ll make my own plan later: everything else is used and the suggested plan is left out. After Get started, a calm full-screen welcome appears (your picture, Welcome and your name, one line), then lifts away as Home settles in; tap to skip ahead. Test mode › New user: first open shows it too. Removed: the "All set" message (the welcome replaces it).'],
   ['0.3z.12', '12152026', 'Matches the full app Ver 0.3z.12. First open: after Create my Workout Lite folder, Get started now opens straight away instead of showing an empty Home for about a second first (also in Test mode › New user: first open). Removed: nothing.'],
   ['0.3z.10', '12152026', 'Matches the full app Ver 0.3z.10. Get started now speaks as a helper, from your side: My language, My picture, My name, My weight, My info (height and age: "This helps to suggest the workout and diet plan."), My main goal, What days would you like to train?, My training experience, and the look steps (My look, My style, My color theme). The last page offers "a suggested setup". The same wording in Chinese and Arabic. Removed: nothing.'],
@@ -9200,7 +9205,7 @@ const ACTIONS = {
     if (st === 'sum') { obApply(); return; }
     S.ob.step++; renderOb();
   },
-  'ob-noplan'(b, it, e, act) { if (!S.ob) return; S.ob.a.plan = false; obApply(); }, // Ver 0.3z.13: use the setup without the suggested plan
+  'ob-pq'(b, it, e, act) { if (!S.ob) return; S.ob.a.plan = b.dataset.v === '1'; renderOb(); }, // Ver 0.3z.14: plan draft or decide later, asked before training experience
   'wl-go'(b, it, e, act) { welcomeGo(); },
   'ob-pick'(b, it, e, act) { if (S.ob) { S.ob.a[b.dataset.k] = b.dataset.v; renderOb(); } },
   'ob-day'(b, it, e, act) { if (!S.ob) return; const d = S.ob.a.days, k = b.dataset.k, i = d.indexOf(k); if (i >= 0) d.splice(i, 1); else d.push(k);

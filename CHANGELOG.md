@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3z.14 · 12/15/2026
+
+Matches the full app Ver 0.3z.14. Get started: the plan choice moved earlier. Right after What days would you like to train? comes My week plan, with Help me set up a plan draft or Skip, I'll decide my own plan later; then My training experience. The last page no longer has the extra I'll make my own plan later button (the choice was already made; the plan card there still lets you change it). Removed: that button on the last page (moved to its own step).
+
 ## 0.3z.13 · 12/15/2026
 
 Matches the full app Ver 0.3z.13. Get started's last page has a third choice, I'll make my own plan later: everything else is used and the suggested plan is left out. After Get started, a calm full-screen welcome appears (your picture, Welcome and your name, one line), then lifts away as Home settles in; tap to skip ahead. Test mode › New user: first open shows it too. Removed: the "All set" message (the welcome replaces it).
