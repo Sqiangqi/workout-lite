@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3z.12 · 12/15/2026
+
+Matches the full app Ver 0.3z.12. First open: after Create my Workout Lite folder, Get started now opens straight away instead of showing an empty Home for about a second first (also in Test mode › New user: first open). Removed: nothing.
+
 ## 0.3z.10 · 12/15/2026
 
 Matches the full app Ver 0.3z.10. Get started now speaks as a helper, from your side: My language, My picture, My name, My weight, My info (height and age: "This helps to suggest the workout and diet plan."), My main goal, What days would you like to train?, My training experience, and the look steps (My look, My style, My color theme). The last page offers "a suggested setup". The same wording in Chinese and Arabic. Removed: nothing.

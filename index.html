@@ -5268,7 +5268,7 @@ function render0() {
   // Ver 0.3v.20: drew = the tab's markup was really put on screen; the fitting / animation steps after it only run then
   let drew = true;
   if (S.tab === 'home' && S.hmCal) drew = viewPut(v, 'cal', viewCal());
-  else if (S.tab === 'home') { drew = viewPut(v, 'home', viewHome()); if (drew) { hmFitMus(); mxFit(); hmFitScreen(); hmFitLater(); if (!S.hmAnim) hmStart(); snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 400), setTimeout(a2hsAuto, 1600)]; }
+  else if (S.tab === 'home') { drew = viewPut(v, 'home', viewHome()); if (drew) { hmFitMus(); mxFit(); hmFitScreen(); hmFitLater(); if (!S.hmAnim) hmStart(); snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 0), setTimeout(a2hsAuto, 1600)]; }
   else if (S.tab === 'today') { drew = viewPut(v, 'today', viewToday() + wcSheet()); renderTimer(); renderSetPick(); if (drew) tcFit(); setPop(); if (drew) fxFit(); }
   else if (S.tab === 'progress') drew = viewPut(v, 'progress', viewProgress() + msSheet());
   else if (S.tab === 'food') { v._vk = 'food'; drew = false; const keep = ['.fadd-pick', '.fadd-body'].map(q => { const b = document.querySelector(q); return b ? b.scrollTop : 0; }); const fh = viewFood() + dietSheets() + addFoodSheet() + qfSheet() + qfTableSheet();
@@ -7100,6 +7100,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3z.12', '12152026', 'Matches the full app Ver 0.3z.12. First open: after Create my Workout Lite folder, Get started now opens straight away instead of showing an empty Home for about a second first (also in Test mode › New user: first open). Removed: nothing.'],
   ['0.3z.10', '12152026', 'Matches the full app Ver 0.3z.10. Get started now speaks as a helper, from your side: My language, My picture, My name, My weight, My info (height and age: "This helps to suggest the workout and diet plan."), My main goal, What days would you like to train?, My training experience, and the look steps (My look, My style, My color theme). The last page offers "a suggested setup". The same wording in Chinese and Arabic. Removed: nothing.'],
   ['0.3z.9', '12152026', 'Matches the full app Ver 0.3z.9. Get started: a new step right after your name, Pick your picture: the app logo or one of the ready pictures (gym, cute animals, cars, aircraft). It is used when you tap Use this setup at the end (Skip keeps your current picture; your own uploaded photo stays unless you pick another). Test mode › New user: first open shows the new step too, and your own picture comes back when the test ends. Removed: nothing.'],
   ['0.3z.8', '12152026', 'Web only. A small feedback button (a speech bubble) sits at the bottom of every page, between Go to and Home. It opens one simple sheet: a text box, Add a screenshot, and Send. Testers can take a screenshot, tap the bubble, add it and say what went wrong; the page they were on and any recent app error notes go along. It still arrives in the Workout Lite feedback folder (pictures) and the Feedback tab of the usage Sheet (text). Settings › Feedback now opens the same sheet. Removed: the feedback form inside Settings (the button there opens the new sheet instead).'],
@@ -7440,8 +7441,10 @@ function nuSignIn() { const g = document.getElementById('nuGate'); if (g) g.remo
 function nuCreate() {
   const steps = ['Making your Workout Lite folder…', 'Making Workout Lite log…', 'Making Workout Lite food…', 'Opening your log…'];
   let i = 0; const next = () => { if (!NU) return; if (i < steps.length) { S.setupBusy = 'new'; i++; render(); setTimeout(next, 700); return; }
-    S.setupBusy = null; S.tab = 'home'; S.hmAnim = false; setSync('ok', 'Synced'); render(); window.scrollTo(0, 0);
-    setTimeout(() => { if (!NU) return; if (!S.ob) { obStart(); if (S.ob) { Object.assign(S.ob.a, { name: '', kg: '', goal: '', exp: '', build: '', trend: '' }); renderOb(); } }
+    S.setupBusy = null; S.tab = 'home'; S.hmAnim = false; setSync('ok', 'Synced');
+    /* Ver 0.3z.12: Get started opens straight away, so the empty Home does not flash for a second first */
+    if (!S.ob) { obStart(); if (S.ob) Object.assign(S.ob.a, { name: '', kg: '', goal: '', exp: '', build: '', trend: '' }); } render(); renderOb(); window.scrollTo(0, 0);
+    setTimeout(() => { if (!NU) return;
       /* Ver 0.3z.6: after Get started closes (finished or quit), the sample data pop-up shows; closing it brings the Add to Home Screen guide */
       const w = setInterval(() => { if (!NU) { clearInterval(w); return; } if (!S.ob) { clearInterval(w); setTimeout(() => { if (!NU) return; S.tab = 'home'; NU.obDone = true; S.smpTip = true; render(); }, 800); } }, 500); }, 900); };
   next();
