@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3x.8 · 12/14/2026
+
+Web only. The long list of common exercises is gone: Full list, Add an exercise, Library search and the plan builder now show only the exercises in your own list. Negative Pull-Up and Australian Pull-Up are part of everyone’s list, as in the full app: a list made before they were added gets both once, automatically, the next time the app opens. Removed: the other common exercises (Deadlift, Plank, Push Up and so on) that were offered but not in your list.
+
 ## 0.3x.7 · 12/14/2026
 
 Web only. Library: a Full list button next to the search box opens every exercise in one sheet (yours and the app’s common ones), with a search box and the A–Z index, in alphabetical order in English and pinyin order in Chinese. Each row shows the muscles worked. Tapping one of yours jumps to it in the Library; tapping one not in your list yet opens Add exercise filled in. Removed: nothing.

@@ -4065,6 +4065,22 @@ function applyData(d) {
   S.loadedAt = Date.now();
   store.set(K_CACHE, { ex: d.ex, ar: d.ar, at: S.loadedAt, sheet: CFG && CFG.sheetId, url: d.url, title: d.title, tab: d.tab });
 }
+/* Ver 0.3x.8: Negative Pull-Up and Australian Pull-Up are part of everyone's list, as in the full app. A list made before they
+   were in the starter list gets them added once (per Sheet), with the same rows as the owner's Exercises tab. */
+const PULL2 = [
+  ['', 'pull', 'Negative Pull-Up', 'lats, biceps, upper back, grip', '离心引体向上。跳上横杠下巴过杠，顶端停 2 秒，用 3 秒慢慢放下到悬垂。每次放下算 1 次。', 'reps'],
+  ['', 'pull', 'Australian Pull-Up', 'upper back, lats, rear shoulder, biceps, core', '澳式引体（反向划船）。横杠约髋部高度，身体从脚跟到头保持一条直线，把下胸拉到横杠。', 'reps']
+];
+let pullFixBusy = false;
+async function pullFix(key) {
+  if (pullFixBusy || NU || !S.mcp || !key) return;
+  const done = store.get('wlite.pullfix.v1') || []; if (done.includes(key)) return;
+  const have = new Set((S.exercises || []).map(e => nxNorm(bareName(e.name)))), miss = PULL2.filter(r => !have.has(nxNorm(r[2])));
+  if (!miss.length) { store.set('wlite.pullfix.v1', done.concat(key).slice(-10)); return; }
+  pullFixBusy = true;
+  try { for (const r of miss) await addExerciseRemote(r.slice(), r[2]); store.set('wlite.pullfix.v1', done.concat(key).slice(-10)); pullFixBusy = false; await readSheet(); }
+  catch (e) { pullFixBusy = false; }
+}
 async function readSheet() {
   if (!S.mcp) return;
   setSync('busy', 'Reading sheet…');
@@ -4074,6 +4090,7 @@ async function readSheet() {
     applyData(d);
     S.problem = null;
     setSync('ok', 'Synced ' + timeShort(S.loadedAt));
+    setTimeout(() => pullFix(d.url || d.title || ''), 0);
   } catch (err) {
     const t = codeText(err);
     S.problem = { text: t.text + (S.loadedAt ? ' Showing the copy from ' + timeShort(S.loadedAt) + '.' : ''), retry: t.retry };
@@ -6893,23 +6910,10 @@ function addExSheet() {
     '<button class="btn" data-act="nx-cancel"' + (busy ? ' disabled' : '') + '>Cancel</button></div></div></div>';
 }
 const NX_MUS = ['Chest', 'Shoulders', 'Back', 'Biceps', 'Triceps', 'Forearms', 'Quads', 'Glutes', 'Hamstrings', 'Calves', 'Core', 'Cardio'];
+/* Ver 0.3x.8 (user 2026-12-14): the web version keeps only the two exercises of the full app's own list that a person may not
+   have yet; the rest of the old common list (exercises the owner never reviewed) is gone. */
 const NX_COMMON = [
-  ['Bench Press', 'push', 'Chest, Triceps'], ['Incline Bench Press', 'push', 'Chest, Shoulders'], ['Dumbbell Bench Press', 'push', 'Chest, Triceps'], ['Incline Dumbbell Press', 'push', 'Chest, Shoulders'],
-  ['Chest Fly', 'push', 'Chest'], ['Cable Crossover', 'push', 'Chest'], ['Push Up', 'push', 'Chest, Triceps', 'reps'], ['Dip', 'push', 'Chest, Triceps', 'reps'],
-  ['Overhead Press', 'push', 'Shoulders, Triceps'], ['Seated Dumbbell Press', 'push', 'Shoulders, Triceps'], ['Arnold Press', 'push', 'Shoulders'], ['Dumbbell Lateral Raise', 'push', 'Shoulders'],
-  ['Cable Lateral Raise', 'push', 'Shoulders'], ['Front Raise', 'push', 'Shoulders'], ['Triceps Pushdown', 'push', 'Triceps'], ['Overhead Triceps Extension', 'push', 'Triceps'],
-  ['Skull Crusher', 'push', 'Triceps'], ['Close-Grip Bench Press', 'push', 'Triceps, Chest'],
-  ['Negative Pull-up', 'pull', 'Back, Biceps', 'reps'], ['Australian Pull-up', 'pull', 'Back, Biceps', 'reps'], ['Pull Up', 'pull', 'Back, Biceps', 'reps'], ['Chin Up', 'pull', 'Back, Biceps', 'reps'], ['Lat Pulldown', 'pull', 'Back, Biceps'], ['Seated Cable Row', 'pull', 'Back, Biceps'],
-  ['Barbell Row', 'pull', 'Back, Biceps'], ['One-Arm Dumbbell Row', 'pull', 'Back, Biceps'], ['Face Pull', 'pull', 'Shoulders, Back'], ['Rear Delt Fly', 'pull', 'Shoulders, Back'],
-  ['Straight-Arm Pulldown', 'pull', 'Back'], ['Deadlift', 'pull', 'Back, Hamstrings, Glutes'], ['Barbell Curl', 'pull', 'Biceps'], ['Dumbbell Curl', 'pull', 'Biceps'],
-  ['Hammer Curl', 'pull', 'Biceps, Forearms'], ['Preacher Curl', 'pull', 'Biceps'], ['Cable Curl', 'pull', 'Biceps'], ['Wrist Curl', 'pull', 'Forearms'],
-  ['Farmer Walk', 'pull', 'Forearms, Core'], ['Dead Hang', 'pull', 'Forearms, Back', 'seconds'],
-  ['Barbell Back Squat', 'legs', 'Quads, Glutes'], ['Front Squat', 'legs', 'Quads, Glutes'], ['Goblet Squat', 'legs', 'Quads, Glutes'], ['Leg Press', 'legs', 'Quads, Glutes'],
-  ['Bulgarian Split Squat', 'legs', 'Quads, Glutes'], ['Walking Lunge', 'legs', 'Quads, Glutes'], ['Romanian Deadlift', 'legs', 'Hamstrings, Glutes'], ['Leg Extension', 'legs', 'Quads'],
-  ['Seated Leg Curl', 'legs', 'Hamstrings'], ['Lying Leg Curl', 'legs', 'Hamstrings'], ['Hip Thrust', 'legs', 'Glutes'], ['Standing Calf Raise', 'legs', 'Calves'], ['Seated Calf Raise', 'legs', 'Calves'],
-  ['Plank', 'core & cardio', 'Core', 'seconds'], ['Cable Crunch', 'core & cardio', 'Core'], ['Hanging Leg Raise', 'core & cardio', 'Core', 'reps'], ['Russian Twist', 'core & cardio', 'Core', 'reps'],
-  ['Ab Wheel Rollout', 'core & cardio', 'Core', 'reps'], ['Treadmill', 'core & cardio', 'Cardio', 'mins'], ['Stationary Bike', 'core & cardio', 'Cardio', 'mins'], ['Rowing Machine', 'core & cardio', 'Cardio', 'mins'],
-  ['Battle Ropes', 'core & cardio', 'Cardio', 'seconds'], ['Stair Climber', 'core & cardio', 'Cardio', 'mins']
+  ['Negative Pull-Up', 'pull', 'lats, biceps, upper back, grip', 'reps'], ['Australian Pull-Up', 'pull', 'upper back, lats, rear shoulder, biceps, core', 'reps']
 ];
 const NX_SMALL = new Set(['a', 'an', 'and', 'of', 'to', 'with', 'on', 'in', 'the', 'for', 'or', 'at']);
 function nxTitle(s) {
@@ -6979,6 +6983,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3x.8', '12142026', 'Web only. The long list of common exercises is gone: Full list, Add an exercise, Library search and the plan builder now show only the exercises in your own list. Negative Pull-Up and Australian Pull-Up are part of everyone’s list, as in the full app: a list made before they were added gets both once, automatically, the next time the app opens. Removed: the other common exercises (Deadlift, Plank, Push Up and so on) that were offered but not in your list.'],
   ['0.3x.7', '12142026', 'Web only. Library: a Full list button next to the search box opens every exercise in one sheet (yours and the app’s common ones), with a search box and the A–Z index, in alphabetical order in English and pinyin order in Chinese. Each row shows the muscles worked. Tapping one of yours jumps to it in the Library; tapping one not in your list yet opens Add exercise filled in. Removed: nothing.'],
   ['0.3x.6', '12142026', 'Web only. Add an exercise: the + list tag is gone, so every exercise in the list looks the same. Tapping one that is not in your list yet still opens Add exercise filled in, then adds it to your list and today. Removed: the + list tag.'],
   ['0.3x.5', '12142026', 'Web only. The starter exercise list a new person gets now matches the full app’s list: added Front Squat, Negative Pull-Up, Australian Pull-Up, Stationary Bike, Elliptical and Stair Climber (all with pictures and Chinese names). Exercises still waiting for review stay out; they can be added from Add an exercise (+ list). People who already set up keep their own list. Removed: nothing.'],
