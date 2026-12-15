@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3z.5 · 12/15/2026
+
+Matches the full app Ver 0.3z.5. It also brings the full app's 0.3z.4: two exercises with older names and the A-Z letter index now show correctly in Chinese and Arabic. Sample data, so someone new can see what every tab does before logging anything. Settings › Sample data (just above About) turns it on: about six weeks of workouts following a 4-day sample plan made from your own exercise list, two weeks of food from your Quick foods, and a weight if none is set. It stays on the phone only: nothing goes to the Google Sheet and nothing done while it is on is saved. A small gold flag beside the page title (top right on Home) shows it is on, with Back to my data; it sits in the title row, so pages keep their height (a long title such as Start workout gets a little smaller to fit). Someone with nothing logged also gets a one-time pop-up pointing to it, and an empty Home shows a card to try it. In English, Chinese and Arabic. Removed: nothing.
+
 ## 0.3z.3 · 12/15/2026
 
 Matches the full app Ver 0.3z.3. Settings › Language: Arabic (العربية) is now a third app language. Everything in the app shows in Arabic, exercise and food names included; days and months are in Arabic, numbers stay as digits, and each Arabic line reads right to left while the layout stays the same. Search finds exercises and foods by their English, Chinese or Arabic name, and in Arabic, lists sort in Arabic letter order with an Arabic letter index. It also brings the full app's 0.3z.1 and 0.3z.2 Library fixes: holding a card no longer flashes a small copy of the picture first, and on the iPhone the details sheet no longer shows a dark box with a lifted copy of the picture. Removed: nothing.
