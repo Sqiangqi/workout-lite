@@ -4055,6 +4055,14 @@ function codeText(err) {
   if (/authori[sz]|permission|log ?in|sign ?in/i.test(m)) return { text: 'Google needs you to sign in again. Reload the page and sign in.', retry: true };
   return { text: m ? m.replace(/^(Exception|Error):\s*/, '') : 'Could not reach your Google Sheet.', retry: true };
 }
+/* Ver 0.3x.11 (user 2026-12-14: after updating to 0.3x.10, reopening from the Home Screen brought back 0.3x.7): GitHub lets a
+   phone keep the page for up to 10 minutes, and Update now loaded the new version from a different address (?v=…) than the
+   Home Screen icon opens. Now, a few seconds after each start, the app quietly asks GitHub for the page again (cache: reload),
+   which replaces the phone's stored copy, so the next open is the newest version. Nothing is forced: the open app is not
+   reloaded; Check for updates stays as the manual way. */
+function refreshStoredCopy() { try { if (navigator.onLine === false) return; fetch(location.pathname, { cache: 'reload' }).catch(() => {}); } catch (e) {} }
+setTimeout(refreshStoredCopy, 5000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(refreshStoredCopy, 3000); });
 function applyData(d) {
   setData(d.ex, d.ar);
   setTimeout(() => pullFix(d.url || d.title || ''), 0); // Ver 0.3x.10: also on app start (api_init), not only on a Sheet re-read
@@ -6977,6 +6985,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3x.11', '12142026', 'Web only. Updates stick: reopening the app from the Home Screen no longer brings back an older version after you updated. A few seconds after the app opens (and when you come back to it), it quietly refreshes the copy the phone keeps, so the next open is the newest version; nothing reloads while you use it. Check for updates and Update now refresh that copy too. Removed: nothing.'],
   ['0.3x.10', '12142026', 'Web only. Fix: Negative Pull-Up and Australian Pull-Up are now really added to lists made before they were in the starter list. 0.3x.8 and 0.3x.9 only tried when the Sheet was read again, not when the app opened, so they did not appear. Removed: nothing.'],
   ['0.3x.9', '12142026', 'Web only. Today’s exercise list changes are undone: Add an exercise, Library search and Full list show only the exercises in your own list again (no common exercises to add), and the starter list is back to before, except that Negative Pull-Up and Australian Pull-Up are now in everyone’s list, ready to use. Lists made earlier get those two added once, automatically. The search boxes, Chinese and English search and pinyin order stay. Removed: the common exercises in those lists; Front Squat, Stationary Bike, Elliptical and Stair Climber from the starter list.'],
   ['0.3x.8', '12142026', 'Web only. The long list of common exercises is gone: Full list, Add an exercise, Library search and the plan builder now show only the exercises in your own list. Negative Pull-Up and Australian Pull-Up are part of everyone’s list, as in the full app: a list made before they were added gets both once, automatically, the next time the app opens. Removed: the other common exercises (Deadlift, Plank, Push Up and so on) that were offered but not in your list.'],
@@ -8717,7 +8726,7 @@ const ACTIONS = {
   'sign-out-now'(b, it, e, act) { if (S.setupTest) { toast('Test: nothing is created.'); return; } gs('api_signOut').catch(e => toast(codeText(e).text)); },
   'upd-check'(b, it, e, act) {
     S.upd = { busy: true }; render();
-    fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('GitHub answered ' + r.status + '.'); return r.text(); }).then(t => {
+    fetch(location.pathname, { cache: 'reload' }).then(r => { if (!r.ok) throw new Error('GitHub answered ' + r.status + '.'); return r.text(); }).then(t => {
       const m = t.match(/const APP_VERSIONS = \[\s*\['([^']+)'/), now = APP_VERSIONS[0][0];
       if (!m) throw new Error('The version on GitHub could not be read.');
       S.upd = m[1] === now ? { ok: true, msg: 'Your app is up to date (Ver ' + now + ').' } : { newer: m[1], msg: 'Ver ' + m[1] + ' is available (you have Ver ' + now + ').' };
@@ -8728,6 +8737,7 @@ const ACTIONS = {
     const v = S.upd && S.upd.newer, go = () => location.replace(location.pathname + '?v=' + encodeURIComponent(v || '') + '&t=' + Date.now());
     S.upd = { busy: true, msg: 'Updating…' }; render();
     const jobs = [];
+    try { jobs.push(fetch(location.pathname, { cache: 'reload' }).catch(() => {})); } catch (x) {} // Ver 0.3x.11: refresh the Home Screen address's stored copy too
     try { if (window.caches && caches.keys) jobs.push(caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k))))); } catch (x) {}
     try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.unregister())))); } catch (x) {}
     Promise.all(jobs).catch(() => {}).then(go);

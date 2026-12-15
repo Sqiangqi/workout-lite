@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3x.11 · 12/14/2026
+
+Web only. Updates stick: reopening the app from the Home Screen no longer brings back an older version after you updated. A few seconds after the app opens (and when you come back to it), it quietly refreshes the copy the phone keeps, so the next open is the newest version; nothing reloads while you use it. Check for updates and Update now refresh that copy too. Removed: nothing.
+
 ## 0.3x.10 · 12/14/2026
 
 Web only. Fix: Negative Pull-Up and Australian Pull-Up are now really added to lists made before they were in the starter list. 0.3x.8 and 0.3x.9 only tried when the Sheet was read again, not when the app opened, so they did not appear. Removed: nothing.
