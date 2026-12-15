@@ -4,7 +4,7 @@ Newest first. The version number matches the full claude.ai app version at the t
 
 ## 0.3x.1 · 12/14/2026
 
-Web only. Search finds exercises by their English or Chinese name in either app language (Lat Pulldown also comes up for 高位下拉), and spaces and dashes no longer matter (latpull finds Lat Pulldown). This works in every exercise search: Library, the plan builder, the workday picker and the Progress exercise list; food search also takes both names. The plan builder search used to need the exact words in order, so exercises like Pull Up were missed for some searches. Removed: nothing.
+Web only. Search finds exercises by their English or Chinese name in either app language (Lat Pulldown also comes up for 高位下拉), and spaces and dashes no longer matter (latpull finds Lat Pulldown). This works in every exercise search: Library, the plan builder, the workday picker and the Progress exercise list; food search also takes both names. The plan builder search used to look at English names only, with the words in order, so a Chinese search there found nothing. Removed: nothing.
 
 ## 0.3x · 12/14/2026
 
