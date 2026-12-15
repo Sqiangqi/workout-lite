@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3x.4 · 12/14/2026
+
+Web only. Start workout › Add an exercise: a search box at the top (English or Chinese names), and the app’s common exercises that are not in your list yet, such as Australian Pull-up, are in the same A–Z list marked + list. Tapping one opens Add exercise with everything filled in; once it is added to your list it is also added to today. Removed: nothing.
+
 ## 0.3x.3 · 12/14/2026
 
 Web only. In Chinese, exercise and food lists are in pinyin order of their Chinese names, and the A–Z index follows the pinyin initial: 高位下拉 (Lat Pulldown) is under G, not L; 卧推 (Bench Press) under W. This applies to the Library cards and tabs, the plan builder, the Progress exercise list and its A–Z index, Add exercise lists and the food lists. In English nothing changes. Removed: nothing.
