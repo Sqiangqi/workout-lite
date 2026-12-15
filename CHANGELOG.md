@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3z.8 · 12/15/2026
+
+Web only. A small feedback button (a speech bubble) sits at the bottom of every page, between Go to and Home. It opens one simple sheet: a text box, Add a screenshot, and Send. Testers can take a screenshot, tap the bubble, add it and say what went wrong; the page they were on and any recent app error notes go along. It still arrives in the Workout Lite feedback folder (pictures) and the Feedback tab of the usage Sheet (text). Settings › Feedback now opens the same sheet. Removed: the feedback form inside Settings (the button there opens the new sheet instead).
+
 ## 0.3z.7 · 12/15/2026
 
 Matches the full app Ver 0.3z.7. Before wider testing: "Back" on buttons (Get started, photo crop, plan builder) now reads 返回 in Chinese and رجوع in Arabic, not the muscle. Get started skips its language question when the first screen already offered the language buttons, so a new person is not asked twice. Test mode › Look page: tapping a style right after opening the tab wheel no longer causes an error. The app now keeps notes on its last few errors on the phone. Web only: Settings › Feedback also sends those error notes, so a reported bug can be traced; and an expired Google sign-in now renews quietly (also a few minutes before it runs out while the app is open) instead of showing the sign-in screen. Removed: nothing.

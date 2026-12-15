@@ -1317,6 +1317,10 @@ body.home main .wrap { padding-top: 4px; }
 .dock-back { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--muted); display: grid; place-items: center; }
 .dock-go { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--muted); display: grid; place-items: center; }
 .dock-go:active { background: rgba(var(--brand-rgb), .08); color: var(--ink); }
+/* Ver 0.3z.8 (web): feedback button in the dock, between Go to and Home, on every page */
+.dock-fb { position: absolute; left: calc(max(16px, env(safe-area-inset-left, 0px)) + 62px); bottom: 4px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); opacity: .8; display: grid; place-items: center; }
+.dock-fb:active { background: rgba(var(--brand-rgb), .08); color: var(--ink); opacity: 1; }
+.fb-sheet { display: grid; gap: 10px; } .fb-sheet .fb-t { font-size: 19px; } .fb-sheet textarea { width: 100%; min-height: 110px; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; resize: vertical; } .fb-sheet .fb-pic img { max-height: 160px; border-radius: 10px; } .fb-sheet .hint { margin: 0; }
 .dock-back:active { background: rgba(var(--brand-rgb), .08); color: var(--ink); }
 .dock-back.from { color: var(--ink); } .dock-back.from .db-arr { position: absolute; left: 3px; top: 5px; color: var(--muted); background: var(--surface, #fff); border-radius: 50%; padding: 1px; box-sizing: content-box; }
 #view .card[data-id].focus .fx-body { display: grid; gap: 8px; align-items: start; }
@@ -2287,6 +2291,7 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 <div class="mt" id="miniTimer" hidden aria-label="Rest timer"></div>
 <div class="tabbar" id="dock"><div class="wrap dockrow">
   <button class="dock-go" id="dockGo" data-act="wheel-open" aria-label="Go to: open the tab wheel" title="Go to"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12.0" cy="4.0" r="1.9" fill="currentColor"/><circle cx="18.9" cy="8.0" r="1.9" fill="currentColor"/><circle cx="18.9" cy="16.0" r="1.9" fill="currentColor"/><circle cx="12.0" cy="20.0" r="1.9" fill="currentColor"/><circle cx="5.1" cy="16.0" r="1.9" fill="currentColor"/><circle cx="5.1" cy="8.0" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  <button class="dock-fb" id="dockFb" data-act="fb-open" aria-label="Send feedback" title="Feedback"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5h-1A1.5 1.5 0 0 1 3 16V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M12 8.6v3.6"/><circle cx="12" cy="14.8" r=".5" fill="currentColor"/></svg></button>
   <button class="dock-btn" id="dockBtn" data-act="dock-home" aria-label="Home"></button>
   <button class="dock-add" id="dockAdd" data-act="fadd-open" hidden><span class="da-c" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M3 11h18a9 9 0 0 1-18 0Z M8 7c0-2 2-2 2-4 M12 7c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="da-t">Add food</span></button>
   <button class="dock-back" id="dockBack" data-act="dock-back" aria-label="Back to all of today's exercises (keeps what you typed)" title="Back to all exercises" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -3447,6 +3452,8 @@ I18N.load({"Home": "الرئيسية", "Today": "اليوم", "Progress": "ال�
 I18N.load({"Triceps push down": "绳索下压", "Low-to-High Cable Chest Flye": "低位绳索夹胸", "Cable lateral raises": "绳索侧平举"});
 I18N.load({"Triceps push down": "دفع الترايسبس للأسفل", "Low-to-High Cable Chest Flye": "تفتيح الصدر بالكابل من الأسفل للأعلى", "Cable lateral raises": "الرفرفة الجانبية بالكابل"}, 'ar');
 /* Ver 0.3z.6: language step texts */
+I18N.load({"Send feedback…": "发送反馈…", "Add a screenshot": "添加截图", "Or tap the speech bubble at the bottom of any page.": "也可以点任何页面底部的对话气泡。", "Send feedback": "发送反馈"});
+I18N.load({"Send feedback…": "أرسل ملاحظات…", "Add a screenshot": "أضف لقطة شاشة", "Or tap the speech bubble at the bottom of any page.": "أو اضغط فقاعة الحديث أسفل أي صفحة.", "Send feedback": "أرسل الملاحظات"}, 'ar');
 I18N.load({"Notes on recent app errors on this phone are added, to help find the bug.": "会附上这部手机上最近的应用错误记录，帮助找到问题。"});
 I18N.load({"Notes on recent app errors on this phone are added, to help find the bug.": "تُضاف ملاحظات عن أخطاء التطبيق الأخيرة على هذا الهاتف، للمساعدة في إيجاد الخلل."}, 'ar');
 I18N.load({"Signed in as": "已登录：", "Use a different account": "使用其他账号", "Connecting to Google…": "正在连接 Google…"});
@@ -7074,6 +7081,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3z.8', '12152026', 'Web only. A small feedback button (a speech bubble) sits at the bottom of every page, between Go to and Home. It opens one simple sheet: a text box, Add a screenshot, and Send. Testers can take a screenshot, tap the bubble, add it and say what went wrong; the page they were on and any recent app error notes go along. It still arrives in the Workout Lite feedback folder (pictures) and the Feedback tab of the usage Sheet (text). Settings › Feedback now opens the same sheet. Removed: the feedback form inside Settings (the button there opens the new sheet instead).'],
   ['0.3z.7', '12152026', 'Matches the full app Ver 0.3z.7. Before wider testing: "Back" on buttons (Get started, photo crop, plan builder) now reads 返回 in Chinese and رجوع in Arabic, not the muscle. Get started skips its language question when the first screen already offered the language buttons, so a new person is not asked twice. Test mode › Look page: tapping a style right after opening the tab wheel no longer causes an error. The app now keeps notes on its last few errors on the phone. Web only: Settings › Feedback also sends those error notes, so a reported bug can be traced; and an expired Google sign-in now renews quietly (also a few minutes before it runs out while the app is open) instead of showing the sign-in screen. Removed: nothing.'],
   ['0.3z.6', '12152026', 'Matches the full app Ver 0.3z.6. First open: a new person can pick the app language right away: English, 中文 or العربية buttons sit at the top of the first screen (Create my folder; on the web also the Google sign-in screen), and Get started now begins with Choose your language (it changes right away). The sample data pop-up now waits until Get started is finished or skipped. Test mode › New user: first open shows all of it in order, language buttons, Get started\'s language step, the sample data pop-up, then the Add to Home Screen guide, and puts your own language back when the test ends. A few Add to Home Screen texts now show in Chinese and Arabic too. Removed: nothing.'],
   ['0.3z.5', '12152026', 'Matches the full app Ver 0.3z.5. It also brings the full app\'s 0.3z.4: two exercises with older names and the A-Z letter index now show correctly in Chinese and Arabic. Sample data, so someone new can see what every tab does before logging anything. Settings › Sample data (just above About) turns it on: about six weeks of workouts following a 4-day sample plan made from your own exercise list, two weeks of food from your Quick foods, and a weight if none is set. It stays on the phone only: nothing goes to the Google Sheet and nothing done while it is on is saved. A small gold flag beside the page title (top right on Home) shows it is on, with Back to my data; it sits in the title row, so pages keep their height (a long title such as Start workout gets a little smaller to fit). Someone with nothing logged also gets a one-time pop-up pointing to it, and an empty Home shows a card to try it. In English, Chinese and Arabic. Removed: nothing.'],
@@ -7296,14 +7304,24 @@ function usagePing() {
    JPEG) go to the owner's usage script, which saves them in the "Feedback" tab of the usage Sheet and the picture in a
    "Workout Lite feedback" folder, with the sender's Gmail, name and app version. */
 function fbCard() {
-  const F = S.fb || {};
   return '<div class="subcard fbc"><p class="sub-h">Feedback</p><p class="hint">Found a bug or a glitch, or have an idea? Tell us here. A screenshot helps.</p>' +
+    '<div class="row-acts"><button class="btn primary" data-act="fb-open">Send feedback…</button></div><p class="hint">Or tap the speech bubble at the bottom of any page.</p></div>';
+}
+/* Ver 0.3z.8 (web): one feedback sheet for every page: a text box, an optional screenshot, Send. Opened by the dock's speech
+   bubble or Settings > Feedback. The page it was opened on is added to the message. */
+function renderFb() {
+  let box = document.getElementById('fbBox'); if (!box) { box = document.createElement('div'); box.id = 'fbBox'; document.body.appendChild(box); }
+  if (!S.fbOpen) { box.innerHTML = ''; return; }
+  const F = S.fb || {}, keep = document.getElementById('fbText'), sel = keep && document.activeElement === keep;
+  box.innerHTML = '<div class="sheet-bg" data-act="fb-close"><div class="sheet fb-sheet" role="dialog" aria-label="Feedback" data-act="noop">' +
+    '<b class="fb-t">Feedback</b><p class="hint">Found a bug or a glitch, or have an idea? Tell us here. A screenshot helps.</p>' +
     '<textarea id="fbText" rows="4" maxlength="5000" placeholder="What happened, or what would make the app better?">' + esc(F.text || '') + '</textarea>' +
     (F.img ? '<div class="fb-pic"><img src="' + F.img + '" alt="Your picture"><button class="btn sm" data-act="fb-pic-clear">Remove picture</button></div>'
-      : '<div class="row-acts"><label class="btn" for="fbPic">Add a picture</label><input type="file" id="fbPic" accept="image/*" hidden></div>') +
-    '<div class="row-acts"><button class="btn primary" data-act="fb-send"' + (F.busy ? ' disabled' : '') + '>' + (F.busy ? 'Sending…' : 'Send feedback') + '</button></div>' +
+      : '<div class="row-acts"><label class="btn" for="fbPic">Add a screenshot</label><input type="file" id="fbPic" accept="image/*" hidden></div>') +
+    '<div class="row-acts"><button class="btn primary" data-act="fb-send"' + (F.busy ? ' disabled' : '') + '>' + (F.busy ? 'Sending…' : 'Send feedback') + '</button><button class="btn" data-act="fb-close">Close</button></div>' +
     (F.msg ? '<p class="hint' + (F.ok ? ' upd-msg ok' : '') + '">' + esc(F.msg) + '</p>' : '') +
-    '<p class="hint">Sent with your Gmail and name so we can reply.</p>' + (errLog().length ? '<p class="hint">Notes on recent app errors on this phone are added, to help find the bug.</p>' : '') + '</div>';
+    '<p class="hint">Sent with your Gmail and name so we can reply.</p>' + (errLog().length ? '<p class="hint">Notes on recent app errors on this phone are added, to help find the bug.</p>' : '') + '</div></div>';
+  if (sel) { const t = document.getElementById('fbText'); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
 }
 function fbShrink(file) {
   return new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image();
@@ -7313,7 +7331,7 @@ function fbShrink(file) {
     im.onerror = () => { URL.revokeObjectURL(u); no(new Error('That picture could not be read.')); }; im.src = u; });
 }
 document.addEventListener('change', e => { const el = e.target; if (el.id !== 'fbPic' || !el.files || !el.files[0]) return;
-  S.fb = S.fb || {}; S.fb.msg = ''; fbShrink(el.files[0]).then(d => { S.fb.img = d; render(); }).catch(err => { S.fb.msg = err.message; render(); }); });
+  S.fb = S.fb || {}; S.fb.msg = ''; fbShrink(el.files[0]).then(d => { S.fb.img = d; renderFb(); }).catch(err => { S.fb.msg = err.message; renderFb(); }); });
 document.addEventListener('input', e => { if (e.target.id === 'fbText') { S.fb = S.fb || {}; S.fb.text = e.target.value; } });
 function delCard() {
   const h = '<div class="subcard delc"><p class="sub-h">Delete all my data</p><p class="hint">Removes your workout and food Sheets from Google Drive and erases this app\'s data on this phone. You can start again from the beginning afterwards.</p>' +
@@ -8961,15 +8979,17 @@ const ACTIONS = {
       return; },
   'sign-out'(b, it, e, act) { if (!S.outArmed) { S.outArmed = true; render(); setTimeout(() => { if (S.outArmed) { S.outArmed = false; render(); } }, 4000); return; } S.outArmed = false; gs('api_signOut').catch(e => toast(codeText(e).text)); },
   'sign-out-now'(b, it, e, act) { if (S.setupTest) { toast('Test: nothing is created.'); return; } gs('api_signOut').catch(e => toast(codeText(e).text)); },
-  'fb-pic-clear'(b, it, e, act) { if (S.fb) S.fb.img = ''; render(); },
+  'fb-open'(b, it, e, act) { S.fb = S.fb || {}; if (S.fb.ok) S.fb = {}; S.fb.msg = ''; S.fbOpen = true; renderFb(); },
+  'fb-close'(b, it, e, act) { S.fbOpen = false; renderFb(); },
+  'fb-pic-clear'(b, it, e, act) { if (S.fb) S.fb.img = ''; renderFb(); },
   'fb-send'(b, it, e, act) {
     const F = S.fb = S.fb || {}, t = String(F.text || '').trim();
-    if (!t && !F.img) { F.msg = 'Write a few words or add a picture first.'; F.ok = false; render(); return; }
-    if (!USAGE_URL) { F.msg = 'Feedback is not connected yet.'; render(); return; }
-    F.busy = true; F.msg = ''; render();
-    fetch(USAGE_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ kind: 'feedback', text: t + (errLog().length ? '\n\n--- Recent app errors (added automatically) ---\n' + errLog().map(x => x.t + ' · ' + x.v + ' · ' + x.tab + ' · ' + x.m).join('\n') : ''), img: F.img || '', email: S.email || '', name: userName() || S.defName || '', v: APP_VERSIONS[0][0], id: (store.get(K_PING) || {}).id || '', lang: I18N.lang }) })
-      .then(() => { S.fb = { msg: 'Sent. Thank you!', ok: true }; try { localStorage.removeItem(ERRLOG_K); } catch (x) {} render(); })
-      .catch(() => { F.busy = false; F.msg = 'Not sent: no connection. Your text is still here; try again in a moment.'; F.ok = false; render(); });
+    if (!t && !F.img) { F.msg = 'Write a few words or add a picture first.'; F.ok = false; renderFb(); return; }
+    if (!USAGE_URL) { F.msg = 'Feedback is not connected yet.'; renderFb(); return; }
+    F.busy = true; F.msg = ''; renderFb();
+    fetch(USAGE_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ kind: 'feedback', text: t + '\n\n[Page: ' + (S.tab || '') + (S.tab === 'settings' && S.setPage ? ' › ' + S.setPage : '') + ']' + (errLog().length ? '\n\n--- Recent app errors (added automatically) ---\n' + errLog().map(x => x.t + ' · ' + x.v + ' · ' + x.tab + ' · ' + x.m).join('\n') : ''), img: F.img || '', email: S.email || '', name: userName() || S.defName || '', v: APP_VERSIONS[0][0], id: (store.get(K_PING) || {}).id || '', lang: I18N.lang }) })
+      .then(() => { S.fb = { msg: 'Sent. Thank you!', ok: true }; try { localStorage.removeItem(ERRLOG_K); } catch (x) {} renderFb(); setTimeout(() => { if (S.fb && S.fb.ok) { S.fbOpen = false; S.fb = {}; renderFb(); } }, 1800); })
+      .catch(() => { F.busy = false; F.msg = 'Not sent: no connection. Your text is still here; try again in a moment.'; F.ok = false; renderFb(); });
   },
   'upd-check'(b, it, e, act) {
     S.upd = { busy: true }; render();
