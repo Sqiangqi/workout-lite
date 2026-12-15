@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3x.10 · 12/14/2026
+
+Web only. Fix: Negative Pull-Up and Australian Pull-Up are now really added to lists made before they were in the starter list. 0.3x.8 and 0.3x.9 only tried when the Sheet was read again, not when the app opened, so they did not appear. Removed: nothing.
+
 ## 0.3x.9 · 12/14/2026
 
 Web only. Today’s exercise list changes are undone: Add an exercise, Library search and Full list show only the exercises in your own list again (no common exercises to add), and the starter list is back to before, except that Negative Pull-Up and Australian Pull-Up are now in everyone’s list, ready to use. Lists made earlier get those two added once, automatically. The search boxes, Chinese and English search and pinyin order stay. Removed: the common exercises in those lists; Front Squat, Stationary Bike, Elliptical and Stair Climber from the starter list.
