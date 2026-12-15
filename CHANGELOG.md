@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3z.3 · 12/15/2026
+
+Matches the full app Ver 0.3z.3. Settings › Language: Arabic (العربية) is now a third app language. Everything in the app shows in Arabic, exercise and food names included; days and months are in Arabic, numbers stay as digits, and each Arabic line reads right to left while the layout stays the same. Search finds exercises and foods by their English, Chinese or Arabic name, and in Arabic, lists sort in Arabic letter order with an Arabic letter index. It also brings the full app's 0.3z.1 and 0.3z.2 Library fixes: holding a card no longer flashes a small copy of the picture first, and on the iPhone the details sheet no longer shows a dark box with a lifted copy of the picture. Removed: nothing.
+
 ## 0.3z · 12/14/2026
 
 Matches the full app Ver 0.3z, a new letter after the break, so both share the same number again. It gathers 0.3y.1 (Settings › Feedback, Gmail and name in the daily usage note). Version notes and the No exercise matches message now use plain straight quotes and apostrophes. Removed: nothing.
