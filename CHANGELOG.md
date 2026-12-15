@@ -2,13 +2,17 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3z · 12/14/2026
+
+Matches the full app Ver 0.3z, a new letter after the break, so both share the same number again. It gathers 0.3y.1 (Settings › Feedback, Gmail and name in the daily usage note). Version notes and the No exercise matches message now use plain straight quotes and apostrophes. Removed: nothing.
+
 ## 0.3y.1 · 12/14/2026
 
-Web only. Settings › Feedback: write what went wrong or what would make the app better, add a picture if you like (a screenshot helps), and send; it reaches the app’s maker with your Gmail, name and app version. The once-a-day usage note now also carries your Gmail and name, so the maker can see who uses the app (the privacy page says so). Removed: nothing.
+Web only. Settings › Feedback: write what went wrong or what would make the app better, add a picture if you like (a screenshot helps), and send; it reaches the app's maker with your Gmail, name and app version. The once-a-day usage note now also carries your Gmail and name, so the maker can see who uses the app (the privacy page says so). Removed: nothing.
 
 ## 0.3y · 12/14/2026
 
-Matches the full app Ver 0.3y, so both share the same number again. It gathers the web updates 0.3x.1 to 0.3x.11 (search by English or Chinese name, pinyin order in Chinese, the search box in Add an exercise, Library › Full list, Negative Pull-Up and Australian Pull-Up in everyone’s list, updates that stick when the app is reopened). Code tidy: leftovers from the common-exercise list that was tried and taken out today, and a few small helpers nothing used any more, are gone. Removed: that unused code.
+Matches the full app Ver 0.3y, so both share the same number again. It gathers the web updates 0.3x.1 to 0.3x.11 (search by English or Chinese name, pinyin order in Chinese, the search box in Add an exercise, Library › Full list, Negative Pull-Up and Australian Pull-Up in everyone's list, updates that stick when the app is reopened). Code tidy: leftovers from the common-exercise list that was tried and taken out today, and a few small helpers nothing used any more, are gone. Removed: that unused code.
 
 ## 0.3x.11 · 12/14/2026
 
@@ -20,15 +24,15 @@ Web only. Fix: Negative Pull-Up and Australian Pull-Up are now really added to l
 
 ## 0.3x.9 · 12/14/2026
 
-Web only. Today’s exercise list changes are undone: Add an exercise, Library search and Full list show only the exercises in your own list again (no common exercises to add), and the starter list is back to before, except that Negative Pull-Up and Australian Pull-Up are now in everyone’s list, ready to use. Lists made earlier get those two added once, automatically. The search boxes, Chinese and English search and pinyin order stay. Removed: the common exercises in those lists; Front Squat, Stationary Bike, Elliptical and Stair Climber from the starter list.
+Web only. Today's exercise list changes are undone: Add an exercise, Library search and Full list show only the exercises in your own list again (no common exercises to add), and the starter list is back to before, except that Negative Pull-Up and Australian Pull-Up are now in everyone's list, ready to use. Lists made earlier get those two added once, automatically. The search boxes, Chinese and English search and pinyin order stay. Removed: the common exercises in those lists; Front Squat, Stationary Bike, Elliptical and Stair Climber from the starter list.
 
 ## 0.3x.8 · 12/14/2026
 
-Web only. The long list of common exercises is gone: Full list, Add an exercise, Library search and the plan builder now show only the exercises in your own list. Negative Pull-Up and Australian Pull-Up are part of everyone’s list, as in the full app: a list made before they were added gets both once, automatically, the next time the app opens. Removed: the other common exercises (Deadlift, Plank, Push Up and so on) that were offered but not in your list.
+Web only. The long list of common exercises is gone: Full list, Add an exercise, Library search and the plan builder now show only the exercises in your own list. Negative Pull-Up and Australian Pull-Up are part of everyone's list, as in the full app: a list made before they were added gets both once, automatically, the next time the app opens. Removed: the other common exercises (Deadlift, Plank, Push Up and so on) that were offered but not in your list.
 
 ## 0.3x.7 · 12/14/2026
 
-Web only. Library: a Full list button next to the search box opens every exercise in one sheet (yours and the app’s common ones), with a search box and the A–Z index, in alphabetical order in English and pinyin order in Chinese. Each row shows the muscles worked. Tapping one of yours jumps to it in the Library; tapping one not in your list yet opens Add exercise filled in. Removed: nothing.
+Web only. Library: a Full list button next to the search box opens every exercise in one sheet (yours and the app's common ones), with a search box and the A–Z index, in alphabetical order in English and pinyin order in Chinese. Each row shows the muscles worked. Tapping one of yours jumps to it in the Library; tapping one not in your list yet opens Add exercise filled in. Removed: nothing.
 
 ## 0.3x.6 · 12/14/2026
 
@@ -36,11 +40,11 @@ Web only. Add an exercise: the + list tag is gone, so every exercise in the list
 
 ## 0.3x.5 · 12/14/2026
 
-Web only. The starter exercise list a new person gets now matches the full app’s list: added Front Squat, Negative Pull-Up, Australian Pull-Up, Stationary Bike, Elliptical and Stair Climber (all with pictures and Chinese names). Exercises still waiting for review stay out; they can be added from Add an exercise (+ list). People who already set up keep their own list. Removed: nothing.
+Web only. The starter exercise list a new person gets now matches the full app's list: added Front Squat, Negative Pull-Up, Australian Pull-Up, Stationary Bike, Elliptical and Stair Climber (all with pictures and Chinese names). Exercises still waiting for review stay out; they can be added from Add an exercise (+ list). People who already set up keep their own list. Removed: nothing.
 
 ## 0.3x.4 · 12/14/2026
 
-Web only. Start workout › Add an exercise: a search box at the top (English or Chinese names), and the app’s common exercises that are not in your list yet, such as Australian Pull-up, are in the same A–Z list marked + list. Tapping one opens Add exercise with everything filled in; once it is added to your list it is also added to today. Removed: nothing.
+Web only. Start workout › Add an exercise: a search box at the top (English or Chinese names), and the app's common exercises that are not in your list yet, such as Australian Pull-up, are in the same A–Z list marked + list. Tapping one opens Add exercise with everything filled in; once it is added to your list it is also added to today. Removed: nothing.
 
 ## 0.3x.3 · 12/14/2026
 
@@ -48,7 +52,7 @@ Web only. In Chinese, exercise and food lists are in pinyin order of their Chine
 
 ## 0.3x.2 · 12/14/2026
 
-Web only. Library search also finds the app’s common exercises that are not in your own list yet, such as Australian Pull-up, Deadlift or Plank, by English or Chinese name; they show as Not in your list, and tapping one opens Add exercise with the name, category, muscles and unit filled in. Removed: nothing.
+Web only. Library search also finds the app's common exercises that are not in your own list yet, such as Australian Pull-up, Deadlift or Plank, by English or Chinese name; they show as Not in your list, and tapping one opens Add exercise with the name, category, muscles and unit filled in. Removed: nothing.
 
 ## 0.3x.1 · 12/14/2026
 
@@ -60,7 +64,7 @@ Matches the full app Ver 0.3x (its 0.3w.38 to 0.3w.41). Settings > Language: cho
 
 ## 0.3w.37 · 12/13/2026
 
-Matches the full app Ver 0.3w.37 (its 0.3w.1 to 0.3w.37). Plans is now its own tab (after Start workout): each plan is a card you swipe through (or drag with the mouse on a computer) with its own small dashboard: hours a week, minutes a workout, workouts, a radar of sets per body area, pull vs push and minutes per day, plus its on/off switch and Edit, Share and Delete. Plan builder: the days are a calendar from Monday like My week overview; each day has its own Warm-up and Cool-down switch and page; My workouts cards (saved workouts with an automatic tag such as Pull, Push or Lower) sit under the calendar and can be dragged onto a day; exercises are picked from Library-style tabs and cards; + Save as template keeps a workout. Profile: My week overview shows this week as day columns with a plan picker, Height and Body type share the middle tile, the right tile is Diet plan. Library redesigned: search with suggestions under it, muscle tabs down the left and exercise cards two per row; tapping a card keeps the list where it was; hold a card to see its details (moving picture, muscles worked on a front and back figure, your last entry). Every search box shows the same suggestion list. Exercise pictures are recoloured for the dark look and always move. Progress: a pinned chart now opens every time. Food: Add food shows only the food list; Enter myself sits in its header next to Done; tapping a food adds it right away; Suggested to fill the day shows at most 2 cards; the tip and + New food share one row; Eaten is now Food logged for the day; the weekly targets line stays on one line. The full app’s Describe food page (Claude estimates) and its body chart pin fix are full app only. Removed: the Exercise pictures Moving / Still setting, the Review N to add button, the Describe food section in Add food (Enter myself moved to the header), the This day is chips and Copy from your current plan, START / END tags on moving pictures, the Repeat switch in the builder (it is on My week overview).
+Matches the full app Ver 0.3w.37 (its 0.3w.1 to 0.3w.37). Plans is now its own tab (after Start workout): each plan is a card you swipe through (or drag with the mouse on a computer) with its own small dashboard: hours a week, minutes a workout, workouts, a radar of sets per body area, pull vs push and minutes per day, plus its on/off switch and Edit, Share and Delete. Plan builder: the days are a calendar from Monday like My week overview; each day has its own Warm-up and Cool-down switch and page; My workouts cards (saved workouts with an automatic tag such as Pull, Push or Lower) sit under the calendar and can be dragged onto a day; exercises are picked from Library-style tabs and cards; + Save as template keeps a workout. Profile: My week overview shows this week as day columns with a plan picker, Height and Body type share the middle tile, the right tile is Diet plan. Library redesigned: search with suggestions under it, muscle tabs down the left and exercise cards two per row; tapping a card keeps the list where it was; hold a card to see its details (moving picture, muscles worked on a front and back figure, your last entry). Every search box shows the same suggestion list. Exercise pictures are recoloured for the dark look and always move. Progress: a pinned chart now opens every time. Food: Add food shows only the food list; Enter myself sits in its header next to Done; tapping a food adds it right away; Suggested to fill the day shows at most 2 cards; the tip and + New food share one row; Eaten is now Food logged for the day; the weekly targets line stays on one line. The full app's Describe food page (Claude estimates) and its body chart pin fix are full app only. Removed: the Exercise pictures Moving / Still setting, the Review N to add button, the Describe food section in Add food (Enter myself moved to the header), the This day is chips and Copy from your current plan, START / END tags on moving pictures, the Repeat switch in the builder (it is on My week overview).
 
 ## 0.3w · 12/12/2026
 
@@ -108,27 +112,27 @@ Matches the full app Ver 0.3v.24 (its 0.3v.2 to 0.3v.24). Add food: the search b
 
 ## 0.3v.1 · 11/29/2026
 
-Web only, nothing on screen changes: removed styles for the full app’s Photos tab (scrubber strip, photo glow, Photo | Compare pill, black full-screen photo) that came along with 0.3v but are not used here, since this version has no Photos tab. Removed: those unused styles.
+Web only, nothing on screen changes: removed styles for the full app's Photos tab (scrubber strip, photo glow, Photo | Compare pill, black full-screen photo) that came along with 0.3v but are not used here, since this version has no Photos tab. Removed: those unused styles.
 
 ## 0.3v · 11/29/2026
 
-New version letter, matching the full app Ver 0.3v, which gathers its 0.3u.1 to 0.3u.19 updates into one version (here they came as Web 0.3u.1 and 0.3u.19 below): diet plans from the diet guide with resting-burn targets, the carb cycle for Lose fat and Get fitter, locked finished days, green on-plan dots with a key, My foods tiles in your theme colours, a faster Food tab, nearly solid scroll bars and the Library body figure fix. New in this version: when the app makes a new person’s food Sheet, My foods starts with an updated list of 46 foods: added Seed-berry milkshake, Potato (unboiled), Apple juice (small), La’mian noodle, Kirkland ice cream bar, Beef NY strip shabu slices (Costco), Tortilla (soft taco) and Beef hot dog (Kirkland, sausage only). Food Sheets you already have are not changed. Removed from the starter list: Noodles (cooked) and Mantou.
+New version letter, matching the full app Ver 0.3v, which gathers its 0.3u.1 to 0.3u.19 updates into one version (here they came as Web 0.3u.1 and 0.3u.19 below): diet plans from the diet guide with resting-burn targets, the carb cycle for Lose fat and Get fitter, locked finished days, green on-plan dots with a key, My foods tiles in your theme colours, a faster Food tab, nearly solid scroll bars and the Library body figure fix. New in this version: when the app makes a new person's food Sheet, My foods starts with an updated list of 46 foods: added Seed-berry milkshake, Potato (unboiled), Apple juice (small), La'mian noodle, Kirkland ice cream bar, Beef NY strip shabu slices (Costco), Tortilla (soft taco) and Beef hot dog (Kirkland, sausage only). Food Sheets you already have are not changed. Removed from the starter list: Noodles (cooked) and Mantou.
 
 ## 0.3u.19 · 11/29/2026
 
-Matches the full app Ver 0.3u.19 (its 0.3u.2 to 0.3u.19). Food: diet plans from the diet guide. The Food tab shows Current plan (tap to change) and a Guide button above the calorie ring; the Diet plan sheet has Lose fat, Get fitter and Build muscle, with rows for Weight, Height and Body type. Targets start from your resting burn (height, age and sex, set on wheels in the new Weight and height sheet, also on your Profile and in Get started) plus daily life and workouts, and never go below your resting burn. Lose fat and Get fitter use the carb cycle (high, mid and low days that follow your workouts; carbs per kg from your body type, fat 1 g/kg, protein 1.5 g/kg); Build muscle keeps the guide’s training and rest days. Every finished day is locked: its plan, day type, body weight and targets are saved once in your food Sheet. A finished day within 10% of its calories gets the green dot (over red, under grey); a line under the week counts the days on plan, with a small ? that folds open the key. Food and diet screens use the usual text sizes, and rest-day colours follow your theme. The Food tab is faster. The title bar that appears when you scroll and the bottom bar in the Studio style are nearly solid instead of blurred, so scrolling stays smooth. Library: the body figure no longer flashes several bodies stacked on top of each other on the iPhone. Code tidy-ups. (The full app’s Photos tab changes and its version history file are full app only; here the full history stays in CHANGELOG.md.) Removed: the blur behind the title bar and the Studio bottom bar.
+Matches the full app Ver 0.3u.19 (its 0.3u.2 to 0.3u.19). Food: diet plans from the diet guide. The Food tab shows Current plan (tap to change) and a Guide button above the calorie ring; the Diet plan sheet has Lose fat, Get fitter and Build muscle, with rows for Weight, Height and Body type. Targets start from your resting burn (height, age and sex, set on wheels in the new Weight and height sheet, also on your Profile and in Get started) plus daily life and workouts, and never go below your resting burn. Lose fat and Get fitter use the carb cycle (high, mid and low days that follow your workouts; carbs per kg from your body type, fat 1 g/kg, protein 1.5 g/kg); Build muscle keeps the guide's training and rest days. Every finished day is locked: its plan, day type, body weight and targets are saved once in your food Sheet. A finished day within 10% of its calories gets the green dot (over red, under grey); a line under the week counts the days on plan, with a small ? that folds open the key. Food and diet screens use the usual text sizes, and rest-day colours follow your theme. The Food tab is faster. The title bar that appears when you scroll and the bottom bar in the Studio style are nearly solid instead of blurred, so scrolling stays smooth. Library: the body figure no longer flashes several bodies stacked on top of each other on the iPhone. Code tidy-ups. (The full app's Photos tab changes and its version history file are full app only; here the full history stays in CHANGELOG.md.) Removed: the blur behind the title bar and the Studio bottom bar.
 
 ## 0.3u.1 · 11/26/2026
 
-Matches the full app Ver 0.3u.1. Food tab, My foods tiles: the colours now suit the colour theme. Each macro colour (amber carbs, green protein, coral fat) is blended a little with the theme’s own colour and shown slightly stronger, with a soft highlight along the top, so the tiles look like part of Navy, Forest, Steel and the other themes; you still see at a glance whether a food is mostly carbs, protein or fat. Removed: the painted texture (brush dabs) on the tiles.
+Matches the full app Ver 0.3u.1. Food tab, My foods tiles: the colours now suit the colour theme. Each macro colour (amber carbs, green protein, coral fat) is blended a little with the theme's own colour and shown slightly stronger, with a soft highlight along the top, so the tiles look like part of Navy, Forest, Steel and the other themes; you still see at a glance whether a food is mostly carbs, protein or fat. Removed: the painted texture (brush dabs) on the tiles.
 
 ## 0.3u · 11/26/2026
 
-New version letter, matching the full app Ver 0.3u, which gathers its 0.3t.1 to 0.3t.41 updates into one version (here they came as Web 0.3t.2, 0.3t.4 and 0.3t.41 below): a lighter, faster start; Start workout: ticked-off sets, finished exercises fold to a slim line, warm-up first and Dead Hang last, simpler saving; Home: gold week ring opening the month of workouts with each day’s summary and record trophies, bigger Muscles worked chart with glowing points and a vs last 7 days compare, Continue workout progress; mouse support; new exercise pictures; Test mode updates.
+New version letter, matching the full app Ver 0.3u, which gathers its 0.3t.1 to 0.3t.41 updates into one version (here they came as Web 0.3t.2, 0.3t.4 and 0.3t.41 below): a lighter, faster start; Start workout: ticked-off sets, finished exercises fold to a slim line, warm-up first and Dead Hang last, simpler saving; Home: gold week ring opening the month of workouts with each day's summary and record trophies, bigger Muscles worked chart with glowing points and a vs last 7 days compare, Continue workout progress; mouse support; new exercise pictures; Test mode updates.
 
 ## 0.3t.41 · 11/26/2026
 
-Matches the full app Ver 0.3t.41 (its 0.3t.5 to 0.3t.41). Faster and lighter: exercise pictures load from their own file after the start; every button answers your touch at once. Start workout: ticked-off sets, bigger last 3 seconds of rest, finished exercises fold to a slim line; warm-up always first and Dead Hang last; Save session just says Saving… then Saved. Home: the week ring shows the 7 days in gold, tap it for the month of workouts (calendar with each day’s summary and record trophies); Last workout opens that day; Muscles worked is bigger with glowing points by sets, ▲▼ changes and a vs last 7 days compare button; Continue workout shows your progress; the Week shortcut is gone. Mouse works for swipe-to-remove and hold-to-move. New pictures for Pull Up, Dead Hang, Negative Pull-up and Leg Press. Test mode: one New user first open walkthrough, Save session (pretend) and the water meter preview. Removed: the Week shortcut; entry counts when saving; the separate first-open tests.
+Matches the full app Ver 0.3t.41 (its 0.3t.5 to 0.3t.41). Faster and lighter: exercise pictures load from their own file after the start; every button answers your touch at once. Start workout: ticked-off sets, bigger last 3 seconds of rest, finished exercises fold to a slim line; warm-up always first and Dead Hang last; Save session just says Saving… then Saved. Home: the week ring shows the 7 days in gold, tap it for the month of workouts (calendar with each day's summary and record trophies); Last workout opens that day; Muscles worked is bigger with glowing points by sets, ▲▼ changes and a vs last 7 days compare button; Continue workout shows your progress; the Week shortcut is gone. Mouse works for swipe-to-remove and hold-to-move. New pictures for Pull Up, Dead Hang, Negative Pull-up and Leg Press. Test mode: one New user first open walkthrough, Save session (pretend) and the water meter preview. Removed: the Week shortcut; entry counts when saving; the separate first-open tests.
 
 ## 0.3t.4 · 11/25/2026
 
@@ -144,7 +148,7 @@ Matches the full app Ver 0.3t, which gathers its 0.3s.1 to 0.3s.25 updates into 
 
 ## 0.3s.25 · 11/23/2026
 
-Matches the full app Ver 0.3s.25 (its 0.3s.21 to 0.3s.25). Exercise page fits the screen: with the body weight and band rows and 4 or more sets, the set rows and then the picture get a little shorter so + set, − set and Finished stay above the bottom bar (the page scrolls if it still does not fit). Workout complete page: once today’s workout is saved to the Sheet, Today shows what you did (each exercise with its sets) instead of the plan again; Log more today brings back Add an exercise. Bottom sheets no longer move the page behind them; only the sheet’s own list scrolls. Food tab: Manual adjustment is back under Suggested to fill the day (it was inside the Add food sheet). Removed: Manual adjustment from the Add food sheet.
+Matches the full app Ver 0.3s.25 (its 0.3s.21 to 0.3s.25). Exercise page fits the screen: with the body weight and band rows and 4 or more sets, the set rows and then the picture get a little shorter so + set, − set and Finished stay above the bottom bar (the page scrolls if it still does not fit). Workout complete page: once today's workout is saved to the Sheet, Today shows what you did (each exercise with its sets) instead of the plan again; Log more today brings back Add an exercise. Bottom sheets no longer move the page behind them; only the sheet's own list scrolls. Food tab: Manual adjustment is back under Suggested to fill the day (it was inside the Add food sheet). Removed: Manual adjustment from the Add food sheet.
 
 ## 0.3s.20 · 11/22/2026
 
@@ -160,11 +164,11 @@ Web-only update on Ver 0.3s.8: tidy-up. The privacy page explains the anonymous 
 
 ## 0.3s.8 · 11/21/2026
 
-Matches the full app Ver 0.3s.8 (its 0.3s.1 to 0.3s.8): one type scale (a handful of text sizes) with rounded, same-width numbers; every tab starts with a large title that turns into a slim bar at the top when you scroll; one shape for small exercise pictures, and tapping a picture opens it full screen with a Still / Moving switch, the muscles and a few form cues; Home: workouts this week is one big ring with kcal and protein beside it, the Start workout button shows the day’s exercises as small round pictures, the Last workout tile shows at most four muscles and Home fits on one screen; cards sit on a soft shadow instead of a border, dark mode cards are a step lighter, muscle-group colours on Start workout cards and Muscles worked, a set row pops when you fill it in; code tidy; dark mode (and the rest of your look) is kept: each look choice carries its time and the newest copy wins. Removed: the grey card borders, the “N exercises planned” text on the Start workout button, the old picture box.
+Matches the full app Ver 0.3s.8 (its 0.3s.1 to 0.3s.8): one type scale (a handful of text sizes) with rounded, same-width numbers; every tab starts with a large title that turns into a slim bar at the top when you scroll; one shape for small exercise pictures, and tapping a picture opens it full screen with a Still / Moving switch, the muscles and a few form cues; Home: workouts this week is one big ring with kcal and protein beside it, the Start workout button shows the day's exercises as small round pictures, the Last workout tile shows at most four muscles and Home fits on one screen; cards sit on a soft shadow instead of a border, dark mode cards are a step lighter, muscle-group colours on Start workout cards and Muscles worked, a set row pops when you fill it in; code tidy; dark mode (and the rest of your look) is kept: each look choice carries its time and the newest copy wins. Removed: the grey card borders, the "N exercises planned" text on the Start workout button, the old picture box.
 
 ## 0.3s · 11/21/2026
 
-Matches the full app Ver 0.3s (its 0.3r.9 to 0.3r.88; 0.3r.1 to 0.3r.8 were already here): the whole app uses the Apple system font; new colour themes Blue + Purple and Black + Gold, every theme has its own page colour, and Studio shows both theme colours; softer buttons; Settings › Appearance has Auto as a third picture next to Light and Dark; Home: the Start workout button is lighter and reads in lines (Start workout, day type, exercises planned), a Shortcuts tile with Week and Food buttons, bigger muscle names on Muscles worked; the loading screen no longer flashes the Go Blue colours; Plan my week: workday templates can have their own names, exercises show their picture and muscles while picking, the picked ones sit in a light row at the top; Carb week: at most 2 high and 2 low days; pictures for 40 more exercises and better Front Squat, Stair Climber, Elliptical, Stationary Bike, Dead Hang, Cable Serratus Punch and Preacher Curl pictures; ready-made profile pictures (gym, animals, cars, aircraft); Library opens tidy: tap a muscle group to see its exercises around the body; Progress chart: the exercise name is a small picker in the corner of the graph, a pin makes it the one shown when the tab opens, a small 3M / 6M / 1Y / All switch and a Show body weight toggle on the chart; rest timer changes colour as it runs out, shrinks into a small timer when you tap Finished, and two taps on it stop the rest; Start workout: the “not saved yet” notice no longer comes back after Discard; Food: a future day can be looked at but not edited, and fiber is never counted as over; Profile › Week plan: one row per plan with Edit, Use and Delete; an Add to Home Screen guide for people who open the link in a browser; Settings › About › Delete all my data (moves your Workout Lite folder to the Drive Trash and clears this phone); Test mode screens have Back to tests. Removed: the Next up tile on Home, the Automatic switch row, the big Measure and Exercise cards above the charts, the Google web fonts.
+Matches the full app Ver 0.3s (its 0.3r.9 to 0.3r.88; 0.3r.1 to 0.3r.8 were already here): the whole app uses the Apple system font; new colour themes Blue + Purple and Black + Gold, every theme has its own page colour, and Studio shows both theme colours; softer buttons; Settings › Appearance has Auto as a third picture next to Light and Dark; Home: the Start workout button is lighter and reads in lines (Start workout, day type, exercises planned), a Shortcuts tile with Week and Food buttons, bigger muscle names on Muscles worked; the loading screen no longer flashes the Go Blue colours; Plan my week: workday templates can have their own names, exercises show their picture and muscles while picking, the picked ones sit in a light row at the top; Carb week: at most 2 high and 2 low days; pictures for 40 more exercises and better Front Squat, Stair Climber, Elliptical, Stationary Bike, Dead Hang, Cable Serratus Punch and Preacher Curl pictures; ready-made profile pictures (gym, animals, cars, aircraft); Library opens tidy: tap a muscle group to see its exercises around the body; Progress chart: the exercise name is a small picker in the corner of the graph, a pin makes it the one shown when the tab opens, a small 3M / 6M / 1Y / All switch and a Show body weight toggle on the chart; rest timer changes colour as it runs out, shrinks into a small timer when you tap Finished, and two taps on it stop the rest; Start workout: the "not saved yet" notice no longer comes back after Discard; Food: a future day can be looked at but not edited, and fiber is never counted as over; Profile › Week plan: one row per plan with Edit, Use and Delete; an Add to Home Screen guide for people who open the link in a browser; Settings › About › Delete all my data (moves your Workout Lite folder to the Drive Trash and clears this phone); Test mode screens have Back to tests. Removed: the Next up tile on Home, the Automatic switch row, the big Measure and Exercise cards above the charts, the Google web fonts.
 
 ## 0.3r.8 · 11/20/2026
 
@@ -200,11 +204,11 @@ Matches the full app: Dark mode: the Start / Edit buttons on Start workout are g
 
 ## 0.3r · 11/20/2026
 
-Matches the full app Ver 0.3r (its 0.3q.11 to 0.3q.33; 0.3q.1 to 0.3q.10 were already here): Settings › Appearance in the iPhone Settings style (Light / Dark pictures with an Automatic switch, Style and Color theme cards) and Settings › Exercise pictures (Still / Moving); the loading screen’s logo flies to the header logo; usage count on; Front Squat, Stationary Bike, Elliptical and Stair Climber added; Forest + Mint colour theme; Home test switch (Under / Fit / Over) in Test mode; week plans made with the calendar builder (workday templates to drag onto days, Repeat and Warm-up pills, plan templates from your saved plans), and a plan in use always fills Today; My week calendar with body icons and carb pills; body type pictures; pick up to two warm-ups, shown as small tabs on the warm-up card; compact Today cards, all the same size, with long names in a smaller font instead of cut off; calmer highlight numbers in tiles and cards; faster start (the copy on the phone shows Home at once, picture data read only when needed); a tab always opens in its starting state.
+Matches the full app Ver 0.3r (its 0.3q.11 to 0.3q.33; 0.3q.1 to 0.3q.10 were already here): Settings › Appearance in the iPhone Settings style (Light / Dark pictures with an Automatic switch, Style and Color theme cards) and Settings › Exercise pictures (Still / Moving); the loading screen's logo flies to the header logo; usage count on; Front Squat, Stationary Bike, Elliptical and Stair Climber added; Forest + Mint colour theme; Home test switch (Under / Fit / Over) in Test mode; week plans made with the calendar builder (workday templates to drag onto days, Repeat and Warm-up pills, plan templates from your saved plans), and a plan in use always fills Today; My week calendar with body icons and carb pills; body type pictures; pick up to two warm-ups, shown as small tabs on the warm-up card; compact Today cards, all the same size, with long names in a smaller font instead of cut off; calmer highlight numbers in tiles and cards; faster start (the copy on the phone shows Home at once, picture data read only when needed); a tab always opens in its starting state.
 
 ## 0.3q.33 · 11/20/2026
 
-Matches the full app: Faster start, part 3: the exercise picture data (about a third of the page) is read only when a picture is first shown, so the app has much less to read before Home appears; with the phone’s copy the loading screen leaves as soon as Home is laid out (was a fixed wait); Home fits the muscle names in one step instead of many. Removed: unused code and styles left from earlier versions. Settings › About says whether this start used the copy on the phone.
+Matches the full app: Faster start, part 3: the exercise picture data (about a third of the page) is read only when a picture is first shown, so the app has much less to read before Home appears; with the phone's copy the loading screen leaves as soon as Home is laid out (was a fixed wait); Home fits the muscle names in one step instead of many. Removed: unused code and styles left from earlier versions. Settings › About says whether this start used the copy on the phone.
 
 ## 0.3q.32 · 11/20/2026
 
@@ -240,7 +244,7 @@ Matches the full app: Body type: choose from three figure pictures (Ecto, Meso, 
 
 ## 0.3q.24 · 11/20/2026
 
-Matches the full app: Week plans are made with the new builder: on your profile, + New plan and Edit open the calendar builder (plan name at the top, workday templates to drag onto days, Repeat and Warm-up pills, Save plan). Tapping Edit workout on a day opens it there. A new plan is put in use. Gold pills and this week’s band show real gold in Studio too.
+Matches the full app: Week plans are made with the new builder: on your profile, + New plan and Edit open the calendar builder (plan name at the top, workday templates to drag onto days, Repeat and Warm-up pills, Save plan). Tapping Edit workout on a day opens it there. A new plan is put in use. Gold pills and this week's band show real gold in Studio too.
 
 ## 0.3q.23 · 11/20/2026
 
@@ -256,7 +260,7 @@ Matches the full app: Week builder: Repeat and Warm-up are two toggle pills insi
 
 ## 0.3q.20 · 11/20/2026
 
-Matches the full app: Warm-up picker is one compact list (Cardio / All switch, picks numbered in place, Create your own as the last row); the Week builder’s Repeat and Warm up switches share one card, and its calendar shows the days around your range in grey. Readable picks in dark mode: the chosen warm-ups (and the picked exercises, muscle chips and warm-up tabs) use the theme’s accent colours, so their text no longer disappears on a gold pill.
+Matches the full app: Warm-up picker is one compact list (Cardio / All switch, picks numbered in place, Create your own as the last row); the Week builder's Repeat and Warm up switches share one card, and its calendar shows the days around your range in grey. Readable picks in dark mode: the chosen warm-ups (and the picked exercises, muscle chips and warm-up tabs) use the theme's accent colours, so their text no longer disappears on a gold pill.
 
 ## 0.3q.19 · 11/20/2026
 
@@ -268,7 +272,7 @@ Matches the full app: Week builder: the highlight of a selected workday template
 
 ## 0.3q.17 · 11/20/2026
 
-Matches the full app: Week builder: times now count the rest between sets (about 12 min per exercise plus 10 min warm-up, so a 5-exercise day is about 70 min); time choices 45 / 60 / 90 minutes. [app only: a saved copy for Home in the app’s own store, Exercises and log read at the same time]
+Matches the full app: Week builder: times now count the rest between sets (about 12 min per exercise plus 10 min warm-up, so a 5-exercise day is about 70 min); time choices 45 / 60 / 90 minutes. [app only: a saved copy for Home in the app's own store, Exercises and log read at the same time]
 
 ## 0.3q.16 · 11/20/2026
 
@@ -300,7 +304,7 @@ Matches the full app: Settings › Appearance in the iPhone Settings style: smal
 
 ## 0.3q.9 · 11/17/2026
 
-Matches the full app: Settings › Appearance looks like the phone’s own Appearance page: Mode (Light, Dark, Auto), Style (Go Blue, Studio) and Color theme each show small pictures of the app, a short name and, a little lower, a small round button that fills gold with a check; Exercise pictures uses the same smaller names and buttons. Removed: the hint lines under each choice.
+Matches the full app: Settings › Appearance looks like the phone's own Appearance page: Mode (Light, Dark, Auto), Style (Go Blue, Studio) and Color theme each show small pictures of the app, a short name and, a little lower, a small round button that fills gold with a check; Exercise pictures uses the same smaller names and buttons. Removed: the hint lines under each choice.
 
 ## 0.3q.8 · 11/17/2026
 
@@ -308,7 +312,7 @@ Matches the full app: Loading screen to Home: the app icon on the loading screen
 
 ## 0.3q.7 · 11/17/2026
 
-Matches the full app: Settings › Exercise pictures looks like the phone’s own Appearance choice: each option is just its picture, its name and a round button under it; the chosen one fills gold with a check. Removed: the Start / End / Moving captions, the lines under the names and the boxes around the options.
+Matches the full app: Settings › Exercise pictures looks like the phone's own Appearance choice: each option is just its picture, its name and a round button under it; the chosen one fills gold with a check. Removed: the Start / End / Moving captions, the lines under the names and the boxes around the options.
 
 ## 0.3q.6 · 11/17/2026
 
@@ -336,7 +340,7 @@ Matches the full app: Usage count is on: the web version (GitHub) now sends its 
 
 ## 0.3q · 11/17/2026
 
-Matches the full app Ver 0.3q (its 0.3p.7 to 0.3p.51; 0.3p.1 to 0.3p.6 were already here). Profile page (was Me: your icon, name, Weight / Body type / Goal tiles, My week with each day’s workout and carbs, the week plans); every Settings row opens its own page; Library: Tidy exercise names renames in the log, week plans and Exercises list, swipe between exercise cards, new and moving pictures (Warm-up run, Farmer Walk, Pull Up, Incline Bench Press and more); Get started picks your look and Test mode has a look and loading-screen page; Progress charts draw in from left to right and bodyweight exercises chart total reps; Food bars fill up when the tab opens; Muscles worked 7 / 30 is one toggle that slides; newest weight entry wins; settings kept safer in the food Sheet; A-Z strips land under your finger and lists have search boxes with a clear button; rest timer fills up again and closes with a tap anywhere; the set wheel enters the value you left alone. New: Settings › About › Usage (owner only) shows how many people use the web version: people, last 7 and 30 days, new this week, and versions. Web: once a day after sign-in the app sends an anonymous usage ping (a random code for this phone and the app version, no name or email; About says so); Tidy exercise names works through the web’s own Sheet access; the starter exercise list uses the tidied names. Left out (full app only): Body tab changes and Renpho import names.
+Matches the full app Ver 0.3q (its 0.3p.7 to 0.3p.51; 0.3p.1 to 0.3p.6 were already here). Profile page (was Me: your icon, name, Weight / Body type / Goal tiles, My week with each day's workout and carbs, the week plans); every Settings row opens its own page; Library: Tidy exercise names renames in the log, week plans and Exercises list, swipe between exercise cards, new and moving pictures (Warm-up run, Farmer Walk, Pull Up, Incline Bench Press and more); Get started picks your look and Test mode has a look and loading-screen page; Progress charts draw in from left to right and bodyweight exercises chart total reps; Food bars fill up when the tab opens; Muscles worked 7 / 30 is one toggle that slides; newest weight entry wins; settings kept safer in the food Sheet; A-Z strips land under your finger and lists have search boxes with a clear button; rest timer fills up again and closes with a tap anywhere; the set wheel enters the value you left alone. New: Settings › About › Usage (owner only) shows how many people use the web version: people, last 7 and 30 days, new this week, and versions. Web: once a day after sign-in the app sends an anonymous usage ping (a random code for this phone and the app version, no name or email; About says so); Tidy exercise names works through the web's own Sheet access; the starter exercise list uses the tidied names. Left out (full app only): Body tab changes and Renpho import names.
 
 ## 0.3p.51 · 11/16/2026
 
@@ -464,7 +468,7 @@ Matches the full app: Home, Muscles worked: the period switch is now two stacked
 
 ## 0.3p.18 · 11/15/2026
 
-Matches the full app: Your name and the other app settings are kept safer in your food Sheet: if the Sheet could not be read when the app opened, the app no longer saves over it (that could replace your saved name with an empty one); it tries reading again instead. A setting missing on the phone keeps the Sheet’s copy; only clearing it yourself removes it. Type your name once more on the Me page; from then on it comes back after updates.
+Matches the full app: Your name and the other app settings are kept safer in your food Sheet: if the Sheet could not be read when the app opened, the app no longer saves over it (that could replace your saved name with an empty one); it tries reading again instead. A setting missing on the phone keeps the Sheet's copy; only clearing it yourself removes it. Type your name once more on the Me page; from then on it comes back after updates.
 
 ## 0.3p.17 · 11/15/2026
 
@@ -472,11 +476,11 @@ Matches the full app: Me page: the Goal tile no longer says Not set for someone 
 
 ## 0.3p.16 · 11/15/2026
 
-Matches the full app: Get started: the plain "Quit · don’t save" text at the top right is now a round pill button with an × and Quit, so it is clear it can be tapped (it still leaves without saving anything).
+Matches the full app: Get started: the plain "Quit · don't save" text at the top right is now a round pill button with an × and Quit, so it is clear it can be tapped (it still leaves without saving anything).
 
 ## 0.3p.15 · 11/15/2026
 
-Matches the full app: New Me page, opened by tapping the logo (or Settings › Me): your icon (tap to change), name, and tiles for Weight, Body type and Goal; My week lists Monday to Sunday with each day’s workout from the plan in use and its carb level (High / Mid / Low); tap a day for one sheet with its exercises (Edit workout opens the day editor and comes back) and its carbs, with the grams for your weight. Quick set and Redo setup sit under the week, and the week plans (Edit, Use this plan, New plan, Start each day with the plan) are on this page now. Settings keeps a Me row on top; Week plan and Carb week moved out of it. Food › Plan my week and the plan pill on Start workout lead to the Me page.
+Matches the full app: New Me page, opened by tapping the logo (or Settings › Me): your icon (tap to change), name, and tiles for Weight, Body type and Goal; My week lists Monday to Sunday with each day's workout from the plan in use and its carb level (High / Mid / Low); tap a day for one sheet with its exercises (Edit workout opens the day editor and comes back) and its carbs, with the grams for your weight. Quick set and Redo setup sit under the week, and the week plans (Edit, Use this plan, New plan, Start each day with the plan) are on this page now. Settings keeps a Me row on top; Week plan and Carb week moved out of it. Food › Plan my week and the plan pill on Start workout lead to the Me page.
 
 ## 0.3p.14 · 11/15/2026
 
@@ -504,7 +508,7 @@ Matches the full app: Library: the Tidy exercise names card has a Hide button th
 
 ## 0.3p.7 · 11/14/2026
 
-Matches the full app: Library: a Tidy exercise names card appears when some names are in another style (Chest fly): Review lists each change (Chest fly → Chest Fly) with a tick to leave any out, and Rename changes them in your workout log, week plans and favourites, the Exercises list and today’s unsaved session; past sessions keep their history. Exercise pictures are now found whatever the upper and lower case of the name.
+Matches the full app: Library: a Tidy exercise names card appears when some names are in another style (Chest fly): Review lists each change (Chest fly → Chest Fly) with a tick to leave any out, and Rename changes them in your workout log, week plans and favourites, the Exercises list and today's unsaved session; past sessions keep their history. Exercise pictures are now found whatever the upper and lower case of the name.
 
 ## 0.3p.6 · 11/14/2026
 
@@ -532,7 +536,7 @@ Matches the full app: Home kcal ring: when today is more than 10% over your kcal
 
 ## 0.3p · 11/14/2026
 
-Matches the full app Ver 0.3p (its 0.3o.1 to 0.3o.25). Home: rings fill as dial ticks with counting numbers, workouts this week in one block per training day, goal-reached burst and check (kcal within 10% counts); Muscles worked chart: points travel out from the centre together and slow into place while each count goes up, 7 or 30 days remembered; Last workout: up to 6 muscles that fit the card, checks pop in with a burst. Problems show in a red sync pill with a sheet and Retry instead of a card at the top. Start workout: return arrow from Week plan. Library: arm exercises move above the figure; Add an exercise has muscle chips, name suggestions, near-duplicate check and Title Case names. Exercise lists A to Z with an A–Z strip. Tab wheel: a tap opens the tab at once. Stopwatch shows hundredths. Food tiles keep the amount readable. Settings cards start collapsed; About holds Version and the owner’s Test mode (enter it, run tests, amber bar with Tests and Exit).
+Matches the full app Ver 0.3p (its 0.3o.1 to 0.3o.25). Home: rings fill as dial ticks with counting numbers, workouts this week in one block per training day, goal-reached burst and check (kcal within 10% counts); Muscles worked chart: points travel out from the centre together and slow into place while each count goes up, 7 or 30 days remembered; Last workout: up to 6 muscles that fit the card, checks pop in with a burst. Problems show in a red sync pill with a sheet and Retry instead of a card at the top. Start workout: return arrow from Week plan. Library: arm exercises move above the figure; Add an exercise has muscle chips, name suggestions, near-duplicate check and Title Case names. Exercise lists A to Z with an A–Z strip. Tab wheel: a tap opens the tab at once. Stopwatch shows hundredths. Food tiles keep the amount readable. Settings cards start collapsed; About holds Version and the owner's Test mode (enter it, run tests, amber bar with Tests and Exit).
 
 ## 0.3o.25 · 11/14/2026
 
@@ -564,7 +568,7 @@ Matches the full app: Home, Muscles worked: all points now move out from the cen
 
 ## 0.3o.18 · 11/14/2026
 
-Home, Muscles worked: when Home opens, each point starts in the centre and travels out along its line to its value, one after another, and the gold area grows with them. Each muscle’s set count counts up from 0 as its point moves out. Home, Last workout: each green check ends with the goal-reached burst (a ring and sparks). Matches the full app: Home, Muscles worked: the 7 days / 30 days choice is remembered like your other settings (on this phone and in the Food settings tab of your Sheet), so Home opens on the one you used last.
+Home, Muscles worked: when Home opens, each point starts in the centre and travels out along its line to its value, one after another, and the gold area grows with them. Each muscle's set count counts up from 0 as its point moves out. Home, Last workout: each green check ends with the goal-reached burst (a ring and sparks). Matches the full app: Home, Muscles worked: the 7 days / 30 days choice is remembered like your other settings (on this phone and in the Food settings tab of your Sheet), so Home opens on the one you used last.
 
 ## 0.3o.17 · 11/14/2026
 
@@ -636,7 +640,7 @@ Matches the full app: Exercise pictures follow proper form: Lat Pulldown thighs 
 
 ## 0.3o · 11/14/2026
 
-Matches the full app Ver 0.3o (its 0.3n.1 to 0.3n.15). Loading screen: the app opens at once on a loading screen with the app icon, a greeting for the time of day (with your name) and the date, in the colours of your style and theme, and fades into Home when Home is ready. Quick start: a copy of the Home page as you last saw it shows the moment the app opens, then the live page takes its place. Faster start: the page no longer waits for the Go Blue fonts, and the stick-figure pictures are kept in a smaller form. Styles: Settings › Appearance › Style chooses Go Blue (the app as it was) or Studio (plain and quiet: the phone’s own font, white cards without borders, round pill buttons, one accent colour from the color theme). Moving exercise pictures: the stick figures move from START to END and back (switch in Settings › Appearance; still with Reduce Motion). Lat Pulldown and Incline bench press now have stick-figure pictures too. Rest timer ring: shows the time left and drains back to the top; orange with beating numbers in the last 10 seconds; green with a ripple and Rest over at the end. Changing tabs from Home, the wheel or the Home button opens the new page as a circle growing from where you tapped. Settings are kept in your food Sheet too (Food settings tab): your name, the questionnaire answers, style, color theme, dark mode, moving pictures, weight mode and a few view choices, read back if the phone loses its stored data. Starter foods for new people: names follow one style, the food first and the kind in brackets (Pasta (dry), White rice (cooked), Milk (2%) …); chicken thighs and beef sausage are entered in grams; new foods Potato (boiled) and Tomato (raw).
+Matches the full app Ver 0.3o (its 0.3n.1 to 0.3n.15). Loading screen: the app opens at once on a loading screen with the app icon, a greeting for the time of day (with your name) and the date, in the colours of your style and theme, and fades into Home when Home is ready. Quick start: a copy of the Home page as you last saw it shows the moment the app opens, then the live page takes its place. Faster start: the page no longer waits for the Go Blue fonts, and the stick-figure pictures are kept in a smaller form. Styles: Settings › Appearance › Style chooses Go Blue (the app as it was) or Studio (plain and quiet: the phone's own font, white cards without borders, round pill buttons, one accent colour from the color theme). Moving exercise pictures: the stick figures move from START to END and back (switch in Settings › Appearance; still with Reduce Motion). Lat Pulldown and Incline bench press now have stick-figure pictures too. Rest timer ring: shows the time left and drains back to the top; orange with beating numbers in the last 10 seconds; green with a ripple and Rest over at the end. Changing tabs from Home, the wheel or the Home button opens the new page as a circle growing from where you tapped. Settings are kept in your food Sheet too (Food settings tab): your name, the questionnaire answers, style, color theme, dark mode, moving pictures, weight mode and a few view choices, read back if the phone loses its stored data. Starter foods for new people: names follow one style, the food first and the kind in brackets (Pasta (dry), White rice (cooked), Milk (2%) …); chicken thighs and beef sausage are entered in grams; new foods Potato (boiled) and Tomato (raw).
 
 ## 0.3n · 11/14/2026
 
@@ -684,7 +688,7 @@ Matches the full app Ver 0.3f. Get started is filled in from what you have now: 
 
 ## 0.3e · 11/14/2026
 
-Matches the full app Ver 0.3e. You sheet (tap the logo on Home): the Name and Body weight boxes are smaller and the app icon sits to their right, with Change under it; tap it to change the icon. Get started: Quit · don’t save at the top of every step leaves the questionnaire with nothing changed (the kg / lbs choice there is now saved only with Use this setup). Removed: the wide Change the app icon button in the You sheet; Not now and Close in the questionnaire (now Quit · don’t save).
+Matches the full app Ver 0.3e. You sheet (tap the logo on Home): the Name and Body weight boxes are smaller and the app icon sits to their right, with Change under it; tap it to change the icon. Get started: Quit · don't save at the top of every step leaves the questionnaire with nothing changed (the kg / lbs choice there is now saved only with Use this setup). Removed: the wide Change the app icon button in the You sheet; Not now and Close in the questionnaire (now Quit · don't save).
 
 ## 0.3d · 11/14/2026
 
