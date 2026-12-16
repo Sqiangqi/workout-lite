@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.3z.32 · 12/16/2026
+
+Matches the full app Ver 0.3z.32 (its 0.3z.15 to 0.3z.32). Home: the first ring now reads My week overview; tap it for the Workouts calendar. The calendar stops at this week (no future weeks or months) and you can swipe it left or right for other months. This week's row is taller and shows each day's workout. Hold a day (or the space beside or below the row): the days from today on jiggle like the iPhone Home Screen and workout days show a round ×. Keep holding, or hold a day again, to pick it up, then drag it onto another day to swap them (that day slides into the empty spot while you drag). Drag a day out of the week, or tap ×, to remove its workout. On a carb cycle the food days move with the workouts. Undo, Redo, Cancel and Save sit under the row; Save keeps the change for this week only (the weekly plan itself is changed on the Plans tab), and leaving without Save puts the week back. Tap a coming day to see its planned workout. Also: the title bar at the top is solid, a long press on the calendar page no longer selects text, and the weight and reps strips on the workout page work with a mouse (drag or wheel). Removed: the note that popped up on exercise names on the workout page.
+
 ## 0.3z.14 · 12/15/2026
 
 Matches the full app Ver 0.3z.14. Get started: the plan choice moved earlier. Right after What days would you like to train? comes My week plan, with Help me set up a plan draft or Skip, I'll decide my own plan later; then My training experience. The last page no longer has the extra I'll make my own plan later button (the choice was already made; the plan card there still lets you change it). Removed: that button on the last page (moved to its own step).

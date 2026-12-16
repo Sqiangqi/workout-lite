@@ -330,10 +330,6 @@ body.lib #view, body.lib main .wrap { padding-bottom: 6px !important; }
 .chead { display: flex; gap: 10px; align-items: flex-start; }
 .chead .titles { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .ex-name { position: relative; display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.1; }
-.ex-name.has-tip { cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.tip { display: none; position: absolute; left: 0; top: calc(100% + 6px); z-index: 4; width: min(340px, 80vw); background: var(--ink); color: var(--surface); font-family: var(--font-body); font-size: 15px; font-weight: 400; line-height: 1.5; padding: 10px 12px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.25); white-space: normal; }
-@media (hover: hover) { .ex-name.has-tip:hover .tip { display: block; } }
-.ex-name.open .tip { display: block; }
 .meta { font-size: 13px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .chip { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; }
 .chip.push { color: var(--push); } .chip.pull { color: var(--pull); } .chip.legs { color: var(--legs); } .chip.core { color: var(--core); }
@@ -1414,6 +1410,8 @@ body.home main .wrap { padding-top: 4px; }
 .sp-lab { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 4px; margin-bottom: -5px; }
 .sp-wrap { position: relative; }
 .sp-wrap::after { content: ""; position: absolute; left: 50%; top: 3px; bottom: 3px; width: 64px; margin-left: -32px; border: 2px solid var(--gold); border-radius: 10px; pointer-events: none; }
+.sp-strip.sp-drag { scroll-snap-type: none; cursor: grabbing; }
+@media (pointer: fine) { .sp-strip { cursor: grab; } .sp-strip .sp-it { cursor: inherit; } }
 .sp-strip { display: flex; gap: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; height: 58px; border-radius: 12px; background: var(--bg); }
 .sp-strip::-webkit-scrollbar { display: none; }
 .sp-pad { flex: 0 0 calc(50% - 30px); }
@@ -2060,7 +2058,7 @@ body { font-variant-numeric: tabular-nums; }
 :root[data-style="studio"] .lt { color: var(--brand); } :root[data-theme="dark"][data-style="studio"] .lt { color: var(--gold); }
 #ltBar { position: fixed; left: 0; right: 0; top: 0; z-index: 7; display: flex; align-items: center; justify-content: center; gap: 8px;
   padding: calc(env(safe-area-inset-top, 0px) + 9px) 56px 9px; font-size: 17px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  background: var(--bg);
   border-bottom: .5px solid color-mix(in srgb, var(--ink) 14%, transparent); opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
 #ltBar.on { opacity: 1; transform: none; }
 #ltBar img { width: 26px; height: 26px; border-radius: 50%; flex: none; }
@@ -2293,6 +2291,66 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 .lx-nm { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.4em; margin-top: 2px; }
 .lx-empty { padding: 24px; text-align: center; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .lx-fade { animation: none; } .lx-card { transition: none; } }
+/* Ver 0.3z.16: this week's row in the month calendar (drag a workout icon to move it) */
+.cl-d.cl-wk { z-index: var(--z, 1); position: relative; height: auto; min-height: 86px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; padding: 4px 0 7px; margin: 18px 0 0;
+  border-radius: 12px; background: rgba(var(--pal-g-rgb, var(--gold-rgb)), .08); cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.cl-d.cl-wk::before { display: none; }
+.cl-wk .cl-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; font-weight: 600; }
+.cl-wk.w .cl-n { background: rgba(var(--gold-rgb), var(--a, .4)); }
+.cl-wk.sel .cl-n { background: var(--gold); color: var(--gold-ink); font-weight: 800; box-shadow: 0 3px 10px rgba(var(--gold-rgb), .45); }
+.cl-wk.td { box-shadow: inset 0 0 0 1.5px rgba(var(--gold-rgb), .55); }
+.cl-d.cl-wk.td:not(.sel) { text-decoration: none; }
+.wk-today { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 800; letter-spacing: .02em; color: var(--pal-g, var(--gold)); white-space: nowrap; }
+.cl-wk.past { background: transparent; }
+.cl-wk.past .cl-n { opacity: .45; }
+.cl-wk.jig { animation: wkJig .26s ease-in-out infinite alternate; animation-delay: calc(var(--wi, 0) * -70ms); }
+.cl-wk.jig:nth-child(odd) { animation-direction: alternate-reverse; }
+@keyframes wkJig { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@media (prefers-reduced-motion: reduce) { .cl-wk.jig { animation: none; } }
+.cl-wk .wk-x { position: absolute; top: -15px; right: -15px; z-index: 3; width: 36px; height: 36px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+.cl-wk .wk-x i { display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: #8e8e93; box-shadow: 0 1px 4px rgba(0,0,0,.25); position: relative; }
+.cl-wk .wk-x i::before, .cl-wk .wk-x i::after { content: ''; position: absolute; width: 10px; height: 2px; border-radius: 1px; background: #fff; transform: rotate(45deg); }
+.cl-wk .wk-x i::after { transform: rotate(-45deg); }
+.wk-ghost .wk-x { display: none; }
+.cl-wk.fut { color: var(--ink); }
+.cl-wk.om .cl-n { color: var(--muted); }
+.cl-wk .cl-ic { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; touch-action: manipulation; }
+.cl-wk[data-wkdrag] { cursor: grab; }
+.cl-wk[data-wkw="1"] .cl-ic { background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.cl-wk .cl-ic .mc-ic { width: 24px; height: 24px; }
+.cl-wk b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 700; }
+.cl-wk b.rest { color: var(--muted); font-weight: 500; }
+.cl-wk .mw-f { min-width: 20px; height: 18px; font-size: 11px; }
+.cl-wk.past .cl-ic, .cl-wk.past b, .cl-wk.past .mw-f { opacity: .28; }
+.cl-wk.hot { background: rgba(var(--pal-g-rgb, var(--gold-rgb)), .3); box-shadow: inset 0 0 0 1.5px var(--pal-g, var(--gold)); }
+.cl-wk.wk-lift { background: transparent; outline: 1.5px dashed color-mix(in srgb, var(--ink) 28%, transparent); outline-offset: -3px; animation: none; }
+.cl-wk.wk-lift .cl-icw, .cl-wk.wk-lift b, .cl-wk.wk-lift .wk-x, .cl-wk.wk-lift .wk-dot { visibility: hidden; }
+.wk-ghost { animation: none !important; will-change: transform; transition: none; }
+.cl-wk .cl-icw, .cl-wk > b { transition: transform .3s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+.cl-wk.wk-pv .wk-x, .cl-wk.wk-pv .wk-dot { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .cl-wk .cl-icw, .cl-wk > b { transition: none; } }
+.wk-ghost .cl-n, .wk-ghost .wk-today, .wk-ghost .wk-dot { visibility: hidden; }
+body.hm-cal #view, body.hm-cal #view * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.wk-ghost { border-radius: 9px; background: var(--surface); box-shadow: 0 8px 20px rgba(0, 0, 0, .25), inset 0 0 0 1.5px var(--pal-g, var(--gold)); }
+.wk-ghost { transition: background .15s, box-shadow .15s, opacity .15s; }
+.wk-ghost.rm { background: #c0392b; color: #fff; opacity: .85; box-shadow: 0 10px 24px rgba(0,0,0,.3), inset 0 0 0 1.5px #ff8a7a; }
+.wk-ghost.rm .cl-n, .wk-ghost.rm b, .wk-ghost.rm .mw-f { color: #fff; background: transparent; }
+.wk-bin { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); transform: translateX(-50%); z-index: 89; pointer-events: none; padding: 10px 18px; border-radius: 22px;
+  background: var(--surface); color: var(--muted); border: 1.5px dashed var(--line); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.18); transition: background .15s, color .15s, border-color .15s; }
+.wk-bin .b, .wk-bin.on .a { display: none; } .wk-bin.on .b { display: inline; }
+.wk-bin.on { background: #c0392b; color: #fff; border: 1.5px solid #c0392b; }
+.wk-ur { display: flex; align-items: center; gap: 8px; margin: 4px 2px 0; }
+.wk-sp { flex: 1; }
+.wk-urb.ic { width: 42px; padding: 0; justify-content: center; }
+.wk-urb.sv { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+.cl-wkx { padding: 16px 0 14px; }
+.wk-urb { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; }
+.wk-urb svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.wk-urb:disabled { opacity: .35; }
+.cl-icw { position: relative; display: block; }
+.wk-dot { position: absolute; top: 4px; left: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--pal-g, var(--gold)); }
+.cl-wkx { grid-column: 1 / -1; text-align: left; }
+.wk-tip { margin: 2px 4px 4px; font-size: 12px; color: var(--muted); text-align: center; }
 </style>
 
 <header class="top">
@@ -3519,6 +3577,26 @@ function nmCmpT(a, b) {
   return PY_COL ? PY_COL.compare(a, b) : a.localeCompare(b);
 }
 function nmCmp(a, b) { return nmCmpT(nmZ(bareName(String(a || ''))), nmZ(bareName(String(b || '')))); }
+/* Ver 0.3z.4: older names of three exercises (still in the log) show in Chinese and Arabic too */
+I18N.load({"Triceps push down": "绳索下压", "Low-to-High Cable Chest Flye": "低位绳索夹胸", "Cable lateral raises": "绳索侧平举"});
+I18N.load({"Triceps push down": "دفع الترايسبس للأسفل", "Low-to-High Cable Chest Flye": "تفتيح الصدر بالكابل من الأسفل للأعلى", "Cable lateral raises": "الرفرفة الجانبية بالكابل"}, 'ar');
+I18N.load({ 'Who uses it': '谁在使用', 'Full list': '完整列表', 'All exercises · #': '全部动作 · #', 'All exercises': '全部动作' });
+I18N.load({"Saved. This change is for this week only. To change your weekly plan, go to Plans.": "已保存。此更改仅限本周。如需修改每周计划，请前往计划页。"});
+I18N.load({"Saved. This change is for this week only. To change your weekly plan, go to Plans.": "تم الحفظ. هذا التغيير لهذا الأسبوع فقط. لتغيير خطتك الأسبوعية، اذهب إلى الخطط."}, 'ar');
+I18N.load({"Hold a day to rearrange this week.": "按住某天即可调整本周安排。"});
+I18N.load({"Hold a day to rearrange this week.": "اضغط مطولًا على يوم لإعادة ترتيب هذا الأسبوع."}, 'ar');
+I18N.load({"Remove this workout": "去掉这次训练"});
+I18N.load({"Remove this workout": "إزالة هذا التمرين"}, 'ar');
+I18N.load({"Unsaved week changes were discarded": "未保存的本周更改已放弃"});
+I18N.load({"Unsaved week changes were discarded": "تم تجاهل تغييرات الأسبوع غير المحفوظة"}, 'ar');
+I18N.load({"Save": "保存", "Cancel": "取消", "Changes discarded": "已放弃更改"});
+I18N.load({"Save": "حفظ", "Cancel": "إلغاء", "Changes discarded": "تم تجاهل التغييرات"}, 'ar');
+I18N.load({"Drop outside the week to remove": "拖出本周即可去掉", "Release to remove": "松手即去掉", "Undo": "撤销", "Redo": "重做", "Undone": "已撤销", "Redone": "已重做"});
+I18N.load({"Drop outside the week to remove": "أفلته خارج الأسبوع للإزالة", "Release to remove": "أفلت للإزالة", "Undo": "تراجع", "Redo": "إعادة", "Undone": "تم التراجع", "Redone": "تمت الإعادة"}, 'ar');
+I18N.load({"Drag a workout icon to another day this week. × skips it.": "把训练图标拖到本周的另一天。点 × 跳过。", "The food plan moves with the workout.": "饮食安排跟着训练一起移动。", "The food plan of that day follows the rest day.": "那天的饮食按休息日安排。", "No plan in use": "没有在用的计划"});
+I18N.load({"Drag a workout icon to another day this week. × skips it.": "اسحب أيقونة التمرين إلى يوم آخر من هذا الأسبوع. × يتخطاه.", "The food plan moves with the workout.": "خطة الطعام تنتقل مع التمرين.", "The food plan of that day follows the rest day.": "خطة طعام ذلك اليوم تتبع يوم الراحة.", "No plan in use": "لا توجد خطة قيد الاستخدام"}, 'ar');
+I18N.load({"No week plan is in use.": "没有在用的周计划。", "Mon #": "周一 #", "Tue #": "周二 #", "Wed #": "周三 #", "Thu #": "周四 #", "Fri #": "周五 #", "Sat #": "周六 #", "Sun #": "周日 #"});
+I18N.load({"No week plan is in use.": "لا توجد خطة أسبوعية قيد الاستخدام.", "Mon #": "الإثنين #", "Tue #": "الثلاثاء #", "Wed #": "الأربعاء #", "Thu #": "الخميس #", "Fri #": "الجمعة #", "Sat #": "السبت #", "Sun #": "الأحد #"}, 'ar');
 /* Ver 0.3v.21 (user 2026-11-30: right after opening the app, the food box in Add food ignored the first swipes for a couple of
    seconds): touch handlers that can block a scroll (passive: false) used to sit on the whole document, so on the iPhone EVERY
    scroll had to wait for the app to answer first, and while the app was busy loading the Sheet the swipe stalled or was lost.
@@ -3585,8 +3663,8 @@ const BODY_TAB = 'Body metrics';
 const BODY_RANGE = "'" + BODY_TAB + "'!A1:U";
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SYNC_KEYS = ['wlite.dphist.v1', 'wlite.pullbw.v1', 'wlite.height.v1', 'wlite.hunit.v1', 'wlite.byear.v1', 'wlite.sex.v1', 'wlite.cooldown.v1', 'wlite.lookat.v1', 'wlite.chdef.v1', 'wlite.picok.v1', 'wlite.iconpre.v1', 'wlite.warmup.v1', 'wlite.name.v1', 'wlite.onboard.v1', 'wlite.obanswers.v1', 'wlite.style.v1', 'wlite.pal.v1', 'wlite.theme.v1',
-  'wlite.anim.v1', 'wlite.wmode.v1', 'wlite.showbw.v1', 'wlite.range.v1', 'wlite.plan.v1', 'wlite.donut.v1', 'wlite.mxdays.v1', 'wlite.tidyhide.v2'];
+const SYNC_KEYS = ['qsapp.dphist.v1', 'qsapp.pullbw.v1', 'qsapp.height.v1', 'qsapp.hunit.v1', 'qsapp.byear.v1', 'qsapp.sex.v1', 'qsapp.cooldown.v1', 'qsapp.lookat.v1', 'qsapp.chdef.v1', 'qsapp.picok.v1', 'qsapp.iconpre.v1', 'qsapp.warmup.v1', 'qsapp.name.v1', 'qsapp.onboard.v1', 'qsapp.obanswers.v1', 'qsapp.style.v1', 'qsapp.pal.v1', 'qsapp.theme.v1',
+  'qsapp.anim.v1', 'qsapp.wmode.v1', 'qsapp.showbw.v1', 'qsapp.range.v1', 'qsapp.plan.v1', 'qsapp.donut.v1', 'qsapp.mxdays.v1', 'qsapp.tidyhide.v2', 'qsapp.fplan.v1', 'qsapp.milestones.v1', 'qsapp.wkmove.v1'];
 var appSync = { on: false, quiet: false };
 var fsApp = {}, fsDel = new Set(), fsTry = 0;
 const MEM = {};
@@ -3910,7 +3988,13 @@ function planKeys(p) { return ALLKEYS.slice(0, planLen(p)); }
 function wrapLen(v) { return ((v - PL_MIN) % 9 + 9) % 9 + PL_MIN; }
 function mondayOf(iso) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return isoOf(d); }
 function planIndex(p, iso) { const s = p.start || mondayOf(todayIso()), n = planLen(p); const k = Math.round((new Date(iso + 'T12:00:00') - new Date(s + 'T12:00:00')) / 864e5); return ((k % n) + n) % n; }
+/* Ver 0.3z.15: a day moved or skipped for one week only (Home ring hold -> week sheet) wins over the plan (K_WMOVE) */
 function planDay(p, iso) {
+  if (!p) return null;
+  { const o = wkMoves()[iso]; if (o && o.pid === p.id) return o.d || null; }
+  return planDayRaw(p, iso);
+}
+function planDayRaw(p, iso) {
   if (!p) return null;
   if (p.once) { const k = Math.round((new Date(iso + 'T12:00:00') - new Date((p.start || mondayOf(todayIso())) + 'T12:00:00')) / 864e5); if (k < 0 || k >= planLen(p)) return null; }
   return p.days[planKey(planIndex(p, iso))] || null;
@@ -4128,13 +4212,21 @@ function viewCal() {
   const mx = Math.max(1, ...Object.values(nS));
   let g = '';
   ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(d => { g += '<span class="cl-wd">' + d + '</span>'; });
-  for (let i = 0; i < lead; i++) g += '<span></span>';
+  /* Ver 0.3z.16: this week's row is taller, shows the plan and can be dragged (calWkCell); days of this week from the
+     next / previous month fill the row's blanks so the week is always whole */
+  const wk = wkDates(), wkIn = wk.some(i => i.slice(0, 7) === ym), aOf = i => (.16 + .56 * (nS[i] || 0) / mx).toFixed(2);
+  const wkEnd = () => calWkBelow();
+  for (let i = 0; i < lead; i++) { const dd = new Date(y, m - 1, 1 - lead + i), iso = isoOf(dd); g += wkIn && wk.includes(iso) ? calWkCell(iso, { w: have.has(iso), a: aOf(iso), om: true }) + (iso === wk[6] ? wkEnd() : '') : '<span></span>'; }
   for (let d = 1; d <= nDays; d++) { const iso = ym + '-' + pad2(d), w = have.has(iso), c = 'cl-d' + (w ? ' w' : '') + (iso === t ? ' td' : '') + (iso === S.hmCalSel ? ' sel' : '') + (iso > t ? ' fut' : '');
+    if (wk.includes(iso)) { g += calWkCell(iso, { w, a: aOf(iso) });
+      if (iso === wk[6]) { g += wkEnd(); if (ym === now) break; }
+      else if (d === nDays) { for (let k = wk.indexOf(iso) + 1; k < 7; k++) g += calWkCell(wk[k], { w: have.has(wk[k]), a: aOf(wk[k]), om: true }); g += wkEnd(); }
+      continue; }
     g += w ? '<button class="' + c + '" style="--a:' + (.16 + .56 * (nS[iso] || 0) / mx).toFixed(2) + '" data-act="hm-cal-day" data-iso="' + iso + '" aria-label="' + esc(usOf(iso)) + ', workout, ' + (nS[iso] || 0) + ' sets"' + (iso === S.hmCalSel ? ' aria-pressed="true"' : '') + '>' + d + '</button>' : '<span class="' + c + '">' + d + '</span>'; }
   const mName = first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   return '<section class="panel cl-card"><div class="cl-h"><button class="cl-nav" data-act="hm-cal-m" data-d="-1" aria-label="Earlier month">‹</button><div><b>' + esc(mName) + '</b><small>' + nW + ' workout' + (nW === 1 ? '' : 's') + '</small></div>' +
     '<button class="cl-nav" data-act="hm-cal-m" data-d="1" aria-label="Later month"' + (ym >= now ? ' disabled' : '') + '>›</button></div><div class="cl-grid">' + g + '</div></section>' +
-    (S.hmCalSel ? viewDayDone(S.hmCalSel) : '<p class="hint cl-none">No workouts saved in ' + esc(first.toLocaleDateString('en-US', { month: 'long' })) + '.</p>');
+    (S.hmCalSel ? (S.hmCalSel >= t && wkDates().includes(S.hmCalSel) && !have.has(S.hmCalSel) ? calPlanned(S.hmCalSel) : viewDayDone(S.hmCalSel)) : '<p class="hint cl-none">No workouts saved in ' + esc(first.toLocaleDateString('en-US', { month: 'long' })) + '.</p>');
 }
 function dayRec(name, iso) {
   const rows = S.history.get(name) || [], u = unitOf(name); if (/warm.?up/i.test(name) || u === 'mins') return '';
@@ -4343,7 +4435,7 @@ const DEFAULT_WEEK = { 0: 'low', 1: 'high', 2: 'mid', 3: 'high', 4: 'mid', 5: 'm
 const FOOD_TAB = 'Food log', FOOD_RANGE = "'Food log'!A1:J";
 const SAVE_TIMEOUT = 30000;
 function weekPlan() { const w = store.get(K_WEEK); return Object.assign({}, DEFAULT_WEEK, w || {}); }
-const K_CDAY = K_WEEK.replace('carbweek', 'carbday'), WK_ORDER = [1, 2, 3, 4, 5, 6, 0];
+const K_CDAY = K_WEEK.replace('carbweek', 'carbday'), K_WMOVE = K_WEEK.replace('carbweek', 'wkmove'), WK_ORDER = [1, 2, 3, 4, 5, 6, 0];
 function dayIsWork(iso) {
   const ap = activePlan();
   if (!ap) { const wd = new Date(iso + 'T12:00:00').getDay(); return wd === 1 || wd === 3 || wd === 5; }
@@ -5248,6 +5340,7 @@ const DOCK_ADD = '<button class="dock-add" id="dockAdd" data-act="fadd-open" hid
 let dayLockSig = '', hmAutoT = [0, 0];
 function render0() {
   try { fplanSync(); } catch (e) {}
+  try { wkLeaveCheck(); } catch (e) {}
   if (S.tab === 'test' && !S.testMode) S.tab = 'settings';
   if (S.tab !== 'test' || !S.testMode) { S.tmLook = false; S.tmWb = false; }
   if (S.tab !== 'plans' && S.wbOpen) { S.wbOpen = false; S.wb = null; }
@@ -5285,6 +5378,7 @@ function render0() {
   document.body.classList.toggle('setup', S.tab === 'setup');
   if (S.tab === 'setup') { v.classList.remove('today-view'); v.innerHTML = viewSetup(); v._vk = null; return; }
   if (S.tab !== 'home') S.hmAnim = false;
+  try { lastInCheck(); } catch (e) {}
   // Ver 0.3v.20: drew = the tab's markup was really put on screen; the fitting / animation steps after it only run then
   let drew = true;
   if (S.tab === 'home' && S.hmCal) drew = viewPut(v, 'cal', viewCal());
@@ -5758,10 +5852,8 @@ function viewToday() {
   return h;
 }
 function nameBlock(name, hidePrefix) {
-  const e0 = exByName(name) || { cat: '', muscle: '', notes: '' };
-  const e = S.isOwner ? e0 : Object.assign({}, e0, { notes: '' });
-  const tip = e.notes ? '<span class="tip" role="tooltip">' + esc(e.notes) + '</span>' : '';
-  return '<span class="ex-name' + (e.notes ? ' has-tip" tabindex="0' : '') + '">' + esc(bareName(name)) + tip + '</span>' +
+  const e = exByName(name) || { cat: '', muscle: '' };
+  return '<span class="ex-name">' + esc(bareName(name)) + '</span>' +
     '<span class="meta">' + (e.cat ? '<span class="chip ' + catClass(e.cat) + '">' + esc(catLabel(e.cat)) + '</span>' : '') + (e.muscle ? '<span>' + esc(e.muscle) + '</span>' : '') + '</span>';
 }
 const EX_IMG = {};
@@ -7138,6 +7230,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.3z.32', '12162026', 'Matches the full app Ver 0.3z.32 (its 0.3z.15 to 0.3z.32). Home: the first ring now reads My week overview; tap it for the Workouts calendar. The calendar stops at this week (no future weeks or months) and you can swipe it left or right for other months. This week\'s row is taller and shows each day\'s workout. Hold a day (or the space beside or below the row): the days from today on jiggle like the iPhone Home Screen and workout days show a round ×. Keep holding, or hold a day again, to pick it up, then drag it onto another day to swap them (that day slides into the empty spot while you drag). Drag a day out of the week, or tap ×, to remove its workout. On a carb cycle the food days move with the workouts. Undo, Redo, Cancel and Save sit under the row; Save keeps the change for this week only (the weekly plan itself is changed on the Plans tab), and leaving without Save puts the week back. Tap a coming day to see its planned workout. Also: the title bar at the top is solid, a long press on the calendar page no longer selects text, and the weight and reps strips on the workout page work with a mouse (drag or wheel). Removed: the note that popped up on exercise names on the workout page.'],
   ['0.3z.14', '12152026', 'Matches the full app Ver 0.3z.14. Get started: the plan choice moved earlier. Right after What days would you like to train? comes My week plan, with Help me set up a plan draft or Skip, I\'ll decide my own plan later; then My training experience. The last page no longer has the extra I\'ll make my own plan later button (the choice was already made; the plan card there still lets you change it). Removed: that button on the last page (moved to its own step).'],
   ['0.3z.13', '12152026', 'Matches the full app Ver 0.3z.13. Get started\'s last page has a third choice, I\'ll make my own plan later: everything else is used and the suggested plan is left out. After Get started, a calm full-screen welcome appears (your picture, Welcome and your name, one line), then lifts away as Home settles in; tap to skip ahead. Test mode › New user: first open shows it too. Removed: the "All set" message (the welcome replaces it).'],
   ['0.3z.12', '12152026', 'Matches the full app Ver 0.3z.12. First open: after Create my Workout Lite folder, Get started now opens straight away instead of showing an empty Home for about a second first (also in Test mode › New user: first open). Removed: nothing.'],
@@ -8204,6 +8297,196 @@ function meDaySheet() {
     h += '<p class="section-sub">Food this day</p><p class="me-cnt ok">' + DAYTYPE[x.carb].name + (t ? ' · ' + Math.round(t.kcal).toLocaleString('en-US') + ' kcal · ' + Math.round(t.c) + ' g carbs · ' + Math.round(t.p) + ' g protein · ' + Math.round(t.f) + ' g fat' : '') + '</p>'; }
   return h + '</div></div>';
 }
+/* THIS WEEK IN THE MONTH CALENDAR (0.3z.16-0.3z.32). Home ring "My week overview" -> month calendar; this week's row is
+   taller (calWkCell) and can be rearranged. Hold a day (or the space beside / below the row) -> edit mode (S.wkEd): the
+   days from today on jiggle, workout days show ×. Hold a day again (or keep holding) to pick it up: dropping on another
+   day swaps them (the day under the card slides into the empty spot while dragging); dropping outside the row or tapping
+   × removes the workout. Each change is a one-week override (K_WMOVE {iso: {pid, d}} read by planDay; d null = rest),
+   applied at once as a draft: Undo / Redo / Cancel / Save under the row; leaving the calendar or closing the app = Cancel
+   (snapshot S.wkBase, also in localStorage K_WBASE). The weekly plan itself is changed on the Plans page. FOOD MOVES
+   WITH THE WORKOUT: on a carb cycle the two days swap letters and every other day keeps its own, pinned as one-day carb
+   picks (K_CDAY) where the automatic week would change it; those dates are listed in K_WMOVE._c. Tapping a day shows it
+   (saved record, or the planned workout for a coming day of this week). */
+let wkMv = { r: undefined, o: {} };
+function wkMoves() { const r = rawGet(K_WEEK.replace('carbweek', 'wkmove')); if (r !== wkMv.r) { let o = {}; try { o = r ? JSON.parse(r) : {}; } catch (e) { o = {}; } wkMv = { r, o: o && typeof o === 'object' ? o : {} }; } return wkMv.o; }
+function wkSetMoves(o) { const lo = isoOf(new Date(Date.now() - 21 * 864e5)); Object.keys(o).forEach(k => { if (/^\d{4}-/.test(k) && k < lo) delete o[k]; }); if (Array.isArray(o._c)) o._c = o._c.filter(k => k >= lo); store.set(K_WMOVE, o); wkMv.r = undefined; }
+function wkCopy(d) { if (!d) return null; const c = { type: d.type, items: (d.items || []).slice(), name: d.name || '' }; if (d.wu != null) c.wu = d.wu; if (d.cd != null) c.cd = d.cd; return c; }
+function wkWork(d) { return !!(d && d.type !== 'Rest' && (d.items || []).some(n => !/warm.?up/i.test(n))); }
+function wkLocked(iso) { return iso < todayIso(); }
+function wkDates() { const mon = new Date(mondayOf(todayIso()) + 'T12:00:00'); return [...Array(7)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return isoOf(d); }); }
+function calWkCell(iso, o) {
+  const ap = activePlan(), td = todayIso(), pd = ap ? planDay(ap, iso) : null, work = wkWork(pd), past = iso < td, mv = wkMoves(), ch = !!(ap && mv[iso] && mv[iso].pid === ap.id);
+  const word = !ap ? '' : work ? (pd.type === 'Custom' ? 'Mix' : pd.type) : 'Rest', d = new Date(iso + 'T12:00:00');
+  return '<div class="cl-d cl-wk' + (o.w ? ' w' : '') + (iso === td ? ' td' : '') + (iso === S.hmCalSel ? ' sel' : '') + (past ? ' past' : '') + (iso > td ? ' fut' : '') + (o.om ? ' om' : '') + (S.wkEd && ap && !past ? ' jig' : '') + '" data-act="hm-cal-day" data-iso="' + iso + '"' + (ap && !past ? ' data-wkdrag="' + iso + '" data-wkw="' + (work ? 1 : 0) + '"' : '') + ' role="button" tabindex="0"' +
+    ' style="--z:' + (8 - wkDates().indexOf(iso)) + ';--wi:' + d.getDay() + (o.w ? ';--a:' + o.a : '') + '"' + ' aria-label="' + esc(WEEKDAYS[d.getDay()] + ' ' + usOf(iso) + ': ' + (work ? pdLabel(pd) : 'Rest')) + '">' +
+    (iso === td ? '<span class="wk-today">Today</span>' : '') + '<span class="cl-n">' + d.getDate() + '</span>' +
+    (S.wkEd && work && !past ? '<button class="wk-x" data-act="wk-x" data-iso="' + iso + '" aria-label="Remove this workout"><i aria-hidden="true"></i></button>' : '') +
+    (ap ? '<span class="cl-icw"><span class="cl-ic">' + meIc(work ? pd.type : 'Rest') + '</span></span>' +
+      '<b' + (work ? '' : ' class="rest"') + '>' + esc(word) + '</b>' : '') +
+    (ch ? '<span class="wk-dot" aria-hidden="true"></span>' : '') + '</div>';
+}
+function calWkBelow() {
+  /* not editing: a one-line hint; editing: only Undo / Redo ... Cancel / Save */
+  const ap = activePlan(); if (!ap) return '';
+  const U = S.wkU || [], R = S.wkR || [];
+  let h = '<div class="cl-wkx' + (S.wkEd ? ' ed' : '') + '">';
+  if (!S.wkEd) return h + '<p class="wk-tip">Hold a day to rearrange this week.</p></div>';
+  h += '<div class="wk-ur"><button class="wk-urb ic" data-act="wk-undo"' + (U.length ? '' : ' disabled') + ' aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>' +
+    '<button class="wk-urb ic" data-act="wk-redo"' + (R.length ? '' : ' disabled') + ' aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>' +
+    '<span class="wk-sp"></span><button class="wk-urb" data-act="wk-cancel">Cancel</button>' +
+    '<button class="wk-urb sv" data-act="wk-save">Save</button></div>';
+  return h + '</div>';
+}
+function calPlanned(iso) {
+  const ap = activePlan(), pd = ap ? planDay(ap, iso) : null, work = wkWork(pd), d = new Date(iso + 'T12:00:00'), it = work ? dayOrder(pd.items) : [];
+  return '<section class="wdone wday"><div class="wdy-h"><b>' + esc(WEEKDAYS[d.getDay()]) + ' ' + esc(usOf(iso).replace(/\/\d{4}$/, '')) + '</b><span>' + esc(!ap ? 'No plan in use' : work ? pdLabel(pd) : 'Rest day') + '</span></div>' +
+    (it.length ? '<div class="wd-list">' + it.map(n => '<div class="wd-it"><b>' + esc(bareName(n)) + '</b><span></span></div>').join('') + '</div>' : '') +
+    '<p class="wd-sub">' + esc(DAYTYPE[dayKind(iso)].name) + '</p></section>';
+}
+function wkCarbs(dates) { const o = {}; dates.forEach(i => { o[i] = cycleKind(i); }); return o; }
+function wkPinCarbs(want, dates, mv) {
+  /* make each day of the week (past days too, so they never change) show want[iso]: drop our old pin, then pin again only where the automatic value differs */
+  const c = store.get(K_CDAY) || {}, mine = new Set(Array.isArray(mv._c) ? mv._c : []);
+  dates.forEach(i => { if (mine.has(i)) { delete c[i]; mine.delete(i); } });
+  store.set(K_CDAY, c);
+  dates.forEach(i => { if (!want[i]) return; const auto = cycleKind(i); if (auto !== want[i]) { c[i] = want[i]; mine.add(i); store.set(K_CDAY, c); } });
+  mv._c = [...mine];
+}
+function wkApply(a) {
+  const ap = activePlan(); if (!a || !ap) return;
+  const dates = wkDates(), cyc = !!DPLANS[dpKey()].cycle, k0 = cyc ? wkCarbs(dates) : null;
+  const A = wkCopy(planDay(ap, a.a)), B = a.b ? wkCopy(planDay(ap, a.b)) : null;
+  const toA = a.k === 'skip' ? null : (wkWork(B) ? B : null), toB = a.k === 'skip' ? undefined : (wkWork(A) ? A : null);
+  const mv = Object.assign({}, wkMoves());
+  const set = (iso, d) => { const raw = wkCopy(planDayRaw(ap, iso)), same = JSON.stringify(wkWork(raw) ? raw : null) === JSON.stringify(d);
+    if (same) delete mv[iso]; else mv[iso] = { pid: ap.id, d }; };
+  set(a.a, toA); if (a.b) set(a.b, toB);
+  wkSetMoves(mv);
+  if (cyc) { const want = Object.assign({}, k0); if (a.k === 'skip') delete want[a.a]; else { want[a.a] = k0[a.b]; want[a.b] = k0[a.a]; } wkPinCarbs(want, dates, mv); wkSetMoves(mv); saveFoodSet(); }
+  todayFollowPlan(); render();
+}
+/* undo / redo for this week's changes (session only); a snapshot = the week overrides (K_WMOVE) + one-day carb picks (K_CDAY) */
+function wkSnap() { return { mv: JSON.stringify(store.get(K_WMOVE) || {}), cd: JSON.stringify(store.get(K_CDAY) || {}) }; }
+function wkSame(a, b) { return a.mv === b.mv && a.cd === b.cd; }
+function wkRec(fn) { const s0 = wkSnap(); fn(); const s1 = wkSnap(); if (!wkSame(s0, s1)) { (S.wkU = S.wkU || []).push(s0); if (S.wkU.length > 30) S.wkU.shift(); S.wkR = []; render(); } }
+function wkRestore(s, quiet) {
+  store.set(K_WMOVE, JSON.parse(s.mv)); wkMv.r = undefined; store.set(K_CDAY, JSON.parse(s.cd));
+  saveFoodSet(); todayFollowPlan(); if (!quiet) render();
+}
+function wkStep(from, to, msg) { const st = S[from] || []; if (!st.length) return; const s = st.pop(); (S[to] = S[to] || []).push(wkSnap()); wkRestore(s); toast(msg); }
+/* Ver 0.3z.21: card swap animation. fx = [{iso, r (old rect to come from), lift, pop}], run on the cells drawn after
+   the change (FLIP: translate from the old place to the new one). Reduce Motion: none. */
+function wkFx(fx) {
+  /* only the card's content (icon + workout word) travels; the date numbers stay where they are */
+  if (!fx || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  requestAnimationFrame(() => fx.forEach(f => { const el = document.querySelector('.cl-wk[data-iso="' + f.iso + '"]'); if (!el || !el.animate) return;
+    const parts = [...el.querySelectorAll('.cl-icw, b')]; if (!parts.length) return;
+    if (f.pop) { parts.forEach(p => p.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 360, easing: 'ease-out' })); return; }
+    if (!f.r) return; const n = el.getBoundingClientRect(), dx = (f.r.left + f.r.width / 2) - (n.left + n.width / 2), dy = (f.r.top + f.r.height / 2) - (n.top + n.height / 2);
+    el.style.zIndex = f.lift ? 30 : 20; let left = parts.length;
+    parts.forEach(p => { const a = p.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + (f.lift ? 1.12 : 1) + ') rotate(' + (f.lift ? -4 : 0) + 'deg)' },
+      { transform: 'translate(' + dx * .4 + 'px,' + (dy * .4 + (f.lift ? -6 : 10)) + 'px) scale(' + (f.lift ? 1.08 : .92) + ')', offset: .45 },
+      { transform: 'none' }], { duration: f.lift ? 400 : 480, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      a.onfinish = a.oncancel = () => { if (--left <= 0) el.style.zIndex = ''; }; }); }));
+}
+function wkDirty() { return !!S.wkBase && !wkSame(wkSnap(), S.wkBase); }
+function wkEdit(ask) { if (!S.wkBase) { S.wkBase = wkSnap(); try { localStorage.setItem(K_WBASE, JSON.stringify(S.wkBase)); } catch (e) {} } wkRec(() => wkApply(ask)); }
+function wkStartEdit() { if (S.wkEd) return; S.wkEd = true; if (!S.wkBase) { S.wkBase = wkSnap(); try { localStorage.setItem(K_WBASE, JSON.stringify(S.wkBase)); } catch (e) {} } }
+function wkClose() { S.wkEd = false; S.wkBase = null; S.wkU = []; S.wkR = []; try { localStorage.removeItem(K_WBASE); } catch (e) {} }
+/* Ver 0.3z.19: leaving the calendar (or closing the app) with unsaved week changes = Cancel. The start snapshot is also
+   kept in localStorage (K_WBASE, this phone only) so a closed app puts the week back on its next start, once plans and
+   the synced settings have loaded. Called at the top of render0. */
+const K_WBASE = K_WEEK.replace('carbweek', 'wkbase');
+function wkLeaveCheck() {
+  document.body.classList.toggle('hm-cal', S.tab === 'home' && !!S.hmCal);
+  if (!S.wkBase) { try { const r = localStorage.getItem(K_WBASE); if (r) S.wkBase = JSON.parse(r); } catch (e) {} if (!S.wkBase) return; }
+  if ((S.tab === 'home' && S.hmCal) || !S.wp || S.wp.state !== 'ok' || !appSync.on) return;
+  const b = S.wkBase; wkClose(); if (!wkSame(wkSnap(), b)) { wkRestore(b, true); setTimeout(() => toast('Unsaved week changes were discarded'), 0); }
+}
+const WK_ACTIONS = {
+  'wk-undo'() { wkStep('wkU', 'wkR', 'Undone'); },
+  'wk-redo'() { wkStep('wkR', 'wkU', 'Redone'); },
+  'wk-save'() { const d = wkDirty(); wkClose(); if (d) toast('Saved. This change is for this week only. To change your weekly plan, go to Plans.'); render(); },
+  'wk-cancel'() { const b = S.wkBase; wkClose(); if (b && !wkSame(wkSnap(), b)) { wkRestore(b); toast('Changes discarded'); } else render(); },
+  'wk-x'(b) { const i = b.dataset.iso; wkEdit({ k: 'skip', a: i }); wkFx([{ iso: i, pop: true }]); },
+};
+(function wkDrag() {
+  /* the whole day cell is dragged (any day from today on, rest days too); see the block comment above calWkCell */
+  let D = null;
+  const cells = () => [...document.querySelectorAll('.cl-wk:not(.wk-ghost)')];
+  const rowBox = () => { let b = null; cells().forEach(c => { const r = c.getBoundingClientRect(); b = b ? { l: Math.min(b.l, r.left), t: Math.min(b.t, r.top), r: Math.max(b.r, r.right), b: Math.max(b.b, r.bottom) } : { l: r.left, t: r.top, r: r.right, b: r.bottom }; }); return b; };
+  const inRow = (x, y) => { const b = D.box; return b && x >= b.l - 8 && x <= b.r + 8 && y >= b.t - 14 && y <= b.b + 14; };
+  const cellAt = (x, y) => { if (!inRow(x, y)) return null; let best = null, bd = 1e9; cells().forEach(c => { const r = c.getBoundingClientRect(), d = Math.abs((r.left + r.right) / 2 - x); if (d < bd) { bd = d; best = c; } }); return best; };
+  const target = c => c && c.dataset.iso !== D.iso && !wkLocked(c.dataset.iso) && (D.w || c.dataset.wkw === '1') ? c : null;
+  const begin = () => { if (!D || D.on) return; D.on = true; if (!S.wkEd) { wkStartEdit(); cells().forEach(c => { if (c.dataset.wkdrag) c.classList.add('jig'); }); } D.box = rowBox(); const r = D.src.getBoundingClientRect();
+    D.ghost = D.src.cloneNode(true); D.ghost.className = D.ghost.className.replace(/\b(jig|sel|hot|td)\b/g, '') + ' wb-ghost wk-ghost'; D.ghost.style.width = r.width + 'px'; D.ghost.style.left = r.left + 'px'; D.ghost.style.top = r.top + 'px';
+    D.dx = D.x - r.left; D.dy = D.y - r.top; D.gx = D.x; D.gy = D.y; D.ghost.style.transform = 'translate3d(0,0,0) rotate(-2deg) scale(1.06)'; document.body.appendChild(D.ghost); D.src.classList.add('wk-lift');
+    if (D.w) { D.bin = document.createElement('div'); D.bin.className = 'wk-bin'; D.bin.innerHTML = '<span class="a">Drop outside the week to remove</span><span class="b">Release to remove</span>'; document.body.appendChild(D.bin); }
+    if (navigator.vibrate) try { navigator.vibrate(10); } catch (er) {} };
+  /* Ver 0.3z.26: no highlight on the day under the card. Instead that day's workout slides over into the empty spot the
+     dragged card left (pv), and slides back when the card moves on; the drop then only settles the dragged card. */
+  const pvOff = c => { c.querySelectorAll('.cl-icw, b').forEach(p => { p.style.transform = ''; }); c.classList.remove('wk-pv'); setTimeout(() => { if (!c.classList.contains('wk-pv')) c.style.zIndex = ''; }, 300); };
+  const pv = c => { if (D.hov === c) return; if (D.hov) pvOff(D.hov); D.hov = c; if (!c) return;
+    const sr = D.src.getBoundingClientRect(), tr = c.getBoundingClientRect(), dx = (sr.left + sr.width / 2) - (tr.left + tr.width / 2), dy = Math.abs(sr.top - tr.top) < 4 ? 0 : sr.top - tr.top;
+    c.style.zIndex = 25; c.classList.add('wk-pv'); c.querySelectorAll('.cl-icw, b').forEach(p => { p.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)'; }); };
+  const move = (x, y) => { D.x = x; D.y = y; if (!D.on) return; D.ghost.style.transform = 'translate3d(' + (x - D.gx) + 'px,' + (y - D.gy) + 'px,0) rotate(-2deg) scale(1.06)';
+    pv(target(cellAt(x, y)));
+    const out = D.w && !inRow(x, y); D.ghost.classList.toggle('rm', out); if (D.bin) D.bin.classList.toggle('on', out);
+    if (out !== D.out) { D.out = out; if (out && navigator.vibrate) try { navigator.vibrate(8); } catch (er) {} } };
+  const end = (x, y, cancel) => { if (!D) return; clearTimeout(D.t); const was = D.on, from = D.iso, w = D.w, out = !cancel && was && w && !inRow(x, y), c = !cancel && was ? target(cellAt(x, y)) : null;
+    const gr = D.ghost ? D.ghost.getBoundingClientRect() : null;
+    if (D.hov && D.hov !== c) pvOff(D.hov); if (D.ghost) D.ghost.remove(); if (D.bin) D.bin.remove(); if (D.src) D.src.classList.remove('wk-lift'); D = null;
+    if (!was) return; window.__wbJust = Date.now();
+    if (out) { wkEdit({ k: 'skip', a: from }); wkFx([{ iso: from, pop: true }]); }
+    else if (c) { const to = c.dataset.iso; wkEdit(w ? { k: 'mv', a: from, b: to } : { k: 'mv', a: to, b: from });
+      /* the card dropped on "to" slides in from where it was let go; the card that was on "to" slides over to "from" */
+      wkFx([{ iso: to, r: gr, lift: true }]); }
+    else render(); };
+  const mk = (t, x, y) => ({ src: t, iso: t.dataset.wkdrag, w: t.dataset.wkw === '1', x, y, x0: x, y0: y, on: false });
+  /* Ver 0.3z.23: outside edit mode a hold anywhere on the week row only starts edit mode (H); nothing is picked up.
+     In edit mode a day is picked up by holding it again (280 ms), then dragged. */
+  let H = null;
+  const pg = () => S.tab === 'home' && S.hmCal;
+  /* Ver 0.3z.24: the calendar card from this week's row down (row, the sides beside it, the hint below) starts editing on
+     a tap or a hold, not only the day cards */
+  const wkZone = (t, y) => { const card = t.closest && t.closest('.cl-card'), c = document.querySelector('.cl-wk:not(.wk-ghost)'); if (!card || !c) return false; return y >= c.getBoundingClientRect().top - 12; };
+  /* a render during the hold replaces the touched element; iOS / Chrome keep sending that touch's events to the removed
+     element, where they never reach document. So the touched element also forwards them while it is detached. */
+  const keep = tg => { const mv = ev => { if (!tg.isConnected) tMove(ev); }, en = ev => { off(); if (!tg.isConnected) { tEnd(ev); try { tchUp(); } catch (er) {} } }, cn = ev => { off(); if (!tg.isConnected) { tCancel(ev); try { tchUp(); } catch (er) {} } },
+      off = () => { tg.removeEventListener('touchmove', mv); tg.removeEventListener('touchend', en); tg.removeEventListener('touchcancel', cn); };
+    tg.addEventListener('touchmove', mv, { passive: false }); tg.addEventListener('touchend', en); tg.addEventListener('touchcancel', cn); };
+  document.addEventListener('touchstart', e => { if (!pg() || e.touches.length !== 1 || !e.target.closest) return; const p = e.touches[0]; keep(e.target);
+    if (S.wkEd) { const t = e.target.closest('[data-wkdrag]'); if (!t || e.target.closest('.wk-x')) return; D = mk(t, p.clientX, p.clientY); D.t = setTimeout(begin, 280); return; }
+    if (!(e.target.closest('.cl-wk') || wkZone(e.target, p.clientY)) || !activePlan()) return;
+    const di = (e.target.closest('[data-wkdrag]') || {}).dataset; const iso = di && di.wkdrag;
+    H = { x0: p.clientX, y0: p.clientY, x: p.clientX, y: p.clientY, on: false }; H.t = setTimeout(() => { if (!H) return; H.on = true; wkStartEdit(); if (navigator.vibrate) try { navigator.vibrate(10); } catch (er) {} shTouch = false; shPend = false; holdRend = true; try { render(); } finally { holdRend = false; }
+      /* Ver 0.3z.27: keep holding (300 ms more) or start moving, and the day under the finger is picked up without lifting */
+      const c = iso && document.querySelector('.cl-wk[data-wkdrag="' + iso + '"]'); if (c) { D = mk(c, H.x, H.y); D.x0 = H.x; D.y0 = H.y; D.fromH = true; D.t = setTimeout(begin, 300); } }, 450); }, { passive: true });
+  const tMove = e => { const p = e.touches[0];
+    if (H) { H.x = p.clientX; H.y = p.clientY; if (!H.on && Math.hypot(p.clientX - H.x0, p.clientY - H.y0) > 8) { clearTimeout(H.t); H = null; } }
+    if (!D) return;
+    if (!D.on) { if (Math.hypot(p.clientX - D.x0, p.clientY - D.y0) > 8) { if (D.fromH) { clearTimeout(D.t); D.x = p.clientX; D.y = p.clientY; begin(); } else { clearTimeout(D.t); D = null; return; } } else return; }
+    if (e.cancelable) e.preventDefault(); move(p.clientX, p.clientY); };
+  const tEnd = e => { if (H) { clearTimeout(H.t); if (H.on) window.__wbJust = Date.now(); H = null; } if (!D) return; const p = e.changedTouches[0]; end(p.clientX, p.clientY); };
+  const tCancel = () => { if (H) { clearTimeout(H.t); H = null; } if (D) end(-1, -1, true); };
+  document.addEventListener('touchmove', tMove, { passive: false });
+  document.addEventListener('touchend', tEnd);
+  document.addEventListener('touchcancel', tCancel);
+  /* Ver 0.3z.28: the mouse gets the same long press as a finger (MH): hold 450 ms -> edit mode, keep holding 300 ms more
+     or move -> the day is picked up. In edit mode a press-move drags as before. */
+  let MH = null;
+  document.addEventListener('mousedown', e => { if (e.button || !e.target.closest || !pg()) return;
+    if (S.wkEd) { const t = e.target.closest('[data-wkdrag]'); if (!t || e.target.closest('.wk-x')) return; D = mk(t, e.clientX, e.clientY); return; }
+    if (!(e.target.closest('.cl-wk') || wkZone(e.target, e.clientY)) || !activePlan()) return;
+    const iso = (e.target.closest('[data-wkdrag]') || { dataset: {} }).dataset.wkdrag;
+    MH = { x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false };
+    MH.t = setTimeout(() => { if (!MH) return; MH.on = true; wkStartEdit(); render();
+      const c = iso && document.querySelector('.cl-wk[data-wkdrag="' + iso + '"]'); if (c) { D = mk(c, MH.x, MH.y); D.fromH = true; D.mt = setTimeout(begin, 300); } }, 450); });
+  document.addEventListener('mousemove', e => { if (MH) { MH.x = e.clientX; MH.y = e.clientY; if (!MH.on && Math.hypot(e.clientX - MH.x0, e.clientY - MH.y0) > 6) { clearTimeout(MH.t); MH = null; } }
+    if (!D || D.t) return; if (!D.on && Math.hypot(e.clientX - D.x0, e.clientY - D.y0) > 6) { clearTimeout(D.mt); begin(); } if (D) move(e.clientX, e.clientY); });
+  document.addEventListener('mouseup', e => { if (MH) { clearTimeout(MH.t); if (MH.on) window.__wbJust = Date.now(); MH = null; } if (D && !D.t) { clearTimeout(D.mt); end(e.clientX, e.clientY); } });
+  document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.cl-wk')) e.preventDefault(); });
+})();
 function viewSettings() {
   let h = problemBox();
   const [v, d] = APP_VERSIONS[0];
@@ -8621,6 +8904,18 @@ function renderSetPick() {
       if (n !== last || (st._u && spGet(spItem() || { sets: [] }, S.sp ? S.sp.i : 0, k) === '')) { last = n; mark(n); if (st._u) spCommit(k, its[n].dataset.v, true); }
     }, { passive: true });
     ['pointerdown', 'touchstart', 'wheel'].forEach(ev => st.addEventListener(ev, () => { st._u = true; }, { passive: true }));
+    /* Ver 0.3z.31: mouse support. Press and drag the strip left / right (snap turned off while dragging, then it settles
+       on the nearest number); the mouse wheel moves one number per notch. A drag does not count as a tap on a number. */
+    let md = null, wt = 0;
+    st.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; md = { x: e.clientX, s0: st.scrollLeft, moved: false, id: e.pointerId }; });
+    st.addEventListener('pointermove', e => { if (!md || e.pointerId !== md.id) return; const dx = e.clientX - md.x;
+      if (!md.moved && Math.abs(dx) > 4) { md.moved = true; st.classList.add('sp-drag'); try { st.setPointerCapture(md.id); } catch (x) {} }
+      if (md.moved) { e.preventDefault(); st.scrollLeft = md.s0 - dx; } });
+    const mUp = () => { if (!md) return; const m = md; md = null; if (!m.moved) return; window.__wbJust = Date.now();
+      const n = Math.max(0, Math.min(its.length - 1, Math.round(st.scrollLeft / pitch))); st.classList.remove('sp-drag'); st.scrollTo({ left: n * pitch, behavior: 'smooth' }); };
+    st.addEventListener('pointerup', mUp); st.addEventListener('pointercancel', mUp);
+    st.addEventListener('wheel', e => { const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : 0; if (!d) return; e.preventDefault();
+      if (Date.now() - wt < 70) return; wt = Date.now(); const n = Math.max(0, Math.min(its.length - 1, Math.round(st.scrollLeft / pitch) + (d > 0 ? 1 : -1))); st.scrollTo({ left: n * pitch, behavior: 'smooth' }); }, { passive: false });
   });
 }
 let spSaveT = 0;
@@ -8815,7 +9110,7 @@ function hmRing(q, color, val, lab, k, o) {
     svg += '</g><path class="hm-chk" stroke="' + color + '" d="M36 51 l9 9 l19 -20" style="--d:' + (end + 250) + 'ms"/>';
   }
   const cu = o && o.num != null ? ' data-cu="' + o.num + '" data-tpl="' + esc(o.tpl) + '" data-ms="' + Math.max(400, end - base) + '" data-d="' + base + '"' : '';
-  return '<button class="hm-ring" data-act="' + (k === 'cal' ? 'hm-cal' : 'home-go') + '" data-k="' + k + '"' + (k === 'cal' ? ' aria-label="Workouts this week, open the month of workouts"' : '') + '><svg viewBox="0 0 100 100" aria-hidden="true">' + svg + '</svg><b' + cu + '>' + val + '</b><span>' + lab + '</span></button>';
+  return '<button class="hm-ring" data-act="' + (k === 'cal' ? 'hm-cal' : 'home-go') + '" data-k="' + k + '"' + (k === 'cal' ? ' aria-label="My week overview. Opens the calendar, where this week\'s workouts can be moved"' : '') + '><svg viewBox="0 0 100 100" aria-hidden="true">' + svg + '</svg><b' + cu + '>' + val + '</b><span>' + lab + '</span></button>';
 }
 function hmCountUp() {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8869,7 +9164,7 @@ function viewHome() {
     let k8 = 0; wkSt = wkSt.map(x => x.replace(/^\w+/, w => w !== 'rest' && k8 < nDone ? (k8++, 'done') : w === 'done' ? 'plan' : w));
   }
   let h = problemBox() + '<div class="hm-rings' + (S.hmAnim ? '' : ' anim hold') + '">' +
-    hmRing(nDone / goal, 'var(--gold)', nDone + ' / ' + goal, 'workouts this week', 'cal', { i: 0, days: wkSt, blocks: goal, done: nDone, num: nDone, tpl: '# / ' + goal }) +
+    hmRing(nDone / goal, 'var(--gold)', nDone + ' / ' + goal, 'My week overview', 'cal', { i: 0, days: wkSt, blocks: goal, done: nDone, num: nDone, tpl: '# / ' + goal }) +
     hmRing(Tg ? got.kcal / Tg.kcal : 0, 'var(--cw-high)', hmNum(got.kcal), Tg ? 'of ' + hmNum(Tg.kcal) + ' kcal' : 'kcal today', 'food', { i: 1, num: Math.round(got.kcal), tpl: '#', hit: !!Tg && Math.abs(got.kcal / Tg.kcal - 1) <= .1 + 1e-9, over: Tg && got.kcal / Tg.kcal > 1.1 + 1e-9 ? got.kcal / Tg.kcal - 1 : 0 }) +
     hmRing(Tg ? got.p / Tg.p : 0, 'var(--cw-low)', hmNum(got.p) + ' g', Tg ? 'of ' + hmNum(Tg.p) + ' g protein' : 'protein today', 'food', { i: 2, num: Math.round(got.p), tpl: '# g', hit: !!Tg && Math.abs(got.p / Tg.p - 1) <= .1 + 1e-9, over: Tg && got.p / Tg.p > 1.1 + 1e-9 ? got.p / Tg.p - 1 : 0 })     + '</div>';
   if (S.exercises && S.exercises.length) h += muscleCard();
@@ -8952,6 +9247,7 @@ const ACTIONS = {
   'smp-end'(b, it, e, act) { smpEnd(); },
   'smp-tip-x'(b, it, e, act) { S.smpTip = false; const t = document.getElementById('smpTip'); if (t) t.remove(); nuA2hs(); },
   ...WB_ACTIONS,
+  ...WK_ACTIONS,
   ...WC_ACTIONS,
   'start'(b, it, e, act) {
     if (it) { S.draft.items.forEach(x => { if (x !== it && x.open) { x.open = false; if (filledSets(x).length) x.done = true; } }); it.open = true;
@@ -9414,9 +9710,6 @@ wheelInit();
 var sheetFocusAt = 0;
 document.addEventListener('click', e => {
   if (Date.now() - wheelEat < 350) return;
-  const nm = e.target.closest('.ex-name.has-tip');
-  document.querySelectorAll('.ex-name.open').forEach(x => { if (x !== nm) x.classList.remove('open'); });
-  if (nm && !e.target.closest('.tip')) { nm.classList.toggle('open'); return; }
   const b = e.target.closest('[data-act]'); if (!b) return;
   if (b.classList.contains('sheet-bg') && Date.now() - sheetFocusAt < 900) return;
   const act = b.dataset.act;
@@ -9839,7 +10132,7 @@ let tabSw = null;
 function sideScroller(el) { for (let n = el; n && n !== document.body; n = n.parentElement) { if (n.scrollWidth > n.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(n).overflowX)) return true; } return false; }
 document.addEventListener('touchstart', e => {
   const t = e.target; tabSw = null;
-  if (e.touches.length !== 1 || drag || wdrag || t.closest('#bigPh, #phScr, #lightbox, input, textarea, select, .slider-box, .tabbar, .wveil, .sheet-bg, .fweeks') || sideScroller(t)) return;
+  if (e.touches.length !== 1 || drag || wdrag || t.closest('#bigPh, #phScr, #lightbox, input, textarea, select, .slider-box, .tabbar, .wveil, .sheet-bg, .fweeks, .cl-card') || sideScroller(t)) return;
   tabSw = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
 }, { passive: true });
 document.addEventListener('touchend', e => {
@@ -9850,6 +10143,21 @@ document.addEventListener('touchend', e => {
   const j = i + (dx < 0 ? 1 : -1); if (i < 0 || j < 0 || j >= tabs.length) return;
   goTab(tabs[j], null, dx < 0 ? 'in' : 'back');
 }, { passive: true });
+/* Ver 0.3z.25: swipe the Workouts calendar left / right for the next / previous month. This month is the last one: a
+   swipe toward the future there just gives a small bounce. Not while the week is being rearranged. */
+let clSw = null;
+document.addEventListener('touchstart', e => { clSw = null; const c = e.target.closest && e.target.closest('.cl-card'); if (!c || e.touches.length !== 1 || S.wkEd || !(S.tab === 'home' && S.hmCal)) return;
+  clSw = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }; }, { passive: true });
+document.addEventListener('touchend', e => { const w = clSw; clSw = null; if (!w || S.wkEd || document.querySelector('.wk-ghost')) return;
+  const dx = e.changedTouches[0].clientX - w.x, dy = e.changedTouches[0].clientY - w.y;
+  if (Math.abs(dx) < 50 || Math.abs(dx) < 1.8 * Math.abs(dy) || Date.now() - w.t > 800) return;
+  calSwipe(dx < 0 ? 1 : -1); }, { passive: true });
+function calSwipe(d) {
+  const [y, m] = S.hmCal.split('-').map(Number), n = new Date(y, m - 1 + d, 1), k = n.getFullYear() + '-' + pad2(n.getMonth() + 1), rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (k > todayIso().slice(0, 7)) { const c = document.querySelector('.cl-card'); if (c && c.animate && !rm) c.animate([{ transform: 'none' }, { transform: 'translateX(-14px)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); return; }
+  S.hmCal = k; S.hmCalSel = calLatest(k); render();
+  const c = document.querySelector('.cl-card'); if (c && c.animate && !rm) c.animate([{ transform: 'translateX(' + (d > 0 ? 44 : -44) + 'px)', opacity: .35 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
+}
 
 document.addEventListener('input', e => {
   if (e.target.id !== 'slider') return;
