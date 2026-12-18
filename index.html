@@ -1899,6 +1899,7 @@ body.wb-dragging { -webkit-user-select: none; user-select: none; }
 .wu-tabs::-webkit-scrollbar { display: none; }
 .wu-tab { flex: 0 0 auto; height: 32px; padding: 0 14px; border: 0; border-radius: 16px; background: rgba(120,120,128,.14); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1; font-family: inherit; cursor: pointer; transition: background .2s, color .2s; }
 .wu-tab.on { background: var(--brand); color: var(--gold); }
+.wu-tab { display: inline-flex; align-items: center; } /* Ver 0.4a.4: the name sits in the middle of the pill (it is a span, so it sat at the top) */
 .wu-ed { flex: 0 0 auto; width: 32px; height: 32px; border: 1.5px dashed rgba(120,120,128,.5); border-radius: 50%; background: none; color: var(--muted); font-size: 17px; font-weight: 600; line-height: 1; font-family: inherit; display: grid; place-items: center; cursor: pointer; }
 .wu-row { width: 100%; display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 10px 2px; border: 0; border-top: .5px solid var(--line); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .wu-row span { flex: 1; } .wu-row b { font-weight: 500; color: var(--muted); }
@@ -7229,6 +7230,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ["0.4a.4", "12182026", "Warm-up and cool-down recording page: the exercise name (e.g. Treadmill) now sits in the middle of its pill instead of at the top. Removed: nothing."],
   ["0.4a.3", "12182026", "Studio look, light, in the gold colour themes (Navy + Gold, Black + Gold, Crimson + Gold): the gold is a little brighter and lighter. It used to be mixed with the dark theme colour, which made it look dull and dirty. Other themes and dark looks are unchanged. Today: the muscle word Back is always dark blue (it took the theme colour, so it showed gold next to Shoulders). Removed: nothing."],
   ["0.4a.2", "12182026", "Workout recording page, in every light look (all colour themes, Classic and Studio): Finished and the 2:00 rest button are now a pale tint of the theme colour with a thin edge and dark text, and + set / - set are white with a thin grey line, so the page is calmer. Dark looks are unchanged. Removed: the strong gold fill and the dashed + set / - set outlines in light looks."],
   ["0.4a.1", "12182026", "Today: the cool-down card was grey with an extra gap below it, because it shared a style name with the countdown timer. It is now white like the warm-up card. Removed: nothing."],

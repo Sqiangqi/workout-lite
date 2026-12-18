@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4a.4 · 12/18/2026
+
+Warm-up and cool-down recording page: the exercise name (e.g. Treadmill) now sits in the middle of its pill instead of at the top.
+
 ## 0.4a.3 · 12/18/2026
 
 Studio look, light, in the gold colour themes (Navy + Gold, Black + Gold, Crimson + Gold): the gold is a little brighter and lighter (it used to be mixed with the dark theme colour, which made it look dull). Today: the muscle word Back is always dark blue, Biceps a lighter blue.
