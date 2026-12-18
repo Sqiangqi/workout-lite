@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4 · 12/18/2026
+
+Matches the full app Ver 0.4 (new letter). Today is now a page of picture cards: the warm-up on the first row, your exercises three to a row with their moving pictures and names, the cool-down on the last row. Tap a card to start it. The plan name is smaller and opens a menu with your plans, Adjust plan and New plan; + Add exercise sits at the top right. Under it, the muscles of the day in one joined line from head to legs (a bigger word means more sets; tap one to light up its exercises), then a thin line of segments that fills green as you finish exercises (gold while sets are entered) with a small Save at its end, which turns green when everything is done. Finished cards fade, stop moving and get a green check. Hold a card to rearrange today (the cards jiggle; drag one to move it, × takes out one with no sets yet, Done to finish). After saving, the line turns into the day's summary. Removed: the long exercise rows with Start / Edit buttons, the Add an exercise box and the Save session box at the bottom, the Adjust plan link, hold 1 s to move a row, swipe left to remove an exercise on Today, and Test mode's water meter.
+
 ## 0.3z.34 · 12/17/2026
 
 Matches the full app Ver 0.3z.34, so both share the same number again. Checked side by side with the full app: everything shared is the same. Small tidy: a doubled set of Chinese and Arabic names was removed, and the Show body weight setting got a new storage name, as in the full app (only the owner sees that switch). Nothing changes on screen. Removed: the doubled translation lines.
