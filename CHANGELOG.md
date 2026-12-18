@@ -2,7 +2,7 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
-## 0.4.1 · 12/18/2026
+## 0.4a.1 · 12/18/2026
 
 Today: the cool-down card was grey with an extra gap below it, because it shared a style name with the countdown timer. It is now white like the warm-up card.
 
