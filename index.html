@@ -918,7 +918,7 @@ html.vpcut:not(.sheet-kb) .sheet-bg { bottom: var(--vp-cut, 0px); }
 .tdp-menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 6px; width: auto; }
 .td-mus { display: flex; align-items: baseline; white-space: nowrap; overflow: hidden; line-height: 1.1; font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; margin: 2px 0 0; min-height: 22px; }
 .td-mus span { flex: none; color: var(--c); cursor: pointer; transition: opacity .2s; }
-.td-mus .m-Shoulders { --c: #b8893f; } .td-mus .m-Chest { --c: #a5532f; } .td-mus .m-Back { --c: var(--brand); } .td-mus .m-Biceps { --c: #3d5a8a; }
+.td-mus .m-Shoulders { --c: #b8893f; } .td-mus .m-Chest { --c: #a5532f; } .td-mus .m-Back { --c: #2f3e5c; } .td-mus .m-Biceps { --c: #4f78b8; }
 .td-mus .m-Triceps { --c: #7d5aa6; } .td-mus .m-Core { --c: #6f7c8d; } .td-mus .m-Legs { --c: #2f6f5e; }
 :root[data-theme="dark"] .td-mus .m-Back { --c: #9db4dc; } :root[data-theme="dark"] .td-mus .m-Biceps { --c: #7e9bd0; } :root[data-theme="dark"] .td-mus .m-Chest { --c: #d98a63; }
 :root[data-theme="dark"] .td-mus .m-Core { --c: #a3afbd; } :root[data-theme="dark"] .td-mus .m-Legs { --c: #6cc3a6; } :root[data-theme="dark"] .td-mus .m-Shoulders { --c: #e0b46e; } :root[data-theme="dark"] .td-mus .m-Triceps { --c: #b79ae0; }
@@ -1951,6 +1951,11 @@ body.wb-dragging { -webkit-user-select: none; user-select: none; }
   --gold: var(--acc-l); --gold-rgb: var(--pal-g-rgb); --gold-ink: #111111; --on-acc: #111111;
   --gold-hi: color-mix(in srgb, var(--pal-g) 40%, #ffffff);
   --accent: var(--acc-l); --accent-ink: #111111; --accent-soft: color-mix(in srgb, var(--pal-g) 22%, #ffffff);
+}
+/* Ver 0.4a.3: in the gold themes (Navy + Gold, Black + Gold, Crimson + Gold) the light Studio gold was mixed with the dark
+   theme colour and looked dirty; it is now the theme gold made a touch lighter instead */
+:root[data-style="studio"][data-style]:not([data-theme="dark"]):is([data-pal="navy"], [data-pal="bgold"], [data-pal="crimson"], :not([data-pal])) {
+  --acc-l: color-mix(in srgb, var(--pal-g) 94%, #ffffff);
 }
 :root[data-style="studio"][data-style][data-theme="dark"] {
   --bg: color-mix(in srgb, var(--pal-b) 45%, #000000); --surface: color-mix(in srgb, var(--pal-b) 32%, #1c1c1e);
@@ -7224,6 +7229,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ["0.4a.3", "12182026", "Studio look, light, in the gold colour themes (Navy + Gold, Black + Gold, Crimson + Gold): the gold is a little brighter and lighter. It used to be mixed with the dark theme colour, which made it look dull and dirty. Other themes and dark looks are unchanged. Today: the muscle word Back is always dark blue (it took the theme colour, so it showed gold next to Shoulders). Removed: nothing."],
   ["0.4a.2", "12182026", "Workout recording page, in every light look (all colour themes, Classic and Studio): Finished and the 2:00 rest button are now a pale tint of the theme colour with a thin edge and dark text, and + set / - set are white with a thin grey line, so the page is calmer. Dark looks are unchanged. Removed: the strong gold fill and the dashed + set / - set outlines in light looks."],
   ["0.4a.1", "12182026", "Today: the cool-down card was grey with an extra gap below it, because it shared a style name with the countdown timer. It is now white like the warm-up card. Removed: nothing."],
   ["0.4", "12182026", "New letter. Today is now a page of picture cards: the warm-up on the first row, your exercises three to a row with their moving pictures and names, the cool-down on the last row. Tap a card to start it. The plan name is smaller and opens a menu with your plans, Adjust plan and New plan; + Add exercise sits at the top right. Under it, the muscles of the day in one joined line from head to legs (a bigger word means more sets; tap one to light up its exercises), then a thin line of segments that fills green as you finish exercises (gold while sets are entered) with a small Save at its end, which turns green when everything is done. Finished cards fade, stop moving and get a green check. Hold a card to rearrange today (the cards jiggle like the week row; drag one to move it, × takes out one with no sets yet, Done to finish). After saving, the line turns into the day's summary. Removed: the long exercise rows with Start / Edit buttons, the Add an exercise box and the Save session box at the bottom, the Adjust plan link, hold 1 s to move a row (and the Top / Bottom edges), swipe left to remove an exercise on Today, and Test mode's water meter."],

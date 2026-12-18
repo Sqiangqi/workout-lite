@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4a.3 · 12/18/2026
+
+Studio look, light, in the gold colour themes (Navy + Gold, Black + Gold, Crimson + Gold): the gold is a little brighter and lighter (it used to be mixed with the dark theme colour, which made it look dull). Today: the muscle word Back is always dark blue, Biceps a lighter blue.
+
 ## 0.4a.2 · 12/18/2026
 
 Workout recording page, in every light look (all colour themes, Classic and Studio): Finished and the 2:00 rest button are now a pale tint of the theme colour with a thin edge and dark text, and + set / - set are white with a thin grey line, so the page is calmer. Dark looks are unchanged.
