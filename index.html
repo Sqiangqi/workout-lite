@@ -1309,9 +1309,11 @@ html.sheet-kb .fadd-sheet:has(#foodText:focus) > .fadd-body { flex: 0 1 auto; }
   display: flex; flex-direction: column; min-height: calc(100dvh - var(--hdr-h, 0px) - var(--tabbar-h) - 34px - env(safe-area-inset-top, 0px)); }
 #view .card[data-id].focus > * { flex: none; }
 #view .card[data-id].focus > .pic { flex: 1 1 0; min-height: 150px; max-height: calc((min(100vw, 640px) - 32px) / 1.5); width: 100%; max-width: none; aspect-ratio: auto; align-self: stretch; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
-#view .card[data-id].focus > .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-#view .card[data-id].focus > .pic.fxs { background: #f7f9fd; }
-#view .card[data-id].focus > .pic.fxs img { object-fit: contain; }
+/* Ver 0.4a.5: the whole picture always shows (cover cut off figures that sit low, e.g. Australian Pull-Up, when the
+   picture got shorter); the box takes the picture's own background colour */
+#view .card[data-id].focus > .pic { background: #f7f9fd; }
+:root[data-theme="dark"] #view .card[data-id].focus > .pic { background: #3d3d42; }
+#view .card[data-id].focus > .pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
 #view .card[data-id].focus .fx-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 #view .card[data-id].focus .last { font-size: 13px; padding: 4px 8px; }
 #view .card[data-id].focus .sets { gap: 6px; }
@@ -7230,6 +7232,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ["0.4a.5", "12182026", "Workout recording page: the moving picture always shows whole. When the page has extra rows (like Body weight on pull-ups) the picture gets shorter, and it used to be cut, so Australian Pull-Up showed only the head and the bar. Removed: nothing."],
   ["0.4a.4", "12182026", "Warm-up and cool-down recording page: the exercise name (e.g. Treadmill) now sits in the middle of its pill instead of at the top. Removed: nothing."],
   ["0.4a.3", "12182026", "Studio look, light, in the gold colour themes (Navy + Gold, Black + Gold, Crimson + Gold): the gold is a little brighter and lighter. It used to be mixed with the dark theme colour, which made it look dull and dirty. Other themes and dark looks are unchanged. Today: the muscle word Back is always dark blue (it took the theme colour, so it showed gold next to Shoulders). Removed: nothing."],
   ["0.4a.2", "12182026", "Workout recording page, in every light look (all colour themes, Classic and Studio): Finished and the 2:00 rest button are now a pale tint of the theme colour with a thin edge and dark text, and + set / - set are white with a thin grey line, so the page is calmer. Dark looks are unchanged. Removed: the strong gold fill and the dashed + set / - set outlines in light looks."],
