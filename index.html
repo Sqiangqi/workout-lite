@@ -6105,7 +6105,7 @@ function pullTop(it) {
     if (!bw) h += '<div class="pu-note">Enter your body weight to log pull-ups. The chart shows the weight you pull: body weight − band help. Kept private with your Food weight, never in the workout Sheet.</div>';
   } else {
     h += '<div class="pu-row"><span class="pu-lab">Body weight</span><b class="pu-val">' + esc(fmt(bw.kg * LB)) + ' lbs</b>' +
-      '<span class="pu-src">' + (bw.src === 'renpho' ? 'Renpho' : 'entered') + ' ' + esc(usOf(bw.iso).replace(/\/\d{4}$/, '')) + '</span><button class="btn sm" data-act="pu-bw-edit">Edit</button></div>';
+      '<span class="pu-src">' + esc(usOf(bw.iso).replace(/\/\d{4}$/, '')) + '</span><button class="btn sm" data-act="pu-bw-edit">Edit</button></div>';
   }
   if (noBand(it.name)) { b.on = false; return h + '</div>'; }
   h += '<div class="pu-row pu-band' + (bw ? '' : ' pu-off') + '"><label class="switch"><span>Band</span><input type="checkbox" role="switch" data-puband="1"' + (b.on ? ' checked' : '') + (bw ? '' : ' disabled') + '><i aria-hidden="true"></i></label>' +
@@ -7232,6 +7232,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ["0.4a.6", "12182026", "Pull-up recording page: the body weight line shows only the date of the weight (e.g. 12/18), not where it came from. Removed: the words Renpho / entered there."],
   ["0.4a.5", "12182026", "Workout recording page: the moving picture always shows whole. When the page has extra rows (like Body weight on pull-ups) the picture gets shorter, and it used to be cut, so Australian Pull-Up showed only the head and the bar. Removed: nothing."],
   ["0.4a.4", "12182026", "Warm-up and cool-down recording page: the exercise name (e.g. Treadmill) now sits in the middle of its pill instead of at the top. Removed: nothing."],
   ["0.4a.3", "12182026", "Studio look, light, in the gold colour themes (Navy + Gold, Black + Gold, Crimson + Gold): the gold is a little brighter and lighter. It used to be mixed with the dark theme colour, which made it look dull and dirty. Other themes and dark looks are unchanged. Today: the muscle word Back is always dark blue (it took the theme colour, so it showed gold next to Shoulders). Removed: nothing."],

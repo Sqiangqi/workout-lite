@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4a.6 · 12/18/2026
+
+Pull-up recording page: the body weight line shows only the date of the weight (e.g. 12/18), not where it came from.
+
 ## 0.4a.5 · 12/18/2026
 
 Workout recording page: the moving picture always shows whole. When the page has extra rows (like Body weight on pull-ups) the picture gets shorter, and it used to be cut, so Australian Pull-Up showed only the head and the bar.
