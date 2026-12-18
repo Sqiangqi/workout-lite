@@ -1901,6 +1901,63 @@ body.wb-dragging { -webkit-user-select: none; user-select: none; }
 .wu-tabs::-webkit-scrollbar { display: none; }
 .wu-tab { flex: 0 0 auto; height: 32px; padding: 0 14px; border: 0; border-radius: 16px; background: rgba(120,120,128,.14); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1; font-family: inherit; cursor: pointer; transition: background .2s, color .2s; }
 .wu-tab.on { background: var(--brand); color: var(--gold); }
+/* Ver 0.4a.8: recording page for weight and pull-up exercises (cardRec). Fixed layout, nothing scrolls: the picture takes
+   the space left over; the set card and the bottom row (Finished tile, rest timer) have fixed heights. */
+#view .card[data-id].focus.rc { --rcg: var(--pal-g, var(--gold)); gap: 8px; }
+#view .card[data-id].focus.rc > .pic { max-height: none; min-height: 120px; }
+#view .card[data-id].focus.rc .fx-title { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; height: 34px; align-items: baseline; }
+#view .card[data-id].focus.rc .fx-title .ex-name { font-size: 28px; flex: none; }
+#view .card[data-id].focus.rc .fx-title .meta { overflow: hidden; text-overflow: ellipsis; }
+#view .card[data-id].focus.rc .rc-bot { margin-top: auto; }
+#view .card[data-id].focus.rc .last { display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }
+.rc-bw { flex: none; border: 0; background: var(--surface); border-radius: 999px; padding: 2px 9px; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.rc-one { height: 160px; flex: none; background: var(--surface); border-radius: 16px; padding: 10px 12px; display: grid; grid-template-rows: 28px 1fr 46px; gap: 4px; box-shadow: 0 0 0 1px var(--line); }
+:root[data-style="studio"] .rc-one { box-shadow: none; }
+.rc-one.off { opacity: .45; }
+.rc-oh { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.rc-dts { display: flex; gap: 6px; min-width: 0; }
+.rc-dt { flex: none; width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1.5px solid var(--line); background: none; font: 700 11.5px var(--font-display); color: var(--muted); display: grid; place-items: center; }
+.rc-dt svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.rc-dt.ok { border: 0; background: color-mix(in srgb, var(--good) 78%, #ffffff); }
+.rc-dt.cur { box-shadow: 0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--rcg); }
+.rc-dt.rc-add { border-style: dashed; font-size: 15px; font-weight: 500; }
+.rc-nums { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; }
+.rc-bv { display: grid; justify-items: center; line-height: 1; min-width: 0; }
+.rc-bv span { font-size: 11px; color: var(--muted); margin-top: -2px; }
+.rc-x { font-style: normal; color: var(--muted); font-size: 22px; margin: 0 6px 12px; }
+.rc-num { border: 0; background: none; border-radius: 12px; padding: 0 12px; font: 700 40px/1.1 var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; transition: background .15s; }
+.rc-num.soft { color: color-mix(in srgb, var(--ink) 72%, var(--surface)); }
+.rc-num.txt { font-size: 28px; line-height: 1.55; }
+.rc-num.flash { animation: rcFlash .5s ease-out; }
+@keyframes rcFlash { 0% { background: color-mix(in srgb, var(--rcg) 55%, transparent); } 100% { background: transparent; } }
+.rc-pr { position: absolute; right: 0; top: 2px; font-size: 18px; }
+.rc-rec { border: 0; border-radius: 14px; font: 700 17px var(--font-display); background: color-mix(in srgb, var(--rcg) 30%, var(--surface)); color: color-mix(in srgb, var(--rcg) 40%, var(--ink)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rcg) 60%, var(--surface)); }
+.rc-rec.was { background: color-mix(in srgb, var(--good) 13%, var(--surface)); color: color-mix(in srgb, var(--good) 70%, var(--ink)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--good) 30%, var(--surface)); font-size: 15px; }
+.rc-rec.alld { background: var(--bg); color: var(--ink); box-shadow: none; font-size: 15px; }
+.rc-rec:active:not(:disabled), .rc-dt:active, .rc-num:active { transform: scale(.96); }
+#view .card[data-id].focus.rc .rc-bot { display: grid; grid-template-columns: 1fr var(--dial); gap: 14px; align-items: center; margin-top: 0; }
+#view .card[data-id].focus.rc .rc-fin { height: var(--dial); min-height: 0; border-radius: 24px; padding: 0; display: grid; place-items: center; align-content: center; gap: 6px; font-size: 18px; }
+.rc-fin svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#view .card[data-id].focus.rc .rc-rt { padding: 0; }
+html:root #view .card[data-id].focus.rc .rt-opt { min-width: 0; background: none; box-shadow: none; border-radius: 999px; padding: 2px 14px; font-size: calc(var(--dial) * .15); font-weight: 700; color: var(--ink); }
+html:root #view .card[data-id].focus.rc .rt-opt:not(.alt) { color: color-mix(in srgb, var(--rcg) 50%, var(--ink)); }
+html:root #view .card[data-id].focus.rc .rt-opt:active { background: var(--bg); }
+/* the wheel pops out of the tapped number */
+.rcp-bg { position: fixed; inset: 0; z-index: 70; background: rgba(20, 20, 22, .18); animation: rcFade .18s ease-out; }
+.rcp { position: fixed; z-index: 71; width: 150px; background: var(--surface); border-radius: 20px; box-shadow: 0 18px 40px rgba(0, 0, 0, .25); padding: 10px; animation: rcPopIn .22s cubic-bezier(.2, 1.3, .4, 1); }
+.rcp.out { animation: rcPopOut .15s ease-in forwards; } .rcp-bg.out { animation: rcFadeOut .15s ease-in forwards; }
+@keyframes rcPopIn { from { opacity: 0; transform: scale(.6); } }
+@keyframes rcPopOut { to { opacity: 0; transform: scale(.8); } }
+@keyframes rcFade { from { opacity: 0; } } @keyframes rcFadeOut { to { opacity: 0; } }
+.rcp-h { height: 18px; margin-bottom: 4px; line-height: 18px; overflow: hidden; text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .03em; margin-bottom: 4px; white-space: nowrap; }
+.rcp-wv { position: relative; box-sizing: border-box; height: 200px; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; padding: 80px 0; overscroll-behavior: contain;
+  -webkit-mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent); mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent); }
+.rcp-wv::-webkit-scrollbar { display: none; }
+.rcp-wv span { display: grid; place-items: center; height: 40px; scroll-snap-align: center; font: 600 19px var(--font-display); color: var(--muted); font-variant-numeric: tabular-nums; cursor: pointer; }
+.rcp-wv span.on { color: var(--ink); font-size: 26px; font-weight: 700; }
+.rcp::before { content: ''; position: absolute; left: 14px; right: 14px; top: 112px; height: 40px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--pal-g, var(--gold)); pointer-events: none; }
+:root[data-theme="dark"] .rc-rec { color: var(--rcg); }
+@media (prefers-reduced-motion: reduce) { .rcp, .rcp-bg, .rc-num.flash { animation: none; } }
 .wu-tab { display: inline-flex; align-items: center; } /* Ver 0.4a.4: the name sits in the middle of the pill (it is a span, so it sat at the top) */
 .wu-ed { flex: 0 0 auto; width: 32px; height: 32px; border: 1.5px dashed rgba(120,120,128,.5); border-radius: 50%; background: none; color: var(--muted); font-size: 17px; font-weight: 600; line-height: 1; font-family: inherit; display: grid; place-items: center; cursor: pointer; }
 .wu-row { width: 100%; display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 10px 2px; border: 0; border-top: .5px solid var(--line); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
@@ -2368,6 +2425,7 @@ body.hm-cal #view, body.hm-cal #view * { -webkit-user-select: none; user-select:
 <div id="iconSheet"></div>
 <div id="a2hsSheet"></div>
 <div id="setPick"></div>
+<div id="rcPop"></div>
 <div id="nameSheet"></div>
 <div id="obSheet"></div>
 <script>
@@ -3525,6 +3583,9 @@ I18N.load({"Send feedback…": "发送反馈…", "Add a screenshot": "添加截
 I18N.load({"Send feedback…": "أرسل ملاحظات…", "Add a screenshot": "أضف لقطة شاشة", "Or tap the speech bubble at the bottom of any page.": "أو اضغط فقاعة الحديث أسفل أي صفحة.", "Send feedback": "أرسل الملاحظات"}, 'ar');
 I18N.load({"Notes on recent app errors on this phone are added, to help find the bug.": "会附上这部手机上最近的应用错误记录，帮助找到问题。"});
 I18N.load({"Notes on recent app errors on this phone are added, to help find the bug.": "تُضاف ملاحظات عن أخطاء التطبيق الأخيرة على هذا الهاتف، للمساعدة في إيجاد الخلل."}, 'ar');
+/* Ver 0.4a.8: recording page */
+I18N.load({"Record set #": "记录第 # 组", "Set # recorded · tap to undo": "第 # 组已记录 · 点按撤销", "All # sets done · + add a set": "# 组全部完成 · + 加一组", "Set # of #": "第 # 组 / 共 # 组", "Set # · band help": "第 # 组 · 弹力带助力", "Set # · reps": "第 # 组 · 次数", "Set # · *": "第 # 组 · *", "BW # lbs ✎": "体重 # lbs ✎", "Edit body weight": "修改体重", "Add a set": "加一组", "Set #, recorded": "第 # 组，已记录"});
+I18N.load({"Record set #": "سجّل المجموعة #", "Set # recorded · tap to undo": "سُجّلت المجموعة # · اضغط للتراجع", "All # sets done · + add a set": "اكتملت المجموعات الـ# · + أضف مجموعة", "Set # of #": "المجموعة # من #", "Set # · band help": "المجموعة # · مساعدة الشريط", "Set # · reps": "المجموعة # · التكرارات", "Set # · *": "المجموعة # · *", "BW # lbs ✎": "الوزن # lbs ✎", "Edit body weight": "عدّل وزن الجسم", "Add a set": "أضف مجموعة", "Set #, recorded": "المجموعة #، مسجّلة"}, 'ar');
 I18N.load({"Signed in as": "已登录：", "Use a different account": "使用其他账号", "Connecting to Google…": "正在连接 Google…"});
 I18N.load({"Signed in as": "مسجّل الدخول باسم", "Use a different account": "استخدم حسابًا آخر", "Connecting to Google…": "جارٍ الاتصال بـ Google…"}, 'ar');
 I18N.load({"In the bar at the bottom of Safari (on some iPhones, tap": "在 Safari 底部的栏里（有些 iPhone 要先点", "first).": "）。", "Scroll down and tap \"Add to Home Screen\"": "向下滑动，点\"添加到主屏幕\"", "Test mode: on this device it would show as *.": "测试模式：在这台设备上会显示为*。", "a computer (the iPhone steps are shown)": "电脑（这里显示 iPhone 的步骤）", "an in-app browser": "应用内浏览器", "Android Chrome": "安卓 Chrome", "another iPhone browser": "其他 iPhone 浏览器", "Safari on iPhone": "iPhone 上的 Safari"});
@@ -4150,7 +4211,7 @@ function dupKey(name, w, r) {
   return String(name).trim().replace(/^\d+ /, '') + '|' + wn + '|' + String(r == null ? '' : r).trim().replace(/\//g, '');
 }
 function filledSets(item) {
-  return item.sets.filter(s => isTimed(item.name) ? String(s.w).trim() !== '' : (String(s.r).trim() !== '' || String(s.w).trim() !== ''));
+  return item.sets.filter(s => s.dn !== 0).filter(s => isTimed(item.name) ? String(s.w).trim() !== '' : (String(s.r).trim() !== '' || String(s.w).trim() !== ''));
 }
 function draftInSheet(d) {
   if (!d || !S.archive || !S.archive.length) return false; const en = buildEntries(d); if (!en.length) return false;
@@ -5367,6 +5428,7 @@ function render0() {
     if (ad) { const hid = !(S.tab === 'food' && !foodFuture() && PRIV_ID); if (ad.hidden !== hid) ad.hidden = hid; } }
   { const db = $('#dockBtn'); if (db) { const dh = navIcon('home', 26); if (db._h !== dh || db.innerHTML === '') { db._h = dh; db.innerHTML = dh; } setAt(db, 'aria-label', 'Home (now on ' + navName(S.tab) + ')'); } }
   if (S.tab !== 'today' && S.sp) renderSetPick();
+  if (S.tab !== 'today' && S.rcPop) rcPopRender();
   const v = $('#view');
   v.classList.toggle('today-view', S.tab === 'today'); v.classList.toggle('td-ed', S.tab === 'today' && !!S.tdEd);
   { const hd = document.querySelector('header.top'), r = document.documentElement; if (hd) { const x = hd.offsetHeight + 'px'; if (r.style.getPropertyValue('--hdr-h') !== x) r.style.setProperty('--hdr-h', x); } }
@@ -5378,7 +5440,7 @@ function render0() {
   let drew = true;
   if (S.tab === 'home' && S.hmCal) drew = viewPut(v, 'cal', viewCal());
   else if (S.tab === 'home') { drew = viewPut(v, 'home', viewHome()); if (drew) { hmFitMus(); mxFit(); hmFitScreen(); hmFitLater(); if (!S.hmAnim) hmStart(); snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 0), setTimeout(a2hsAuto, 1600)]; }
-  else if (S.tab === 'today') { drew = viewPut(v, 'today', viewToday() + wcSheet()); renderTimer(); renderSetPick(); if (drew) { tdFit(); requestAnimationFrame(tdFit); } setPop(); if (drew) fxFit(); }
+  else if (S.tab === 'today') { drew = viewPut(v, 'today', viewToday() + wcSheet()); renderTimer(); renderSetPick(); rcPopRender(); if (drew) { tdFit(); requestAnimationFrame(tdFit); } setPop(); if (drew) fxFit(); }
   else if (S.tab === 'progress') drew = viewPut(v, 'progress', viewProgress() + msSheet());
   else if (S.tab === 'food') { v._vk = 'food'; drew = false; const keep = ['.fadd-pick', '.fadd-body'].map(q => { const b = document.querySelector(q); return b ? b.scrollTop : 0; }); const fh = viewFood() + dietSheets() + addFoodSheet() + qfSheet() + qfTableSheet();
     // Ver 0.3v.13: nothing changed (e.g. a background Sheet read that matches the saved copy) -> leave the page as it is
@@ -6028,6 +6090,7 @@ function cardToday(it, idx) {
   const warm = isWu(it), wtabs = warm ? wuTabs(it) : '';
   let h = '<section class="card open focus' + (warm ? ' warm' : '') + '" data-id="' + it.id + '" style="--n:' + Math.max(3, it.sets.length) + '">' +
     pics(it.name, false) + '<div class="titles fx-title">' + nameBlock(warm ? wuTitle() : it.name, true) + '</div>' + wtabs;
+  if (!warm && (!timed || unit === 'reps') && !isStopwatch(it.name)) return cardRec(it);
   if (!warm) h += lastLine(it.name);
   const cnt = unit === 'reps', noBw = cnt && !bwFor(todayIso());
   if (cnt) h += pullTop(it);
@@ -6065,6 +6128,72 @@ function cardToday(it, idx) {
   return h + '<div class="fx-row' + (setBtns ? '' : ' one') + '">' + (setBtns ? '<button class="add-set" data-act="add-set"' + (noBw ? ' disabled' : '') + '>+ set</button>' +
     '<button class="add-set" data-act="rem-set"' + (it.sets.length < 2 || noBw ? ' disabled' : '') + '>− set</button>' : '') +
     '<button class="run-btn fin fx-fin" data-act="finish">Finished</button></div></section>';
+}
+/* Ver 0.4a.8: recording page for weight and pull-up exercises. One fixed layout with no scrolling: picture (takes the
+   space left), name, one info line (body weight chip on pull-ups), the current set big with dots for the others and one
+   Record button, then the square Finished tile and the rest timer at the bottom. Tapping a number pops a wheel out of it;
+   where the wheel stops is saved. Record marks the set done (s.dn = 1), starts the rest and moves to the next set. */
+function rcDone(it, s) { return s.dn != null ? !!s.dn : String(s.w == null ? '' : s.w).trim() !== '' && (isCount(it.name) || String(s.r == null ? '' : s.r).trim() !== ''); }
+function rcCur(it) { const n = it.sets.length; if (it.cur != null && it.cur < n) return it.cur; const i = it.sets.findIndex(x => !rcDone(it, x)); return i < 0 ? n - 1 : i; }
+function rcFields(it) { return isCount(it.name) ? [['w', 'reps']].concat(noBand(it.name) ? [] : [['b', 'band help']]) : [['w', unitOf(it.name)], ['r', 'reps']]; }
+function rcVal(it, i, k) { const s = it.sets[i]; if (k === 'b') return s.bo != null || s.dn != null ? (sBandOn(it, s) ? +sBandLbs(it, s) || 0 : 0) : (sBandOn(it, s) ? +sBandLbs(it, s) || 0 : 0);
+  const v = s[k]; return v !== '' && v != null ? v : spGuess(it, i, k); }
+function rcShow(it, k, v) { return k === 'b' ? (+v ? fmt(+v) + ' lbs' : 'no band') : fmt(+v); }
+function cardRec(it) {
+  const cnt = isCount(it.name), bw = cnt ? bwFor(todayIso()) : null, noBw = cnt && !bw, n = it.sets.length, c = rcCur(it), x = it.sets[c];
+  let h = '<section class="card open focus rc" data-id="' + it.id + '">' + pics(it.name, false) + '<div class="titles fx-title">' + nameBlock(it.name, true) + '</div>';
+  let ln = lastLine(it.name);
+  if (cnt && bw) ln = ln.replace(/<\/div>$/, ' · <button class="rc-bw" data-act="pu-bw-edit" aria-label="Edit body weight">BW ' + esc(fmt(bw.kg * LB)) + ' lbs ✎</button></div>');
+  h += ln;
+  if (noBw || S.puEdit === it.id) h += pullTop(it);
+  const all = it.sets.every(y => rcDone(it, y)), dn = rcDone(it, x), add = n < 8;
+  const dots = it.sets.map((y, i) => { const d = rcDone(it, y); return '<button class="rc-dt' + (d ? ' ok' : '') + (i === c ? ' cur' : '') + '" data-act="rc-pick" data-i="' + i + '" aria-label="Set ' + (i + 1) + (d ? ', recorded' : '') + '">' +
+    (d ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>' : (i + 1)) + '</button>'; }).join('') +
+    (add ? '<button class="rc-dt rc-add" data-act="rc-add" aria-label="Add a set">+</button>' : '');
+  const big = (k, u) => '<div class="rc-bv"><button class="rc-num' + (k === 'b' ? ' txt' : '') + (dn ? '' : ' soft') + '" data-act="rc-wheel" data-i="' + c + '" data-k="' + k + '">' + esc(rcShow(it, k, rcVal(it, c, k))) + '</button><span>' + esc(u) + '</span></div>';
+  const F = rcFields(it), rec = cnt ? '' : recBadge(recordOf(it.name, rcVal(it, c, 'w'), rcVal(it, c, 'r')));
+  const nums = big(F[0][0], F[0][1]) + (F[1] ? '<i class="rc-x">' + (cnt ? '·' : '×') + '</i>' + big(F[1][0], F[1][1]) : '') + (rec ? '<span class="rc-pr" title="' + recTitle(recordOf(it.name, rcVal(it, c, 'w'), rcVal(it, c, 'r'))) + '">' + rec + '</span>' : '');
+  const btn = all ? '<button class="rc-rec alld" data-act="rc-add"' + (add ? '' : ' disabled') + '>' + esc(T_('All # sets done · + add a set', n)) + '</button>'
+    : dn ? '<button class="rc-rec was" data-act="rc-rec" data-i="' + c + '">' + esc(T_('Set # recorded · tap to undo', c + 1)) + '</button>'
+    : '<button class="rc-rec" data-act="rc-rec" data-i="' + c + '">' + esc(T_('Record set #', c + 1)) + '</button>';
+  h += '<div class="rc-one' + (noBw ? ' off' : '') + '"' + (noBw ? ' inert' : '') + '><div class="rc-oh"><span>' + esc(T_('Set # of #', c + 1, n)) + '</span><span class="rc-dts">' + dots + '</span></div><div class="rc-nums' + (cnt ? ' rc-pu' : '') + '">' + nums + '</div>' + btn + '</div>';
+  return h + '<div class="rc-bot"><button class="run-btn fin fx-fin rc-fin" data-act="finish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Finished</button><div class="rt rc-rt" id="restTimer" aria-label="Rest timer"></div></div></section>';
+}
+function T_(t) { const a = [].slice.call(arguments, 1); let i = 0; return t.replace(/#/g, () => a[i++]); }
+let rcSaveT = 0;
+function rcSet(it, i, k, v) {
+  const st = it.sets[i]; if (!st) return;
+  if (k === 'b') { pinBands(it); st.bo = +v > 0; st.b = +v > 0 ? String(v) : ''; if (+v > 0) it.band = { on: true, lbs: String(v) }; }
+  else { if (isCount(it.name) && st.bo == null) { st.bo = sBandOn(it, st); st.b = sBandLbs(it, st); } st[k] = String(v); }
+  if (!st.dn) st.dn = 0;
+}
+function rcPopRender() {
+  const box = document.getElementById('rcPop'); if (!box) return;
+  const p = S.rcPop, it = p && S.tab === 'today' && S.draft ? S.draft.items.find(x => x.id === p.id && x.open) : null;
+  if (!it || !it.sets[p.i]) { if (p) S.rcPop = null; if (box.firstChild) box.innerHTML = ''; box.dataset.sig = ''; return; }
+  const sig = p.id + '|' + p.i + '|' + p.k; if (box.dataset.sig === sig) return; box.dataset.sig = sig;
+  const cnt = isCount(it.name), cur = +rcVal(it, p.i, p.k);
+  let vals = p.k === 'b' ? Array.from({ length: 31 }, (_, n) => n * 5) : p.k === 'r' || cnt ? Array.from({ length: 50 }, (_, n) => n + 1) : Array.from({ length: 161 }, (_, n) => n * 2.5);
+  if (!isNaN(cur) && !vals.includes(cur)) vals = vals.concat([cur]).sort((a, b) => a - b);
+  const lab = p.k === 'b' ? T_('Set # · band help', p.i + 1) : p.k === 'r' || cnt ? T_('Set # · reps', p.i + 1) : T_('Set # · *', p.i + 1).replace('*', unitOf(it.name));
+  const pw = 150, ph = 242, x = Math.max(10, Math.min(innerWidth - pw - 10, p.x - pw / 2)), y = Math.max(10, Math.min(innerHeight - ph - 10, p.y - ph / 2));
+  box.innerHTML = '<div class="rcp-bg" data-act="rc-close"></div><div class="rcp" role="dialog" aria-label="' + esc(lab) + '" style="left:' + x + 'px;top:' + y + 'px;transform-origin:' + (p.x - x) + 'px ' + (p.y - y) + 'px"><div class="rcp-h">' + esc(lab) + '</div><div class="rcp-wv">' +
+    vals.map(n => '<span data-v="' + n + '"' + (n === cur ? ' class="on"' : '') + '>' + esc(rcShow(it, p.k, n)) + '</span>').join('') + '</div></div>';
+  const wv = box.querySelector('.rcp-wv'), its = [...wv.children], on = wv.querySelector('.on') || its[0];
+  wv.scrollTop = on.offsetTop - (wv.clientHeight - on.offsetHeight) / 2;
+  let t = 0; ['pointerdown', 'touchstart', 'wheel'].forEach(ev => wv.addEventListener(ev, () => { wv._u = true; }, { passive: true }));
+  wv.addEventListener('click', e => { const sp = e.target.closest('span[data-v]'); if (sp) { wv._u = true; wv.scrollTo({ top: sp.offsetTop - (wv.clientHeight - sp.offsetHeight) / 2, behavior: 'smooth' }); } });
+  wv.addEventListener('scroll', () => { if (!wv._u) return; clearTimeout(t); t = setTimeout(() => {
+    const mid = wv.scrollTop + wv.clientHeight / 2; let best = its[0], bd = 1e9;
+    its.forEach(sp => { const d = Math.abs(sp.offsetTop + sp.offsetHeight / 2 - mid); if (d < bd) { bd = d; best = sp; } });
+    its.forEach(sp => sp.classList.toggle('on', sp === best));
+    const it2 = S.draft && S.draft.items.find(q => q.id === p.id); if (!it2) return;
+    rcSet(it2, p.i, p.k, best.dataset.v);
+    const cell = document.querySelector('#view .card[data-id="' + p.id + '"] .rc-num[data-i="' + p.i + '"][data-k="' + p.k + '"]');
+    if (cell) { cell.textContent = rcShow(it2, p.k, +best.dataset.v); cell.classList.remove('soft', 'flash'); void cell.offsetWidth; cell.classList.add('flash'); }
+    try { if (navigator.vibrate) navigator.vibrate(6); } catch (x) {}
+    clearTimeout(rcSaveT); rcSaveT = setTimeout(saveDraft, 400);
+  }, 120); }, { passive: true });
 }
 function cdStep(unit) { return unit === 'mins' ? 60 : 10; }
 function cdInit(it, unit) {
@@ -7232,6 +7361,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ["0.4a.8", "12182026", "New recording page for weight and pull-up exercises, one fixed layout with no scrolling: the picture takes the free space; one info line (Last, plus a BW chip on pull-ups that opens the body weight edit); the set you are on in big numbers with small dots for the others (green tick = recorded, gold ring = the one you are on, tap a dot to go back, + adds a set); tap a number and a wheel pops out of it, where it stops is saved; one soft gold Record button records the set, starts the rest and moves to the next set (tap again on a recorded set to undo). Bottom row: square Finished tile on the left, rest timer on the right with 2:00 and 3:00 inside the ring (no pills). Rest ring colour runs red, orange, yellow, yellow-green to a lighter green. Removed: the set rows, the + set / − set buttons, the set picker sheet and the Body weight / Band rows on these pages (band help is now picked per set on the wheel)."],
   ["0.4a.6", "12182026", "Pull-up recording page: the body weight line shows only the date of the weight (e.g. 12/18), not where it came from. Removed: the words Renpho / entered there."],
   ["0.4a.5", "12182026", "Workout recording page: the moving picture always shows whole. When the page has extra rows (like Body weight on pull-ups) the picture gets shorter, and it used to be cut, so Australian Pull-Up showed only the head and the bar. Removed: nothing."],
   ["0.4a.4", "12182026", "Warm-up and cool-down recording page: the exercise name (e.g. Treadmill) now sits in the middle of its pill instead of at the top. Removed: nothing."],
@@ -8847,7 +8977,7 @@ function runTimer() { clearInterval(T.tick); T.tick = setInterval(renderTimer, 2
 const RT_C = 2 * Math.PI * 44;
 const RT_CLOCK = '<svg class="rt-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M9.5 2.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function rtCol(p) {
-  const K = [[0, 24, 92, 54], [.55, 48, 95, 50], [.85, 135, 55, 42], [1, 135, 55, 42]];
+  const K = [[0, 2, 80, 52], [.3, 28, 90, 52], [.55, 48, 95, 50], [.78, 82, 65, 45], [1, 135, 50, 50]]; /* Ver 0.4a.8: red start, lighter green end */
   let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++;
   const a = K[i], b = K[i + 1], f = Math.min(1, Math.max(0, (p - a[0]) / (b[0] - a[0])));
   return 'hsl(' + (a[1] + (b[1] - a[1]) * f).toFixed(0) + ' ' + (a[2] + (b[2] - a[2]) * f).toFixed(0) + '% ' + (a[3] + (b[3] - a[3]) * f).toFixed(0) + '%)';
@@ -9756,6 +9886,22 @@ const ACTIONS = {
     const lbs = sBandLbs(c, st) || (lastBand(c.name) > 0 ? String(lastBand(c.name)) : ''); st.bo = on; st.b = lbs; c.band = { on, lbs }; saveDraft(); render(); } },
   'sp-top'(b, it, e, act) { const c = spItem(); if (c) { const t = topSet(c.name), st = c.sets[S.sp.i]; st.w = t.w; if (t.r) st.r = t.r; $('#setPick').dataset.sig = ''; saveDraft(); render(); } },
   'sp-clear'(b, it, e, act) { const c = spItem(); if (c) { const st = c.sets[S.sp.i]; st.w = ''; st.r = ''; $('#setPick').dataset.sig = ''; saveDraft(); render(); } },
+  /* Ver 0.4a.8: recording page */
+  'rc-pick'(b, it) { if (it) { it.cur = +b.dataset.i; S.rcPop = null; render(); } },
+  'rc-add'(b, it) { if (!it || it.sets.length >= 8) return; const prev = it.sets[it.sets.length - 1];
+    it.sets.push({ w: '', r: '', pw: prev ? (prev.w || prev.pw || '') : '', pr: prev ? (prev.r || prev.pr || '') : '' }); it.cur = it.sets.length - 1; saveDraft(); render(); },
+  'rc-rec'(b, it) { if (!it) return; const i = +b.dataset.i, st = it.sets[i]; if (!st) return;
+    if (rcDone(it, st)) { st.dn = 0; it.cur = i; saveDraft(); render(); return; }
+    rcFields(it).forEach(([k]) => { if (k === 'b') { if (st.bo == null) { st.bo = sBandOn(it, st); st.b = sBandLbs(it, st); } } else if (st[k] === '' || st[k] == null) st[k] = String(spGuess(it, i, k)); });
+    if (isCount(it.name) && st.bo == null) { st.bo = sBandOn(it, st); st.b = sBandLbs(it, st); }
+    st.dn = 1; const nx = it.sets.findIndex((y, j) => j > i && !rcDone(it, y)), fst = it.sets.findIndex(y => !rcDone(it, y));
+    it.cur = nx >= 0 ? nx : fst >= 0 ? fst : i;
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {}
+    saveDraft(); startTimer(T.total || 120); render(); },
+  'rc-wheel'(b, it) { if (!it) return; const r = b.getBoundingClientRect(); S.rcPop = { id: it.id, i: +b.dataset.i, k: b.dataset.k, x: r.left + r.width / 2, y: r.top + r.height / 2 }; rcPopRender(); },
+  'rc-close'() { const box = document.getElementById('rcPop'), p = box && box.querySelector('.rcp');
+    if (p && !matchMedia('(prefers-reduced-motion: reduce)').matches) { p.classList.add('out'); box.querySelector('.rcp-bg').classList.add('out'); setTimeout(() => { S.rcPop = null; render(); }, 150); }
+    else { S.rcPop = null; render(); } },
   't120'(b, it, e, act) { startTimer(120); },
   't180'(b, it, e, act) { startTimer(180); },
   'tstop'(b, it, e, act) { S.mtArm = false; stopTimer(); },
