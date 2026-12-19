@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4b.1 · 12/19/2026
+
+Matches the full app Ver 0.4b.1 (new letter 0.4b). Today’s muscle line is new, in the style of a sequence-motif logo: all 8 body parts (Shoulders, Back, Chest, Biceps, Triceps, Forearms, Core, Legs), each as a big first letter with the rest of the name underneath. The most-worked body part is tallest, the next two are two thirds tall, the rest one third; body parts not worked today are small and faded. Warm-up and cool-down now count. Tap a body part to light up its exercises. Same height every day. Exercise pictures fixed: Incline Bench Rear Delt Raise redrawn (face down on the incline bench, arms open out to the sides), seated exercises have their feet on the floor, Arnold Press leans on a tilted backrest.
+
 ## 0.4a.8 · 12/18/2026
 
 New recording page for weight and pull-up exercises, one fixed layout with no scrolling: the picture takes the free space; one info line (Last, plus a BW chip on pull-ups that opens the body weight edit); the set you are on in big numbers with small dots for the others (green tick = recorded, gold ring = the one you are on, tap a dot to go back, + adds a set); tap a number and a wheel pops out of it, where it stops is saved; one soft gold Record button records the set, starts the rest and moves to the next set (tap again on a recorded set to undo). Bottom row: square Finished tile on the left, rest timer on the right with 2:00 and 3:00 inside the ring. The rest ring colour runs red, orange, yellow, yellow-green to a lighter green.

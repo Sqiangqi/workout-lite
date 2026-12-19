@@ -916,13 +916,22 @@ html.vpcut:not(.sheet-kb) .sheet-bg { bottom: var(--vp-cut, 0px); }
 .tdp-mi.adj { font-weight: 600; color: var(--accent); }
 .tdp-mi:disabled { opacity: .45; }
 .tdp-menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 6px; width: auto; }
-.td-mus { display: flex; align-items: baseline; white-space: nowrap; overflow: hidden; line-height: 1.1; font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; margin: 2px 0 0; min-height: 22px; }
-.td-mus span { flex: none; color: var(--c); cursor: pointer; transition: opacity .2s; }
-.td-mus .m-Shoulders { --c: #b8893f; } .td-mus .m-Chest { --c: #a5532f; } .td-mus .m-Back { --c: #2f3e5c; } .td-mus .m-Biceps { --c: #4f78b8; }
-.td-mus .m-Triceps { --c: #7d5aa6; } .td-mus .m-Core { --c: #6f7c8d; } .td-mus .m-Legs { --c: #2f6f5e; }
-:root[data-theme="dark"] .td-mus .m-Back { --c: #9db4dc; } :root[data-theme="dark"] .td-mus .m-Biceps { --c: #7e9bd0; } :root[data-theme="dark"] .td-mus .m-Chest { --c: #d98a63; }
-:root[data-theme="dark"] .td-mus .m-Core { --c: #a3afbd; } :root[data-theme="dark"] .td-mus .m-Legs { --c: #6cc3a6; } :root[data-theme="dark"] .td-mus .m-Shoulders { --c: #e0b46e; } :root[data-theme="dark"] .td-mus .m-Triceps { --c: #b79ae0; }
-.td-hl .td-mus span:not(.lit) { opacity: .3; }
+/* Ver 0.4b: muscle line (bpLine), motif-logo style, chosen with the user on 19 Dec 2026. 8 body parts head to toe, every day.
+   Each big first letter the same width, its HEIGHT by place: most worked full, 2nd / 3rd place two thirds (if at least half the
+   top's sets), the rest one third; parts not worked that day one third and faded. Letters touch (no gap). The rest of the word
+   underneath, squeezed to the letter's width (2 rows if needed). Fixed height every day. */
+.bp-line { display: flex; align-items: flex-start; gap: 0; white-space: nowrap; margin: 2px 0 0; height: 63px; overflow: visible; }
+.bp-line > [data-m] { display: flex; flex-direction: column; align-items: center; flex: none; color: var(--bc); cursor: pointer; transition: opacity .2s; }
+.bp-line > [data-m].off { opacity: .75; } :root[data-theme="dark"] .bp-line > [data-m].off { opacity: .5; }
+.bp-top { display: flex; align-items: flex-end; justify-content: center; height: 32px; }
+.bp-line svg { display: block; overflow: visible; }
+.bp-line text { font-family: var(--font-display); font-weight: 400; }
+.bp-seat { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; }
+.bp-ar { align-items: flex-end; height: 48px; } .bp-ar > [data-m] { justify-content: flex-end; }
+.bp-arw { display: block; line-height: 1.15; white-space: nowrap; transform-origin: 50% 100%; font-family: var(--font-display); }
+.td-hl .td-mus [data-m]:not(.lit) { opacity: .25; }
+.bp-Shoulders { --bc: #e66000; } .bp-Chest { --bc: #d1121f; } .bp-Back { --bc: #1243b8; } .bp-Biceps { --bc: #0b7a34; } .bp-Triceps { --bc: #7319b8; } .bp-Forearms { --bc: #9a6a00; } .bp-Core { --bc: #007a80; } .bp-Legs { --bc: #c0107a; }
+:root[data-theme="dark"] .bp-Shoulders { --bc: #ffb52e; } :root[data-theme="dark"] .bp-Chest { --bc: #ff5a6a; } :root[data-theme="dark"] .bp-Back { --bc: #5b93ff; } :root[data-theme="dark"] .bp-Biceps { --bc: #3ed27a; } :root[data-theme="dark"] .bp-Triceps { --bc: #b07ae0; } :root[data-theme="dark"] .bp-Forearms { --bc: #c9a84a; } :root[data-theme="dark"] .bp-Core { --bc: #2cc6c9; } :root[data-theme="dark"] .bp-Legs { --bc: #ff5c9a; }
 .td-hl [data-g] { transition: opacity .2s, box-shadow .2s; }
 .td-hl [data-g]:not(.lit) { opacity: .35; }
 .td-hl [data-g].lit { box-shadow: 0 0 0 2px var(--accent); }
@@ -3584,6 +3593,8 @@ I18N.load({"Send feedback…": "أرسل ملاحظات…", "Add a screenshot":
 I18N.load({"Notes on recent app errors on this phone are added, to help find the bug.": "会附上这部手机上最近的应用错误记录，帮助找到问题。"});
 I18N.load({"Notes on recent app errors on this phone are added, to help find the bug.": "تُضاف ملاحظات عن أخطاء التطبيق الأخيرة على هذا الهاتف، للمساعدة في إيجاد الخلل."}, 'ar');
 /* Ver 0.4a.8: recording page */
+I18N.load({"Muscles worked today, head to toe; tap one to see its exercises": "今天练到的肌肉，从头到脚；点一个看它的动作"});
+I18N.load({"Muscles worked today, head to toe; tap one to see its exercises": "العضلات المتمرنة اليوم من الرأس إلى القدم؛ اضغط واحدة لرؤية تمارينها"}, 'ar');
 I18N.load({"Record set #": "记录第 # 组", "Set # recorded · tap to undo": "第 # 组已记录 · 点按撤销", "All # sets done · + add a set": "# 组全部完成 · + 加一组", "Set # of #": "第 # 组 / 共 # 组", "Set # · band help": "第 # 组 · 弹力带助力", "Set # · reps": "第 # 组 · 次数", "Set # · *": "第 # 组 · *", "BW # lbs ✎": "体重 # lbs ✎", "Edit body weight": "修改体重", "Add a set": "加一组", "Set #, recorded": "第 # 组，已记录"});
 I18N.load({"Record set #": "سجّل المجموعة #", "Set # recorded · tap to undo": "سُجّلت المجموعة # · اضغط للتراجع", "All # sets done · + add a set": "اكتملت المجموعات الـ# · + أضف مجموعة", "Set # of #": "المجموعة # من #", "Set # · band help": "المجموعة # · مساعدة الشريط", "Set # · reps": "المجموعة # · التكرارات", "Set # · *": "المجموعة # · *", "BW # lbs ✎": "الوزن # lbs ✎", "Edit body weight": "عدّل وزن الجسم", "Add a set": "أضف مجموعة", "Set #, recorded": "المجموعة #، مسجّلة"}, 'ar');
 I18N.load({"Signed in as": "已登录：", "Use a different account": "使用其他账号", "Connecting to Google…": "正在连接 Google…"});
@@ -5881,8 +5892,6 @@ function viewToday() {
   return h;
 }
 /* Ver 0.4: the Today page as picture cards (see the CSS block of the same version) */
-const TD_MUS = ['Shoulders', 'Chest', 'Back', 'Biceps', 'Triceps', 'Core', 'Legs'];
-function tdGroups(name) { const e = exByName(name); return e ? groupsOf(e).filter(g => TD_MUS.includes(g)) : []; }
 /* the cool-down item: flagged by planFor, or (older drafts) the last item when it is the chosen cool-down */
 function tdCool(d) { const L = d.items, f = L.find(x => x.cool); if (f) return f; const z = L[L.length - 1], c = coolPick(); return z && L.length > 1 && c && z.name === c && !isWu(z) ? z : null; }
 function tdState(it) { return it.done && !it.open ? 2 : filledSets(it).length ? 1 : 0; }
@@ -5898,13 +5907,43 @@ function tdCard(it, s, kind) {
   return '<div class="tc' + cls + '" data-id="' + it.id + '" data-g="' + g + '" data-tdd="1"><button class="tc-b" data-act="start" aria-label="' + esc(bareName(it.name)) + (fin ? ', finished' : '') + '">' + tdImg(it.name, fin) + ok + '<span class="tc-nm">' + esc(bareName(it.name)) + '</span></button>' +
     (S.tdEd && !filledSets(it).length ? '<button class="tc-x" data-act="td-x" aria-label="Remove ' + esc(bareName(it.name)) + '"><i aria-hidden="true"></i></button>' : '') + '</div>';
 }
-/* muscle line: every muscle the day's exercises work, in body order (top to bottom), word size = planned sets */
-function tdMus(items) {
-  const v = {}; items.forEach(it => tdGroups(it.name).forEach(gr => { v[gr] = (v[gr] || 0) + Math.max(1, it.sets.length); }));
-  const L = TD_MUS.filter(m => v[m]); if (!L.length) return '';
-  const mx = Math.max.apply(null, L.map(m => v[m]));
-  return '<div class="td-mus" aria-label="Muscles worked today, top to bottom; tap one to see its exercises">' + L.map(m => '<span class="m-' + m + '" data-m="' + m + '" data-fs="' + (12 + 16 * v[m] / mx).toFixed(1) + '" style="font-size:' + (12 + 16 * v[m] / mx).toFixed(1) + 'px" title="' + v[m] + ' sets">' + m + '</span>').join('') + '</div>';
+/* Ver 0.4b: Today's muscle line = bpLine (see the CSS note). Body parts come from each comma part of the exercise's Muscle
+   worked text (Exercises column D, specific names since 19 Dec 2026), with older / looser words as fallback. Every Today card
+   counts, warm-up and cool-down included: an exercise adds its planned sets (at least 1) once to each body part it touches. */
+const BP = ['Shoulders', 'Back', 'Chest', 'Biceps', 'Triceps', 'Forearms', 'Core', 'Legs'];   /* display order: head to toe, but Back before Chest (0.4b.1, user) so the two B letters (Back, Biceps) are not side by side */
+const BP_NM = { Shoulders: ['Shoulders', '肩', 'الكتفان'], Chest: ['Chest', '胸', 'الصدر'], Back: ['Back', '背', 'الظهر'], Biceps: ['Biceps', '二头肌', 'البايسبس'],
+  Triceps: ['Triceps', '三头肌', 'الترايسبس'], Forearms: ['Forearms', '前臂', 'الساعدان'], Core: ['Core', '核心', 'الجذع'], Legs: ['Legs', '腿', 'الأرجل'] };
+const BP_RE = [['Shoulders', /delt|shoulder/], ['Chest', /chest|pec|serratus/], ['Back', /\blats?\b|back|trap|rhomb/], ['Biceps', /bicep|brachialis/],
+  ['Triceps', /tricep/], ['Forearms', /forearm|grip|wrist/], ['Core', /abdom|\babs\b|oblique|core/], ['Legs', /quad|glute|hamstring|calf|calves|\blegs?\b|adductor/]];
+function bpOfText(txt) { const out = [];
+  String(txt || '').toLowerCase().split(/[,;/]+/).forEach(p => BP_RE.forEach(([k, re]) => { if (re.test(p) && !out.includes(k)) out.push(k); }));
+  return BP.filter(k => out.includes(k)); }
+function tdGroups(name) { return bpOfText(tdMusText({ name: name })); }   /* cards' data-g, for tap-to-highlight */
+function bpCount(list) { const v = {}; list.forEach(([txt, n]) => bpOfText(txt).forEach(k => { v[k] = (v[k] || 0) + n; })); return v; }
+function bpEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function bpSplit(t) { if (t.length < 2) return [t]; const sp = t.indexOf(' '); if (sp > 0) return [t.slice(0, sp), t.slice(sp + 1)]; const h = Math.ceil(t.length / 2); return [t.slice(0, h), t.slice(h)]; }
+function bpLine(v, lang) {
+  lang = lang || (I18N.lang === 'zh' ? 'zh' : I18N.lang === 'ar' ? 'ar' : 'en');
+  const li = lang === 'zh' ? 1 : lang === 'ar' ? 2 : 0, mx = Math.max(0, ...BP.map(k => v[k] || 0)); if (!mx) return '';
+  const size = k => { const n = v[k] || 0; if (!n) return 1 / 3; const place = 1 + BP.filter(j => (v[j] || 0) > n).length;
+    return place === 1 ? 1 : place <= 3 && n >= mx / 2 ? 2 / 3 : 1 / 3; };
+  const col = k => { const n = v[k] || 0, nm = BP_NM[k][li], lab = nm + (n ? ' · ' + n : '');
+    return ' class="bp-' + k + (n ? '' : ' off') + '" data-m="' + k + '" title="' + bpEsc(lab) + '" role="img" aria-label="' + bpEsc(lab) + '"'; };
+  const aria = ' aria-label="Muscles worked today, head to toe; tap one to see its exercises" translate="no"';
+  if (lang === 'ar') { /* joined script: whole words at their own width, only their height changes (scaleY) */
+    const fs = Math.min(13, 300 / BP.reduce((a, k) => a + BP_NM[k][2].length * .52 + .35, 0)); return '<div class="td-mus bp-line bp-ar" dir="rtl"' + aria + '>' + BP.map(k => '<span' + col(k) + ' style="margin-left:' + (fs * .35).toFixed(1) + 'px"><span class="bp-arw" style="font-size:' + fs + 'px;transform:scaleY(' + (40 * size(k) / (fs * 1.15)).toFixed(2) + ')">' + bpEsc(BP_NM[k][2]) + '</span></span>').join('') + '</div>'; }
+  const zh = lang === 'zh', HT = 32, PX = 13, W = +Math.max(HT * (zh ? .95 : .62), 162 / BP.length).toFixed(1), cw = (zh ? 1 : .55) * PX;
+  return '<div class="td-mus bp-line"' + aria + '>' + BP.map(k => { const w = BP_NM[k][li], tail = w.slice(1), h = Math.round(HT * size(k));
+    const big = zh ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="width:' + W + 'px;height:' + h + 'px" aria-hidden="true"><text x="-7" y="88" font-size="100" textLength="114" lengthAdjust="spacingAndGlyphs" fill="currentColor">' + bpEsc(w[0]) + '</text></svg>'
+      : '<svg viewBox="0 0 60 72" preserveAspectRatio="none" style="width:' + W + 'px;height:' + h + 'px" aria-hidden="true"><text x="-5" y="72" font-size="100" textLength="70" lengthAdjust="spacingAndGlyphs" fill="currentColor">' + bpEsc(w[0]) + '</text></svg>';
+    const rows = !tail ? [] : (W / (tail.length * cw) >= .5 ? [tail] : bpSplit(tail));
+    const seat = rows.map(r => '<svg viewBox="0 0 ' + W + ' ' + PX + '" preserveAspectRatio="none" style="width:' + W + 'px;height:' + (PX + 1) + 'px" aria-hidden="true"><text x="0" y="' + (PX * .86).toFixed(1) + '" font-size="' + PX + '" textLength="' + Math.min(W, r.length * cw).toFixed(1) + '" lengthAdjust="spacingAndGlyphs" fill="currentColor">' + bpEsc(r) + '</text></svg>').join('');
+    return '<span' + col(k) + ' style="width:' + W + 'px"><span class="bp-top">' + big + '</span><span class="bp-seat">' + seat + '</span></span>'; }).join('') + '</div>';
 }
+function tdMusText(it) { /* the warm-up counts by its machine (plain "Warm-up" = Treadmill: legs) */
+  const wu = isWu(it), e = (wu && exByName(wuLabel(it.name))) || exByName(it.name), t = e && e.muscle ? e.muscle : '';
+  return t || (wu ? 'quads, glutes, calves' : ''); }
+function tdMus(items) { return bpLine(bpCount(items.map(it => [tdMusText(it), Math.max(1, it.sets.length)]))); }
 function tdGrid(d) {
   const L = d.items; if (!L.length) return '';
   const wu = L.filter(isWu), cd = tdCool(d), mid = L.filter(x => !isWu(x) && x !== cd), all = wu.concat(mid, cd ? [cd] : []);
@@ -5914,22 +5953,17 @@ function tdGrid(d) {
   const segs = wu.map(x => cl(tdState(x)) + ' e').concat(m.map((x, i) => i < g ? 'dn' : i < g + y ? 'go' : ''), cd ? [cl(tdState(cd)) + ' e'] : []);
   const done = all.filter(x => tdState(x) === 2).length, fin = done === all.length, n = buildEntries(d).length;
   const sv = n ? '<button class="td-save' + (fin ? ' ready' : '') + '" data-act="save"' + (S.saving || (!S.mcp && !S.tmDemo) ? ' disabled' : '') + '>' + (S.saving ? 'Saving…' : 'Save') + '</button>' : '';
-  return tdMus(mid.concat(cd ? [cd] : [])) +
+  return tdMus(all) +   /* Ver 0.4b: warm-up and cool-down count too */
     '<div class="td-seg"><div class="td-segs' + (fin ? ' all' : '') + '" role="progressbar" aria-valuemin="0" aria-valuemax="' + all.length + '" aria-valuenow="' + done + '" aria-label="' + done + ' of ' + all.length + ' done">' + segs.map(c => '<i class="' + c.trim() + '"></i>').join('') + '</div>' + sv + '</div>' +
     wu.map(x => tdCard(x, tdState(x), 'wu')).join('') +
     (mid.length ? '<div class="td-grid">' + mid.map(x => tdCard(x, tdState(x))).join('') + '</div>' : '') +
     (cd ? tdCard(cd, tdState(cd), 'cool') : '') +
     (S.tdEd ? '<p class="td-tip">Drag a card to move it. Tap Done when finished.</p>' : '');
 }
-/* fit: long names get a smaller font (down to 9 px) to fit in three lines; the muscle line is scaled to fill one row */
+/* fit: long card names get a smaller font (down to 9 px) to fit in three lines */
 function tdFit() {
   document.querySelectorAll('#view .tc-nm').forEach(n => { n.style.fontSize = ''; let f = parseFloat(getComputedStyle(n).fontSize);
     while (f > 9 && n.scrollHeight > 3 * f * 1.2 + 6) { f -= .5; n.style.fontSize = f + 'px'; } });
-  const w = document.querySelector('#view .td-mus'); if (!w || !w.clientWidth) return;
-  const sp = [...w.children]; sp.forEach(x => { x.style.fontSize = x.dataset.fs + 'px'; });
-  const tw = sp.reduce((a, x) => a + x.getBoundingClientRect().width, 0); if (!tw) return;
-  const big = Math.max.apply(null, sp.map(x => +x.dataset.fs)); let k = Math.min(28 / big, (w.clientWidth - 2) / tw); sp.forEach(x => { x.style.fontSize = (x.dataset.fs * k).toFixed(1) + 'px'; });
-  for (let i = 0; i < 12 && w.scrollWidth > w.clientWidth; i++) { k *= .98; sp.forEach(x => { x.style.fontSize = (x.dataset.fs * k).toFixed(1) + 'px'; }); }
 }
 try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.tab === 'today') tdFit(); }); window.addEventListener('resize', () => { if (S.tab === 'today') tdFit(); }); } catch (e) {}
 function nameBlock(name, hidePrefix) {
@@ -5938,7 +5972,7 @@ function nameBlock(name, hidePrefix) {
     '<span class="meta">' + (e.cat ? '<span class="chip ' + catClass(e.cat) + '">' + esc(catLabel(e.cat)) + '</span>' : '') + (e.muscle ? '<span>' + esc(e.muscle) + '</span>' : '') + '</span>';
 }
 const EX_IMG = {};
-const EX_PICS_URL = 'expics.json?v=3';
+const EX_PICS_URL = 'expics.json?v=6'; /* v6 (0.4b): Incline Bench Rear Delt Raise redrawn, seated pictures' feet on the floor, Arnold Press backrest */
 let EX_SCHEM = null, EX_ANIM = null, exPicsMiss = false, exPicsP = null;
 const PIC0 = {};
 function exPicsSet(d) { EX_SCHEM = d.schem || {}; EX_ANIM = d.anim || {}; try { EX_KEYS_LC = null; } catch (e) {} }
@@ -7361,6 +7395,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ["0.4b.1", "12192026", "Matches the full app Ver 0.4b.1 (new letter 0.4b). Today\u2019s muscle line is new, in the style of a sequence-motif logo: all 8 body parts (Shoulders, Back, Chest, Biceps, Triceps, Forearms, Core, Legs), each as a big first letter with the rest of the name underneath. The most-worked body part is tallest, the next two are two thirds tall, the rest one third; body parts not worked today are small and faded. Warm-up and cool-down now count. Tap a body part to light up its exercises. Same height every day. Exercise pictures fixed: Incline Bench Rear Delt Raise redrawn (face down on the incline bench, arms open out to the sides), seated exercises have their feet on the floor, Arnold Press leans on a tilted backrest."],
   ["0.4a.8", "12182026", "New recording page for weight and pull-up exercises, one fixed layout with no scrolling: the picture takes the free space; one info line (Last, plus a BW chip on pull-ups that opens the body weight edit); the set you are on in big numbers with small dots for the others (green tick = recorded, gold ring = the one you are on, tap a dot to go back, + adds a set); tap a number and a wheel pops out of it, where it stops is saved; one soft gold Record button records the set, starts the rest and moves to the next set (tap again on a recorded set to undo). Bottom row: square Finished tile on the left, rest timer on the right with 2:00 and 3:00 inside the ring (no pills). Rest ring colour runs red, orange, yellow, yellow-green to a lighter green. Removed: the set rows, the + set / − set buttons, the set picker sheet and the Body weight / Band rows on these pages (band help is now picked per set on the wheel)."],
   ["0.4a.6", "12182026", "Pull-up recording page: the body weight line shows only the date of the weight (e.g. 12/18), not where it came from. Removed: the words Renpho / entered there."],
   ["0.4a.5", "12182026", "Workout recording page: the moving picture always shows whole. When the page has extra rows (like Body weight on pull-ups) the picture gets shorter, and it used to be cut, so Australian Pull-Up showed only the head and the bar. Removed: nothing."],
@@ -8679,8 +8714,8 @@ const WK_ACTIONS = {
   document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#view .tc')) e.preventDefault(); });
   /* tap a muscle word: its exercises light up for a moment; tap outside the cards while editing: done */
   document.addEventListener('click', e => { if (S.tab !== 'today' || !e.target.closest) return; const v = $('#view');
-    const w = e.target.closest('#view .td-mus span');
-    if (w) { const m = w.dataset.m; v.classList.add('td-hl'); v.querySelectorAll('.td-mus span').forEach(x => x.classList.toggle('lit', x === w)); v.querySelectorAll('[data-g]').forEach(x => x.classList.toggle('lit', x.dataset.g.split(' ').includes(m)));
+    const w = e.target.closest('#view .td-mus [data-m]');
+    if (w) { const m = w.dataset.m; v.classList.add('td-hl'); v.querySelectorAll('.td-mus [data-m]').forEach(x => x.classList.toggle('lit', x === w)); v.querySelectorAll('[data-g]').forEach(x => x.classList.toggle('lit', x.dataset.g.split(' ').includes(m)));
       clearTimeout(v._tdh); v._tdh = setTimeout(() => { v.classList.remove('td-hl'); v.querySelectorAll('.td-hl .lit, #view .lit').forEach(x => x.classList.remove('lit')); }, 2200); return; }
     if (S.tdEd && !e.target.closest('.tc, [data-act]') && !(window.__wbJust && Date.now() - window.__wbJust < 400)) { S.tdEd = false; render(); } });
 })();
