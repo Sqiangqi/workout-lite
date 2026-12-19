@@ -2,6 +2,10 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4b.2 · 12/19/2026
+
+Matches the full app Ver 0.4b.2. Muscle line: when a body part's name takes two rows of small letters under its big letter (English), the two rows now sit right on top of each other with no gap.
+
 ## 0.4b.1 · 12/19/2026
 
 Matches the full app Ver 0.4b.1 (new letter 0.4b). Today’s muscle line is new, in the style of a sequence-motif logo: all 8 body parts (Shoulders, Back, Chest, Biceps, Triceps, Forearms, Core, Legs), each as a big first letter with the rest of the name underneath. The most-worked body part is tallest, the next two are two thirds tall, the rest one third; body parts not worked today are small and faded. Warm-up and cool-down now count. Tap a body part to light up its exercises. Same height every day. Exercise pictures fixed: Incline Bench Rear Delt Raise redrawn (face down on the incline bench, arms open out to the sides), seated exercises have their feet on the floor, Arnold Press leans on a tilted backrest.

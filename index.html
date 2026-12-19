@@ -926,7 +926,7 @@ html.vpcut:not(.sheet-kb) .sheet-bg { bottom: var(--vp-cut, 0px); }
 .bp-top { display: flex; align-items: flex-end; justify-content: center; height: 32px; }
 .bp-line svg { display: block; overflow: visible; }
 .bp-line text { font-family: var(--font-display); font-weight: 400; }
-.bp-seat { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; }
+.bp-seat { display: flex; flex-direction: column; gap: 0; margin-top: 2px; }   /* 0.4b.2: two rows touch */
 .bp-ar { align-items: flex-end; height: 48px; } .bp-ar > [data-m] { justify-content: flex-end; }
 .bp-arw { display: block; line-height: 1.15; white-space: nowrap; transform-origin: 50% 100%; font-family: var(--font-display); }
 .td-hl .td-mus [data-m]:not(.lit) { opacity: .25; }
@@ -5937,7 +5937,7 @@ function bpLine(v, lang) {
     const big = zh ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="width:' + W + 'px;height:' + h + 'px" aria-hidden="true"><text x="-7" y="88" font-size="100" textLength="114" lengthAdjust="spacingAndGlyphs" fill="currentColor">' + bpEsc(w[0]) + '</text></svg>'
       : '<svg viewBox="0 0 60 72" preserveAspectRatio="none" style="width:' + W + 'px;height:' + h + 'px" aria-hidden="true"><text x="-5" y="72" font-size="100" textLength="70" lengthAdjust="spacingAndGlyphs" fill="currentColor">' + bpEsc(w[0]) + '</text></svg>';
     const rows = !tail ? [] : (W / (tail.length * cw) >= .5 ? [tail] : bpSplit(tail));
-    const seat = rows.map(r => '<svg viewBox="0 0 ' + W + ' ' + PX + '" preserveAspectRatio="none" style="width:' + W + 'px;height:' + (PX + 1) + 'px" aria-hidden="true"><text x="0" y="' + (PX * .86).toFixed(1) + '" font-size="' + PX + '" textLength="' + Math.min(W, r.length * cw).toFixed(1) + '" lengthAdjust="spacingAndGlyphs" fill="currentColor">' + bpEsc(r) + '</text></svg>').join('');
+    const RH = PX * .82, seat = rows.map(r => '<svg viewBox="0 0 ' + W + ' ' + RH.toFixed(1) + '" preserveAspectRatio="none" style="width:' + W + 'px;height:' + RH.toFixed(1) + 'px" aria-hidden="true"><text x="0" y="' + (PX * .74).toFixed(1) + '" font-size="' + PX + '" textLength="' + Math.min(W, r.length * cw).toFixed(1) + '" lengthAdjust="spacingAndGlyphs" fill="currentColor">' + bpEsc(r) + '</text></svg>').join('');
     return '<span' + col(k) + ' style="width:' + W + 'px"><span class="bp-top">' + big + '</span><span class="bp-seat">' + seat + '</span></span>'; }).join('') + '</div>';
 }
 function tdMusText(it) { /* the warm-up counts by its machine (plain "Warm-up" = Treadmill: legs) */
@@ -7395,6 +7395,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ["0.4b.2", "12192026", "Matches the full app Ver 0.4b.2. Muscle line: when a body part's name takes two rows of small letters under its big letter (English), the two rows now sit right on top of each other with no gap."],
   ["0.4b.1", "12192026", "Matches the full app Ver 0.4b.1 (new letter 0.4b). Today\u2019s muscle line is new, in the style of a sequence-motif logo: all 8 body parts (Shoulders, Back, Chest, Biceps, Triceps, Forearms, Core, Legs), each as a big first letter with the rest of the name underneath. The most-worked body part is tallest, the next two are two thirds tall, the rest one third; body parts not worked today are small and faded. Warm-up and cool-down now count. Tap a body part to light up its exercises. Same height every day. Exercise pictures fixed: Incline Bench Rear Delt Raise redrawn (face down on the incline bench, arms open out to the sides), seated exercises have their feet on the floor, Arnold Press leans on a tilted backrest."],
   ["0.4a.8", "12182026", "New recording page for weight and pull-up exercises, one fixed layout with no scrolling: the picture takes the free space; one info line (Last, plus a BW chip on pull-ups that opens the body weight edit); the set you are on in big numbers with small dots for the others (green tick = recorded, gold ring = the one you are on, tap a dot to go back, + adds a set); tap a number and a wheel pops out of it, where it stops is saved; one soft gold Record button records the set, starts the rest and moves to the next set (tap again on a recorded set to undo). Bottom row: square Finished tile on the left, rest timer on the right with 2:00 and 3:00 inside the ring (no pills). Rest ring colour runs red, orange, yellow, yellow-green to a lighter green. Removed: the set rows, the + set / − set buttons, the set picker sheet and the Body weight / Band rows on these pages (band help is now picked per set on the wheel)."],
   ["0.4a.6", "12182026", "Pull-up recording page: the body weight line shows only the date of the weight (e.g. 12/18), not where it came from. Removed: the words Renpho / entered there."],
