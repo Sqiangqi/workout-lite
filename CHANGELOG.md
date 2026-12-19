@@ -2,6 +2,17 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4b.3 · 12/19/2026
+
+Matches the full app Ver 0.4b.3 (its 0.4a.7 and 0.4a.9 to 0.4a.13).
+- Diet plan stays as you set it after an update.
+- Rest timer: one rest time for every exercise (2:00 to begin with), changed with the pencil on the ring (0:30 to 3:00); the clock rides the ring as the rest goes on.
+- A card dragged with the mouse and let go outside the page no longer stays floating; Home always shows today's date.
+- Today edit mode: every card shows its × at once; a card with recorded sets asks first.
+- Add an exercise: tabs down the left (Search, then one per muscle) and your exercises with pictures; + adds to today and the sheet stays open.
+- Add food: tabs down the left (Search, Recent, Protein, Carbs, Fat); tap a food to add one piece or its usual amount, then − n + on the tile.
+- App settings (look, name, plan in use, rest time and more) now also save to your food Sheet, so they come back after an update or on another device.
+
 ## 0.4b.2 · 12/19/2026
 
 Matches the full app Ver 0.4b.2. Muscle line: when a body part's name takes two rows of small letters under its big letter (English), the two rows now sit right on top of each other with no gap.

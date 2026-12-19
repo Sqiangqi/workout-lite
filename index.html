@@ -980,6 +980,35 @@ html:root:not([data-theme="dark"]) #view .card.focus .fx-row .add-set { border: 
 .tc.tc-lift { border: 1.5px dashed var(--line); border-radius: var(--r); animation: none; }
 .tc-ghost { position: fixed; z-index: 60; pointer-events: none; margin: 0; animation: none !important; box-shadow: 0 12px 28px rgba(0,0,0,.28); border-radius: var(--r); }
 .tc-ghost .tc-x { display: none; }
+/* Ver 0.4a.12: Add an exercise with muscle tabs */
+.sheet.ad-sheet { height: min(86vh, 760px); height: min(86dvh, 760px); padding: 10px 0 0; gap: 0; grid-template-rows: auto 1fr; overflow: hidden; }
+.ad-sheet .sheet-h { padding: 2px 14px 10px; border-bottom: 1px solid var(--line); }
+.ad-bd { display: grid; grid-template-columns: 84px 1fr; min-height: 0; }
+.ad-rail { overflow-y: auto; scrollbar-width: none; padding: 4px 0 calc(16px + env(safe-area-inset-bottom, 0px)); border-right: 1px solid var(--line); background: var(--bg); }
+.ad-rail::-webkit-scrollbar { display: none; }
+.ad-tab { position: relative; display: grid; justify-items: center; gap: 3px; width: 100%; border: 0; background: none; padding: 14px 4px 13px; color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.15; cursor: pointer; }
+.ad-tab.srch { border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.ad-tab.on { background: var(--surface); color: var(--ink); }
+.ad-tab.on::before { content: ''; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px; border-radius: 0 3px 3px 0; background: var(--pal-g, var(--gold)); }
+.ad-pane { overflow-y: auto; min-height: 0; padding: 8px 12px calc(24px + env(safe-area-inset-bottom, 0px)); overscroll-behavior: contain; }
+.ad-t { font-size: 20px; font-weight: 700; margin: 4px 2px 6px; }
+.ad-sb { position: sticky; top: -8px; z-index: 2; background: var(--surface); padding: 0 0 6px; }
+.ad-sb .srch { margin: 0; }
+.ad-sb .srch input { font-size: 16px; }
+.ad-hint { font-size: 13px; color: var(--muted); margin: 8px 2px; }
+.ad-sec { margin: 12px 2px 2px; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
+.ad-row { display: grid; grid-template-columns: 70px 1fr 38px; gap: 10px; align-items: center; padding: 7px 2px; border-bottom: 1px solid var(--line); }
+.ad-th { width: 70px; height: 47px; border-radius: 10px; overflow: hidden; background: var(--bg); display: grid; place-items: center; }
+.ad-th img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ad-nm { display: grid; line-height: 1.2; }
+.ad-nm b { font-size: 15px; font-weight: 650; }
+.ad-nm small { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-nm em { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.ad-add { width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; font-size: 22px; font-weight: 600; line-height: 1; cursor: pointer; color: var(--ink); background: color-mix(in srgb, var(--pal-g, var(--gold)) 22%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pal-g, var(--gold)) 55%, transparent); }
+.ad-add.pls { background: none; box-shadow: inset 0 0 0 1.5px var(--pal-g, var(--gold)); }
+.ad-add.in { background: color-mix(in srgb, #4f9e6c 16%, var(--surface)); color: #4f9e6c; box-shadow: inset 0 0 0 1px color-mix(in srgb, #4f9e6c 40%, transparent); }
+.ad-none { color: var(--muted); text-align: center; padding: 26px 8px; }
+.ad-row[hidden], .ad-sec[hidden], .ad-hint[hidden], .ad-none[hidden] { display: none; }
 .td-tip { margin: -2px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
 .wdone.td-sum { display: grid; gap: 6px; text-align: left; justify-items: stretch; padding: 14px 14px 12px; }
 .td-sum b { font-family: var(--font-display); font-size: 17px; }
@@ -1289,6 +1318,42 @@ html.sheet-kb .fadd-sheet:has(#foodText:focus) > .fadd-body { flex: 0 1 auto; }
 .fadd-body > .panel:last-child { position: sticky; bottom: 0; z-index: 2; background: var(--surface); padding-top: 4px; }
 .fadd-sheet:has(#foodText:focus, #foodText:not(:placeholder-shown)) > .fadd-pick { min-height: 70px; }
 .fadd-tray { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 2px 2px 8px; margin-bottom: 2px; border-bottom: 1px solid var(--line, color-mix(in srgb, var(--ink) 12%, transparent)); scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+/* Ver 0.4a.13: Add food with tabs on the left */
+.fadd-sheet { height: min(88vh, calc(var(--vv-h, 100dvh) - 6px)); }
+.fadd-sheet > .fa-bd { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 84px 1fr; margin: 0 -12px -12px; border-top: 1px solid var(--line); }
+.fa-rail { overflow-y: auto; scrollbar-width: none; padding: 4px 0 calc(16px + env(safe-area-inset-bottom, 0px)); border-right: 1px solid var(--line); background: var(--bg); }
+.fa-rail::-webkit-scrollbar { display: none; }
+.fa-tab { position: relative; display: grid; justify-items: center; gap: 3px; width: 100%; border: 0; background: none; padding: 14px 4px 13px; color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.15; cursor: pointer; }
+.fa-tab.ic { border-bottom: 1px solid var(--line); }
+.fa-tab.ic.on { background: var(--surface); color: var(--ink); }
+.fa-tab.ic.on::before { content: ''; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px; border-radius: 0 3px 3px 0; background: var(--pal-g, var(--gold)); }
+.fa-tab.mc { margin: 6px 7px 0; width: calc(100% - 14px); border-radius: 12px; padding: 12px 2px; color: var(--ink); background: color-mix(in srgb, var(--cc) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cc) 35%, transparent); }
+.fa-tab.mc.on { background: color-mix(in srgb, var(--cc) 30%, var(--surface)); box-shadow: inset 0 0 0 2px var(--cc); }
+.fa-pane { overflow-y: auto; min-height: 0; padding: 8px 10px calc(24px + env(safe-area-inset-bottom, 0px)); overscroll-behavior: contain; }
+.fa-t1 { font-size: 20px; font-weight: 700; margin: 4px 2px 8px; }
+.fa-sb { position: sticky; top: -8px; z-index: 2; background: var(--surface); padding: 0 0 6px; }
+.fa-sb .srch { margin: 0; }
+.fa-sb .srch input { font-size: 16px; }
+.fa-hint { font-size: 13px; color: var(--muted); margin: 8px 2px; }
+.fa-none { color: var(--muted); text-align: center; padding: 22px 8px 8px; }
+.fa-list { display: grid; gap: 6px; }
+.qft.fa-t { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto; row-gap: 0; column-gap: 6px; min-height: 54px; padding: 6px 6px 6px 9px; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.qft.fa-t[hidden], .fa-hint[hidden], .fa-none[hidden], .fa-desc[hidden] { display: none; }
+.qft.fa-t .qft-m { grid-column: 2; grid-row: 1; font-size: 10px; padding-left: 6px; }
+.qft.fa-t .qft-m b { font-size: 11.5px; }
+.fa-l { display: grid; gap: 3px; min-width: 0; }
+.fa-n { font-family: var(--font-display); font-size: 14px; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.fa-r { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
+.fa-r .qft-a { font-size: 10.5px; padding: 0 7px; }
+.fa-r .qft-k b { font-size: 13.5px; }
+.fa-plus { grid-column: 3; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; font-weight: 600; line-height: 1; background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.fa-stp { grid-column: 3; display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.fa-stp button { width: 26px; height: 26px; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; font-size: 18px; font-weight: 700; line-height: 1; color: var(--ink); background: color-mix(in srgb, var(--pal-g, var(--gold)) 22%, var(--surface)); cursor: pointer; }
+.fa-stp b { min-width: 18px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.qft.fa-t.got { border-color: #4f9e6c; box-shadow: inset 0 0 0 1px #4f9e6c; }
+.fa-desc { display: block; margin: 10px auto 0; }
+.fa-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 0 2px; }
+.fadd-tray .ftr-t { max-width: 100%; }
 .ftr-l { flex: none; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .ftr-t { flex: none; display: inline-flex; align-items: center; gap: 5px; max-width: 220px; height: 28px; padding: 0 7px 0 10px; border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; }
 .ftr-n { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -1422,6 +1487,16 @@ body.home main .wrap { padding-top: 4px; }
 @media (prefers-reduced-motion: reduce) { .mt.done { animation: none; } }
 .rt.done { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .rt-in { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 3px; }
+/* Ver 0.4a.9: the clock sits on the ring where the rest starts and travels around it as the rest goes on; pencil = rest time */
+.rt-dial { container-type: size; }
+.rt-clk { position: absolute; z-index: 2; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--muted); box-shadow: 0 1px 4px rgba(0, 0, 0, .2), inset 0 0 0 1.5px var(--rtc, var(--gold)); transform: rotate(var(--a, 0deg)) translateY(-44cqw) rotate(calc(-1 * var(--a, 0deg))); transition: transform .25s linear, box-shadow .6s; pointer-events: none; }
+.rt.idle .rt-clk { box-shadow: 0 1px 4px rgba(0, 0, 0, .2), inset 0 0 0 1.5px var(--pal-g, var(--gold)); }
+.rt-clk .rt-ic { width: 15px; height: 15px; color: var(--muted); }
+.rt-ed { width: 34px; height: 34px; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; background: rgba(120, 120, 128, .12); color: var(--ink); cursor: pointer; }
+.rt-ed:active { transform: scale(.94); }
+.rt-opt.flash { animation: rtOptFlash .5s ease-out; }
+@keyframes rtOptFlash { 0% { transform: scale(1.12); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rt-clk { transition: none; } .rt-opt.flash { animation: none; } }
 .rt-ic { color: var(--muted); display: block; }
 .rt-opt { min-width: 72px; padding: 5px 10px; border-radius: 999px; border: 0; background: var(--brand); color: var(--gold); font-family: var(--font-display); font-size: 17px; font-weight: 700; letter-spacing: .03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .rt-opt.alt { background: var(--bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
@@ -2440,6 +2515,10 @@ body.hm-cal #view, body.hm-cal #view * { -webkit-user-select: none; user-select:
 <script>
 (function () { try {
   var s = JSON.parse(localStorage.getItem('wlite.homesnap.v1') || 'null'); if (!s || !s.view) return;
+  /* Ver 0.4a.9: a copy saved in another language is not shown (its texts would stay in that language), and with the Auto look
+     the copy takes the phone's light/dark setting now, not the one it had when it was saved (it flashed light, then dark) */
+  var lg = 'en'; try { lg = JSON.parse(localStorage.getItem('qsapp.lang.v1') || '"en"') || 'en'; } catch (e) {} if ((s.lang || '') !== lg) return;
+  if (s.auto && s.attr) s.attr['data-theme'] = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   var r = document.documentElement, k; for (k in s.attr) r.setAttribute(k, s.attr[k]); if (s.css) r.setAttribute('style', s.css);
   var lg = document.querySelector('img.logo'), orig = lg && lg.getAttribute('src');
   document.body.className = s.body || '';
@@ -3657,9 +3736,17 @@ I18N.load({"No week plan is in use.": "لا توجد خطة أسبوعية قي�
 /* Ver 0.4: Today page as picture cards */
 I18N.load({"+ Add exercise": "+ 添加动作", "New plan": "新计划", "You can keep up to 3 plans": "最多可保留 3 个计划", "Week plan: *. Tap for the plan menu.": "周计划：*。点击打开计划菜单。", "Drag a card to move it. Tap Done when finished.": "拖动卡片来移动。完成后点「完成」。", "Workout saved": "训练已保存", "Workout saved · # exercises · # sets": "训练已保存 · # 个动作 · # 组", "Workout saved · # exercise · # sets": "训练已保存 · # 个动作 · # 组", "Workout saved · # exercise · # set": "训练已保存 · # 个动作 · # 组", "Workout saved · # exercises · # set": "训练已保存 · # 个动作 · # 组", "Workout saved · # exercises": "训练已保存 · # 个动作", "Workout saved · # exercise": "训练已保存 · # 个动作", "Session saved. Tap + Add exercise to log more today.": "训练已保存。点「+ 添加动作」可以继续记录今天的训练。", "Rest day in *. Tap + Add exercise to log a session anyway.": "*：今天是休息日。仍可点「+ 添加动作」记录训练。", "No plan for *. Tap + Add exercise to log a session.": "*没有计划。点「+ 添加动作」来记录训练。", "Tap + Add exercise to log what you do today.": "点「+ 添加动作」来记录今天的训练。", "Muscles worked today, top to bottom; tap one to see its exercises": "今天练到的肌肉，从上到下；点一个查看对应的动作", "# of # done": "已完成 # / #", "*, finished": "*，已完成", "* removed.": "已移除 *。", "Week plan: *. Tap for the plan menu": "周计划：*。点击打开计划菜单"});
 I18N.load({"+ Add exercise": "+ إضافة تمرين", "New plan": "خطة جديدة", "You can keep up to 3 plans": "يمكنك الاحتفاظ بثلاث خطط كحد أقصى", "Week plan: *. Tap for the plan menu.": "الخطة الأسبوعية: *. اضغط لفتح قائمة الخطة.", "Drag a card to move it. Tap Done when finished.": "اسحب البطاقة لنقلها. اضغط «تم» عند الانتهاء.", "Workout saved": "تم حفظ التمرين", "Workout saved · # exercises · # sets": "تم حفظ التمرين · # تمارين · # مجموعات", "Workout saved · # exercise · # sets": "تم حفظ التمرين · تمرين واحد · # مجموعات", "Workout saved · # exercise · # set": "تم حفظ التمرين · تمرين واحد · مجموعة واحدة", "Workout saved · # exercises · # set": "تم حفظ التمرين · # تمارين · مجموعة واحدة", "Workout saved · # exercises": "تم حفظ التمرين · # تمارين", "Workout saved · # exercise": "تم حفظ التمرين · تمرين واحد", "Session saved. Tap + Add exercise to log more today.": "تم حفظ الجلسة. اضغط «+ إضافة تمرين» لتسجيل المزيد اليوم.", "Rest day in *. Tap + Add exercise to log a session anyway.": "يوم راحة في *. اضغط «+ إضافة تمرين» لتسجيل جلسة على أي حال.", "No plan for *. Tap + Add exercise to log a session.": "لا توجد خطة ليوم *. اضغط «+ إضافة تمرين» لتسجيل جلسة.", "Tap + Add exercise to log what you do today.": "اضغط «+ إضافة تمرين» لتسجيل ما تفعله اليوم.", "Muscles worked today, top to bottom; tap one to see its exercises": "العضلات المستهدفة اليوم من الأعلى إلى الأسفل؛ اضغط على واحدة لرؤية تمارينها", "# of # done": "# من # مكتملة", "*, finished": "*، انتهى", "* removed.": "تمت إزالة *.", "Week plan: *. Tap for the plan menu": "الخطة الأسبوعية: *. اضغط لفتح قائمة الخطة"}, 'ar');
-/* Ver 0.4: Today page as picture cards */
-I18N.load({"+ Add exercise": "+ 添加动作", "New plan": "新计划", "You can keep up to 3 plans": "最多可保留 3 个计划", "Week plan: *. Tap for the plan menu.": "周计划：*。点击打开计划菜单。", "Drag a card to move it. Tap Done when finished.": "拖动卡片来移动。完成后点「完成」。", "Workout saved": "训练已保存", "Workout saved · # exercises · # sets": "训练已保存 · # 个动作 · # 组", "Workout saved · # exercise · # sets": "训练已保存 · # 个动作 · # 组", "Workout saved · # exercise · # set": "训练已保存 · # 个动作 · # 组", "Workout saved · # exercises · # set": "训练已保存 · # 个动作 · # 组", "Workout saved · # exercises": "训练已保存 · # 个动作", "Workout saved · # exercise": "训练已保存 · # 个动作", "Session saved. Tap + Add exercise to log more today.": "训练已保存。点「+ 添加动作」可以继续记录今天的训练。", "Rest day in *. Tap + Add exercise to log a session anyway.": "*：今天是休息日。仍可点「+ 添加动作」记录训练。", "No plan for *. Tap + Add exercise to log a session.": "*没有计划。点「+ 添加动作」来记录训练。", "Tap + Add exercise to log what you do today.": "点「+ 添加动作」来记录今天的训练。", "Muscles worked today, top to bottom; tap one to see its exercises": "今天练到的肌肉，从上到下；点一个查看对应的动作", "# of # done": "已完成 # / #", "*, finished": "*，已完成", "* removed.": "已移除 *。", "Week plan: *. Tap for the plan menu": "周计划：*。点击打开计划菜单"});
-I18N.load({"+ Add exercise": "+ إضافة تمرين", "New plan": "خطة جديدة", "You can keep up to 3 plans": "يمكنك الاحتفاظ بثلاث خطط كحد أقصى", "Week plan: *. Tap for the plan menu.": "الخطة الأسبوعية: *. اضغط لفتح قائمة الخطة.", "Drag a card to move it. Tap Done when finished.": "اسحب البطاقة لنقلها. اضغط «تم» عند الانتهاء.", "Workout saved": "تم حفظ التمرين", "Workout saved · # exercises · # sets": "تم حفظ التمرين · # تمارين · # مجموعات", "Workout saved · # exercise · # sets": "تم حفظ التمرين · تمرين واحد · # مجموعات", "Workout saved · # exercise · # set": "تم حفظ التمرين · تمرين واحد · مجموعة واحدة", "Workout saved · # exercises · # set": "تم حفظ التمرين · # تمارين · مجموعة واحدة", "Workout saved · # exercises": "تم حفظ التمرين · # تمارين", "Workout saved · # exercise": "تم حفظ التمرين · تمرين واحد", "Session saved. Tap + Add exercise to log more today.": "تم حفظ الجلسة. اضغط «+ إضافة تمرين» لتسجيل المزيد اليوم.", "Rest day in *. Tap + Add exercise to log a session anyway.": "يوم راحة في *. اضغط «+ إضافة تمرين» لتسجيل جلسة على أي حال.", "No plan for *. Tap + Add exercise to log a session.": "لا توجد خطة ليوم *. اضغط «+ إضافة تمرين» لتسجيل جلسة.", "Tap + Add exercise to log what you do today.": "اضغط «+ إضافة تمرين» لتسجيل ما تفعله اليوم.", "Muscles worked today, top to bottom; tap one to see its exercises": "العضلات المستهدفة اليوم من الأعلى إلى الأسفل؛ اضغط على واحدة لرؤية تمارينها", "# of # done": "# من # مكتملة", "*, finished": "*، انتهى", "* removed.": "تمت إزالة *.", "Week plan: *. Tap for the plan menu": "الخطة الأسبوعية: *. اضغط لفتح قائمة الخطة"}, 'ar');
+/* Ver 0.4a.9: rest time pencil and wheel; the Home week ring's label */
+I18N.load({"Recent": "最近", "Type a food, in English or Chinese.": "输入食物名，中英文都可以。", "No food matches.": "没有匹配的食物。", "Not here? Describe it": "找不到？描述一下", "Foods you add from your list show up here.": "从你的食物列表添加过的食物会显示在这里。", "No foods here yet.": "这里还没有食物。", "One less": "少一份", "One more": "多一份", "1 piece": "1 个", "Full list": "完整列表"});
+I18N.load({"Not here? Enter it myself": "找不到？自己输入"});
+I18N.load({"Not here? Enter it myself": "ليس هنا؟ أدخله بنفسي"}, 'ar');
+I18N.load({"Recent": "الأخيرة", "Type a food, in English or Chinese.": "اكتب اسم طعام بالإنجليزية أو الصينية.", "No food matches.": "لا يوجد طعام مطابق.", "Not here? Describe it": "ليس هنا؟ صِفه", "Foods you add from your list show up here.": "تظهر هنا الأطعمة التي تضيفها من قائمتك.", "No foods here yet.": "لا توجد أطعمة هنا بعد.", "One less": "حصة أقل", "One more": "حصة أكثر", "1 piece": "قطعة واحدة"}, 'ar');
+I18N.load({"Your exercises": "我的动作", "Not in your list": "不在你的列表里", "Type a name, in English or Chinese. Spaces and dashes don't matter.": "输入名字，中英文都可以。空格和连字符不影响。", "No exercise matches.": "没有匹配的动作。", "None of your exercises work this muscle yet.": "你的动作里还没有练这块肌肉的。", "* is in today": "*已在今天", "Add *": "添加*", "* is already in today.": "*已经在今天的训练里了。", "* added to your list and to today.": "*已加入你的列表和今天的训练。", "Forearms": "前臂"});
+I18N.load({"Your exercises": "تماريني", "Not in your list": "ليس في قائمتك", "Type a name, in English or Chinese. Spaces and dashes don't matter.": "اكتب اسمًا بالإنجليزية أو الصينية. المسافات والشرطات لا تهم.", "No exercise matches.": "لا يوجد تمرين مطابق.", "None of your exercises work this muscle yet.": "لا يوجد بعد في تمارينك ما يمرّن هذه العضلة.", "* is in today": "* موجود في تمرين اليوم", "Add *": "أضف *", "* is already in today.": "* موجود بالفعل في تمرين اليوم.", "* added to your list and to today.": "أُضيف * إلى قائمتك وإلى تمرين اليوم.", "Forearms": "الساعدان"}, 'ar');
+I18N.load({"Remove *?": "去掉*？", "Remove exercise": "去掉动作", "Its recorded set is removed too.": "它已记录的 1 组也会一起去掉。", "Its # recorded sets are removed too.": "它已记录的 # 组也会一起去掉。"});
+I18N.load({"Remove *?": "إزالة *؟", "Remove exercise": "إزالة التمرين", "Its recorded set is removed too.": "ستُزال مجموعته المسجلة أيضًا.", "Its # recorded sets are removed too.": "ستُزال مجموعاته المسجلة (#) أيضًا."}, 'ar');
+I18N.load({"# exercises": "# 个动作", "# exercise": "# 个动作", "Change rest time": "修改休息时间", "Rest time": "休息时间", "Start rest #": "开始休息 #", "My week overview. Opens the calendar, where this week's workouts can be moved": "我的一周概览。打开日历，可以移动本周的训练"});
+I18N.load({"Change rest time": "تغيير وقت الراحة", "Rest time": "وقت الراحة", "Start rest #": "ابدأ الراحة #", "My week overview. Opens the calendar, where this week's workouts can be moved": "نظرة عامة على أسبوعي. يفتح التقويم، حيث يمكن نقل تمارين هذا الأسبوع"}, 'ar');
 /* Ver 0.3v.21 (user 2026-11-30: right after opening the app, the food box in Add food ignored the first swipes for a couple of
    seconds): touch handlers that can block a scroll (passive: false) used to sit on the whole document, so on the iPhone EVERY
    scroll had to wait for the app to answer first, and while the app was busy loading the Sheet the swipe stalled or was lost.
@@ -3726,8 +3813,8 @@ const BODY_TAB = 'Body metrics';
 const BODY_RANGE = "'" + BODY_TAB + "'!A1:U";
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SYNC_KEYS = ['qsapp.dphist.v1', 'qsapp.pullbw.v1', 'qsapp.height.v1', 'qsapp.hunit.v1', 'qsapp.byear.v1', 'qsapp.sex.v1', 'qsapp.cooldown.v1', 'qsapp.lookat.v1', 'qsapp.chdef.v1', 'qsapp.picok.v1', 'qsapp.iconpre.v1', 'qsapp.warmup.v1', 'qsapp.name.v1', 'qsapp.onboard.v1', 'qsapp.obanswers.v1', 'qsapp.style.v1', 'qsapp.pal.v1', 'qsapp.theme.v1',
-  'qsapp.anim.v1', 'qsapp.wmode.v1', 'qsapp.showbw.v2', 'qsapp.range.v1', 'qsapp.plan.v1', 'qsapp.donut.v1', 'qsapp.mxdays.v1', 'qsapp.tidyhide.v2', 'qsapp.fplan.v1', 'qsapp.milestones.v1', 'qsapp.wkmove.v1'];
+const SYNC_KEYS = ['wlite.rest.v1', 'wlite.dphist.v1', 'wlite.pullbw.v1', 'wlite.height.v1', 'wlite.hunit.v1', 'wlite.byear.v1', 'wlite.sex.v1', 'wlite.cooldown.v1', 'wlite.lookat.v1', 'wlite.chdef.v1', 'wlite.picok.v1', 'wlite.iconpre.v1', 'wlite.warmup.v1', 'wlite.name.v1', 'wlite.onboard.v1', 'wlite.obanswers.v1', 'wlite.style.v1', 'wlite.pal.v1', 'wlite.theme.v1',
+  'wlite.anim.v1', 'wlite.wmode.v1', 'wlite.showbw.v2', 'wlite.range.v1', 'wlite.plan.v1', 'wlite.donut.v1', 'wlite.mxdays.v1', 'wlite.tidyhide.v2', 'wlite.fplan.v1', 'wlite.milestones.v1', 'wlite.wkmove.v1'];
 var appSync = { on: false, quiet: false };
 var fsApp = {}, fsDel = new Set(), fsTry = 0;
 const MEM = {};
@@ -4555,6 +4642,7 @@ async function readFoodSet() {
       const k = String(r[1] || '').trim(), val = String(r[2] == null ? '' : r[2]).replace(/^'/, '');
       if (SYNC_KEYS.includes(k) && val !== '-' && val !== '') fsApp[k] = val;
       if (k === 'wlite.dphist.v1' && val !== '-' && val !== '') { try { const sh = JSON.parse(val), cur = store.get(K_DPH) || {}, m = Object.assign({}, sh, cur); Object.keys(sh).forEach(d => { if (sh[d] && typeof sh[d] === 'object' && typeof cur[d] !== 'object') m[d] = sh[d]; }); if (JSON.stringify(m) !== JSON.stringify(cur)) { store.set(K_DPH, m); app = true; } } catch (e) {} return; }
+      if (k === K_OBA && val !== '-' && val !== '') { try { const sh = JSON.parse(val), cur = store.get(K_OBA); if (sh && typeof sh === 'object' && (!cur || (+sh.at || 0) >= (+cur.at || 0)) && JSON.stringify(sh) !== JSON.stringify(cur)) { store.set(K_OBA, sh); app = true; } } catch (e) {} return; }
       const lookK = shNewer && (LOOK_KEYS.includes(k) || k === K_LOOKAT);
       if (lookK && (val === '-' || val === '')) { lookRestoring = true; try { if (rawGet(k) != null) { store.del(k); app = true; } fsDel.add(k); delete fsApp[k]; } finally { lookRestoring = false; } return; }
       if (SYNC_KEYS.includes(k) && val !== '-' && val !== '') { let x = null; try { (lookK || rawGet(k) == null) && (x = JSON.parse(val)); } catch (e) { x = null; } if (x != null) { lookRestoring = lookK || LOOK_KEYS.includes(k); try { store.set(k, x); } finally { lookRestoring = false; } app = true; } }
@@ -4622,7 +4710,7 @@ const DPLANS = {
 const DP_ORDER = ['fat', 'fit', 'gain'];
 const SPLIT = { ecto: [0.55, 0.25, 0.20], meso: [0.50, 0.25, 0.25], endo: [0.40, 0.30, 0.30] };
 function dpKey() { const g = (store.get(K_OBA) || {}).goal; return g === 'lose' ? 'fat' : g === 'muscle' ? 'gain' : 'fit'; }
-function dpSet(k) { const o = Object.assign({}, store.get(K_OBA) || {}); o.goal = DPLANS[k].goal; store.set(K_OBA, o); dpMark(); saveFoodSet(); }
+function dpSet(k) { const o = Object.assign({}, store.get(K_OBA) || {}); o.goal = DPLANS[k].goal; o.at = Date.now(); store.set(K_OBA, o); dpMark(); saveFoodSet(); }
 function heightCm() { const v = +store.get(K_HT); return v >= 100 && v <= 250 ? v : 0; }
 function birthYear() { const y = +store.get(K_BYEAR); return y > 1900 && y <= new Date().getFullYear() ? y : 0; }
 function ageY() { const y = birthYear(); return y ? new Date().getFullYear() - y : 0; }
@@ -5408,6 +5496,7 @@ function render0() {
   try { fplanSync(); } catch (e) {}
   try { wkLeaveCheck(); } catch (e) {}
   if (S.tab === 'test' && !S.testMode) S.tab = 'settings';
+  if (S.tab !== 'today') { document.querySelectorAll('body > .tc-ghost').forEach(g => g.remove()); window.__tdBusy = false; } /* Ver 0.4a.10: no card left floating */
   if (S.tab !== 'test' || !S.testMode) { S.tmLook = false; S.tmWb = false; }
   if (S.tab !== 'plans' && S.wbOpen) { S.wbOpen = false; S.wb = null; }
   if (S.tab !== 'plans' && S.wpEdit) { S.wpEdit = null; S.wpDay = null; }
@@ -5435,7 +5524,7 @@ function render0() {
     const bh = to ? navIcon(to, 22) + '<svg class="db-arr" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : bk.dataset.orig;
     if (bk._h !== bh) { bk._h = bh; bk.innerHTML = bh; }
     const lb = to ? 'Back to ' + (to === 'home' ? 'Home' : navName(to)) : 'Back to all of today\'s exercises (keeps what you typed)'; setAt(bk, 'aria-label', lb); setAt(bk, 'title', to ? lb : 'Back to all exercises'); } }
-  { let ad = $('#dockAdd'); const db0 = $('#dockBtn'); if (!ad && db0) { db0.insertAdjacentHTML('afterend', DOCK_ADD); ad = $('#dockAdd'); }
+  { let ad = $('#dockAdd'); const db0 = $('#dockBtn'); if (ad && ad.dataset.lg !== I18N.lang) { ad.remove(); ad = null; } /* Ver 0.4a.9: redrawn when the language changes */ if (!ad && db0) { db0.insertAdjacentHTML('afterend', DOCK_ADD); ad = $('#dockAdd'); if (ad) ad.dataset.lg = I18N.lang; }
     if (ad) { const hid = !(S.tab === 'food' && !foodFuture() && PRIV_ID); if (ad.hidden !== hid) ad.hidden = hid; } }
   { const db = $('#dockBtn'); if (db) { const dh = navIcon('home', 26); if (db._h !== dh || db.innerHTML === '') { db._h = dh; db.innerHTML = dh; } setAt(db, 'aria-label', 'Home (now on ' + navName(S.tab) + ')'); } }
   if (S.tab !== 'today' && S.sp) renderSetPick();
@@ -5451,11 +5540,12 @@ function render0() {
   let drew = true;
   if (S.tab === 'home' && S.hmCal) drew = viewPut(v, 'cal', viewCal());
   else if (S.tab === 'home') { drew = viewPut(v, 'home', viewHome()); if (drew) { hmFitMus(); mxFit(); hmFitScreen(); hmFitLater(); if (!S.hmAnim) hmStart(); snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 0), setTimeout(a2hsAuto, 1600)]; }
-  else if (S.tab === 'today') { drew = viewPut(v, 'today', viewToday() + wcSheet()); renderTimer(); renderSetPick(); rcPopRender(); if (drew) { tdFit(); requestAnimationFrame(tdFit); } setPop(); if (drew) fxFit(); }
+  else if (S.tab === 'today') { const ap = $('#adPane'), ay = ap && !S.adTop ? ap.scrollTop : 0; S.adTop = false;
+    drew = viewPut(v, 'today', viewToday() + (S.newExToday ? addExSheet() : '') + wcSheet()); { const ap2 = $('#adPane'); if (ap2 && drew) { ap2.scrollTop = ay; adFilter(); } } renderTimer(); renderSetPick(); rcPopRender(); if (drew) { tdFit(); requestAnimationFrame(tdFit); } setPop(); if (drew) fxFit(); }
   else if (S.tab === 'progress') drew = viewPut(v, 'progress', viewProgress() + msSheet());
-  else if (S.tab === 'food') { v._vk = 'food'; drew = false; const keep = ['.fadd-pick', '.fadd-body'].map(q => { const b = document.querySelector(q); return b ? b.scrollTop : 0; }); const fh = viewFood() + dietSheets() + addFoodSheet() + qfSheet() + qfTableSheet();
+  else if (S.tab === 'food') { v._vk = 'food'; drew = false; const keep = ['.fadd-pick', '.fadd-body', '.fa-pane'].map(q => { const b = document.querySelector(q); return b ? b.scrollTop : 0; }); if (S.faTop) { keep[2] = 0; S.faTop = false; } const fh = viewFood() + dietSheets() + addFoodSheet() + qfSheet() + qfTableSheet();
     // Ver 0.3v.13: nothing changed (e.g. a background Sheet read that matches the saved copy) -> leave the page as it is
-    if (!(fh === v._fh && v._fhNode && v.firstElementChild === v._fhNode)) { drew = true; faddPut(v, fh); v._fh = fh; v._fhNode = v.firstElementChild; qfFilter(); ['.fadd-pick', '.fadd-body'].forEach((q, k) => { const b = document.querySelector(q); if (b && keep[k]) b.scrollTop = keep[k]; }); } const fi = S.faFocus && document.getElementById(S.faFocus); if (fi) { fi.focus(); S.faFocus = null; } }
+    if (!(fh === v._fh && v._fhNode && v.firstElementChild === v._fhNode)) { drew = true; faddPut(v, fh); v._fh = fh; v._fhNode = v.firstElementChild; qfFilter(); ['.fadd-pick', '.fadd-body', '.fa-pane'].forEach((q, k) => { const b = document.querySelector(q); if (b && keep[k]) b.scrollTop = keep[k]; }); if (document.getElementById('faPane')) { faFilter(); faFitNames(); } } const fi = S.faFocus && document.getElementById(S.faFocus); if (fi) { fi.focus(); S.faFocus = null; } }
   else if (S.tab === 'test') drew = viewPut(v, 'test', viewTest() + wcSheet());
   else if (S.tab === 'plans') { const sb = $('#wpBody'), st = sb ? sb.scrollTop : 0; drew = viewPut(v, 'plans', viewPlans() + wcSheet()); const nb = $('#wpBody'); if (drew && nb) nb.scrollTop = st; pcSync(); }
   else if (S.tab === 'me') { const sb = $('#wpBody'), st = sb ? sb.scrollTop : 0; drew = viewPut(v, 'me', viewMe() + dietSheets() + wcSheet()); const nb = $('#wpBody'); if (drew && nb) nb.scrollTop = st; }
@@ -5735,7 +5825,7 @@ function obApply() {
   if (a.unit) store.set(K_WUNIT, a.unit);
   if (a.kg && (a.kg !== S.ob.init.kg || a.unit !== S.ob.init.unit)) { let kg = parseFloat(a.kg); if (wUnit() === 'lbs') kg = kg / LB; setTypedKg(kg); }
   if (S.mh && S.mh.ok) { const m = S.mh; store.set(K_HT, mhCm(m)); store.set(K_HUNIT, m.hu); store.set(K_BYEAR, new Date().getFullYear() - m.age); store.set(K_SEX, m.sex); S.mh = null; }
-  store.set(K_SOMA, obSomaFor(a)); store.set(K_WEEK, obWeekFor(a)); store.set(K_OBA, { goal: a.goal, exp: a.exp, build: a.build, trend: a.trend }); saveFoodSet();
+  store.set(K_SOMA, obSomaFor(a)); store.set(K_WEEK, obWeekFor(a)); store.set(K_OBA, { goal: a.goal, exp: a.exp, build: a.build, trend: a.trend, at: Date.now() }); saveFoodSet();
   let made = false;
   if (a.plan && S.wp.plans.length < MAX_PLANS) {
     const p = { id: 'p' + Date.now().toString(36), name: 'My start plan', active: true, warm: pickable().some(e => /warm.?up/i.test(e.name)), updated: stampNow(), days: obPlan(a), len: 7, start: mondayOf(todayIso()) };
@@ -5804,7 +5894,7 @@ function ltScroll() {
   if (bar.classList.contains('on') !== on) bar.classList.toggle('on', on);
 }
 function renderHeader() {
-  const iso = S.draft ? S.draft.date : todayIso();
+  const iso = S.draft && S.tab !== 'home' ? S.draft.date : todayIso(); /* Ver 0.4a.10: Home always shows today's date (an unsaved workout from an earlier day showed its date there) */
   const d = new Date(iso + 'T12:00:00');
   const wd = d.getDay();
   const home = S.tab === 'home', nm = shownName();
@@ -5881,17 +5971,60 @@ function viewToday() {
     else h += '<div class="empty grow">' + (planOn() ? 'No plan for ' + esc(WEEKDAYS[new Date(d.date + 'T12:00:00').getDay()]) + '. Tap + Add exercise to log a session.' : 'Tap + Add exercise to log what you do today.') + '</div>';
   }
   h += tdGrid(d);
-  if (S.addOpen) {
-    const names = pickable().map(e => e.name).filter((n, i, a) => a.indexOf(n) === i);
-    const item = n => '<button class="sheet-it" role="option" data-act="add-ex" data-name="' + esc(n) + '" data-q="' + esc(bothNames(n)) + '">' + esc(bareName(n)) + (isFav(n) ? ' <i class="az-fav" aria-label="favourite">★</i>' : '') + '</button>';
-    h += '<div class="sheet-bg" data-act="add-close"><div class="sheet" role="listbox" aria-label="Add an exercise" data-act="noop"><div class="sheet-h"><b>Add an exercise</b><button class="btn sm" data-act="add-close">Close</button></div>' +
-      azBlock(names.slice(), item, null, { q: 'azQ', ph: 'Search exercises' }) + '</div></div>';
-  }
+  if (S.addOpen) h += adSheet();
+  if (S.tdRm && S.draft) { const ri = S.draft.items.find(x => String(x.id) === String(S.tdRm)), n = ri ? filledSets(ri).length : 0;
+    if (!ri) S.tdRm = null;
+    else h += '<div class="sheet-bg" data-act="td-rm-no"><div class="sheet" role="dialog" aria-label="Remove exercise" data-act="noop"><div class="sheet-h"><b>' + esc(T_('Remove *?').replace('*', bareName(ri.name))) + '</b><button class="btn sm" data-act="td-rm-no">Cancel</button></div>' +
+      '<p>' + esc(n === 1 ? 'Its recorded set is removed too.' : T_('Its # recorded sets are removed too.', n)) + '</p><div class="row-acts"><button class="btn danger" data-act="td-rm-yes">Remove</button></div></div></div>'; }
   if (S.confirm) h += '<div class="sheet-bg" data-act="save-no"><div class="sheet" role="dialog" aria-label="Save session" data-act="noop"><div class="sheet-h"><b>Save session</b><button class="btn sm" data-act="save-no">Cancel</button></div>' +
     '<p>Save this workout to your Sheet?</p><div class="row-acts"><button class="btn primary" data-act="save-yes">Save to sheet</button></div></div></div>';
   return h;
 }
 /* Ver 0.4: the Today page as picture cards (see the CSS block of the same version) */
+/* Ver 0.4a.12 (user, mockup "Add exercise mockup"): Add an exercise = a column of tabs on the left (Search, then one tab per
+   muscle; no counts) and the exercises with pictures on the right. + adds to today and the sheet stays open; exercises already
+   in today show a green check. Search lists your exercises, then common ones not in your list (+ opens Add exercise
+   prefilled; once added to the list it also goes into today). Opens on Search if Search was used last (wlite.addtab.v1),
+   otherwise on the muscle today's exercises work most. Replaces the A-Z list. */
+const AD_TABS = [['Chest', 'Chest'], ['Back', 'Back'], ['Shoulders', 'Shoulders'], ['Biceps', 'Biceps'], ['Triceps', 'Triceps'], ['Forearms & grip', 'Forearms'], ['Core', 'Core'], ['Legs', 'Legs'], ['Cardio', 'Cardio']];
+const K_ADT = 'wlite.addtab.v1';
+const AD_SRCH = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+function adStart() {
+  if (store.get(K_ADT) === 'search') return 'search';
+  const cnt = {}; (S.draft ? S.draft.items : []).filter(it => !isWu(it) && !it.cool && dayRank(it.name) !== 2).forEach(it => { const e = exByName(it.name); if (e) groupsOf(e).forEach(g => { cnt[g] = (cnt[g] || 0) + 1; }); });
+  let best = 'Chest', n = 0; AD_TABS.forEach(([k]) => { if ((cnt[k] || 0) > n) { n = cnt[k]; best = k; } }); return best;
+}
+function adOwn() { const seen = new Set(); return pickable().filter(e => !/^warm.?up$/i.test(bareName(e.name)) && !seen.has(e.name) && seen.add(e.name)).sort((a, b) => nmCmp(a.name, b.name)); }
+function adCommon() { return []; } /* web: Add an exercise lists only your own exercises (user, Web 0.3x.9) */
+function adRow(n, sub, common, still) {
+  const inT = !!(S.draft && S.draft.items.some(x => x.name === n));
+  const act = inT ? 'ad-in' : common ? 'ad-common' : 'add-ex', lab = inT ? T_('* is in today').replace('*', bareName(n)) : T_('Add *').replace('*', bareName(n));
+  return '<div class="ad-row" data-q="' + esc(bothNames(n)) + '"><span class="ad-th">' + tdImg(n, still) + '</span><span class="ad-nm"><b>' + esc(bareName(n)) + '</b>' + (common ? '<em>Not in your list</em>' : sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+    '<button class="ad-add' + (inT ? ' in' : common ? ' pls' : '') + '" data-act="' + act + '" data-name="' + esc(n) + '" aria-label="' + esc(lab) + '">' + (inT ? '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '+') + '</button></div>';
+}
+function adPane() {
+  if (S.adTab === 'search') {
+    const own = adOwn(), com = adCommon();
+    return '<div class="ad-sb">' + searchBox('adQ', S.adQ || '', 'Search exercises') + '</div><p class="ad-hint">Type a name, in English or Chinese. Spaces and dashes don\'t matter.</p>' +
+      '<div class="ad-sec" data-sec="own">Your exercises</div>' + own.map(e => adRow(e.name, e.muscle || '', false, true)).join('') +
+      (com.length ? '<div class="ad-sec" data-sec="com">Not in your list</div>' : '') + com.map(c => adRow(c[0], c[2], true, true)).join('') + '<p class="ad-none" hidden>No exercise matches.</p>';
+  }
+  const t = AD_TABS.find(x => x[0] === S.adTab) || AD_TABS[0], L = adOwn().filter(e => groupsOf(e).includes(t[0]));
+  return '<div class="ad-t">' + esc(t[1]) + '</div>' + (L.length ? L.map(e => adRow(e.name, e.muscle || '', false, false)).join('') : '<p class="ad-none">None of your exercises work this muscle yet.</p>');
+}
+function adSheet() {
+  const tab = (k, lab, ic) => '<button class="ad-tab' + (ic ? ' srch' : '') + (S.adTab === k ? ' on' : '') + '" role="tab" aria-selected="' + (S.adTab === k) + '" data-act="ad-tab" data-k="' + esc(k) + '">' + (ic || '') + esc(lab) + '</button>';
+  return '<div class="sheet-bg" data-act="add-close"><div class="sheet ad-sheet" role="dialog" aria-label="Add an exercise" data-act="noop"><div class="sheet-h"><b>Add an exercise</b><button class="btn sm" data-act="add-close">Close</button></div>' +
+    '<div class="ad-bd"><div class="ad-rail" role="tablist">' + tab('search', 'Search', AD_SRCH) + AD_TABS.map(([k, l]) => tab(k, l)).join('') + '</div><div class="ad-pane" id="adPane">' + adPane() + '</div></div></div></div>';
+}
+function adFilter() {
+  const p = document.getElementById('adPane'); if (!p || S.adTab !== 'search') return;
+  const q = String(S.adQ || '').trim(); let nOwn = 0, nCom = 0, own = true;
+  [...p.children].forEach(el => { if (el.dataset.sec) { own = el.dataset.sec === 'own'; return; } if (!el.classList.contains('ad-row')) return; const ok = !!q && qMatch(q, el.dataset.q); el.hidden = !ok; if (ok) { if (own) nOwn++; else nCom++; } });
+  p.querySelectorAll('.ad-sec').forEach(x => { x.hidden = !(x.dataset.sec === 'own' ? nOwn : nCom); });
+  const h = p.querySelector('.ad-hint'); if (h) h.hidden = !!q; const no = p.querySelector('.ad-none'); if (no) no.hidden = !q || nOwn + nCom > 0;
+}
+function adAdd(name) { if (!S.draft) return; const ni = newItem(name), L = S.draft.items, k = dayRank(ni.name) === 2 ? -1 : L.findIndex(x => dayRank(x.name) === 2 && !x.done); if (k >= 0) L.splice(k, 0, ni); else L.push(ni); saveDraft(); }
 /* the cool-down item: flagged by planFor, or (older drafts) the last item when it is the chosen cool-down */
 function tdCool(d) { const L = d.items, f = L.find(x => x.cool); if (f) return f; const z = L[L.length - 1], c = coolPick(); return z && L.length > 1 && c && z.name === c && !isWu(z) ? z : null; }
 function tdState(it) { return it.done && !it.open ? 2 : filledSets(it).length ? 1 : 0; }
@@ -5905,8 +6038,10 @@ function tdCard(it, s, kind) {
   if (kind) return '<button class="tc-wide ' + kind + cls + '" data-act="start" data-id="' + it.id + '" data-g="' + g + '">' + tdImg(it.name, fin) +
     '<span class="tc-wt"><b>' + (kind === 'wu' ? 'Warm-up' : 'Cool-down') + '</b><small>' + esc(kind === 'wu' ? wuLabel(it.name) : bareName(it.name)) + '</small></span>' + ok + '</button>';
   return '<div class="tc' + cls + '" data-id="' + it.id + '" data-g="' + g + '" data-tdd="1"><button class="tc-b" data-act="start" aria-label="' + esc(bareName(it.name)) + (fin ? ', finished' : '') + '">' + tdImg(it.name, fin) + ok + '<span class="tc-nm">' + esc(bareName(it.name)) + '</span></button>' +
-    (S.tdEd && !filledSets(it).length ? '<button class="tc-x" data-act="td-x" aria-label="Remove ' + esc(bareName(it.name)) + '"><i aria-hidden="true"></i></button>' : '') + '</div>';
+    (S.tdEd ? tcX(it) : '') + '</div>';
 }
+/* Ver 0.4a.11 (user chose A): every card gets the × in edit mode; a card with recorded sets asks first (td-x -> S.tdRm sheet) */
+function tcX(it) { return '<button class="tc-x" data-act="td-x" aria-label="Remove ' + esc(bareName(it.name)) + '"><i aria-hidden="true"></i></button>'; }
 /* Ver 0.4b: Today's muscle line = bpLine (see the CSS note). Body parts come from each comma part of the exercise's Muscle
    worked text (Exercises column D, specific names since 19 Dec 2026), with older / looser words as fallback. Every Today card
    counts, warm-up and cool-down included: an exercise adds its planned sets (at least 1) once to each body part it touches. */
@@ -6203,7 +6338,29 @@ function rcSet(it, i, k, v) {
 }
 function rcPopRender() {
   const box = document.getElementById('rcPop'); if (!box) return;
-  const p = S.rcPop, it = p && S.tab === 'today' && S.draft ? S.draft.items.find(x => x.id === p.id && x.open) : null;
+  const p = S.rcPop;
+  if (p && p.k === 'rest') { /* Ver 0.4a.9: the rest-time wheel pops out above the ring */
+    if (!document.getElementById('restTimer')) { S.rcPop = null; box.innerHTML = ''; box.dataset.sig = ''; return; }
+    if (box.dataset.sig === 'rest') return; box.dataset.sig = 'rest';
+    const cur = restSec(), lab = 'Rest time', pw = 150, ph = 232, x = Math.max(10, Math.min(innerWidth - pw - 10, p.x - pw / 2)), y = Math.max(10, Math.min(innerHeight - ph - 10, p.top - ph + 36));
+    box.innerHTML = '<div class="rcp-bg" data-act="rc-close"></div><div class="rcp" role="dialog" aria-label="' + esc(lab) + '" style="left:' + x + 'px;top:' + y + 'px;transform-origin:' + (p.x - x) + 'px ' + (ph - 20) + 'px"><div class="rcp-h">' + esc(lab) + '</div><div class="rcp-wv">' +
+      REST_VALS.map(n => '<span data-v="' + n + '"' + (n === cur ? ' class="on"' : '') + '>' + Math.floor(n / 60) + ':' + pad2(n % 60) + '</span>').join('') + '</div></div>';
+    const wv = box.querySelector('.rcp-wv'), its = [...wv.children], on = wv.querySelector('.on') || its[0];
+    wv.scrollTop = on.offsetTop - (wv.clientHeight - on.offsetHeight) / 2;
+    let t = 0; ['pointerdown', 'touchstart', 'wheel'].forEach(ev => wv.addEventListener(ev, () => { wv._u = true; }, { passive: true }));
+    wv.addEventListener('click', e => { const sp = e.target.closest('span[data-v]'); if (sp) { wv._u = true; wv.scrollTo({ top: sp.offsetTop - (wv.clientHeight - sp.offsetHeight) / 2, behavior: 'smooth' }); } });
+    wv.addEventListener('scroll', () => { if (!wv._u) return; clearTimeout(t); t = setTimeout(() => {
+      const mid = wv.scrollTop + wv.clientHeight / 2; let best = its[0], bd = 1e9;
+      its.forEach(sp => { const d = Math.abs(sp.offsetTop + sp.offsetHeight / 2 - mid); if (d < bd) { bd = d; best = sp; } });
+      its.forEach(sp => sp.classList.toggle('on', sp === best));
+      const v = +best.dataset.v; if (v === restSec()) return; store.set(K_REST, v);
+      const o = document.querySelector('#restTimer .rt-opt[data-act="tgo"]'), tx = Math.floor(v / 60) + ':' + pad2(v % 60);
+      if (o) { o.textContent = tx; o.setAttribute('aria-label', T_('Start rest #', tx)); o.classList.remove('flash'); void o.offsetWidth; o.classList.add('flash'); }
+      try { if (navigator.vibrate) navigator.vibrate(6); } catch (x) {}
+    }, 120); }, { passive: true });
+    return;
+  }
+  const it = p && S.tab === 'today' && S.draft ? S.draft.items.find(x => x.id === p.id && x.open) : null;
   if (!it || !it.sets[p.i]) { if (p) S.rcPop = null; if (box.firstChild) box.innerHTML = ''; box.dataset.sig = ''; return; }
   const sig = p.id + '|' + p.i + '|' + p.k; if (box.dataset.sig === sig) return; box.dataset.sig = sig;
   const cnt = isCount(it.name), cur = +rcVal(it, p.i, p.k);
@@ -6877,15 +7034,79 @@ function faddTray() {
   const xs = S.est && S.est.items ? S.est.items : [];
   const live = xs.map((x, i) => [x, i]).filter(([x]) => x.name.trim() || x.kcal || x.c || x.p || x.f);
   if (!live.length) return '';
-  return '<div class="fadd-tray" id="faddTray" aria-label="Picked foods"><span class="ftr-l">Adding · ' + live.length + '</span>' +
-    live.map(([x, i]) => '<button class="ftr-t" data-act="ftr-rm" data-i="' + i + '" style="' + qfBg(x) + '" aria-label="Remove ' + esc(x.name) + '"><span class="ftr-n">' + esc(String(x.qf || String(x.name || 'Food').replace(/(, [\d.]+ ?\w+| × [\d.]+)$/, '')).replace(/\s*\([^()]*\)\s*$/, '') || x.qf || x.name) + '</span><i aria-hidden="true">×</i></button>').join('') + '</div>';
+  /* Ver 0.4a.13: no "Adding · n" label; a food from your list shows its short name and the amount picked */
+  const lab = x => { if (!x.qf) return String(x.name || 'Food'); const q = S.qf.find(y => y.name === x.qf), sh = String(x.qf).replace(/\s*\([^()]*\)\s*$/, '') || x.qf;
+    return sh + ' ' + (q && q.unit === 'each' ? '×' + fmt2(+x.amt || 1) : fmt2(+x.amt || 0) + ' ' + (q ? q.unit : '')); };
+  return '<div class="fadd-tray" id="faddTray" aria-label="Picked foods">' +
+    live.map(([x, i]) => '<button class="ftr-t" data-act="ftr-rm" data-i="' + i + '" style="' + qfBg(x) + '" aria-label="Remove ' + esc(x.name) + '"><span class="ftr-n">' + esc(lab(x)) + '</span><i aria-hidden="true">×</i></button>').join('') + '</div>';
 }
 function foodAddSheet() {
   if (!S.fAddOpen || foodFuture()) return '';
   const n = S.est && S.est.items ? S.est.items.length : 0;
   return '<div class="sheet-bg" data-act="fadd-close"><div class="sheet fadd-sheet" role="dialog" aria-label="Add food" data-act="noop"><div class="sheet-h"><b>Add food</b><span class="fadd-hb"><button class="btn sm fdesc-b" data-act="fa-manual" title="Type the name, calories and macros of a food">Enter myself</button>' + (n ? '<button class="btn sm danger-soft" data-act="ftr-clear">Cancel all</button>' : '') + '<button class="btn sm" data-act="fadd-close">' + (n ? 'Done' : 'Close') + '</button></span></div>' + faddTray() +
-    '<div class="fadd-srch">' + searchBox('qfQ', S.qfQ, 'Search ' + S.qf.length + ' foods') + '<button class="btn sm" data-act="qf-table">Full list</button></div>' +
-    (() => { const vq = viewQuick(true); return vq.list + '<div class="fadd-chips">' + vq.chips + '</div>' + '<div class="fadd-body"><div class="panel">' + vq.foot + '</div></div>'; })() + '</div></div>';
+    faBody() + '</div></div>';
+}
+/* Ver 0.4a.13 (user, mockup "Add food mockup"): Add food like Add an exercise. Tabs down the left: Search, Recent, then Protein,
+   Carbs and Fat as tinted tabs (no dots, no counts). The foods keep their coloured tiles, one per row and smaller; long names
+   wrap to two lines and only get smaller type when they still do not fit. Tap a tile = add one unit (1 piece for foods counted
+   in pieces, otherwise the usual amount, e.g. 150 g Veg); after that − n + on the tile changes the units. One picked item per
+   food (amounts add up). Hold a tile = food card, as before. The picked foods at the top wrap (no sideways scroll), no count.
+   Opens on Search if Search was used last (wlite.faddtab.v1), else Recent. */
+const K_FAT = 'wlite.faddtab.v1';
+const FA_TABS = [['search', 'Search'], ['recent', 'Recent'], ['p', 'Protein', 'var(--m-p)'], ['c', 'Carbs', 'var(--m-c)'], ['f', 'Fat', 'var(--m-f)']];
+const FA_IC = { search: '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  recent: '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' };
+function faUnit(q) { return q.unit === 'each' ? 1 : (+q.usual || (qfBulk(q) ? 100 : 1)); }
+function faPicked(q) { const xs = S.est && S.est.items ? S.est.items : []; return xs.findIndex(x => x.src === 'Quick foods' && x.qf === q.name); }
+function faCount(q) { const k = faPicked(q); if (k < 0) return 0; const n = (+S.est.items[k].amt || 0) / faUnit(q); return Math.round(n * 100) / 100; }
+function faRecent() {
+  const idx = new Map(S.qf.map((q, i) => [String(q.name).trim().toLowerCase(), i])), out = [];
+  (S.food || []).slice().sort((a, b) => (b.iso + String(b.time).replace(/^'/, '')).localeCompare(a.iso + String(a.time).replace(/^'/, ''))).some(x => {
+    if (!/quick/i.test(x.src || '')) return false;
+    const base = String(x.name || '').replace(/, [\d.,]+ ?[a-z]+$/i, '').replace(/ × [\d.,]+$/, '').trim().toLowerCase(), i = idx.get(base);
+    if (i != null && !out.includes(i)) out.push(i); return out.length >= 10; });
+  return out;
+}
+function faTile(i) {
+  const q = S.qf[i]; if (!q) return '';
+  const u = faUnit(q), x = qfCalc(q, u), n = faCount(q), m = v => { v = +v || 0; return v < 10 ? fmt2(Math.round(v * 10) / 10) : Math.round(v); };
+  const amt = q.unit === 'each' ? '1 piece' : fmt2(u) + ' ' + q.unit;
+  return '<div class="qft fa-t' + (n ? ' got' : '') + '" role="button" tabindex="0" data-act="qf-pick" data-hold="qf-open" data-i="' + i + '" data-qn="' + esc((q.name + ' ' + I18N.zh(q.name) + ' ' + I18N.ar(q.name)).toLowerCase()) + '" style="' + qfBg(x) + '" aria-label="' + esc(T_('Add *').replace('*', q.name)) + ', ' + esc(amt) + '">' +
+    '<span class="fa-l"><span class="fa-n">' + esc(q.name) + '</span><span class="fa-r"><span class="qft-a">' + esc(amt) + '</span><span class="qft-k"><b>' + Math.round(x.kcal) + '</b><small> kcal</small></span></span></span>' +
+    '<span class="qft-m">' + DN_COL.map(([k, lab, col]) => '<span style="color:' + col + '"><b>' + m(x[k]) + '</b>g ' + lab.charAt(0) + '</span>').join('') + '</span>' +
+    (n ? '<span class="fa-stp"><button data-act="fa-minus" data-i="' + i + '" aria-label="One less">−</button><b>' + fmt2(n) + '</b><button data-act="qf-pick" data-i="' + i + '" aria-label="One more">+</button></span>' : '<span class="fa-plus" aria-hidden="true">+</span>') + '</div>';
+}
+function faPane() {
+  const t = S.faTab || 'recent', foot = '<div class="fa-foot"><button class="lnk" data-act="qf-new">+ New food</button><button class="lnk" data-act="qf-table">Full list</button></div>' +
+    ((() => { const n = S.isOwner ? 0 : qfStarterMissing().length; return n ? '<div class="qfst"><button class="btn sm" data-act="qf-starter"' + (S.qfSaving || !S.mcp ? ' disabled' : '') + '>' + (S.qfSaving ? 'Adding…' : '+ Add ' + n + ' new starter food' + (n === 1 ? '' : 's')) + '</button></div>' : ''; })());
+  const byName = ids => ids.sort((a, b) => nmCmpT(nmZ(S.qf[a].name), nmZ(S.qf[b].name)));
+  if (t === 'search') return '<div class="fa-sb">' + searchBox('faQ', S.faQ || '', 'Search ' + S.qf.length + ' foods') + '</div><p class="fa-hint">Type a food, in English or Chinese.</p>' +
+    '<div class="fa-list" id="faList">' + byName(S.qf.map((q, i) => i)).map(faTile).join('') + '</div><p class="fa-none" hidden>No food matches.</p>' +
+    '<button class="btn fa-desc" data-act="fa-manual" hidden>Not here? Enter it myself</button>' + foot;
+  if (t === 'recent') { const r = faRecent(); return '<div class="fa-t1">Recent</div>' + (r.length ? '<div class="fa-list">' + r.map(faTile).join('') + '</div>' : '<p class="fa-none">Foods you add from your list show up here.</p>') + foot; }
+  const g = FA_TABS.find(x => x[0] === t) || FA_TABS[2], ids = byName(S.qf.map((q, i) => i).filter(i => qfGroup(S.qf[i]) === g[0]));
+  return '<div class="fa-t1">' + esc(g[1]) + '</div>' + (ids.length ? '<div class="fa-list">' + ids.map(faTile).join('') + '</div>' : '<p class="fa-none">No foods here yet.</p>') + foot;
+}
+function faBody() {
+  const t = S.faTab || 'recent';
+  return '<div class="fa-bd"><div class="fa-rail" role="tablist">' + FA_TABS.map(([k, lab, col]) => '<button class="fa-tab' + (col ? ' mc' : ' ic') + (t === k ? ' on' : '') + '" role="tab" aria-selected="' + (t === k) + '" data-act="fa-tab" data-k="' + k + '"' + (col ? ' style="--cc:' + col + '"' : '') + '>' + (FA_IC[k] || '') + esc(lab) + '</button>').join('') +
+    '</div><div class="fa-pane" id="faPane">' + faPane() + '</div></div>';
+}
+function faFilter() {
+  const p = document.getElementById('faPane'); if (!p || S.faTab !== 'search') return;
+  const q = String(S.faQ || '').trim(); let n = 0;
+  p.querySelectorAll('#faList .fa-t').forEach(el => { const ok = !!q && qMatch(q, el.dataset.qn); el.hidden = !ok; if (ok) n++; });
+  const h = p.querySelector('.fa-hint'); if (h) h.hidden = !!q; const no = p.querySelector('.fa-none'); if (no) no.hidden = !q || n > 0;
+  const d = p.querySelector('.fa-desc'); if (d) d.hidden = !q;
+  faFitNames();
+}
+/* long names: two lines at 14 px, then smaller type (down to 10.5 px) until the name fits in two lines */
+const FA_FIT = new Map();
+function faFitNames() {
+  document.querySelectorAll('#faPane .fa-n').forEach(e => { if (e.closest('[hidden]')) return; const w = e.clientWidth; if (!w) return; const k = e.textContent + '|' + w;
+    if (FA_FIT.has(k)) { e.style.fontSize = FA_FIT.get(k); return; }
+    let fs = 14; e.style.fontSize = fs + 'px'; while (fs > 10.5 && e.scrollHeight > e.clientHeight + 1) { fs -= .5; e.style.fontSize = fs + 'px'; }
+    FA_FIT.set(k, fs + 'px'); });
 }
 function viewFood() {
   if (!S.foodPhoto && S.foodPhotoUrl) { URL.revokeObjectURL(S.foodPhotoUrl); S.foodPhotoUrl = null; }
@@ -7382,6 +7603,7 @@ async function addExercise() {
     S.newEx = null; S.newExOpen = false; S.newExBusy = false;
     await readSheet();
     if (starIt) { S.wp.favs.add(c.full); savePlans('The star'); }
+    if (S.newExToday) { S.newExToday = false; adAdd(c.full); render(); toast(T_('* added to your list and to today.').replace('*', bareName(c.full))); return; }
     toast(c.full + ' added to the list' + (r ? ' (row ' + r + ' of the Exercises tab)' : '') + '.');
   } catch (err) {
     S.newExBusy = false;
@@ -7395,6 +7617,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ["0.4b.3", "12192026", "Matches the full app Ver 0.4b.3 (its 0.4a.7 and 0.4a.9 to 0.4a.13). Diet plan stays as you set it after an update. Rest timer: one rest time for every exercise (2:00 to begin with), changed with the pencil on the ring (0:30 to 3:00); the clock rides the ring as the rest goes on. A card dragged with the mouse and let go outside the page no longer stays floating; Home always shows today's date. Today edit mode: every card shows its × at once; a card with recorded sets asks first. Add an exercise: tabs down the left (Search, then one per muscle) and your exercises with pictures; + adds to today and the sheet stays open. Add food: tabs down the left (Search, Recent, Protein, Carbs, Fat); tap a food to add one piece or its usual amount, then − n + on the tile. App settings (look, name, plans in use, rest time and more) now also save to your food Sheet, so they come back after an update or on another device."],
   ["0.4b.2", "12192026", "Matches the full app Ver 0.4b.2. Muscle line: when a body part's name takes two rows of small letters under its big letter (English), the two rows now sit right on top of each other with no gap."],
   ["0.4b.1", "12192026", "Matches the full app Ver 0.4b.1 (new letter 0.4b). Today\u2019s muscle line is new, in the style of a sequence-motif logo: all 8 body parts (Shoulders, Back, Chest, Biceps, Triceps, Forearms, Core, Legs), each as a big first letter with the rest of the name underneath. The most-worked body part is tallest, the next two are two thirds tall, the rest one third; body parts not worked today are small and faded. Warm-up and cool-down now count. Tap a body part to light up its exercises. Same height every day. Exercise pictures fixed: Incline Bench Rear Delt Raise redrawn (face down on the incline bench, arms open out to the sides), seated exercises have their feet on the floor, Arnold Press leans on a tilted backrest."],
   ["0.4a.8", "12182026", "New recording page for weight and pull-up exercises, one fixed layout with no scrolling: the picture takes the free space; one info line (Last, plus a BW chip on pull-ups that opens the body weight edit); the set you are on in big numbers with small dots for the others (green tick = recorded, gold ring = the one you are on, tap a dot to go back, + adds a set); tap a number and a wheel pops out of it, where it stops is saved; one soft gold Record button records the set, starts the rest and moves to the next set (tap again on a recorded set to undo). Bottom row: square Finished tile on the left, rest timer on the right with 2:00 and 3:00 inside the ring (no pills). Rest ring colour runs red, orange, yellow, yellow-green to a lighter green. Removed: the set rows, the + set / − set buttons, the set picker sheet and the Body weight / Band rows on these pages (band help is now picked per set on the wheel)."],
@@ -8672,7 +8895,8 @@ const WK_ACTIONS = {
   const pg = () => S.tab === 'today' && !!document.querySelector('#view .td-grid');
   const tiles = () => [...document.querySelectorAll('#view .td-grid > .tc')];
   const busy = v => { window.__tdBusy = v; };
-  const edit = () => { if (S.tdEd) return; S.tdEd = true; const v = $('#view'); if (v) v.classList.add('td-ed'); if (navigator.vibrate) try { navigator.vibrate(10); } catch (er) {} };
+  const edit = () => { if (S.tdEd) return; S.tdEd = true; const v = $('#view'); if (v) v.classList.add('td-ed');
+    if (S.draft) tiles().forEach(c => { if (c.querySelector('.tc-x')) return; const it = S.draft.items.find(x => String(x.id) === c.dataset.id); if (it) c.insertAdjacentHTML('beforeend', tcX(it)); }); /* Ver 0.4a.11: × at once */ if (navigator.vibrate) try { navigator.vibrate(10); } catch (er) {} };
   const mk = (t, x, y) => ({ src: t, x, y, x0: x, y0: y, on: false });
   const begin = () => { if (!D || D.on || !D.src.isConnected) return; D.on = true; busy(true); const r = D.src.getBoundingClientRect();
     D.ghost = D.src.cloneNode(true); D.ghost.classList.add('tc-ghost'); D.ghost.style.width = r.width + 'px'; D.ghost.style.left = r.left + 'px'; D.ghost.style.top = r.top + 'px';
@@ -8709,7 +8933,11 @@ const WK_ACTIONS = {
   document.addEventListener('touchend', tEnd);
   document.addEventListener('touchcancel', () => { if (H || D) end(true); });
   let M = false;
-  document.addEventListener('mousedown', e => { if (e.button || !e.target.closest || !pg()) return; M = down(e.target, e.clientX, e.clientY); });
+  /* Ver 0.4a.10: a drag whose mouse button was let go outside the app (desktop phone frame) is ended by the next press, or when the
+     mouse leaves the page, so its floating card never stays behind (it stayed on Home) */
+  document.addEventListener('mousedown', e => { if (D || H) { M = false; end(true); window.__wbJust = 0; } if (e.button || !e.target.closest || !pg()) return; M = down(e.target, e.clientX, e.clientY); });
+  document.documentElement.addEventListener('mouseleave', () => { if (M) { M = false; end(false); } });
+  window.addEventListener('blur', () => { if (M) { M = false; end(false); } });
   document.addEventListener('mousemove', e => { if (M) drift(e.clientX, e.clientY); });
   document.addEventListener('mouseup', () => { if (M) { M = false; end(false); } });
   document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#view .tc')) e.preventDefault(); });
@@ -9007,6 +9235,11 @@ function playBeep() {
   try { if (beepEl) { beepEl.muted = false; beepEl.currentTime = 0; const p = beepEl.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
   try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
 }
+/* Ver 0.4a.9: one rest time for every exercise (2:00 to begin with), changed with the pencil on the ring: 0:30 to 3:00 in 30 s
+   steps. Kept on the phone and in the Sheet's Food settings (wlite.rest.v1). Record set and the time on the ring both use it. */
+const K_REST = 'wlite.rest.v1', REST_VALS = [30, 60, 90, 120, 150, 180];
+function restSec() { const v = +store.get(K_REST); return REST_VALS.includes(v) ? v : 120; }
+const RT_PEN = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function startTimer(sec) { primeBeep(); T.total = sec; T.end = Date.now() + sec * 1000; store.set(K_TIMER, { end: T.end, total: T.total }); runTimer(); }
 function stopTimer() { T.end = 0; store.del(K_TIMER); clearInterval(T.tick); T.tick = null; renderTimer(); }
 function runTimer() { clearInterval(T.tick); T.tick = setInterval(renderTimer, 250); renderTimer(); }
@@ -9031,14 +9264,15 @@ function renderTimer() {
       el.dataset.st = st; el.className = 'rt ' + st;
       if (st === 'done') { el.dataset.act = 'tstop'; el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Rest over, tap to close'); }
       else { delete el.dataset.act; el.removeAttribute('role'); el.setAttribute('aria-label', 'Rest timer'); }
-      const inner = st === 'idle' ? RT_CLOCK + '<button class="rt-opt" data-act="t120" aria-label="Start rest 2:00">2:00</button><button class="rt-opt alt" data-act="t180" aria-label="Start rest 3:00">3:00</button>'
+      const rs = restSec(), rst = Math.floor(rs / 60) + ':' + pad2(rs % 60);
+      const inner = st === 'idle' ? '<button class="rt-opt" data-act="tgo" aria-label="' + T_('Start rest #', rst) + '">' + rst + '</button><button class="rt-ed" data-act="rt-ed" aria-label="Change rest time">' + RT_PEN + '</button>'
         : st === 'run' ? '<b class="rt-t" aria-live="off">' + txt + '</b><button class="rt-stop" data-act="tstop">Stop</button>'
         : '<b class="rt-over">Rest<br>over</b><button class="rt-stop" data-act="tstop">Close</button>';
       el.innerHTML = '<div class="rt-dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rt-bg" cx="50" cy="50" r="44"/><circle class="rt-pg" cx="50" cy="50" r="44" stroke-dasharray="' + RT_C.toFixed(2) + '" stroke-dashoffset="' + rtOff(st, pct) + '" transform="rotate(-90 50 50)"/>' +
-        (st === 'run' ? '<g class="rt-head" style="transform: rotate(' + rtDeg(pct) + 'deg)"><circle cx="50" cy="6" r="4.6"/></g>' : '') + '</svg><div class="rt-in">' + inner + '</div></div>';
+        '</svg><i class="rt-clk" style="--a:' + rtDeg(st === 'run' ? pct : st === 'done' ? 1 : 0) + 'deg">' + RT_CLOCK + '</i><div class="rt-in">' + inner + '</div></div>';
     } else {
       const pg = el.querySelector('.rt-pg'); if (pg) pg.setAttribute('stroke-dashoffset', rtOff(st, pct));
-      const hd = el.querySelector('.rt-head'); if (hd) hd.style.transform = 'rotate(' + rtDeg(pct) + 'deg)';
+      const ck = el.querySelector('.rt-clk'); if (ck) ck.style.setProperty('--a', rtDeg(st === 'idle' ? 0 : pct) + 'deg');
       const tb = el.querySelector('.rt-t'); if (tb && tb.textContent !== txt) tb.textContent = txt;
     }
   }
@@ -9187,7 +9421,7 @@ function snapSoon() {
     if ((NU && !NU.sample) || S.tab !== 'home' || S.ob || LOOK_PV || document.body.classList.contains('wheel-on')) return;
     const r = document.documentElement, attr = {};
     ['data-theme', 'data-pal', 'data-style'].forEach(a => { const x = r.getAttribute(a); if (x) attr[a] = x; });
-    try { localStorage.setItem(K_SNAP, JSON.stringify({ at: Date.now(), attr, css: r.getAttribute('style') || '', body: document.body.className,
+    try { const th = store.get(K_THEME); localStorage.setItem(K_SNAP, JSON.stringify({ at: Date.now(), lang: I18N.lang, auto: !th || th === 'auto', attr, css: r.getAttribute('style') || '', body: document.body.className,
       head: $('header.top').innerHTML, view: $('#view').innerHTML, dock: $('#dock').innerHTML })); } catch (e) {}
     splashSave();
   }, 1500);
@@ -9525,9 +9759,12 @@ const ACTIONS = {
   'lx-all'(b, it, e, act) { S.lxAllOpen = true; S.azQ = ''; render(); },
   'lx-all-close'(b, it, e, act) { S.lxAllOpen = false; S.azQ = ''; render(); },
   'lx-all-go'(b, it, e, act) { S.lxAllOpen = false; S.azQ = ''; lxGo(b.dataset.name); },
-  'add-open'(b, it, e, act) { S.addOpen = true; S.azQ = ''; render(); },
+  'add-open'(b, it, e, act) { S.addOpen = true; S.azQ = ''; S.adQ = ''; S.adTab = adStart(); S.adTop = true; render(); },
+  'ad-tab'(b) { const k = b.dataset.k; store.set(K_ADT, k === 'search' ? 'search' : ''); if (S.adTab === k) return; S.adTab = k; S.adTop = true; render(); if (k === 'search') { const i = $('#adQ'); if (i) try { i.focus({ preventScroll: true }); } catch (x) {} } },
+  'ad-in'(b) { toast(T_('* is already in today.').replace('*', bareName(b.dataset.name))); },
+  'ad-common'(b) { const c = NX_COMMON.find(x => x[0] === b.dataset.name); if (!c) return; S.newEx = Object.assign(nxBlank(), { name: c[0], cat: c[1], muscle: c[2], unit: c[3] || 'lbs' }); S.newExOpen = true; S.newExMsg = ''; S.newExToday = true; render(); },
   'add-close'(b, it, e, act) { S.addOpen = false; render(); },
-  'add-ex'(b, it, e, act) { S.addOpen = false; { const ni = newItem(b.dataset.name), L = S.draft.items, k = dayRank(ni.name) === 2 ? -1 : L.findIndex(x => dayRank(x.name) === 2 && !x.done); if (k >= 0) L.splice(k, 0, ni); else L.push(ni); }     saveDraft(); render(); toast(bareName(b.dataset.name) + ' added.'); },
+  'add-ex'(b, it, e, act) { adAdd(b.dataset.name); render(); toast(bareName(b.dataset.name) + ' added.'); },
   'save'(b, it, e, act) { S.confirm = true; render(); },
   'wd-more'(b, it, e, act) { S.moreDate = todayIso(); if (S.draft && !draftHasWork(S.draft)) { S.draft = { date: todayIso(), items: [], done: true }; saveDraft(); } render(); },
   'save-no'(b, it, e, act) { S.confirm = false; render(); },
@@ -9539,9 +9776,9 @@ const ACTIONS = {
   'bw-tog'() { S.showBW = !S.showBW; store.set(K_BW, S.showBW); render(); },
   'nx-open'(b, it, e, act) { if (!S.newEx) S.newEx = nxBlank(); S.newExOpen = true; S.newExMsg = ''; render(); },
   'nx-hide'(b, it, e, act) {
-    if (!S.newExBusy) { S.newExOpen = false; render(); }
+    if (!S.newExBusy) { S.newExOpen = false; if (S.newExToday) { S.newExToday = false; S.newEx = null; } render(); }
   },
-  'nx-cancel'(b, it, e, act) { S.newEx = null; S.newExOpen = false; S.newExMsg = ''; render(); },
+  'nx-cancel'(b, it, e, act) { S.newEx = null; S.newExOpen = false; S.newExMsg = ''; S.newExToday = false; render(); },
   'tidy-open'(b, it, e, act) { S.tidyOpen = true; S.tidySel = null; render(); },
   'tidy-close'(b, it, e, act) { if (S.tidyBusy) return; S.tidyOpen = false; S.tidySel = null; render(); },
   'tidy-tog'(b, it, e, act) { if (!S.tidySel || S.tidyBusy) return; const n = b.dataset.n; if (S.tidySel.has(n)) S.tidySel.delete(n); else S.tidySel.add(n); render(); },
@@ -9651,7 +9888,7 @@ const ACTIONS = {
   },
   'fkey'(b) { S.fkeyOpen = !S.fkeyOpen; b.setAttribute('aria-expanded', S.fkeyOpen); const k = b.nextElementSibling; if (k) k.classList.toggle('open', S.fkeyOpen); },
   'fd-today'(b, it, e, act) { S.foodDay = todayIso(); render(); },
-  'fadd-open'(b, it, e, act) { S.fAddOpen = true; S.qfGrp = ''; render(); }, // Ver 0.3v.23: no Protein / Carbs / Fat chip remembered
+  'fadd-open'(b, it, e, act) { S.fAddOpen = true; S.qfGrp = ''; S.faQ = ''; S.faTab = store.get(K_FAT) === 'search' ? 'search' : 'recent'; S.faTop = true; render(); }, // Ver 0.3v.23: no Protein / Carbs / Fat chip remembered
   'fadd-close'(b, it, e, act) { const t = $('#foodText'); if (t) S.foodText = t.value; S.fAddOpen = false; render(); },
   'fd-step'(b, it, e, act) { { const d = new Date(S.foodDay + 'T12:00:00'); d.setDate(d.getDate() + +b.dataset.d); S.foodDay = isoOf(d); render(); return; } },
   'fs-open'(b, it, e, act) { S.foodSetOpen = b.dataset.k; S.fkgDraft = ''; S.dpOpen = false; if (b.dataset.k === 'w') mhInit(); render(); },
@@ -9788,7 +10025,9 @@ const ACTIONS = {
   'pp-open'(b, it, e, act) { S.ppOpen = true; render(); },
   'pp-close'(b, it, e, act) { S.ppOpen = false; render(); },
   'td-done'() { S.tdEd = false; render(); }, // Ver 0.4: leave rearranging today's cards
-  'td-x'(b, it) { if (it && !filledSets(it).length) removeCardBySwipe(it.id); },
+  'td-x'(b, it) { if (!it) return; if (filledSets(it).length) { S.tdRm = it.id; render(); } else removeCardBySwipe(it.id); },
+  'td-rm-no'() { S.tdRm = null; render(); },
+  'td-rm-yes'() { const id = S.tdRm; S.tdRm = null; if (id != null) removeCardBySwipe(id); else render(); },
   'pp-use'(b, it, e, act) {
     {
       S.ppOpen = false; const p = act === 'pp-use' ? planById(b.dataset.id) : null;
@@ -9870,11 +10109,15 @@ const ACTIONS = {
       const t = $('#foodText'); if (t) S.foodText = t.value;
       if (!S.est) S.est = { status: 'ready', items: [], note: '', src: 'Quick foods' };
       S.est.items = S.est.items.filter(x => x.name.trim() || x.kcal || x.c || x.p || x.f);
-      S.est.items.push(qfCalc(q, q.usual || (qfBulk(q) ? 100 : 1))); if (b.dataset.close) S.foodCard = null; render();
+      { const k = faPicked(q), u = faUnit(q); if (k >= 0) S.est.items[k] = qfCalc(q, (+S.est.items[k].amt || 0) + u); else S.est.items.push(qfCalc(q, u)); } /* Ver 0.4a.13: one item per food, + one unit */
+      if (b.dataset.close) S.foodCard = null; render();
       { const chip = document.querySelector('#qfList .qft[data-i="' + b.dataset.i + '"]'); if (chip) { chip.classList.add('on'); setTimeout(() => chip.classList.remove('on'), 350); } }
       { const tr = $('#faddTray'); if (tr) { tr.scrollTop = tr.scrollHeight; const last = tr.querySelector('.ftr-t:last-child'); if (last && !matchMedia('(prefers-reduced-motion: reduce)').matches && last.animate) last.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.22,.61,.12,1)' }); } }
-      toast(q.name + ' added.'); return; }
+      return; }
   },
+  'fa-minus'(b) { const q = S.qf[+b.dataset.i]; if (!q) return; const k = faPicked(q); if (k < 0) return; const a = (+S.est.items[k].amt || 0) - faUnit(q);
+    if (a > 0.001) S.est.items[k] = qfCalc(q, Math.round(a * 100) / 100); else S.est.items.splice(k, 1); render(); },
+  'fa-tab'(b) { const k = b.dataset.k; store.set(K_FAT, k === 'search' ? 'search' : ''); if (S.faTab === k) return; S.faTab = k; S.faTop = true; render(); if (k === 'search') { const i = $('#faQ'); if (i) try { i.focus({ preventScroll: true }); } catch (x) {} } },
   'ftr-clear'(b, it, e, act) {
     { const xs = S.est && S.est.items ? S.est.items.slice() : []; if (!xs.length) return;
       const t = $('#foodText'); if (t) S.foodText = t.value;
@@ -9933,12 +10176,14 @@ const ACTIONS = {
     st.dn = 1; const nx = it.sets.findIndex((y, j) => j > i && !rcDone(it, y)), fst = it.sets.findIndex(y => !rcDone(it, y));
     it.cur = nx >= 0 ? nx : fst >= 0 ? fst : i;
     try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {}
-    saveDraft(); startTimer(T.total || 120); render(); },
+    saveDraft(); startTimer(restSec()); render(); },
   'rc-wheel'(b, it) { if (!it) return; const r = b.getBoundingClientRect(); S.rcPop = { id: it.id, i: +b.dataset.i, k: b.dataset.k, x: r.left + r.width / 2, y: r.top + r.height / 2 }; rcPopRender(); },
   'rc-close'() { const box = document.getElementById('rcPop'), p = box && box.querySelector('.rcp');
     if (p && !matchMedia('(prefers-reduced-motion: reduce)').matches) { p.classList.add('out'); box.querySelector('.rcp-bg').classList.add('out'); setTimeout(() => { S.rcPop = null; render(); }, 150); }
     else { S.rcPop = null; render(); } },
   't120'(b, it, e, act) { startTimer(120); },
+  'tgo'(b, it, e, act) { startTimer(restSec()); },
+  'rt-ed'(b) { const d = b.closest('.rt-dial') || b, r = d.getBoundingClientRect(); S.rcPop = { k: 'rest', x: r.left + r.width / 2, y: r.top + r.height / 2, top: r.top }; rcPopRender(); },
   't180'(b, it, e, act) { startTimer(180); },
   'tstop'(b, it, e, act) { S.mtArm = false; stopTimer(); },
   'mt-tap'(b, it, e, act) {
@@ -9963,6 +10208,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   const el = e.target; if (el.id === 'azQ') { S.azQ = el.value; azFilter(); return; }
+  if (el.id === 'adQ') { S.adQ = el.value; adFilter(); return; }
   if (el.id === 'wbName') { if (S.wb) S.wb.pname = el.value; return; }
   if (el.id === 'shIn') { if (S.shIn) { S.shIn.txt = el.value; const pv = $('#shPrev'); if (pv) pv.innerHTML = shPrev(planFromLink(el.value)); } return; }
   if (el.id === 'wbQ') { if (S.wb && S.wb.b) { S.wb.b.q = el.value; const L = $('#wbList'); if (L) L.innerHTML = wbPickList(S.wb.b, wbPool()); document.querySelectorAll('.wb-px .lx-tab').forEach(c => c.classList.toggle('on', !el.value.trim() && c.dataset.v === S.wb.b.filt)); } return; }
@@ -9991,6 +10237,7 @@ document.addEventListener('input', e => {
   if (el.id === 'fwKg') { S.fwKg = el.value; return; }
   if (el.id === 'foodLink') { S.foodSetup = Object.assign(S.foodSetup || {}, { link: el.value }); return; }
   if (el.id === 'qfQ') { S.qfQ = el.value; qfFilter(); return; }
+  if (el.id === 'faQ') { S.faQ = el.value; faFilter(); return; }
   if (el.dataset && el.dataset.qo && S.foodCard && S.foodCard.d) { S.foodCard.d[el.dataset.qo] = el.value; if (S.foodCard.msg) { S.foodCard.msg = ''; const nt = document.querySelector('.qfsheet .notice'); if (nt) nt.remove(); } return; }
   if (el.dataset && el.dataset.qi != null && S.qfEdit) { const q = S.qfEdit[+el.dataset.qi], k = el.dataset.qk; q[k] = (k === 'name' || k === 'unit') ? el.value : el.value; if (k === 'unit' && !q.per) q.per = el.value === 'each' ? 1 : 100; return; }
   if (el.dataset && el.dataset.fi != null && S.est) { const it = S.est.items[+el.dataset.fi]; const k = el.dataset.fk; it[k] = k === 'name' ? el.value : (parseFloat(el.value) || 0); fpSaveSoon(); }
