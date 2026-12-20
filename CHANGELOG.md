@@ -2,6 +2,14 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5 · 12/20/2026
+
+New number, matches the full app Ver 0.5 (with its 0.4b.4 and 0.4b.5).
+- Today no longer shows the muscle line while you train. It is on the summary after you save: title and numbers on the left, the day's muscle line at the top right (under the title in Chinese and Arabic). Tap a letter to light up its exercises in the list.
+- Muscle line order: Back, Shoulders, Chest, Biceps, Triceps, Forearms, Core, Legs. Triceps is pink, Legs purple (lighter purple in the dark look); body parts with no sets fade a little less in the dark look.
+- 11 exercise pictures fixed after a joint-by-joint check: Lat Pulldown, Hip Thrust, Incline Bench Rear Delt Raise (dark look), Cable Face Pull, Push Up, Incline Dumbbell Press, Overhead Triceps Extension; Barbell Back Squat, Goblet Squat, Front Squat and Bulgarian Split Squat go deeper.
+- Code tidy: the old Add food layout and its unused styles removed.
+
 ## 0.4b.3 · 12/19/2026
 
 Matches the full app Ver 0.4b.3 (its 0.4a.7 and 0.4a.9 to 0.4a.13).
