@@ -7656,6 +7656,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.4b.13', '12212026', 'Matches the full app Ver 0.4b.13. Swiping left or right on a page no longer switches to another tab; tabs change only from Home and the Go to wheel. Swipes inside a page work as before (removing a row, months in Workouts, plan cards).'],
   ["0.4b.12", "12212026", "Matches the full app Ver 0.4b.12. Workouts page: a long row in the day card (exercise name and sets) gets smaller type so all of it shows, instead of ending in dots. Food: Suggested to fill the day is hidden while picked foods are waiting on the page to be logged, and comes back once they are logged or cancelled. Food logged page: the back arrow at the bottom no longer sits on top of Add food; it is now a plain arrow to its left. The suggestion cards show kcal in full (or just the number when there is no room), and opening This week's targets no longer makes the page wider than the screen."],
   ["0.4b.11", "12212026", "Matches the full app Ver 0.4b.11. Workouts page: tapping a day whose sets had several different weights (a long line) made the day card and the calendar wider than the screen; the line now ends in ... instead."],
   ["0.4b.10", "12212026", "Matches the full app Ver 0.4b.10. Workouts page: the calendar is a little more compact (smaller month arrows, tighter day rows, shorter week row, tighter day card), so a usual day fits without scrolling on the iPhone. While rearranging the week, a quick tap anywhere (not a hold on a day) ends rearranging and keeps the changes, like the iPhone home screen; the ×, Cancel and Save work as before. Holding anywhere on the calendar card (a day, the month name, the space around) starts rearranging; a hold wins over a tap. The month name no longer has the N workouts line under it, and the exercise rows in the day card are a little tighter. The small Undo and Redo buttons under the week are gone; the line Hold a day to rearrange this week stays while rearranging too, so the calendar card keeps the same height."],
@@ -10553,7 +10554,7 @@ function cswMove(cx, cy, e) {
     if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { csw = null; return; }
     if (Math.abs(dx) < 12 || Math.abs(dx) < 1.5 * Math.abs(dy) || (dx > 0 && !csw.rt)) return;
     csw.dir = dx > 0 ? 1 : -1;
-    csw.on = true; wCancelPress(); tabSw = null; csw.card.classList.remove('sw-back'); csw.card.classList.add(csw.dir > 0 ? 'swiping-r' : 'swiping');
+    csw.on = true; wCancelPress(); csw.card.classList.remove('sw-back'); csw.card.classList.add(csw.dir > 0 ? 'swiping-r' : 'swiping');
   }
   e.preventDefault();
   if (csw.dir > 0) { const x = Math.max(0, dx - 12); csw.dx = x; const p = Math.min(1, x / (csw.w * 0.4));
@@ -10630,21 +10631,6 @@ function toastUndo(msg, undo) {
   b.addEventListener('click', ev => { ev.stopPropagation(); t.hidden = true; undo(); }, { once: true });
   t.appendChild(b); t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 6000);
 }
-let tabSw = null;
-function sideScroller(el) { for (let n = el; n && n !== document.body; n = n.parentElement) { if (n.scrollWidth > n.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(n).overflowX)) return true; } return false; }
-document.addEventListener('touchstart', e => {
-  const t = e.target; tabSw = null;
-  if (e.touches.length !== 1 || wdrag || t.closest('#bigPh, #phScr, #lightbox, input, textarea, select, .slider-box, .tabbar, .wveil, .sheet-bg, .fweeks, .cl-card') || sideScroller(t)) return;
-  tabSw = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
-}, { passive: true });
-document.addEventListener('touchend', e => {
-  if (!tabSw || wdrag || wpress || csw || window.__tdBusy) { tabSw = null; return; }
-  const dx = e.changedTouches[0].clientX - tabSw.x, dy = e.changedTouches[0].clientY - tabSw.y, dt = Date.now() - tabSw.t; tabSw = null;
-  if (Math.abs(dx) < 70 || Math.abs(dx) < 2 * Math.abs(dy) || dt > 800) return;
-  const tabs = navList().map(t => t[0]), i = tabs.indexOf(S.tab);
-  const j = i + (dx < 0 ? 1 : -1); if (i < 0 || j < 0 || j >= tabs.length) return;
-  goTab(tabs[j], null, dx < 0 ? 'in' : 'back');
-}, { passive: true });
 /* Ver 0.3z.25: swipe the Workouts calendar left / right for the next / previous month. This month is the last one: a
    swipe toward the future there just gives a small bounce. Not while the week is being rearranged. */
 let clSw = null;

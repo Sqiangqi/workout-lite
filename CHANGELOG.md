@@ -2,6 +2,11 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4b.13 · 12/21/2026
+
+Matches the full app Ver 0.4b.13.
+- Swiping left or right on a page no longer switches to another tab; tabs change only from Home and the Go to wheel. Swipes inside a page work as before (removing a row, months in Workouts, plan cards).
+
 ## 0.4b.12 · 12/21/2026
 
 Matches the full app Ver 0.4b.12.
