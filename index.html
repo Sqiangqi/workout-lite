@@ -7636,7 +7636,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ["0.4b.10", "12212026", "Matches the full app Ver 0.4b.10. Workouts page: the calendar is a little more compact (smaller month arrows, tighter day rows, shorter week row, tighter day card), so a usual day fits without scrolling on the iPhone. While rearranging the week, a quick tap anywhere (not a hold on a day) ends rearranging and keeps the changes, like the iPhone home screen; the ×, Cancel and Save work as before. The month name no longer has the N workouts line under it, and the exercise rows in the day card are a little tighter. The small Undo and Redo buttons under the week are gone; the line Hold a day to rearrange this week stays while rearranging too, so the calendar card keeps the same height."],
+  ["0.4b.10", "12212026", "Matches the full app Ver 0.4b.10. Workouts page: the calendar is a little more compact (smaller month arrows, tighter day rows, shorter week row, tighter day card), so a usual day fits without scrolling on the iPhone. While rearranging the week, a quick tap anywhere (not a hold on a day) ends rearranging and keeps the changes, like the iPhone home screen; the ×, Cancel and Save work as before. Holding anywhere on the calendar card (a day, the month name, the space around) starts rearranging; a hold wins over a tap. The month name no longer has the N workouts line under it, and the exercise rows in the day card are a little tighter. The small Undo and Redo buttons under the week are gone; the line Hold a day to rearrange this week stays while rearranging too, so the calendar card keeps the same height."],
   ["0.4b.9", "12202026", "Matches the full app Ver 0.4b.9. Add food: the window could sit too high after typing in Search and then picking another tab, with its title and buttons under the phone's status bar and an empty band at the bottom; it now always fits under the status bar, and the phone's screen size is measured again once the keyboard has gone away. Two picked foods with the same short name (Banana (med) and Banana (medium)) keep their full names in the picked list. Web only: the feedback button moved from the bottom bar to the top right of each page."],
   ["0.4b.8", "12202026", "Matches the full app Ver 0.4b.8. Home chart: Week (Monday to today) or Month (the 1st to today), and vs before compares with last week or last month. Workouts page fits one screen: the rearrange hint is small at the lower left; while rearranging, Cancel (×) and Save (✓) take the places of the month arrows and shake like the days, with small Undo / Redo under the week; day lists are more compact. Food tab fits one screen, even in the shorter desktop phone frame: the day's food list is its own page, opened from Food logged · N, which sits beside Manual adjustment on one line (swipe to remove and Reset day work there as before); gaps in the Food card are a little tighter. Removed: the 7 / 30 days wording, the Cancel / Save buttons under the week, the food list on the Food tab itself, the hint text next to Manual adjustment."],
   ["0.4b.7", "12202026", "Matches the full app Ver 0.4b.7. Home tidied, one job per card. Food card on top: calorie and protein rings drawn like the Food tab ring, and under them Carbs, Fat and Fiber left for today, each number right beside its name. Muscles chart in the middle: vs before at its top left and ticked each time Home opens, Chest, Legs and Core show their sets on the same line. Workout card: week ring and Last workout with that day's muscle line, above Start workout (softer on a rest day). Tapping the workout card, the muscle line flies into the small line of the day card in My week; tapping the Food card, the calorie ring and the bars fly into their places on the Food tab and the protein ring rolls into the Protein bar. My week day cards show the day's muscle line instead of the exercise and set count. The muscle line is never bigger than the English one; in Chinese it leaves out the day's two least-worked body parts. Food tab: the calorie ring turns red only when the day is more than 10% over. Removed: the Food shortcut tile, the card titles, My week overview, the Last workout date line, the green check list, Most worked line, the small scale number inside the chart, the tick style and gold check of the Home calorie and protein rings, the exercise and set count in My week day cards, the red ring for small overs."],
@@ -8859,6 +8859,9 @@ const WK_ACTIONS = {
   const pg = () => S.tab === 'home' && S.hmCal;
   /* Ver 0.3z.24: the calendar card from this week's row down (row, the sides beside it, the hint below) starts editing on
      a tap or a hold, not only the day cards */
+  /* Ver 0.4b.10 (user): a hold ANYWHERE on the calendar card starts rearranging (the hold wins over a tap on a day), as
+     long as this week's row is on the card (current month) */
+  const inCard = t => !!(t.closest && t.closest('#view .cl-card') && document.querySelector('#view .cl-wk:not(.wk-ghost)'));
   const wkZone = (t, y) => { const card = t.closest && t.closest('.cl-card'), c = document.querySelector('.cl-wk:not(.wk-ghost)'); if (!card || !c) return false; return y >= c.getBoundingClientRect().top - 12; };
   /* a render during the hold replaces the touched element; iOS / Chrome keep sending that touch's events to the removed
      element, where they never reach document. So the touched element also forwards them while it is detached. */
@@ -8867,7 +8870,7 @@ const WK_ACTIONS = {
     tg.addEventListener('touchmove', mv, { passive: false }); tg.addEventListener('touchend', en); tg.addEventListener('touchcancel', cn); };
   document.addEventListener('touchstart', e => { if (!pg() || e.touches.length !== 1 || !e.target.closest) return; const p = e.touches[0]; keep(e.target);
     if (S.wkEd) { const t = e.target.closest('[data-wkdrag]'); if (!t || e.target.closest('.wk-x')) return; D = mk(t, p.clientX, p.clientY); D.t = setTimeout(begin, 280); return; }
-    if (!(e.target.closest('.cl-wk') || wkZone(e.target, p.clientY)) || !activePlan()) return;
+    if (!inCard(e.target) || !activePlan()) return;
     const di = (e.target.closest('[data-wkdrag]') || {}).dataset; const iso = di && di.wkdrag;
     H = { x0: p.clientX, y0: p.clientY, x: p.clientX, y: p.clientY, on: false }; H.t = setTimeout(() => { if (!H) return; H.on = true; wkStartEdit(); if (navigator.vibrate) try { navigator.vibrate(10); } catch (er) {} shTouch = false; shPend = false; holdRend = true; try { render(); } finally { holdRend = false; }
       /* Ver 0.3z.27: keep holding (300 ms more) or start moving, and the day under the finger is picked up without lifting */
@@ -8887,7 +8890,7 @@ const WK_ACTIONS = {
   let MH = null;
   document.addEventListener('mousedown', e => { if (e.button || !e.target.closest || !pg()) return;
     if (S.wkEd) { const t = e.target.closest('[data-wkdrag]'); if (!t || e.target.closest('.wk-x')) return; D = mk(t, e.clientX, e.clientY); return; }
-    if (!(e.target.closest('.cl-wk') || wkZone(e.target, e.clientY)) || !activePlan()) return;
+    if (!inCard(e.target) || !activePlan()) return;
     const iso = (e.target.closest('[data-wkdrag]') || { dataset: {} }).dataset.wkdrag;
     MH = { x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false };
     MH.t = setTimeout(() => { if (!MH) return; MH.on = true; wkStartEdit(); render();
@@ -8907,7 +8910,7 @@ const WK_ACTIONS = {
   let MP = null;
   document.addEventListener('mousedown', e => { MP = !e.button && pg() && S.wkEd ? { x: e.clientX, y: e.clientY, t: Date.now(), tg: e.target } : null; }, true);
   document.addEventListener('mouseup', e => { const m = MP; MP = null; if (m && Date.now() - m.t < 450 && Math.hypot(e.clientX - m.x, e.clientY - m.y) <= 6) setTimeout(() => tapOut(m.tg), 0); }, true);
-  document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.cl-wk')) e.preventDefault(); });
+  document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.cl-card')) e.preventDefault(); });
 })();
 /* Ver 0.4: rearranging today's cards, with the same feel as the week row (wkDrag). Hold a card 450 ms -> edit mode
    (S.tdEd: cards jiggle, grey × on cards with no sets yet, Done at the top right) and, held 300 ms more or moved, that card

@@ -8,6 +8,7 @@ Matches the full app Ver 0.4b.10.
 - Workouts page: the calendar is a little more compact (smaller month arrows, tighter day rows, shorter week row, tighter day card), so a usual day fits without scrolling on the iPhone.
 - While rearranging the week, a quick tap anywhere (not a hold on a day) ends rearranging and keeps the changes, like the iPhone home screen. The ×, Cancel and Save work as before.
 - The line "Hold a day to rearrange this week" stays while rearranging too, so the calendar card keeps the same height.
+- Holding anywhere on the calendar card (a day, the month name, the space around) starts rearranging this week; a hold wins over a tap on a day. Only while this week is on the card (current month).
 - Exercise rows in the day card are a little tighter.
 - Removed: the small Undo and Redo buttons under the week while rearranging, and the "N workouts" line under the month name.
 
