@@ -1650,9 +1650,6 @@ body.home .hm-wk > .hm-rings.hm-wr > .hm-ring:first-child > span:empty { display
 /* Ver 0.4b.8: Workouts page fits one screen; rearranging uses the header for Cancel / Save */
 .cl-wkx { padding: 4px 0 0 !important; }
 .cl-wkx .wk-tip { margin: 0 2px; font-size: 11px; text-align: left; }
-.cl-wkx .wk-ur { margin: 0; gap: 6px; }
-.cl-wkx .wk-urb.ic { width: 32px; min-height: 30px; }
-.cl-wkx .wk-urb svg { width: 15px; height: 15px; }
 .cl-nav.wk-hb { display: grid; place-items: center; padding: 0; background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); }
 .cl-nav.wk-hb.sv { color: var(--good); border-color: color-mix(in srgb, var(--good) 55%, var(--line)); }
 .cl-nav.wk-hb svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -2496,12 +2493,7 @@ body.hm-cal #view, body.hm-cal #view * { -webkit-user-select: none; user-select:
   background: var(--surface); color: var(--muted); border: 1.5px dashed var(--line); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.18); transition: background .15s, color .15s, border-color .15s; }
 .wk-bin .b, .wk-bin.on .a { display: none; } .wk-bin.on .b { display: inline; }
 .wk-bin.on { background: #c0392b; color: #fff; border: 1.5px solid #c0392b; }
-.wk-ur { display: flex; align-items: center; gap: 8px; margin: 4px 2px 0; }
-.wk-urb.ic { width: 42px; padding: 0; justify-content: center; }
 .cl-wkx { padding: 16px 0 14px; }
-.wk-urb { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; }
-.wk-urb svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.wk-urb:disabled { opacity: .35; }
 .cl-icw { position: relative; display: block; }
 .wk-dot { position: absolute; top: 4px; left: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--pal-g, var(--gold)); }
 .cl-wkx { grid-column: 1 / -1; text-align: left; }
@@ -7644,6 +7636,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ["0.4b.11", "12212026", "Matches the full app Ver 0.4b.11. Workouts page: the small Undo and Redo buttons under the week are gone; the line Hold a day to rearrange this week stays while rearranging too, so the calendar card keeps the same height."],
   ["0.4b.10", "12212026", "Matches the full app Ver 0.4b.10. Workouts page: the calendar is a little more compact (smaller month arrows, tighter day rows, shorter week row, tighter day card), so a usual day fits without scrolling on the iPhone. While rearranging the week, a quick tap anywhere (not a hold on a day) ends rearranging and keeps the changes, like the iPhone home screen; the ×, Cancel, Save, Undo and Redo work as before."],
   ["0.4b.9", "12202026", "Matches the full app Ver 0.4b.9. Add food: the window could sit too high after typing in Search and then picking another tab, with its title and buttons under the phone's status bar and an empty band at the bottom; it now always fits under the status bar, and the phone's screen size is measured again once the keyboard has gone away. Two picked foods with the same short name (Banana (med) and Banana (medium)) keep their full names in the picked list. Web only: the feedback button moved from the bottom bar to the top right of each page."],
   ["0.4b.8", "12202026", "Matches the full app Ver 0.4b.8. Home chart: Week (Monday to today) or Month (the 1st to today), and vs before compares with last week or last month. Workouts page fits one screen: the rearrange hint is small at the lower left; while rearranging, Cancel (×) and Save (✓) take the places of the month arrows and shake like the days, with small Undo / Redo under the week; day lists are more compact. Food tab fits one screen, even in the shorter desktop phone frame: the day's food list is its own page, opened from Food logged · N, which sits beside Manual adjustment on one line (swipe to remove and Reset day work there as before); gaps in the Food card are a little tighter. Removed: the 7 / 30 days wording, the Cancel / Save buttons under the week, the food list on the Food tab itself, the hint text next to Manual adjustment."],
@@ -8750,14 +8743,10 @@ function calWkCell(iso, o) {
     (ch ? '<span class="wk-dot" aria-hidden="true"></span>' : '') + '</div>';
 }
 function calWkBelow() {
-  /* not editing: a small one-line hint at the lower left; editing: small Undo / Redo (Cancel / Save are in the card's header, Ver 0.4b.8) */
+  /* a small one-line hint at the lower left; Ver 0.4b.11 (user): it stays while rearranging too, so the card keeps its height
+     (the small Undo / Redo buttons are gone; Cancel / Save are in the card's header, Ver 0.4b.8; a tap anywhere also saves) */
   const ap = activePlan(); if (!ap) return '';
-  const U = S.wkU || [], R = S.wkR || [];
-  let h = '<div class="cl-wkx' + (S.wkEd ? ' ed' : '') + '">';
-  if (!S.wkEd) return h + '<p class="wk-tip">Hold a day to rearrange this week.</p></div>';
-  h += '<div class="wk-ur"><button class="wk-urb ic" data-act="wk-undo"' + (U.length ? '' : ' disabled') + ' aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>' +
-    '<button class="wk-urb ic" data-act="wk-redo"' + (R.length ? '' : ' disabled') + ' aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></div>';
-  return h + '</div>';
+  return '<div class="cl-wkx' + (S.wkEd ? ' ed' : '') + '"><p class="wk-tip">Hold a day to rearrange this week.</p></div>';
 }
 function calPlanned(iso) {
   const ap = activePlan(), pd = ap ? planDay(ap, iso) : null, work = wkWork(pd), d = new Date(iso + 'T12:00:00'), it = work ? dayOrder(pd.items) : [];

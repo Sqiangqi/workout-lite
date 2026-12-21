@@ -2,6 +2,12 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4b.11 · 12/21/2026
+
+Matches the full app Ver 0.4b.11.
+- Workouts page: the line "Hold a day to rearrange this week" stays while rearranging too, so the calendar card keeps the same height.
+- Removed: the small Undo and Redo buttons under the week while rearranging (Cancel and Save stay in the card's header; a tap anywhere saves).
+
 ## 0.4b.10 · 12/21/2026
 
 Matches the full app Ver 0.4b.10.
