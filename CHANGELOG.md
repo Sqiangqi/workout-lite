@@ -7,8 +7,8 @@ Newest first. The version number matches the full claude.ai app version at the t
 Matches the full app Ver 0.4b.8.
 - Home chart: Week (Monday to today) or Month (the 1st to today); "vs before" compares with last week or last month.
 - Workouts page fits one screen: the rearrange hint is small at the lower left; while rearranging, Cancel (×) and Save (✓) take the places of the month arrows and shake like the days, with small Undo / Redo under the week; day lists are more compact.
-- Food tab fits one screen: the day's food list is its own page, opened from "Food logged for the day" under Manual adjustment (swipe to remove and Reset day work there as before).
-- Removed: the 7 / 30 days wording, the Cancel / Save buttons under the week, the food list on the Food tab itself.
+- Food tab fits one screen, even in a shorter phone frame: the day's food list is its own page, opened from "Food logged · N", which sits beside Manual adjustment on one line (swipe to remove and Reset day work there as before); the Food card gaps are a little tighter.
+- Removed: the 7 / 30 days wording, the Cancel / Save buttons under the week, the food list on the Food tab itself, the hint text next to Manual adjustment.
 
 ## 0.4b.7 · 12/20/2026
 
