@@ -2,6 +2,15 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4b.12 · 12/21/2026
+
+Matches the full app Ver 0.4b.12.
+- Workouts page: a long row in the day card (exercise name and sets) gets smaller type so all of it shows, instead of ending in "...".
+- Food: "Suggested to fill the day" is hidden while picked foods are waiting on the page to be logged, and comes back once they are logged or cancelled.
+- Food logged page: the back arrow at the bottom no longer sits on top of Add food; it is now a plain arrow to its left.
+- Food: the suggestion cards no longer cut off "kcal", and opening "This week's targets" no longer makes the page wider than the screen.
+- Code tidy-up: leftovers of the removed Undo / Redo buttons and a few unused actions are gone.
+
 ## 0.4b.11 · 12/21/2026
 
 Matches the full app Ver 0.4b.11.
