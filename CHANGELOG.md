@@ -2,6 +2,14 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4b.9 · 12/20/2026
+
+Matches the full app Ver 0.4b.9.
+- Add food: after typing in Search and then picking another tab, the window could sit too high, with its title and buttons under the phone's status bar and an empty band at the bottom. It now always fits under the status bar, and the screen size is measured again once the keyboard has gone away.
+- Two picked foods with the same short name (for example Banana (med) and Banana (medium)) keep their full names in the picked list.
+- Web only: the feedback button moved from the bottom bar to the top right of each page (small and faint; on Home it sits beside the greeting).
+- Removed: the feedback button in the bottom bar (moved, see above).
+
 ## 0.4b.8 · 12/20/2026
 
 Matches the full app Ver 0.4b.8.

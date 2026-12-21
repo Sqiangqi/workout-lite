@@ -1303,6 +1303,8 @@ html.sheet-kb .fadd-sheet:has(#foodText:focus) > .fadd-body { flex: 0 1 auto; }
 .fadd-tray { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 2px 2px 8px; margin-bottom: 2px; border-bottom: 1px solid var(--line, color-mix(in srgb, var(--ink) 12%, transparent)); scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 /* Ver 0.4a.13: Add food with tabs on the left */
 .fadd-sheet { height: min(88vh, calc(var(--vv-h, 100dvh) - 6px)); }
+/* Ver 0.4b.9: never taller than the space under the status bar, so the Add food title row and buttons always show */
+html:not(.sheet-kb) .sheet-bg > .fadd-sheet { max-height: min(88vh, calc(100% - env(safe-area-inset-top, 0px) - 18px - max(34px, calc(env(safe-area-inset-bottom, 0px) + 20px)))); } /* 18 = 8 px gap + the 10 px top padding; the max() is the sheet's bottom padding */
 .fadd-sheet > .fa-bd { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 84px 1fr; margin: 0 -12px -12px; border-top: 1px solid var(--line); }
 .fa-rail { overflow-y: auto; scrollbar-width: none; padding: 4px 0 calc(16px + env(safe-area-inset-bottom, 0px)); border-right: 1px solid var(--line); background: var(--bg); }
 .fa-rail::-webkit-scrollbar { display: none; }
@@ -1425,9 +1427,14 @@ body.home main .wrap { padding-top: 4px; }
 .dock-back { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--muted); display: grid; place-items: center; }
 .dock-go { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--muted); display: grid; place-items: center; }
 .dock-go:active { background: rgba(var(--brand-rgb), .08); color: var(--ink); }
-/* Ver 0.3z.8 (web): feedback button in the dock, between Go to and Home, on every page */
-.dock-fb { position: absolute; left: calc(max(16px, env(safe-area-inset-left, 0px)) + 62px); bottom: 4px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); opacity: .8; display: grid; place-items: center; }
-.dock-fb:active { background: rgba(var(--brand-rgb), .08); color: var(--ink); opacity: 1; }
+/* Ver 0.4b.9 (user: the feedback button in the dock was disturbing): it sits at the top right of every page instead, small and
+   faint, below the status bar; on Home it sits left of the sync pill. (Ver 0.3z.8 had it in the dock between Go to and Home.) */
+.dock-fb { display: none; }
+.top-fb { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 6px); right: max(8px, env(safe-area-inset-right, 0px)); width: 32px; height: 32px; padding: 0; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--muted); opacity: .75; display: grid; place-items: center; }
+.top-fb svg { width: 18px; height: 18px; }
+.top-fb:active { background: rgba(var(--brand-rgb), .1); color: var(--ink); opacity: 1; }
+body.setup .top-fb, html.sheetpin .top-fb { display: none; }
+.lt { padding-right: 34px; } html body.home header.top .wrap { padding-right: calc(max(16px, env(safe-area-inset-right, 0px)) + 34px); }
 .fb-sheet { display: grid; gap: 10px; } .fb-sheet .fb-t { font-size: 19px; } .fb-sheet textarea { width: 100%; min-height: 110px; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; resize: vertical; } .fb-sheet .fb-pic img { max-height: 160px; border-radius: 10px; } .fb-sheet .hint { margin: 0; }
 .dock-back:active { background: rgba(var(--brand-rgb), .08); color: var(--ink); }
 .dock-back.from { color: var(--ink); } .dock-back.from .db-arr { position: absolute; left: 3px; top: 5px; color: var(--muted); background: var(--surface, #fff); border-radius: 50%; padding: 1px; box-sizing: content-box; }
@@ -2497,11 +2504,11 @@ body.hm-cal #view, body.hm-cal #view * { -webkit-user-select: none; user-select:
 <div class="mt" id="miniTimer" hidden aria-label="Rest timer"></div>
 <div class="tabbar" id="dock"><div class="wrap dockrow">
   <button class="dock-go" id="dockGo" data-act="wheel-open" aria-label="Go to: open the tab wheel" title="Go to"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12.0" cy="4.0" r="1.9" fill="currentColor"/><circle cx="18.9" cy="8.0" r="1.9" fill="currentColor"/><circle cx="18.9" cy="16.0" r="1.9" fill="currentColor"/><circle cx="12.0" cy="20.0" r="1.9" fill="currentColor"/><circle cx="5.1" cy="16.0" r="1.9" fill="currentColor"/><circle cx="5.1" cy="8.0" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-  <button class="dock-fb" id="dockFb" data-act="fb-open" aria-label="Send feedback" title="Feedback"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5h-1A1.5 1.5 0 0 1 3 16V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M12 8.6v3.6"/><circle cx="12" cy="14.8" r=".5" fill="currentColor"/></svg></button>
   <button class="dock-btn" id="dockBtn" data-act="dock-home" aria-label="Home"></button>
   <button class="dock-add" id="dockAdd" data-act="fadd-open" hidden><span class="da-c" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M3 11h18a9 9 0 0 1-18 0Z M8 7c0-2 2-2 2-4 M12 7c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="da-t">Add food</span></button>
   <button class="dock-back" id="dockBack" data-act="dock-back" aria-label="Back to all of today's exercises (keeps what you typed)" title="Back to all exercises" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div></div>
+<button class="top-fb" id="topFb" data-act="fb-open" aria-label="Send feedback" title="Feedback"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5h-1A1.5 1.5 0 0 1 3 16V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M12 8.6v3.6"/><circle cx="12" cy="14.8" r=".5" fill="currentColor"/></svg></button>
 <div class="wveil" id="wveil" hidden><div class="wname"><b id="wName"></b><small>Drag the wheel, or tap a bubble</small></div><div class="twheel" id="tabWheel"></div></div>
 
 <div class="lightbox" id="lightbox" hidden></div>
@@ -2525,7 +2532,7 @@ body.hm-cal #view, body.hm-cal #view * { -webkit-user-select: none; user-select:
   document.body.className = s.body || '';
   if (s.head) { var hd = document.querySelector('header.top'); hd.innerHTML = s.head; var nl = hd.querySelector('img.logo'); if (nl && orig) nl.setAttribute('data-orig', orig); }
   document.getElementById('view').innerHTML = s.view;
-  if (s.dock) document.getElementById('dock').innerHTML = s.dock;
+  if (s.dock) { var dk = document.getElementById('dock'); dk.innerHTML = s.dock; var ofb = dk.querySelector('.dock-fb'); if (ofb) ofb.remove(); } /* Ver 0.4b.9: copies saved before the feedback button moved still hold it in the dock */
 } catch (e) {} })();
 </script>
 
@@ -5471,7 +5478,10 @@ function vpApply() {
     p.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;z-index:-1;contain:strict'; document.body.appendChild(p); io.observe(p); };
   if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
   // the observer only reports changes, so the stored reading is applied again at the moments a shift is likely to show
-  window.dockCheck = (ms) => setTimeout(vpApply, ms || 300);
+  /* Ver 0.4b.9: a check takes a FRESH reading (observing the probe again reports where it is now). Applying the stored reading
+     could reuse one taken while the keyboard was going away: Add food then sat about 100 px too high, its top under the status
+     bar and an empty band at the bottom (user's screenshot, Carbs tab after Search). */
+  window.dockCheck = (ms) => setTimeout(() => { const p = document.getElementById('vpProbe'); if (io && p) { io.unobserve(p); io.observe(p); } else vpApply(); }, ms || 300);
   document.addEventListener('focusout', () => dockCheck(600));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') dockCheck(600); });
   if (window.visualViewport) visualViewport.addEventListener('resize', () => dockCheck(300));
@@ -7027,7 +7037,10 @@ function faddTray() {
   const live = xs.map((x, i) => [x, i]).filter(([x]) => x.name.trim() || x.kcal || x.c || x.p || x.f);
   if (!live.length) return '';
   /* Ver 0.4a.13: no "Adding · n" label; a food from your list shows its short name and the amount picked */
-  const lab = x => { if (!x.qf) return String(x.name || 'Food'); const q = S.qf.find(y => y.name === x.qf), sh = String(x.qf).replace(/\s*\([^()]*\)\s*$/, '') || x.qf;
+  /* Ver 0.4b.9: two picked foods with the same short name (Banana (med) and Banana (medium)) keep their full names */
+  const short = n => String(n).replace(/\s*\([^()]*\)\s*$/, '') || String(n), shN = {};
+  live.forEach(([x]) => { if (x.qf) { const k = short(x.qf); shN[k] = (shN[k] || 0) + 1; } });
+  const lab = x => { if (!x.qf) return String(x.name || 'Food'); const q = S.qf.find(y => y.name === x.qf), sh = shN[short(x.qf)] > 1 ? x.qf : short(x.qf);
     return sh + ' ' + (q && q.unit === 'each' ? '×' + fmt2(+x.amt || 1) : fmt2(+x.amt || 0) + ' ' + (q ? q.unit : '')); };
   return '<div class="fadd-tray" id="faddTray" aria-label="Picked foods">' +
     live.map(([x, i]) => '<button class="ftr-t" data-act="ftr-rm" data-i="' + i + '" style="' + qfBg(x) + '" aria-label="Remove ' + esc(x.name) + '"><span class="ftr-n">' + esc(lab(x)) + '</span><i aria-hidden="true">×</i></button>').join('') + '</div>';
@@ -7613,6 +7626,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ["0.4b.9", "12202026", "Matches the full app Ver 0.4b.9. Add food: the window could sit too high after typing in Search and then picking another tab, with its title and buttons under the phone's status bar and an empty band at the bottom; it now always fits under the status bar, and the phone's screen size is measured again once the keyboard has gone away. Two picked foods with the same short name (Banana (med) and Banana (medium)) keep their full names in the picked list. Web only: the feedback button moved from the bottom bar to the top right of each page."],
   ["0.4b.8", "12202026", "Matches the full app Ver 0.4b.8. Home chart: Week (Monday to today) or Month (the 1st to today), and vs before compares with last week or last month. Workouts page fits one screen: the rearrange hint is small at the lower left; while rearranging, Cancel (×) and Save (✓) take the places of the month arrows and shake like the days, with small Undo / Redo under the week; day lists are more compact. Food tab fits one screen, even in the shorter desktop phone frame: the day's food list is its own page, opened from Food logged · N, which sits beside Manual adjustment on one line (swipe to remove and Reset day work there as before); gaps in the Food card are a little tighter. Removed: the 7 / 30 days wording, the Cancel / Save buttons under the week, the food list on the Food tab itself, the hint text next to Manual adjustment."],
   ["0.4b.7", "12202026", "Matches the full app Ver 0.4b.7. Home tidied, one job per card. Food card on top: calorie and protein rings drawn like the Food tab ring, and under them Carbs, Fat and Fiber left for today, each number right beside its name. Muscles chart in the middle: vs before at its top left and ticked each time Home opens, Chest, Legs and Core show their sets on the same line. Workout card: week ring and Last workout with that day's muscle line, above Start workout (softer on a rest day). Tapping the workout card, the muscle line flies into the small line of the day card in My week; tapping the Food card, the calorie ring and the bars fly into their places on the Food tab and the protein ring rolls into the Protein bar. My week day cards show the day's muscle line instead of the exercise and set count. The muscle line is never bigger than the English one; in Chinese it leaves out the day's two least-worked body parts. Food tab: the calorie ring turns red only when the day is more than 10% over. Removed: the Food shortcut tile, the card titles, My week overview, the Last workout date line, the green check list, Most worked line, the small scale number inside the chart, the tick style and gold check of the Home calorie and protein rings, the exercise and set count in My week day cards, the red ring for small overs."],
   ["0.4b.6", "12202026", "Matches the full app Ver 0.4b.6 (with its 0.4b.4 and 0.4b.5; this version was first called 0.5). Today no longer shows the muscle line while you train; it is on the summary after you save, top right next to the title (under it in Chinese and Arabic). Tap a letter to light up its exercises. Muscle line order: Back, Shoulders, Chest, Biceps, Triceps, Forearms, Core, Legs; Triceps pink, Legs purple. 11 exercise pictures fixed (Lat Pulldown, Hip Thrust, Rear Delt Raise, Face Pull, Push Up, Incline Dumbbell Press, Overhead Triceps Extension, and deeper squats)."],
@@ -10468,7 +10482,7 @@ document.addEventListener('touchend', () => { if (!whl) return; const w = whl; w
   const inSheetBox = el => !!(el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), textarea') && el.closest('.sheet-bg'));
   /* Ver 0.3v.16/17: keyboard mode ends when no text box in a sheet has focus any more (a removed box fires no focusout on iOS, which
      left the next Add food stuck at the top), and when the app comes back from the background. */
-  const kbOff = () => root.classList.remove('sheet-kb');
+  const kbOff = () => { if (!root.classList.contains('sheet-kb')) return; root.classList.remove('sheet-kb'); setTimeout(() => { if (root.classList.contains('sheetpin') && window.scrollY) window.scrollTo(0, 0); }, 80); if (window.dockCheck) { dockCheck(120); dockCheck(700); } };
   const kbFix = () => { if (root.classList.contains('sheet-kb') && !inSheetBox(document.activeElement)) kbOff(); };
   document.addEventListener('touchstart', e => { const t = e.target; if (inSheetBox(t)) sheetFocusAt = Date.now(); else kbFix(); }, { passive: true, capture: true });
   /* Ver 0.3v.18: the sheet moves up only once the keyboard is really there (visual viewport shorter than the full height seen
