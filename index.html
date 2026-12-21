@@ -2469,6 +2469,24 @@ html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(sa
 .cl-wk.wk-pv .wk-x, .cl-wk.wk-pv .wk-dot { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .cl-wk .cl-icw, .cl-wk > b { transition: none; } }
 .wk-ghost .cl-n, .wk-ghost .wk-today, .wk-ghost .wk-dot { visibility: hidden; }
+/* Ver 0.4b.10 (user): Workouts calendar a little more compact, so a usual day (up to about 7 exercises) fits without scrolling
+   on the iPhone: smaller month arrows, tighter day rows, shorter week row, tighter day card. */
+.cl-card { gap: 4px; padding-top: 10px; padding-bottom: 10px; }
+.cl-nav { width: 32px; height: 32px; font-size: 18px; }
+.cl-h { grid-template-columns: 34px 1fr 34px; }
+.cl-h b { font-size: 16px; } .cl-h small { font-size: 11px; }
+.cl-grid { row-gap: 2px; }
+.cl-wd { padding-bottom: 0; }
+.cl-d { height: 33px; }
+.cl-d.w::before { width: 25px; height: 25px; }
+.cl-d.sel::before { width: 33px; height: 33px; border-radius: 10px; }
+.cl-d.cl-wk { min-height: 74px; margin-top: 15px; gap: 2px; padding: 3px 0 5px; }
+.cl-wk .cl-n { width: 27px; height: 27px; }
+.cl-wk .cl-ic { width: 27px; height: 27px; }
+.cl-wk .cl-ic .mc-ic { width: 22px; height: 22px; }
+.wdone.wday { padding: 9px 14px 7px; gap: 2px; margin-top: 4px; }
+.wdone.wday .wd-it { padding: 4px 2px; }
+.cl-wk .wk-today { top: -14px; }
 body.hm-cal #view, body.hm-cal #view * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .wk-ghost { border-radius: 9px; background: var(--surface); box-shadow: 0 8px 20px rgba(0, 0, 0, .25), inset 0 0 0 1.5px var(--pal-g, var(--gold)); }
 .wk-ghost { transition: background .15s, box-shadow .15s, opacity .15s; }
@@ -7626,6 +7644,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ["0.4b.10", "12212026", "Matches the full app Ver 0.4b.10. Workouts page: the calendar is a little more compact (smaller month arrows, tighter day rows, shorter week row, tighter day card), so a usual day fits without scrolling on the iPhone. While rearranging the week, a quick tap anywhere (not a hold on a day) ends rearranging and keeps the changes, like the iPhone home screen; the ×, Cancel, Save, Undo and Redo work as before."],
   ["0.4b.9", "12202026", "Matches the full app Ver 0.4b.9. Add food: the window could sit too high after typing in Search and then picking another tab, with its title and buttons under the phone's status bar and an empty band at the bottom; it now always fits under the status bar, and the phone's screen size is measured again once the keyboard has gone away. Two picked foods with the same short name (Banana (med) and Banana (medium)) keep their full names in the picked list. Web only: the feedback button moved from the bottom bar to the top right of each page."],
   ["0.4b.8", "12202026", "Matches the full app Ver 0.4b.8. Home chart: Week (Monday to today) or Month (the 1st to today), and vs before compares with last week or last month. Workouts page fits one screen: the rearrange hint is small at the lower left; while rearranging, Cancel (×) and Save (✓) take the places of the month arrows and shake like the days, with small Undo / Redo under the week; day lists are more compact. Food tab fits one screen, even in the shorter desktop phone frame: the day's food list is its own page, opened from Food logged · N, which sits beside Manual adjustment on one line (swipe to remove and Reset day work there as before); gaps in the Food card are a little tighter. Removed: the 7 / 30 days wording, the Cancel / Save buttons under the week, the food list on the Food tab itself, the hint text next to Manual adjustment."],
   ["0.4b.7", "12202026", "Matches the full app Ver 0.4b.7. Home tidied, one job per card. Food card on top: calorie and protein rings drawn like the Food tab ring, and under them Carbs, Fat and Fiber left for today, each number right beside its name. Muscles chart in the middle: vs before at its top left and ticked each time Home opens, Chest, Legs and Core show their sets on the same line. Workout card: week ring and Last workout with that day's muscle line, above Start workout (softer on a rest day). Tapping the workout card, the muscle line flies into the small line of the day card in My week; tapping the Food card, the calorie ring and the bars fly into their places on the Food tab and the protein ring rolls into the Protein bar. My week day cards show the day's muscle line instead of the exercise and set count. The muscle line is never bigger than the English one; in Chinese it leaves out the day's two least-worked body parts. Food tab: the calorie ring turns red only when the day is more than 10% over. Removed: the Food shortcut tile, the card titles, My week overview, the Last workout date line, the green check list, Most worked line, the small scale number inside the chart, the tick style and gold check of the Home calorie and protein rings, the exercise and set count in My week day cards, the red ring for small overs."],
@@ -8888,6 +8907,18 @@ const WK_ACTIONS = {
   document.addEventListener('mousemove', e => { if (MH) { MH.x = e.clientX; MH.y = e.clientY; if (!MH.on && Math.hypot(e.clientX - MH.x0, e.clientY - MH.y0) > 6) { clearTimeout(MH.t); MH = null; } }
     if (!D || D.t) return; if (!D.on && Math.hypot(e.clientX - D.x0, e.clientY - D.y0) > 6) { clearTimeout(D.mt); begin(); } if (D) move(e.clientX, e.clientY); });
   document.addEventListener('mouseup', e => { if (MH) { clearTimeout(MH.t); if (MH.on) window.__wbJust = Date.now(); MH = null; } if (D && !D.t) { clearTimeout(D.mt); end(e.clientX, e.clientY); } });
+  /* Ver 0.4b.10 (user): while rearranging, a tap anywhere (a quick tap, not a hold on a day) ends rearranging and keeps the
+     changes, like the iPhone home screen. Not for the ×, Cancel / Save, Undo / Redo, the bottom bar or an open sheet. */
+  let TP = null;
+  const tapOut = (tg) => { if (!pg() || !S.wkEd || (D && D.on) || (window.__wbJust && Date.now() - window.__wbJust < 400)) return;
+    if (!tg || !tg.closest || tg.closest('.wk-x, .wk-hb, .wk-urb, #dock, .top-fb, .sheet-bg, [data-act="wk-save"], [data-act="wk-cancel"]')) return;
+    window.__wbJust = Date.now(); ACTIONS['wk-save'](); };
+  document.addEventListener('touchstart', e => { TP = pg() && S.wkEd && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), tg: e.target } : null; }, { passive: true, capture: true });
+  document.addEventListener('touchmove', e => { if (TP && Math.hypot(e.touches[0].clientX - TP.x, e.touches[0].clientY - TP.y) > 8) TP = null; }, { passive: true, capture: true });
+  document.addEventListener('touchend', () => { const t = TP; TP = null; if (t && Date.now() - t.t < 450) setTimeout(() => tapOut(t.tg), 0); }, true);
+  let MP = null;
+  document.addEventListener('mousedown', e => { MP = !e.button && pg() && S.wkEd ? { x: e.clientX, y: e.clientY, t: Date.now(), tg: e.target } : null; }, true);
+  document.addEventListener('mouseup', e => { const m = MP; MP = null; if (m && Date.now() - m.t < 450 && Math.hypot(e.clientX - m.x, e.clientY - m.y) <= 6) setTimeout(() => tapOut(m.tg), 0); }, true);
   document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.cl-wk')) e.preventDefault(); });
 })();
 /* Ver 0.4: rearranging today's cards, with the same feel as the week row (wkDrag). Hold a card 450 ms -> edit mode
