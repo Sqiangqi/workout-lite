@@ -2,6 +2,11 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4b.11 · 12/21/2026
+
+Matches the full app Ver 0.4b.11.
+- Workouts page: tapping a day whose sets had several different weights (a long line, e.g. Dec 1 and Dec 8) made the day card and the calendar wider than the screen. The line now ends in "..." instead.
+
 ## 0.4b.10 · 12/21/2026
 
 Matches the full app Ver 0.4b.10.
