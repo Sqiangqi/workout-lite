@@ -901,7 +901,7 @@ html.vpcut:not(.sheet-kb) .sheet-bg { bottom: var(--vp-cut, 0px); }
 .tdp-mi.adj { font-weight: 600; color: var(--accent); }
 .tdp-mi:disabled { opacity: .45; }
 .tdp-menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 6px; width: auto; }
-/* Ver 0.4b: muscle line (bpLine), motif-logo style, chosen with the user on 19 Dec 2026; since Ver 0.5 it is on the after-workout summary, not on Today. 8 body parts head to toe, every day.
+/* Ver 0.4b: muscle line (bpLine), motif-logo style, chosen with the user on 19 Dec 2026; since Ver 0.4b.6 it is on the after-workout summary, not on Today. 8 body parts head to toe, every day.
    Each big first letter the same width, its HEIGHT by place: most worked full, 2nd / 3rd place two thirds (if at least half the
    top's sets), the rest one third; parts not worked that day one third and faded. Letters touch (no gap). The rest of the word
    underneath, squeezed to the letter's width (2 rows if needed). Fixed height every day. */
@@ -998,7 +998,7 @@ html:root:not([data-theme="dark"]) #view .card.focus .fx-row .add-set { border: 
 .wdone.td-sum { display: grid; gap: 6px; text-align: left; justify-items: stretch; padding: 14px 14px 12px; }
 .td-sum b { font-family: var(--font-display); font-size: 17px; }
 .td-sum span { color: var(--muted); font-size: 13px; }
-/* Ver 0.5: summary header = text left, muscle line right (wraps under on narrow line-ups) */
+/* Ver 0.4b.6: summary header = text left, muscle line right (wraps under on narrow line-ups) */
 .ds-hd { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 10px; }
 .ds-tx { flex: 1 1 140px; min-width: 0; display: grid; gap: 2px; align-content: start; }
 .td-sum .bp-line { flex: none; } .td-sum .bp-line > [data-m] { color: var(--bc); } .td-sum .bp-line > [data-m] span { color: inherit; font-size: inherit; }
@@ -1545,7 +1545,6 @@ body.home main .wrap { padding-top: 4px; }
 #view .card[data-id].focus .fx-row .add-set, #view .card[data-id].focus .fx-fin { min-height: clamp(44px, 7dvh, 60px); font-size: clamp(14.5px, 2.2dvh, 18px); }
 .mx-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 12px 10px; display: grid; gap: 4px; margin-top: 6px; }
 .mx-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.mx-h b { font-family: var(--font-display); font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 .mxd { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; padding: 2px 2px 2px 0; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mxd:active .mxd-st { transform: scale(.96); }
 .mxd-st { transition: transform .15s ease; display: inline-flex; align-items: center; height: 34px; }
@@ -1562,7 +1561,6 @@ body.home main .wrap { padding-top: 4px; }
 .mx-card svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
 .mx-grid { fill: none; stroke: var(--muted); stroke-opacity: .38; stroke-width: 1; }
 .mx-grid.out { stroke-opacity: .6; stroke-width: 1.5; }
-.mx-ring { font-family: var(--font-body); font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
 .mx-area { fill: rgba(var(--gold-rgb), .12); stroke: var(--gold); stroke-width: 2; stroke-linejoin: round; transform-origin: 160px 132px; animation: mxIn .45s cubic-bezier(.2, .7, .3, 1); }
 .mx-dot { fill: var(--gold); stroke: var(--surface); stroke-width: 2; }
 .mx-lab { font-family: var(--font-body); font-weight: 600; fill: var(--ink); }
@@ -1579,7 +1577,6 @@ body.home main .wrap { padding-bottom: calc(var(--tabbar-h) + 20px - var(--hm-cu
 .hm-ring { display: grid; justify-items: center; gap: 1px; text-align: center; min-width: 0; background: none; border: 0; padding: 0; color: var(--ink); font: inherit; }
 .hm-rbg { fill: none; stroke: var(--line); stroke-width: 9; }
 .hm-tk, .hm-blk, .hm-bbg { fill: none; stroke-width: 9; }
-.hm-lap { stroke: var(--bad) !important; filter: drop-shadow(0 0 1.5px rgba(0,0,0,.45)); }
 .hm-bbg { stroke: var(--line) !important; }
 .hm-burst line { stroke-width: 3; stroke-linecap: round; opacity: 0; }
 .hm-chk { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
@@ -1596,30 +1593,43 @@ body.home main .wrap { padding-bottom: calc(var(--tabbar-h) + 20px - var(--hm-cu
 @media (prefers-reduced-motion: reduce) { .hm-rings.anim .hm-tk, .hm-rings.anim .hm-blk { animation: none; opacity: 1; } .hm-rings.anim .hm-burst line { animation: none; } .hm-rings.anim .hm-chk { animation: none; stroke-dashoffset: 0; } }
 .hm-ring b { font-family: var(--font-display); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .hm-ring span { font-size: 11px; line-height: 1.25; color: var(--muted); }
-.hm-tiles { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 8px; }
-.hm-tiles .tile { align-content: start; text-align: left; font: inherit; color: var(--ink); }
-.hm-tiles .tile .val.nm { font-size: clamp(15px, 4.2vw, 17px); white-space: normal; line-height: 1.1; }
-.hm-tiles .chg.dn { color: var(--good); }
-.hm-mus { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: start; gap: 4px clamp(5px, 2vw, 8px); margin: 2px 0 1px; }
-.hm-tiles.anim .hm-mus i { animation: musIn .3s ease-out both; animation-delay: calc(.9s + var(--k, 0) * 110ms); }
-.hm-tiles.anim .hm-mus i b { animation: chkPop .4s cubic-bezier(.3, 1.7, .5, 1) both; animation-delay: calc(1s + var(--k, 0) * 110ms); }
-.hm-tiles.hold *, .hm-tiles.hold *::before, .hm-tiles.hold *::after { animation-play-state: paused !important; }
-.hm-mus i { display: flex; align-items: center; gap: 4px; min-width: 0; font-style: normal; font-family: var(--font-display); font-size: clamp(12.5px, 3.7vw, 15px); letter-spacing: .01em; font-weight: 600; color: var(--ink); white-space: nowrap; text-overflow: ellipsis; overflow: visible; }
-.hm-mus i span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.hm-mus i b { position: relative; }
-.hm-tiles.anim .hm-mus i b::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--good); opacity: 0; pointer-events: none; animation: chkRing .6s ease-out both; animation-delay: calc(1.2s + var(--k, 0) * 110ms); }
-.hm-tiles.anim .hm-mus i b::before { content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; pointer-events: none; opacity: 0;
-  box-shadow: 0 -12px var(--good), 10.4px -6px var(--good), 10.4px 6px var(--good), 0 12px var(--good), -10.4px 6px var(--good), -10.4px -6px var(--good); animation: chkSpark .6s ease-out both; animation-delay: calc(1.22s + var(--k, 0) * 110ms); }
-@keyframes chkRing { 0% { opacity: .9; transform: scale(.8); } 100% { opacity: 0; transform: scale(2.2); } }
-@keyframes chkSpark { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
-@media (prefers-reduced-motion: reduce) { .hm-tiles.anim .hm-mus i b::before, .hm-tiles.anim .hm-mus i b::after { animation: none; opacity: 0; } }
-@keyframes musIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
-@keyframes chkPop { 0% { transform: scale(0) rotate(-30deg); } 100% { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .hm-tiles.anim .hm-mus i, .hm-tiles.anim .hm-mus i b { animation: none; } }
-.hm-mus i b { flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--good); color: var(--surface); font-size: 10px; font-weight: 800; }
 .hm-start { position: sticky; bottom: calc(var(--tabbar-h) + 10px); z-index: 3; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 2px; padding: 14px 12px; border: 0; border-radius: 12px; background: var(--gold); color: var(--gold-ink); font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
 .hm-start svg { width: 18px; height: 18px; flex: none; }
 .hm-start:active { transform: scale(.98); }
+/* Ver 0.4b.7: Home cards. Food card (rings + bars) and workout card (week ring + last workout); one tap target each */
+.hm-food, .hm-wk { display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 12px 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; min-width: 0; }
+:root .hm-food .hm-rings, :root .hm-wk > .hm-rings, :root[data-style] .hm-food .hm-rings, :root[data-style] .hm-wk > .hm-rings { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0; padding: 0 !important; }
+body.home .hm-food .hm-rings.hm-fr { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+body.home .hm-food .hm-rings.hm-fr > .hm-ring:not(:first-child) svg { width: min(46px, 12vw, 6dvh); }
+body.home .hm-food .hm-rings.hm-fr { column-gap: 8px; }
+body.home .hm-food .hm-rings.hm-fr > .hm-ring b { font-size: 21px; }
+body.home .hm-food .hm-rings.hm-fr > .hm-ring span { font-size: 11px; line-height: 1.2; }
+body.home .hm-wk > .hm-rings.hm-wr { grid-template-columns: minmax(96px, auto) minmax(0, 1fr); grid-template-rows: auto; column-gap: 14px; }
+body.home .hm-wk > .hm-rings.hm-wr > .hm-ring:first-child { grid-row: auto; }
+body.home .hm-wk > .hm-rings.hm-wr > .hm-ring:first-child > span:empty { display: none; }
+.hm-lw2 { display: grid; gap: 6px; min-width: 0; align-content: center; justify-items: center; text-align: center; }
+.hm-ago { font-size: 13px; color: var(--muted); }
+.hm-lw2 .bp-line { justify-content: center; }
+.hm-mac { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0 2px; }
+.hm-mac .nbar { display: grid; grid-template-columns: 1fr; gap: 4px; font-size: 12px; min-width: 0; }
+.hm-mac .hmb-t { display: flex; align-items: baseline; gap: 5px; min-width: 0; white-space: nowrap; }
+.hm-mac .nr { text-align: left; }
+.hm-mac .nt { height: 7px; }
+.mx-h .mx-cmp { margin: 0; padding: 6px 12px; min-height: 30px; }
+.mx-h { gap: 16px; }
+.hm-start.soft { filter: saturate(.55); opacity: .82; box-shadow: none !important; }
+body.home .hm-food .hm-ring > .fring.mkr { grid-row: 1 / 3; width: min(46px, 12vw, 6dvh); height: auto; }
+.hm-ring > .fring.mkr svg { width: 100%; height: auto; }
+.fring.mkp .fr-e { stroke: var(--m-p); }
+/* Ver 0.4b.8: muscle line in the calendar's day card header */
+.wdy-h > .bp-line { margin-left: auto; }
+/* Ver 0.4b.10 (user): in every language the muscle line is never bigger than the English one (about 162 px wide); Chinese and
+   Arabic are scaled down to that. In the calendar's day card it is half that size (it is there for the move from Home). */
+html[lang^="zh"] .bp-line { zoom: .89; }
+html[lang="ar"] .bp-line.bp-ar { zoom: .54; }
+.wdy-h > .bp-line { zoom: .5; }
+html[lang^="zh"] .wdy-h > .bp-line { zoom: .45; }
+html[lang="ar"] .wdy-h > .bp-line.bp-ar { zoom: .27; }
 .hm-st-t { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
 .hm-st-t small { margin-top: 2px; font-family: var(--font-body, inherit); font-size: 13px; }
 body.home .hrow, body.home .brand { display: flex; justify-content: flex-start; align-items: center; gap: 12px; text-align: left; }
@@ -1657,7 +1667,6 @@ body.home header.top .sync { order: 4; flex: none; align-self: center; margin-to
 body.home .mx-card svg { max-width: min(330px, 40dvh); }
 body.home .mx-card { padding: 10px 10px 6px; gap: 0; margin-top: 0; }
 body.home main .wrap { gap: 12px; }
-body.home .hm-tiles .tile { padding: 8px 10px; }
 body.home .mx-sum { font-size: 13px; }
 .nm-sheet .fld { display: grid; color: var(--muted); }
 .nm-sheet input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 17px; font-family: inherit; }
@@ -1746,7 +1755,7 @@ body { min-height: calc(100vh + env(safe-area-inset-top, 0px) + 1px); }
 }
 :root[data-style="studio"] body { font-size: 15px; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; }
 :root[data-style="studio"] body::before { background: var(--bg); }
-:root[data-style="studio"] :is(.card, .panel, .tile, .chartbox, .flog, .tl, .notice, .setgroup, .mx-card, .hm-rings, .cd-adj, .wpd-sel, .wpd-foot, .ph-delta, .qft-a, .wp-li2) {
+:root[data-style="studio"] :is(.card, .panel, .tile, .chartbox, .flog, .tl, .notice, .setgroup, .mx-card, .hm-rings, .hm-food, .hm-wk, .cd-adj, .wpd-sel, .wpd-foot, .ph-delta, .qft-a, .wp-li2) {
   border-color: transparent; box-shadow: var(--st-shadow); border-radius: var(--r); }
 :root[data-style="studio"] .setgroup > .setsec:first-child > .setrow { border-radius: var(--r) var(--r) 0 0; }
 :root[data-style="studio"] .setsec.on { border: 0; margin: 0; border-radius: 0; background: color-mix(in srgb, var(--ink) 2.5%, var(--surface)); }
@@ -2100,7 +2109,7 @@ html:root #view .card[data-id].focus.rc .rt-opt:active { background: var(--bg); 
 :root[data-style="studio"] :is(.dock-go, .dock-back, #dockBtn) { color: var(--pal-g); }
 :root[data-style="studio"] .dock-back.from .db-arr { color: var(--pal-g); background: var(--pal-b); }
 :root[data-style="studio"] :is(.section-h, #dayName) { color: var(--soft-c); }
-:root[data-style="studio"] :is(.panel, .hm-rings, .hm-tiles .tile, .card[data-id]:not(.focus)) { box-shadow: inset 0 3px 0 color-mix(in srgb, var(--pal-g) 85%, var(--pal-b)), var(--st-shadow, none); }
+:root[data-style="studio"] :is(.panel, .hm-food, .hm-wk, .card[data-id]:not(.focus)) { box-shadow: inset 0 3px 0 color-mix(in srgb, var(--pal-g) 85%, var(--pal-b)), var(--st-shadow, none); }
 :root[data-style="studio"] .hm-bbg { stroke: color-mix(in srgb, var(--pal-g) 30%, var(--surface)) !important; }
 .sheet.a2hs { display: grid; gap: 14px; padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)); }
 .a2-hero { display: flex; align-items: center; gap: 12px; }
@@ -2180,17 +2189,9 @@ body:not(.home) #tmBanner { top: env(safe-area-inset-top, 0px); }
 .sheet-it.sh-row.on .sh-star { color: color-mix(in srgb, var(--gold-ink, #111) 55%, transparent); } .sheet-it.sh-row.on .sh-star.on { color: var(--gold-ink, #111); --pin-f: var(--gold-ink, #111); }
 .chartbox > .ch-head.big { left: 12px; top: 6px; }
 .chartbox > .ch-head.big ~ div { margin-top: 16px; }
-.hm-tiles .tile.hm-sc { display: grid; gap: 4px; align-content: start; }
-.hm-sc-b { align-items: center; border: 0; background: color-mix(in srgb, var(--soft-c, var(--gold)) 7%, transparent); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-.hm-sc-b:active { background: color-mix(in srgb, var(--soft-c, var(--gold)) 16%, transparent); }
-.hm-sc-ic { flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--gold) 22%, transparent); color: color-mix(in srgb, var(--gold) 70%, var(--ink)); }
 .mx-lab { font-size: 19px; } .mx-num { font-size: 15px; }
-body.home .hm-tiles .tile.hm-sc, .hm-tiles .tile.hm-sc { display: grid; grid-template-columns: 1fr; gap: 8px; align-content: stretch; padding: 8px; }
-.hm-sc-b { display: grid; justify-items: center; align-content: center; gap: 6px; width: 100%; margin: 0; padding: 8px 4px; border-radius: 14px; background: color-mix(in srgb, var(--soft-c, var(--gold)) 7%, transparent); }
-.hm-sc-ic { width: 44px; height: 44px; border-radius: 50%; background: color-mix(in srgb, var(--gold) 22%, transparent); color: color-mix(in srgb, var(--gold) 65%, var(--ink)); }
-.hm-sc-l { font-size: 13px; font-weight: 600; color: var(--ink); }
 body { font-variant-numeric: tabular-nums; }
-:is(.hm-ring b, .tile .val, .us-t b, .me-tile b, .hm-sc-l + b, .cd-main b, .sw b, .rt-t, .sp-sum, .sp-it, .pu-val, .mx-num, .fnum input, .set .n, .field input, .drl b) { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+:is(.hm-ring b, .tile .val, .us-t b, .me-tile b, .cd-main b, .sw b, .rt-t, .sp-sum, .sp-it, .pu-val, .mx-num, .fnum input, .set .n, .field input, .drl b) { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
 .lt { margin: 2px 2px -4px; font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: var(--ink); }
 :root[data-style="studio"] .lt { color: var(--brand); } :root[data-theme="dark"][data-style="studio"] .lt { color: var(--gold); }
 #ltBar { position: fixed; left: 0; right: 0; top: 0; z-index: 7; display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -2244,15 +2245,15 @@ body.home .hm-rings > .hm-ring:not(:first-child) span { align-self: start; }
 :root { --qbg-a: 22%; --dock-pad: max(30px, calc(env(safe-area-inset-bottom, 0px) + 8px)); --tabbar-h: calc(54px + var(--dock-pad)); --soft-c: var(--pal-b, var(--brand)); --font-num: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; --card-sh: 0 1px 2px rgba(15, 29, 46, .05), 0 4px 16px rgba(15, 29, 46, .07); }
 :root[data-theme="dark"] { --qbg-a: 38%; --soft-c: var(--pal-g, var(--gold)); --card-sh: 0 1px 0 rgba(255, 255, 255, .04) inset; }
 :root[data-style][data-style][data-theme="dark"][data-theme="dark"] { --bg: var(--pg-d, #000000); --line: color-mix(in srgb, var(--pg-d, #000000) 60%, #4a4a4e); --surface: color-mix(in srgb, var(--pg-d, #000000) 74%, #4a4a50); }
-:root[data-style] :is(.card:not(.open), .panel:not(.ap-page), .tile, .chartbox, .flog, .hm-rings, .ios-card, .me-link) { border-color: transparent; }
-:root[data-style]:not([data-style="studio"]) :is(.card:not(.open), .panel:not(.ap-page), .tile, .chartbox, .flog, .hm-rings, .ios-card, .me-link) { box-shadow: var(--card-sh); }
+:root[data-style] :is(.card:not(.open), .panel:not(.ap-page), .tile, .chartbox, .flog, .hm-rings, .hm-food, .hm-wk, .ios-card, .me-link) { border-color: transparent; }
+:root[data-style]:not([data-style="studio"]) :is(.card:not(.open), .panel:not(.ap-page), .tile, .chartbox, .flog, .hm-rings, .hm-food, .hm-wk, .ios-card, .me-link) { box-shadow: var(--card-sh); }
 :root[data-style="studio"] { --st-shadow: var(--card-sh); }
 .card.cat-push { --cat-c: var(--push); } .card.cat-pull { --cat-c: var(--pull); } .card.cat-legs { --cat-c: var(--legs); } .card.cat-core { --cat-c: var(--core); }
 .mx-dot[class*="mg-"] { fill: var(--gold); filter: drop-shadow(0 0 calc(2px + 7px * var(--t, 0)) rgba(var(--gold-rgb), calc(.25 + .65 * var(--t, 0)))); stroke: var(--surface); stroke-width: 1.5; }
 .wdone.wday { justify-items: stretch; text-align: left; padding: 12px 14px 10px; gap: 4px; }
 .wdy-h { display: flex; align-items: center; gap: 8px; }
 .wdy-h b { font-size: 17px; font-weight: 700; }
-.wdy-h span:last-child { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wdy-h > span:last-child { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .wdy-ck { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--good); color: var(--surface); font-size: 12px; font-weight: 800; flex: none; }
 .wdone.wday .wd-list { margin-top: 4px; }
 .wd-rec { font-size: .95em; margin-left: 2px; }
@@ -2272,9 +2273,6 @@ body.home .hm-rings > .hm-ring:not(:first-child) span { align-self: start; }
 .cl-d.td:not(.sel) { text-decoration: underline 2px var(--gold); text-underline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .cl-d.w::before { transition: none; } }
 .cl-none { text-align: center; }
-.hm-lw { display: grid; align-items: center; }
-.hm-tiles .hm-mus { display: flex; flex-wrap: wrap; gap: 4px 12px; }
-.hm-tiles .hm-mus i span { overflow: visible; text-overflow: clip; }
 .mx-card[data-act] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .hm-rings { --wk-c: var(--gold); }
 .hm-bbg.hm-rest { stroke-width: 3.5; stroke: rgba(var(--gold-rgb), .28) !important; }
@@ -3658,6 +3656,9 @@ I18N.load({"* # pc": "* # 个", "* # pcs": "* # 个", "* # ml": "* # 毫升", "v
 I18N.load({"* # pc": "* # قطعة", "* # pcs": "* # قطع", "* # ml": "* # مل", "vs # days before": "مقابل الـ # يومًا السابقة"}, 'ar');
 I18N.load({"Sample data": "示例数据", "nothing is saved": "不保存任何内容", "Back to my data": "回到我的数据", "Nothing is saved": "不保存任何内容", "On": "开", "Try with sample data": "用示例数据试试", "See the app filled with about six weeks of workouts, two weeks of food and a sample week plan, so you can see what every tab does.": "看看填满数据后的应用：约六周的训练、两周的饮食和一个示例周计划，这样你能看到每个标签页的作用。", "It stays on this phone only: nothing goes to your Google Sheet, and nothing you do while it is on is saved.": "它只在这部手机上：不会写入你的 Google 表格，开启期间做的任何操作都不会保存。", "New here? See it with sample data": "刚来？用示例数据看看", "Six weeks of workouts, two weeks of food and a sample week plan, so you can see what every tab does. Nothing is saved; you can go back to your own data any time.": "六周的训练、两周的饮食和一个示例周计划，让你看到每个标签页的作用。不保存任何内容；随时可以回到你自己的数据。", "Want to look around first?": "想先看看吗？", "Your app fills up as you log workouts and food. To see what every tab looks like now, there is sample data in Settings › Sample data. Nothing is saved, and Back to my data brings you back.": "记录训练和饮食后，应用会慢慢充实起来。想现在就看看每个标签页的样子，可以在 设置 › 示例数据 打开示例数据。不会保存任何内容，点\"回到我的数据\"就能回来。", "Try it now": "现在试试", "Sample data is on. Nothing you do is saved.": "示例数据已开启。你的任何操作都不会保存。", "Back to your own data.": "已回到你自己的数据。", "Sample data: nothing is saved.": "示例数据：不保存任何内容。", "Sample plan": "示例计划", "Leave test mode first.": "请先退出测试模式。"});
 I18N.load({"Sample data": "بيانات تجريبية", "nothing is saved": "لا يُحفظ شيء", "Back to my data": "العودة إلى بياناتي", "Nothing is saved": "لا يُحفظ شيء", "On": "مفعّل", "Try with sample data": "جرّب ببيانات تجريبية", "See the app filled with about six weeks of workouts, two weeks of food and a sample week plan, so you can see what every tab does.": "شاهد التطبيق مليئًا بحوالي ستة أسابيع من التمارين وأسبوعين من الطعام وخطة أسبوعية تجريبية، لترى ما يفعله كل تبويب.", "It stays on this phone only: nothing goes to your Google Sheet, and nothing you do while it is on is saved.": "تبقى على هذا الهاتف فقط: لا يذهب شيء إلى جدول Google الخاص بك، ولا يُحفظ أي شيء تفعله أثناء تشغيلها.", "New here? See it with sample data": "جديد هنا؟ شاهده ببيانات تجريبية", "Six weeks of workouts, two weeks of food and a sample week plan, so you can see what every tab does. Nothing is saved; you can go back to your own data any time.": "ستة أسابيع من التمارين وأسبوعان من الطعام وخطة أسبوعية تجريبية، لترى ما يفعله كل تبويب. لا يُحفظ شيء؛ ويمكنك العودة إلى بياناتك في أي وقت.", "Want to look around first?": "تريد أن تتجول أولًا؟", "Your app fills up as you log workouts and food. To see what every tab looks like now, there is sample data in Settings › Sample data. Nothing is saved, and Back to my data brings you back.": "يمتلئ تطبيقك كلما سجّلت التمارين والطعام. لترى شكل كل تبويب الآن، توجد بيانات تجريبية في الإعدادات › بيانات تجريبية. لا يُحفظ شيء، و\"العودة إلى بياناتي\" تعيدك.", "Try it now": "جرّبها الآن", "Sample data is on. Nothing you do is saved.": "البيانات التجريبية مفعّلة. لا يُحفظ أي شيء تفعله.", "Back to your own data.": "عدت إلى بياناتك.", "Sample data: nothing is saved.": "بيانات تجريبية: لا يُحفظ شيء.", "Sample plan": "خطة تجريبية", "Leave test mode first.": "اخرج من وضع الاختبار أولًا."}, 'ar');
+/* Ver 0.4b.7: Home card texts */
+I18N.load({"vs before": "对比之前", "No workout yet": "还没有训练"});
+I18N.load({"vs before": "مقارنة بالسابق", "No workout yet": "لا تمرين بعد"}, 'ar');
 I18N.apply();
 /* Ver 0.3x.3 (user 2026-12-14): in Chinese, names are listed by the pinyin of their Chinese name, so 高位下拉 (Lat Pulldown) sits
    under G (gao), not L. nmInit gives the A-Z letter (pinyin initial for Chinese, the first letter for English names); nmCmpT
@@ -3747,7 +3748,6 @@ const K_ANIM =    'wlite.anim.v1',
       K_MKG =     'wlite.manualkg.v1',
       K_PBW =     'wlite.pullbw.v1',
       K_PAL =     'wlite.pal.v1',
-      K_HMFIT =   'wlite.hmfit.v1',
       K_PLAN =    'wlite.plan.v1',
       K_PLANS =   'wlite.plans.v1',
       K_QF =      'wlite.qf.v1',
@@ -4360,6 +4360,8 @@ function dayRec(name, iso) {
   if (Math.max(...D.map(x => x.w)) > Math.max(...B.map(x => x.w))) return 'w';
   return D.some(x => { const h = B.filter(y => y.w >= x.w).map(y => y.r); return h.length && x.r > Math.max(...h); }) ? 'r' : '';
 }
+/* Ver 0.4b.8: a saved day's muscle line (same counting as the after-workout summary); '' when nothing counts */
+function dayML(iso) { const day = archiveDayOn(iso); return day.length ? bpLine(bpCount(day.map(g => [tdMusText({ name: g.name }), Math.max(1, g.rows.reduce((a, r) => a + Math.max(1, splitReps(r[3], isFarmer(g.name)).length), 0))]))) : ''; }
 function viewDayDone(iso) {
   const wd = WEEKDAYS[new Date(iso + 'T12:00:00').getDay()];
   let list = archiveDayOn(iso).map(g => ({ name: g.name, line: wdLine(g) }));
@@ -4370,7 +4372,7 @@ function viewDayDone(iso) {
   const nEx = list.filter(g => !/warm.?up/i.test(g.name)).length;
   const nSets = (() => { let n = 0; (S.history || new Map()).forEach((rows, name) => rows.forEach(r => { if (r.iso === iso && !/warm.?up/i.test(name)) n += Math.max(1, splitReps(r.reps, isFarmer(name)).length); })); return n; })();
   let h = '<section class="wdone wday"><div class="wdy-h"><span class="wdy-ck" aria-hidden="true">✓</span><b>' + esc(wd) + ' ' + esc(usOf(iso).replace(/\/\d{4}$/, '')) + '</b>' +
-    '<span>' + nEx + ' exercise' + (nEx === 1 ? '' : 's') + (nSets ? ' · ' + nSets + ' sets' : '') + '</span></div>';
+    (dayML(iso) || '<span>' + nEx + ' exercise' + (nEx === 1 ? '' : 's') + (nSets ? ' · ' + nSets + ' sets' : '') + '</span>') + '</div>';
   if (list.length) h += '<div class="wd-list">' + list.map(g => { const rk = dayRec(g.name, iso);
     return '<div class="wd-it"><b>' + esc(bareName(g.name)) + (rk ? ' <span class="wd-rec" role="img" aria-label="' + recTitle(rk) + '" title="' + recTitle(rk) + '">' + recBadge(rk) + '</span>' : '') + '</b><span>' + esc(g.line) + '</span></div>'; }).join('') + '</div>';
   else h += '<p class="wd-sub">Nothing was saved for this day.</p>';
@@ -4379,8 +4381,8 @@ function viewDayDone(iso) {
 function viewDone(d) {
   const day = archiveDayOn(d.date), LS = S.lastSave && S.lastSave.date === d.date ? S.lastSave : null;
   const wd = WEEKDAYS[new Date(d.date + 'T12:00:00').getDay()];
-  /* Ver 0.4: after saving, the progress line turns into the day's summary (all green, glowing); Ver 0.5: plus the muscle line */
-  /* Ver 0.5 (user, option E): the day's muscle line sits top right of the summary, title and numbers on its left; on a narrow
+  /* Ver 0.4: after saving, the progress line turns into the day's summary (all green, glowing); Ver 0.4b.6: plus the muscle line */
+  /* Ver 0.4b.6 (user, option E): the day's muscle line sits top right of the summary, title and numbers on its left; on a narrow
      line-up (Chinese, Arabic) it wraps under them. Warm-up and cool-down count, as on Today before. */
   const gSets = g => g.rows.reduce((a, r) => a + Math.max(1, splitReps(r[3], isFarmer(g.name)).length), 0);
   let nSets = 0; day.forEach(g => { nSets += gSets(g); });
@@ -5489,7 +5491,7 @@ function render0() {
   // Ver 0.3v.20: drew = the tab's markup was really put on screen; the fitting / animation steps after it only run then
   let drew = true;
   if (S.tab === 'home' && S.hmCal) drew = viewPut(v, 'cal', viewCal());
-  else if (S.tab === 'home') { drew = viewPut(v, 'home', viewHome()); if (drew) { hmFitMus(); mxFit(); hmFitScreen(); hmFitLater(); if (!S.hmAnim) hmStart(); snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 0), setTimeout(a2hsAuto, 1600)]; }
+  else if (S.tab === 'home') { drew = viewPut(v, 'home', viewHome()); if (drew) { mxFit(); hmFitScreen(); hmFitLater(); if (!S.hmAnim) hmStart(); snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 0), setTimeout(a2hsAuto, 1600)]; }
   else if (S.tab === 'today') { const ap = $('#adPane'), ay = ap && !S.adTop ? ap.scrollTop : 0; S.adTop = false;
     drew = viewPut(v, 'today', viewToday() + (S.newExToday ? addExSheet() : '') + wcSheet()); { const ap2 = $('#adPane'); if (ap2 && drew) { ap2.scrollTop = ay; adFilter(); } } renderTimer(); renderSetPick(); rcPopRender(); if (drew) { tdFit(); requestAnimationFrame(tdFit); } setPop(); if (drew) fxFit(); }
   else if (S.tab === 'progress') drew = viewPut(v, 'progress', viewProgress() + msSheet());
@@ -5992,7 +5994,7 @@ function tdCard(it, s, kind) {
 }
 /* Ver 0.4a.11 (user chose A): every card gets the × in edit mode; a card with recorded sets asks first (td-x -> S.tdRm sheet) */
 function tcX(it) { return '<button class="tc-x" data-act="td-x" aria-label="Remove ' + esc(bareName(it.name)) + '"><i aria-hidden="true"></i></button>'; }
-/* Ver 0.4b: the muscle line = bpLine (see the CSS note; on the after-workout summary since Ver 0.5). Body parts come from each comma part of the exercise's Muscle
+/* Ver 0.4b: the muscle line = bpLine (see the CSS note; on the after-workout summary since Ver 0.4b.6). Body parts come from each comma part of the exercise's Muscle
    worked text (Exercises column D, specific names since 19 Dec 2026), with older / looser words as fallback. Every Today card
    counts, warm-up and cool-down included: an exercise adds its planned sets (at least 1) once to each body part it touches. */
 const BP = ['Back', 'Shoulders', 'Chest', 'Biceps', 'Triceps', 'Forearms', 'Core', 'Legs'];   /* display order (0.4b.4, user): Back, Shoulders, then head to toe; the two B letters (Back, Biceps) are not side by side */
@@ -6018,7 +6020,9 @@ function bpLine(v, lang) {
   if (lang === 'ar') { /* joined script: whole words at their own width, only their height changes (scaleY) */
     const fs = Math.min(13, 300 / BP.reduce((a, k) => a + BP_NM[k][2].length * .52 + .35, 0)); return '<div class="td-mus bp-line bp-ar" dir="rtl"' + aria + '>' + BP.map(k => '<span' + col(k) + ' style="margin-left:' + (fs * .35).toFixed(1) + 'px"><span class="bp-arw" style="font-size:' + fs + 'px;transform:scaleY(' + (40 * size(k) / (fs * 1.15)).toFixed(2) + ')">' + bpEsc(BP_NM[k][2]) + '</span></span>').join('') + '</div>'; }
   const zh = lang === 'zh', HT = 32, PX = 13, W = +Math.max(HT * (zh ? .95 : .62), 162 / BP.length).toFixed(1), cw = (zh ? 1 : .55) * PX;
-  return '<div class="td-mus bp-line"' + aria + '>' + BP.map(k => { const w = BP_NM[k][li], tail = w.slice(1), h = Math.round(HT * size(k));
+  /* Ver 0.4b.11 (user): Chinese characters are wider, so the line leaves out the day's two least-worked body parts */
+  const drop = zh ? BP.slice().sort((x, y) => (v[x] || 0) - (v[y] || 0) || BP.indexOf(y) - BP.indexOf(x)).slice(0, 2) : [], LST = BP.filter(k => !drop.includes(k));
+  return '<div class="td-mus bp-line"' + aria + '>' + LST.map(k => { const w = BP_NM[k][li], tail = w.slice(1), h = Math.round(HT * size(k));
     const big = zh ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="width:' + W + 'px;height:' + h + 'px" aria-hidden="true"><text x="-7" y="88" font-size="100" textLength="114" lengthAdjust="spacingAndGlyphs" fill="currentColor">' + bpEsc(w[0]) + '</text></svg>'
       : '<svg viewBox="0 0 60 72" preserveAspectRatio="none" style="width:' + W + 'px;height:' + h + 'px" aria-hidden="true"><text x="-5" y="72" font-size="100" textLength="70" lengthAdjust="spacingAndGlyphs" fill="currentColor">' + bpEsc(w[0]) + '</text></svg>';
     const rows = !tail ? [] : (W / (tail.length * cw) >= .5 ? [tail] : bpSplit(tail));
@@ -6849,9 +6853,9 @@ function viewPlan(T, got, mid, info) {
     return '<div class="nbar n-' + k + (over ? ' over' : '') + (met ? ' met' : '') + '" title="' + label + ': ' + Math.round(have + add) + ' of ' + Math.round(tgt) + (unit ? ' ' + unit : '') + '">' +
       '<span class="nl">' + label + '</span><span class="nt"><i class="ne" style="width:' + (a * 100).toFixed(1) + '%"></i><i class="np" style="width:' + (b * 100).toFixed(1) + '%"></i></span><span class="nr">' + right + '</span></div>';
   };
-  const C = 2 * Math.PI * 42, tk = Math.max(T.kcal || 0, 1), ra = Math.min(got.kcal / tk, 1), rb = Math.min((got.kcal + pend.kcal) / tk, 1), kl = T.kcal - got.kcal - pend.kcal, ko = kl < -0.5;
+  const C = 2 * Math.PI * 42, tk = Math.max(T.kcal || 0, 1), ra = Math.min(got.kcal / tk, 1), rb = Math.min((got.kcal + pend.kcal) / tk, 1), kl = T.kcal - got.kcal - pend.kcal, ko = kl < -0.5, kr = kl < -0.1 * tk;   /* Ver 0.4b.11 (user): red only when more than 10% over */
   const arc = (cls, f) => '<circle class="' + cls + (f <= 0 ? ' z' : '') + '" cx="50" cy="50" r="42" stroke-dasharray="' + (f * C).toFixed(1) + ' ' + C.toFixed(1) + '"/>';
-  const ring = '<div class="fring' + (ko ? ' over' : '') + '" role="img" aria-label="Calories: ' + Math.round(got.kcal + pend.kcal) + ' of ' + Math.round(T.kcal) + ' kcal, ' + (ko ? Math.round(-kl) + ' over' : Math.round(kl) + ' left') + '">' +
+  const ring = '<div class="fring' + (kr ? ' over' : '') + '" role="img" aria-label="Calories: ' + Math.round(got.kcal + pend.kcal) + ' of ' + Math.round(T.kcal) + ' kcal, ' + (ko ? Math.round(-kl) + ' over' : Math.round(kl) + ' left') + '">' +
     '<svg viewBox="0 0 100 100" width="112" height="112" aria-hidden="true"><circle class="fr-bg" cx="50" cy="50" r="42"/>' + arc('fr-p', rb) + arc('fr-e', ra) + '</svg>' +
     '<span class="fr-t" aria-hidden="true"><b>' + (ko ? '+' + Math.round(-kl) : Math.round(kl)) + '</b><small>' + (ko ? 'kcal over' : 'kcal left') + '</small><small class="fr-of">of ' + Math.round(T.kcal) + '</small>' + (T.kind ? '<small class="fr-k">' + ({ train: 'Training', rest: 'Rest day', high: 'High carb', mid: 'Mid carb', low: 'Low carb' }[T.kind] || DAYTYPE[T.kind].name) + '</small>' : '') + '</span></div>';
   let h = (info || '') + '<div class="fsum">' + ring + '<div class="nbars" aria-label="What is left of today\'s targets">' +
@@ -7565,7 +7569,8 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ["0.5", "12202026", "Matches the full app Ver 0.5 (with its 0.4b.4 and 0.4b.5). Today no longer shows the muscle line while you train; it is on the summary after you save, top right next to the title (under it in Chinese and Arabic). Tap a letter to light up its exercises. Muscle line order: Back, Shoulders, Chest, Biceps, Triceps, Forearms, Core, Legs; Triceps pink, Legs purple. 11 exercise pictures fixed (Lat Pulldown, Hip Thrust, Rear Delt Raise, Face Pull, Push Up, Incline Dumbbell Press, Overhead Triceps Extension, and deeper squats)."],
+  ["0.4b.7", "12202026", "Matches the full app Ver 0.4b.7. Home tidied, one job per card. Food card on top: calorie and protein rings drawn like the Food tab ring, and under them Carbs, Fat and Fiber left for today, each number right beside its name. Muscles chart in the middle: vs before at its top left and ticked each time Home opens, Chest, Legs and Core show their sets on the same line. Workout card: week ring and Last workout with that day's muscle line, above Start workout (softer on a rest day). Tapping the workout card, the muscle line flies into the small line of the day card in My week; tapping the Food card, the calorie ring and the bars fly into their places on the Food tab and the protein ring rolls into the Protein bar. My week day cards show the day's muscle line instead of the exercise and set count. The muscle line is never bigger than the English one; in Chinese it leaves out the day's two least-worked body parts. Food tab: the calorie ring turns red only when the day is more than 10% over. Removed: the Food shortcut tile, the card titles, My week overview, the Last workout date line, the green check list, Most worked line, the small scale number inside the chart, the tick style and gold check of the Home calorie and protein rings, the exercise and set count in My week day cards, the red ring for small overs."],
+  ["0.4b.6", "12202026", "Matches the full app Ver 0.4b.6 (with its 0.4b.4 and 0.4b.5; this version was first called 0.5). Today no longer shows the muscle line while you train; it is on the summary after you save, top right next to the title (under it in Chinese and Arabic). Tap a letter to light up its exercises. Muscle line order: Back, Shoulders, Chest, Biceps, Triceps, Forearms, Core, Legs; Triceps pink, Legs purple. 11 exercise pictures fixed (Lat Pulldown, Hip Thrust, Rear Delt Raise, Face Pull, Push Up, Incline Dumbbell Press, Overhead Triceps Extension, and deeper squats)."],
   ["0.4b.3", "12192026", "Matches the full app Ver 0.4b.3 (its 0.4a.7 and 0.4a.9 to 0.4a.13). Diet plan stays as you set it after an update. Rest timer: one rest time for every exercise (2:00 to begin with), changed with the pencil on the ring (0:30 to 3:00); the clock rides the ring as the rest goes on. A card dragged with the mouse and let go outside the page no longer stays floating; Home always shows today's date. Today edit mode: every card shows its × at once; a card with recorded sets asks first. Add an exercise: tabs down the left (Search, then one per muscle) and your exercises with pictures; + adds to today and the sheet stays open. Add food: tabs down the left (Search, Recent, Protein, Carbs, Fat); tap a food to add one piece or its usual amount, then − n + on the tile. App settings (look, name, plans in use, rest time and more) now also save to your food Sheet, so they come back after an update or on another device."],
   ["0.4b.2", "12192026", "Matches the full app Ver 0.4b.2. Muscle line: when a body part's name takes two rows of small letters under its big letter (English), the two rows now sit right on top of each other with no gap."],
   ["0.4b.1", "12192026", "Matches the full app Ver 0.4b.1 (new letter 0.4b). Today\u2019s muscle line is new, in the style of a sequence-motif logo: all 8 body parts (Shoulders, Back, Chest, Biceps, Triceps, Forearms, Core, Legs), each as a big first letter with the rest of the name underneath. The most-worked body part is tallest, the next two are two thirds tall, the rest one third; body parts not worked today are small and faded. Warm-up and cool-down now count. Tap a body part to light up its exercises. Same height every day. Exercise pictures fixed: Incline Bench Rear Delt Raise redrawn (face down on the incline bench, arms open out to the sides), seated exercises have their feet on the floor, Arnold Press leans on a tilted backrest."],
@@ -8045,7 +8050,7 @@ function smpDeco() {
   if (!v || S.tab !== 'home' || S.hmCal) return;
   const empty = smpEmpty();
   const card = v.querySelector('.smp-card');
-  if (empty && !card) { const r = v.querySelector('.hm-rings'); if (r) r.insertAdjacentHTML('afterend', '<div class="mx-card smp-card"><b>New here? See it with sample data</b><span>Six weeks of workouts, two weeks of food and a sample week plan, so you can see what every tab does. Nothing is saved; you can go back to your own data any time.</span><button class="btn primary" data-act="smp-start">Try with sample data</button></div>'); }
+  if (empty && !card) { const r = v.querySelector('.hm-food'); if (r) r.insertAdjacentHTML('afterend', '<div class="mx-card smp-card"><b>New here? See it with sample data</b><span>Six weeks of workouts, two weeks of food and a sample week plan, so you can see what every tab does. Nothing is saved; you can go back to your own data any time.</span><button class="btn primary" data-act="smp-start">Try with sample data</button></div>'); }
   else if (!empty && card) card.remove();
   if (empty && !NU && !S.smpTip && !store.get(K_SMPTIP) && (store.get(K_ONB) || userName()) && !S.ob && !S.welcome && !S.a2hs && !document.querySelector('.sheet-bg')) { S.smpTip = true; store.set(K_SMPTIP, 1); }
   const tip = document.getElementById('smpTip');
@@ -8597,12 +8602,6 @@ function meIc(t) {
   return '<svg class="mc-ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<g' + g(top) + '><circle cx="12" cy="4.4" r="1.9"/><path d="M12 7.3v5.9"/><path d="M12 8.6 9.6 8.4C8.2 7.4 6.6 7.6 6 9.2"/><path d="M6 9.2C5.2 8 5 6.6 5.6 5.4"/><circle cx="5.9" cy="4.6" r=".9"/><path d="M12 8.6l2.4-.2c1.4-1 3-.8 3.6.8"/><path d="M18 9.2c.8-1.2 1-2.6.4-3.8"/><circle cx="18.1" cy="4.6" r=".9"/></g>' +
     '<g' + g(bot) + '><path d="M12 13.7 9.2 21M12 13.7l2.8 7.3M8.2 21h2M13.8 21h2"/></g></svg>';
-}
-function hmShortcuts() {
-  const row = (k, sel, ic, t, aria) => '<button class="hm-sc-b" data-act="hm-sc" data-k="' + k + '" data-sel="' + sel + '" aria-label="' + aria + '">' +
-    '<span class="hm-sc-ic" aria-hidden="true">' + ic + '</span><span class="hm-sc-l">' + t + '</span></button>';
-  return '<div class="tile hm-sc">' +
-    row('food', '', '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1-3 3.5-3 6.5V13h3v8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'Food', 'Open my food plan') + '</div>';
 }
 /* Ver 0.3w.5: My week shows only this week. Row labels Train / Food on the left; each day is a column with the date,
    the workout (icon + name) and a food letter: + / − (Build muscle: more food on training days, less on rest days) or
@@ -9383,11 +9382,13 @@ function hmFitScreen() {
   const root = document.documentElement, svg = document.querySelector('body.home .mx-card svg'), st = document.querySelector('body.home .hm-start'), dock = $('#dock');
   root.style.removeProperty('--hm-cut'); if (svg) svg.style.maxWidth = ''; window.scrollTo(0, 0);
   const over = () => { if (!st || !dock || !st.previousElementSibling) return root.scrollHeight - innerHeight;
-    return st.previousElementSibling.getBoundingClientRect().bottom + (parseFloat(getComputedStyle(st).marginTop) || 0) + st.offsetHeight + 6 - dock.getBoundingClientRect().top; };
+    /* Ver 0.4b.7: count the real gap above Start and its sticky offset, so Start never sits on the workout card */
+    const g = (parseFloat(getComputedStyle(st.parentElement).rowGap) || 12) + (parseFloat(getComputedStyle(st).marginTop) || 0);
+    return st.previousElementSibling.getBoundingClientRect().bottom + g + st.offsetHeight + 10 - dock.getBoundingClientRect().top; };
   for (let k = 0; svg && k < 4; k++) {
     const o = over(); if (o <= 1) break;
     const r = svg.getBoundingClientRect(); if (!r.width || !r.height) break;
-    const w = Math.max(140, Math.floor(r.width - (o + 4) * r.width / r.height)); if (w >= r.width) break;
+    const w = Math.max(230, Math.floor(r.width - (o + 4) * r.width / r.height));   /* Ver 0.4b.7: never below 230 px; a short phone scrolls a little instead */ if (w >= r.width) break;
     svg.style.maxWidth = w + 'px';
   }
   const cut = root.scrollHeight - innerHeight; if (cut > 0 && over() <= 1) root.style.setProperty('--hm-cut', cut + 'px');
@@ -9395,24 +9396,6 @@ function hmFitScreen() {
 function hmFitLater() { requestAnimationFrame(hmFitScreen); clearTimeout(window.__hfl); window.__hfl = setTimeout(hmFitScreen, 500); }
 try { document.fonts && document.fonts.ready.then(() => hmFitLater()); } catch (x) {}
 window.addEventListener('resize', () => { clearTimeout(window.__hfs); window.__hfs = setTimeout(hmFitScreen, 150); });
-function hmFitMus(fresh) {
-  const gs = [...document.querySelectorAll('.hm-mus')]; if (!gs.length) return;
-  const key = (window.outerWidth || 0) + 'x' + screen.width + '|t2|'
-    + '' + (document.documentElement.getAttribute('data-style') || '') + '|' + gs.map(g => g.textContent).join('|');
-  let mem = null; try { mem = JSON.parse(localStorage.getItem(K_HMFIT) || 'null'); } catch (e) {}
-  if (!fresh && mem && mem.k === key && Array.isArray(mem.px)) { gs.forEach((g, n) => [...g.children].forEach(i => { i.style.fontSize = mem.px[n] ? mem.px[n] + 'px' : ''; })); return; }
-  gs.forEach(g => [...g.children].forEach(i => { i.style.fontSize = ''; }));
-  const tx = i => i.lastElementChild || i;
-  const over = (g, is) => g.scrollWidth > g.clientWidth + 1 || is.some(i => { const t = tx(i); return t.scrollWidth > t.clientWidth + 1; });
-  const job = gs.map(g => { const is = [...g.children]; if (!is.length || !over(g, is)) return null;
-    const r = Math.min(g.scrollWidth ? g.clientWidth / g.scrollWidth : 1, ...is.map(i => { const t = tx(i); return t.scrollWidth ? t.clientWidth / t.scrollWidth : 1; }));
-    return { g, is, px: parseFloat(getComputedStyle(is[0]).fontSize), r }; }).filter(Boolean);
-  job.forEach(j => { j.px = Math.max(10.5, Math.min(j.px - .5, Math.floor(j.px * j.r * 2) / 2)); j.is.forEach(i => { i.style.fontSize = j.px + 'px'; }); });
-  job.forEach(j => { while (j.px > 10.5 && over(j.g, j.is)) { j.px -= .5; j.is.forEach(i => { i.style.fontSize = j.px + 'px'; }); } });
-  if ((NU && !NU.sample) || (document.fonts && document.fonts.status !== 'loaded')) return;
-  try { localStorage.setItem(K_HMFIT, JSON.stringify({ k: key, px: gs.map(g => { const j = job.find(x => x.g === g); return j ? j.px : 0; }) })); } catch (e) {}
-}
-try { document.fonts && document.fonts.ready.then(() => hmFitMus()); window.addEventListener('resize', () => hmFitMus(true)); } catch (x) {}
 function tabFresh() {
   ['lxDet', 'setPage', 'hmCal', 'hmCalSel', 'tidySel', 'foodSetOpen', 'meDay', 'wpDelAsk', 'phDelArm', 'iconSheet', 'wuPick', 'puEdit', 'qfEdit', 'wpEdit', 'wpDay', 'foodDay'].forEach(k => { S[k] = null; });
   ['wkOpen', 'pickOpen', 'metricOpen', 'ppOpen', 'nameOpen', 'faOpen', 'addOpen', 'tidyOpen', 'probOpen', 'fAddOpen', 'newExOpen', 'madjOpen', 'qfAll', 'wpAsk', 'wbOpen', 'lxAllOpen'].forEach(k => { S[k] = false; });
@@ -9428,7 +9411,7 @@ function pageAnim(dir) {
 }
 /* Ver 0.3v.1: when the Body tab opens, a small pill in the lower right shows the newest Renpho entry (fresh = green, 3 s; 2 days or older = amber, 6 s). */
 function goTab(t, from, how) {
-  const go = () => { closeWheel(); if (t !== S.tab) tabFresh(); S.tab = t; if (t === 'photos') S.stripToEnd = true; render(); window.scrollTo(0, 0); if (window.dockCheck) dockCheck(500); };
+  const go = () => { closeWheel(); if (t !== S.tab) tabFresh(); if (t === 'home' && t !== S.tab) S.mxCmp = true; S.tab = t; if (t === 'photos') S.stripToEnd = true; render(); window.scrollTo(0, 0); if (window.dockCheck) dockCheck(500); };
   if (how) { go(); pageAnim(how); return; }
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (from && from.getBoundingClientRect && document.startViewTransition && !reduce) { themeSwap(go, from, 520); return; }
@@ -9452,6 +9435,7 @@ function muscleSets(days, back) {
   return out;
 }
 function muscleCard() {
+  if (S.mxCmp === undefined) S.mxCmp = true;   /* Ver 0.4b.8 (user): vs before starts ticked each time Home opens */
   S.mxDays = mxDaysNow(); const days = S.mxDays, v = muscleSets(days), total = MX_AXES.reduce((a, m) => a + v[m], 0);
   const pv = muscleSets(days, days), pTot = MX_AXES.reduce((a, m) => a + pv[m], 0);
   const max = Math.max.apply(null, MX_AXES.map(m => v[m])), smax = Math.max(max, total && pTot ? Math.max.apply(null, MX_AXES.map(m => pv[m])) : 0);
@@ -9469,19 +9453,22 @@ function muscleCard() {
     svg += '<polygon class="mx-area" data-to="' + to + '" points="' + (anim ? MX_AXES.map(() => cx + ',' + cy).join(' ') : to) + '"/>';
     MX_AXES.forEach((m, i) => { if (v[m]) { const [x, y] = pt(i, R * sc(v[m])); svg += '<circle class="mx-dot mg-' + (MX_GRP[m] || 'core') + '" data-i="' + i + '" data-x="' + x.toFixed(1) + '" data-y="' + y.toFixed(1) + '" cx="' + (anim ? cx : x.toFixed(1)) + '" cy="' + (anim ? cy : y.toFixed(1)) + '" r="' + (3 + 7 * (max ? v[m] / max : 0)).toFixed(1) + '" style="--t:' + (max ? v[m] / max : 0).toFixed(2) + '"' + (anim ? ' opacity="0"' : '') + '/>'; } });
   }
-  if (total) { const a = (-90 + 180 / n) * Math.PI / 180, rr = R * .5 * Math.cos(Math.PI / n); svg += '<text class="mx-ring" text-anchor="middle" x="' + (cx + rr * Math.cos(a)).toFixed(1) + '" y="' + (cy + rr * Math.sin(a) + 4).toFixed(1) + '">' + Math.round(smax / 4) + '</text>'; }
+  /* Ver 0.4b.7: top and bottom labels (Chest, Legs, Core) carry their sets on the same line, so the chart needs less height */
   MX_AXES.forEach((m, i) => {
-    const [x, y] = pt(i, R + 16), c = Math.cos(ang(i)), an = Math.abs(c) < .2 ? 'middle' : c > 0 ? 'start' : 'end', dy = Math.sin(ang(i)) < -.5 ? -13 : 0;
-    svg += '<text class="mx-lab' + (total && v[m] === max ? ' top' : '') + '" x="' + x.toFixed(1) + '" y="' + (y + dy).toFixed(1) + '" text-anchor="' + an + '">' + m + '</text>' +
-      '<text class="mx-num" x="' + x.toFixed(1) + '" y="' + (y + dy + 17).toFixed(1) + '" text-anchor="' + an + '"><tspan data-n="' + v[m] + '">' + v[m] + ' set' + (v[m] === 1 ? '' : 's') + '</tspan>' +
-      (total && pTot && v[m] !== pv[m] ? '<tspan class="mx-d ' + (v[m] > pv[m] ? 'up' : 'dn') + '"> ' + (v[m] > pv[m] ? '▲' : '▼') + Math.abs(v[m] - pv[m]) + '</tspan>' : '') + '</text>';
+    const c = Math.cos(ang(i)), sn = Math.sin(ang(i)), an = Math.abs(c) < .2 ? 'middle' : c > 0 ? 'start' : 'end', vert = Math.abs(sn) > .8 && I18N.lang !== 'ar';   /* Arabic reads right to left: keep the name over the sets there */
+    const dl = total && pTot && v[m] !== pv[m] ? '<tspan class="mx-d ' + (v[m] > pv[m] ? 'up' : 'dn') + '"> ' + (v[m] > pv[m] ? '▲' : '▼') + Math.abs(v[m] - pv[m]) + '</tspan>' : '';
+    const num = '<tspan data-n="' + v[m] + '">' + v[m] + ' set' + (v[m] === 1 ? '' : 's') + '</tspan>' + dl, lc = 'mx-lab' + (total && v[m] === max ? ' top' : '');
+    if (vert) { const [x, y] = pt(i, R + 12), yy = sn < 0 ? y - 2 : y + 12;
+      svg += '<text text-anchor="' + an + '" x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '"><tspan class="' + lc + '">' + m + '</tspan><tspan class="mx-num" dx="6">' + num + '</tspan></text>'; return; }
+    const [x, y] = pt(i, R + 16);
+    svg += '<text class="' + lc + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + an + '">' + m + '</text>' +
+      '<text class="mx-num" x="' + x.toFixed(1) + '" y="' + (y + 17).toFixed(1) + '" text-anchor="' + an + '">' + num + '</text>';
   });
   svg += '</svg>';
   if (!total) svg = smpWrap(svg, '', 'Each saved set lights up the muscles it trains.');
-  const tops = MX_AXES.filter(m => total && v[m] === max);
-  return '<div class="mx-card' + (S.hmAnim ? '' : ' anim hold') + '" data-act="home-go" data-k="progress" role="link" aria-label="Muscles worked, open Progress"><div class="mx-h"><b>Muscles worked</b><button class="mxd" data-act="mx-days" aria-label="Showing ' + days + ' days. Tap for ' + (days === 7 ? 30 : 7) + ' days."><span class="mxd-st">' +
+  return '<div class="mx-card' + (S.hmAnim ? '' : ' anim hold') + '" data-act="home-go" data-k="progress" role="link" aria-label="Muscles worked, open Progress"><div class="mx-h">' + (total && pTot ? '<button class="mx-cmp' + (S.mxCmp ? ' on' : '') + '" data-act="mx-cmp" aria-pressed="' + !!S.mxCmp + '">vs before</button>' : '<span></span>') + '<button class="mxd" data-act="mx-days" aria-label="Showing ' + days + ' days. Tap for ' + (days === 7 ? 30 : 7) + ' days."><span class="mxd-st">' +
     [30, 7].map(d => '<span class="mxd-b d' + d + (d === days ? ' on' : '') + '" aria-hidden="true">' + d + '</span>').join('') + '</span><span class="mxd-l">days</span></button></div>' + svg +
-    '<p class="mx-sum">' + (total ? 'Most worked: <b>' + tops.join(', ') + '</b> · ' + max + ' sets' + (pTot ? '<button class="mx-cmp' + (S.mxCmp ? ' on' : '') + '" data-act="mx-cmp" aria-pressed="' + !!S.mxCmp + '">vs ' + (days === 7 ? 'last 7 days' : '30 days before') + '</button>' : '') : 'No saved sessions in the last ' + days + ' days') + '</p></div>';
+    (total ? '' : '<p class="mx-sum">No saved sessions in the last ' + days + ' days</p>') + '</div>';
 }
 function hmRing(q, color, val, lab, k, o) {
   const C = 2 * Math.PI * 40, f = Math.max(0, Math.min(1, q || 0)), i = (o && o.i) || 0, base = i * 140, T = 38;
@@ -9500,25 +9487,6 @@ function hmRing(q, color, val, lab, k, o) {
       if (/today/.test(k)) svg += '<circle class="hm-tdot" style="fill:' + col + '" cx="' + (50 + 49.5 * Math.sin(mid)).toFixed(1) + '" cy="' + (50 - 49.5 * Math.cos(mid)).toFixed(1) + '" r="3"/>';
       svg += '<text class="hm-dl' + (/today/.test(k) ? ' on' : '') + (dn ? ' dn' : '') + '" x="' + (50 + 27 * Math.sin(mid)).toFixed(1) + '" y="' + (53.2 - 27 * Math.cos(mid)).toFixed(1) + '">' + LET[b] + '</text>';
     });
-  } else if (o && o.blocks) {
-    const G = Math.max(1, o.blocks), gB = G > 1 ? 7 : 0, L = (C - G * gB) / G, t = Math.max(2, Math.round(24 / G)), tg = 1.6, tl = (L - (t - 1) * tg) / t, n = Math.min(G, o.done || 0);
-    for (let b = 0; b < G; b++) svg += arc(L, gB / 2 + b * (L + gB), 'hm-bbg');
-    let j = 0;
-    for (let b = 0; b < n; b++) {
-      const s0 = gB / 2 + b * (L + gB);
-      for (let m = 0; m < t; m++, j++) svg += arc(tl, s0 + m * (tl + tg), 'hm-tk', ' style="--d:' + (base + j * T) + 'ms"');
-      end = base + j * T + 120; svg += arc(L, s0, 'hm-blk', ' style="--d:' + end + 'ms"');
-    }
-  } else if (f) {
-    const N = 24, seg = C / N, kk = Math.max(1, Math.round(f * N));
-    svg += '<circle class="hm-rbg" cx="50" cy="50" r="40"/>';
-    for (let j = 0; j < kk; j++) svg += arc(seg - 2.2, j * seg, 'hm-tk', ' style="--d:' + (base + j * T) + 'ms"');
-    end = base + kk * T;
-    if (o && o.over > 0) {
-      const k2 = Math.max(1, Math.round(Math.min(1, o.over) * N));
-      for (let j = 0; j < k2; j++) svg += arc(seg - 2.2, j * seg, 'hm-tk hm-lap', ' style="--d:' + (end + 120 + j * T) + 'ms"');
-      end += 120 + k2 * T;
-    }
   } else svg += '<circle class="hm-rbg" cx="50" cy="50" r="40"/>';
   if (o && o.hit != null ? o.hit : f >= 1) {
     svg += '<g class="hm-burst">';
@@ -9564,6 +9532,59 @@ function hmStPics(names, dn) {
   const shown = names.slice(0, names.length > 4 ? 3 : 4).map(one).join('');
   return shown ? '<span class="hm-st-pics" aria-hidden="true">' + shown + (names.length > 4 ? '<i class="more">+' + (names.length - 3) + '</i>' : '') + '</span>' : '';
 }
+/* Ver 0.4b.7: Home kcal and protein rings drawn like the Food tab's ring (solid arc; kcal red only when more than 10% over), so the
+   ring that flies into the Food tab looks like the same ring */
+function hmFr(html, T, got, k) {
+  if (!T) return html;
+  const pr = k === 'p', hv = pr ? got.p : got.kcal, tg = pr ? T.p : T.kcal;
+  const C = 2 * Math.PI * 42, a = Math.min(hv / Math.max(tg, 1), 1), over = !pr && hv > tg * 1.1;
+  const svg = '<span class="fring mkr' + (pr ? ' mkp' : '') + (over ? ' over' : '') + '"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fr-bg" cx="50" cy="50" r="42"/><circle class="fr-e' + (a <= 0 ? ' z' : '') + '" cx="50" cy="50" r="42" stroke-dasharray="' + (a * C).toFixed(1) + ' ' + C.toFixed(1) + '"/></svg></span>';
+  return html.replace(/<svg[\s\S]*?<\/svg>/, svg);
+}
+/* Ver 0.4b.7: Home -> page moves. The shared part (muscle line, food rings and bars) flies from Home into its place on the new page
+   (320 ms) while the page fades in (240 ms); with Reduce Motion the page just opens */
+function hmFly(pairs, go) {
+  const SL = 1;
+  const shots = pairs.map(p => p.src ? { r: p.src.getBoundingClientRect(), node: p.src.cloneNode(true), sel: p.sel, wrap: p.wrap || '', bar: !!p.bar } : null).filter(Boolean);
+  go();
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const v = $('#view'); if (v) v.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240 * SL, easing: 'ease-out' });
+  shots.forEach(sh => { const t = document.querySelector(sh.sel); if (!t) return; const tr = t.getBoundingClientRect();
+    const c = document.createElement('div'); if (sh.wrap) c.className = sh.wrap; c.appendChild(sh.node);
+    Object.assign(c.style, { display: 'block', position: 'fixed', left: sh.r.left + 'px', top: sh.r.top + 'px', width: sh.r.width + 'px', height: sh.r.height + 'px', margin: 0, zIndex: 9999, pointerEvents: 'none', transformOrigin: '0 0', background: 'none', border: 0, boxShadow: 'none', padding: 0 });
+    sh.node.style.margin = '0'; document.body.appendChild(c); t.style.opacity = '0';
+    if (sh.bar) { /* a ring that becomes a bar: it shrinks into the bar's left end while the bar rolls out from there */
+      const k = Math.max(tr.height * 2.2, 14) / sh.r.height, dx = tr.left - sh.r.left - sh.r.width * k / 2 + tr.height, dy = tr.top + tr.height / 2 - sh.r.top - sh.r.height * k / 2;
+      c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')', opacity: 1, offset: .6 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')', opacity: 0 }], { duration: 320 * SL, easing: 'cubic-bezier(.3,.75,.2,1)', fill: 'forwards' }).onfinish = () => c.remove();
+      t.style.transformOrigin = 'left center';
+      t.animate([{ opacity: 0, transform: 'scaleX(0)', offset: 0 }, { opacity: 0, transform: 'scaleX(0)', offset: .45 }, { opacity: 1, transform: 'scaleX(1)', offset: 1 }], { duration: 380 * SL, easing: 'cubic-bezier(.3,.75,.2,1)' }).onfinish = () => { t.style.opacity = ''; };
+      return; }
+    const sx = tr.width / sh.r.width, sy = tr.height / sh.r.height;
+    const a = c.animate([{ transform: 'none' }, { transform: 'translate(' + (tr.left - sh.r.left) + 'px,' + (tr.top - sh.r.top) + 'px) scale(' + sx + ',' + sy + ')' }], { duration: 320 * SL, easing: 'cubic-bezier(.3,.75,.2,1)', fill: 'forwards' });
+    c.animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: .55 }, { opacity: 0, offset: 1 }], { duration: 320 * SL, fill: 'forwards' });
+    t.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .45 }, { opacity: 1, offset: 1 }], { duration: 320 * SL, fill: 'none' });
+    a.onfinish = () => { t.style.opacity = ''; c.remove(); }; });
+}
+function hmToCal() {
+  hmFly([{ src: document.querySelector('.hm-lw2 .bp-line'), sel: '.wdy-h > .bp-line' }],
+    () => { const t = todayIso(); S.hmCal = t.slice(0, 7); S.hmCalSel = calLatest(S.hmCal); render(); window.scrollTo(0, 0); });
+}
+function hmToFood() {
+  const q = x => document.querySelector(x);
+  const rs = q('.hm-food .fring.mkr svg');
+  hmFly([{ src: rs || q('.hm-food .hm-ring[data-k="food"] svg'), sel: '.fsum .fring svg', wrap: rs ? rs.parentElement.className.replace('mkr', '').trim() : '' },
+    { src: q('.hm-food .fring.mkp svg'), sel: '.fsum .nbar.n-p .nt', wrap: 'fring mkp', bar: true }, { src: q('.hm-mac .nbar.n-c .nt'), sel: '.fsum .nbar.n-c .nt', wrap: 'nbar n-c' }, { src: q('.hm-mac .nbar.n-f .nt'), sel: '.fsum .nbar.n-f .nt', wrap: 'nbar n-f over' }, { src: q('.hm-mac .nbar.n-fib .nt'), sel: '.fsum .nbar.n-fib .nt', wrap: 'nbar n-fib' }],
+    () => { closeWheel(); tabFresh(); S.tab = 'food'; render(); window.scrollTo(0, 0); if (window.dockCheck) dockCheck(500); });
+}
+/* Ver 0.4b.7: Home food card bars, what is left of today's carbs / fat / fiber (same numbers as the Food tab), number right by its name */
+function hmMacros(T, iso) {
+  if (!T) return '';
+  const got = S.food.filter(x => x.iso === iso).reduce((o, x) => ({ c: o.c + x.c, f: o.f + x.f, fib: o.fib + (x.fib || 0) }), { c: 0, f: 0, fib: 0 });
+  const bar = (k, lab, tg, hv) => { const left = (tg || 0) - hv, over = k !== 'fib' && left < -0.5, w = Math.min(hv / Math.max(tg || 0, 1), 1) * 100;
+    const r = k === 'fib' && left <= .5 ? '<b class="ok">✓</b>' : over ? '<b class="over">+' + Math.round(-left) + ' g</b>' : Math.round(left) + ' g';
+    return '<div class="nbar n-' + k + (over ? ' over' : '') + '" title="' + lab + ': ' + Math.round(hv) + ' of ' + Math.round(tg || 0) + ' g"><span class="hmb-t"><span class="nl">' + lab + '</span><span class="nr">' + r + '</span></span><span class="nt"><i class="ne" style="width:' + w.toFixed(1) + '%"></i></span></div>'; };
+  return '<div class="nbars hm-mac" aria-label="What is left of today\'s targets">' + bar('c', 'Carbs', T.c, got.c) + bar('f', 'Fat', T.f, got.f) + bar('fib', 'Fiber', T.fib, got.fib) + '</div>';
+}
 function viewHome() {
   const today = todayIso(), wk = Object.values(weekIsos(today)).sort(), mon = wk[0], sun = wk[6];
   const done = new Set(); (S.history || new Map()).forEach(rows => rows.forEach(r => { if (r.iso >= mon && r.iso <= sun) done.add(r.iso); }));
@@ -9579,12 +9600,14 @@ function viewHome() {
     Tg = Object.assign({}, Tg || { kcal: 2200, p: 150 }); nDone = sc[0]; got = { kcal: Tg.kcal * sc[1], p: Tg.p * sc[2] };
     let k8 = 0; wkSt = wkSt.map(x => x.replace(/^\w+/, w => w !== 'rest' && k8 < nDone ? (k8++, 'done') : w === 'done' ? 'plan' : w));
   }
-  let h = problemBox() + '<div class="hm-rings' + (S.hmAnim ? '' : ' anim hold') + '">' +
-    hmRing(nDone / goal, 'var(--gold)', nDone + ' / ' + goal, 'My week overview', 'cal', { i: 0, days: wkSt, blocks: goal, done: nDone, num: nDone, tpl: '# / ' + goal }) +
-    hmRing(Tg ? got.kcal / Tg.kcal : 0, 'var(--cw-high)', hmNum(got.kcal), Tg ? 'of ' + hmNum(Tg.kcal) + ' kcal' : 'kcal today', 'food', { i: 1, num: Math.round(got.kcal), tpl: '#', hit: !!Tg && Math.abs(got.kcal / Tg.kcal - 1) <= .1 + 1e-9, over: Tg && got.kcal / Tg.kcal > 1.1 + 1e-9 ? got.kcal / Tg.kcal - 1 : 0 }) +
-    hmRing(Tg ? got.p / Tg.p : 0, 'var(--cw-low)', hmNum(got.p) + ' g', Tg ? 'of ' + hmNum(Tg.p) + ' g protein' : 'protein today', 'food', { i: 2, num: Math.round(got.p), tpl: '# g', hit: !!Tg && Math.abs(got.p / Tg.p - 1) <= .1 + 1e-9, over: Tg && got.p / Tg.p > 1.1 + 1e-9 ? got.p / Tg.p - 1 : 0 })     + '</div>';
+  /* Ver 0.4b.7 (user): one job per card, top to bottom Food, muscles chart, workout card, Start workout */
+  const RA = S.hmAnim ? '' : ' anim hold';
+  const ringW = hmRing(nDone / goal, 'var(--gold)', nDone + ' / ' + goal, '', 'cal', { i: 0, days: wkSt, done: nDone, num: nDone, tpl: '# / ' + goal });
+  let h = problemBox() + '<div class="hm-food" data-act="home-go" data-k="food" role="link" aria-label="Food, open the Food tab"><div class="hm-rings hm-fr' + RA + '"><span hidden></span>' +
+    hmFr(hmRing(Tg ? got.kcal / Tg.kcal : 0, 'var(--cw-high)', hmNum(got.kcal), Tg ? 'of ' + hmNum(Tg.kcal) + ' kcal' : 'kcal today', 'food', { i: 1, num: Math.round(got.kcal), tpl: '#', hit: !!Tg && Math.abs(got.kcal / Tg.kcal - 1) <= .1 + 1e-9, over: Tg && got.kcal / Tg.kcal > 1.1 + 1e-9 ? got.kcal / Tg.kcal - 1 : 0 }), Tg, got) +
+    hmFr(hmRing(Tg ? got.p / Tg.p : 0, 'var(--cw-low)', hmNum(got.p) + ' g', Tg ? 'of ' + hmNum(Tg.p) + ' g protein' : 'protein today', 'food', { i: 2, num: Math.round(got.p), tpl: '# g', hit: !!Tg && Math.abs(got.p / Tg.p - 1) <= .1 + 1e-9, over: Tg && got.p / Tg.p > 1.1 + 1e-9 ? got.p / Tg.p - 1 : 0 }), Tg, got, 'p') + '</div>' + hmMacros(Tg, today) + '</div>';
   if (S.exercises && S.exercises.length) h += muscleCard();
-  let lastIso = '', wt = '<span class="lab">Last workout</span><span class="val nm">None yet</span><span class="chg">your first saved session shows here</span>';
+  let lastIso = '', wt = '<span class="val nm">No workout yet</span><span class="hm-ago">your first saved session shows here</span>';
   { let last = ''; (S.history || new Map()).forEach(rows => rows.forEach(r => { if (r.iso && r.iso <= today && r.iso > last) last = r.iso; }));
     if (last) {
       const byBare = new Map((S.exercises || []).map(e => [bareName(e.name), e])), mus = {}, exN = {}; let nSets = 0;
@@ -9596,10 +9619,8 @@ function viewHome() {
       list.push(...top);
       const days = Math.round((new Date(today + 'T12:00:00') - new Date(last + 'T12:00:00')) / 864e5), d = new Date(last + 'T12:00:00');
       lastIso = last; const ago = days === 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago', nEx = Object.keys(exN).length;
-      wt = '<span class="lab">Last workout · ' + ago + '</span><span class="hm-lw">' +
-        (list.length ? '<span class="hm-mus">' + list.slice(0, 9).map((m, k) => '<i style="--k:' + k + '"><b aria-hidden="true">✓</b><span>' + esc(m) + '</span></i>').join('') + '</span>' : '<span class="val nm">Done</span>') +
-        '</span>' +
-        '<span class="chg">' + esc(WEEKDAYS[d.getDay()].slice(0, 3)) + ' ' + esc(usOf(last).replace(/\/\d{4}$/, '')) + ' · ' + nEx + ' exercise' + (nEx === 1 ? '' : 's') + (more > 0 ? ' · +' + more + ' more' : '') + '</span>';
+      const ml = dayML(last);
+      wt = '<span class="hm-ago">Last workout · ' + ago + '</span>' + (ml || '<span class="val nm">Done</span>');
     } }
   const items = S.draft && S.draft.date === today ? S.draft.items.filter(x => !isWu(x)) : [];
   const names = items.length ? items.filter(x => !x.done).map(x => x.name) : (S.draft && S.draft.date === today && S.draft.items.length ? [] : (() => { const pn = planNames(today), ap = activePlan(); return (ap && ap.warm && pn.length && pn[0] === wuPicks()[0] ? pn.slice(1) : pn).filter(n => !/warm.?up/i.test(n)); })());
@@ -9607,9 +9628,7 @@ function viewHome() {
   if (names.length) { const n0 = names[0], l = lastSession(n0), r0 = l && l.rows && l.rows[0];
     nx += '<span class="val nm">' + esc(bareName(n0)) + '</span><span class="chg">' + (r0 ? 'last ' + esc(r0.weight == null ? '–' : fmt(r0.weight)) + (splitReps(r0.reps).length ? ' × ' + esc(splitReps(r0.reps, isFarmer(n0)).join('/')) : '') : 'no earlier entries') + '</span>'; }
   else nx += '<span class="val nm">' + (items.length ? 'All done' : 'Nothing planned') + '</span><span class="chg">' + (items.length ? 'every exercise finished' : 'add exercises on Start workout') + '</span>';
-  h += '<div class="hm-tiles' + (S.hmAnim ? '' : ' anim hold') + '">' + (lastIso
-      ? '<button class="tile" data-act="hm-day" data-iso="' + lastIso + '" aria-label="Last workout, open the summary of that day">' + wt + '</button>'
-      : '<button class="tile" data-act="home-go" data-k="progress">' + wt + '</button>') + hmShortcuts() + '</div>';
+  h += '<div class="hm-wk" data-act="hm-cal" role="link" aria-label="My week and last workout, open the calendar"><div class="hm-rings hm-wr' + RA + '">' + ringW + '<div class="hm-lw2">' + wt + '</div></div></div>';
   const all = S.draft && S.draft.date === today ? S.draft.items : null, n = all ? all.length : planNames(today).length;
   const wdn = todayDone(), wdN = wdn ? archiveDayOn(today).length : 0;
   const label = wdn ? 'Workout done ✓' : S.draft && S.draft.date === today && S.draft.done ? 'Workout saved ✓' : all && draftHasWork(S.draft) ? 'Continue workout' : 'Start workout';
@@ -9619,7 +9638,8 @@ function viewHome() {
   const pb = cont && wi.length && dnS.size ? '<span class="hm-st-pb" style="--p:' + Math.round(100 * dnS.size / wi.length) + '%" role="img" aria-label="' + dnS.size + ' of ' + wi.length + ' exercises done"></span>' : '';
   let dty = '';
   if (planOn()) { const ap = activePlan(), dd = ap ? planDay(ap, today) : null; dty = dd ? pdLabel(dd) : 'No plan today'; }
-  return h + '<button class="hm-start" data-act="home-go" data-k="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span class="hm-st-t"><span class="hm-st-l">' + label + '</span>' + (dty || nTxt ? '<span class="hm-st-sub">' + (dty ? '<small>' + esc(dty) + '</small>' : '') + (nTxt ? '<small class="hm-st-n">' + pics + (pics ? '<span class="sr">' + nTxt + '</span>' : nTxt) + '</small>' : '') + '</span>' : '') + '</span>' + pb + '</button>';
+  const soft = !wdn && !cont && !n && label === 'Start workout';
+  return h + '<button class="hm-start' + (soft ? ' soft' : '') + '" data-act="home-go" data-k="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span class="hm-st-t"><span class="hm-st-l">' + label + '</span>' + (dty || nTxt ? '<span class="hm-st-sub">' + (dty ? '<small>' + esc(dty) + '</small>' : '') + (nTxt ? '<small class="hm-st-n">' + pics + (pics ? '<span class="sr">' + nTxt + '</span>' : nTxt) + '</small>' : '') + '</span>' : '') + '</span>' + pb + '</button>';
 }
 const WHEEL_R = 106;
 let wheelRot = 0, wheelDrag = null, wheelTimer = 0, wheelEat = 0, wheelTabs = [];
@@ -9858,15 +9878,13 @@ const ACTIONS = {
     msg.push('height ' + hShow(cm), 'age ' + m.age);
     S.fkgDraft = ''; S.foodSetOpen = null; S.mh = null; render(); saveFoodSet(); toast('Saved: ' + msg.join(', ') + '.');
   },
-  'home-go'(b, it, e, act) { goTab(b.dataset.k, b); },
-  'hm-day'(b, it, e, act) { calOpen(b.dataset.iso); },
-  'hm-cal'(b, it, e, act) { calOpen(null); },
+  'home-go'(b, it, e, act) { if (b.dataset.k === 'food' && S.tab === 'home' && !S.hmCal && document.querySelector('.hm-food .fring')) { hmToFood(); return; } goTab(b.dataset.k, b); },
+  'hm-cal'(b, it, e, act) { if (S.tab === 'home' && !S.hmCal && document.querySelector('.hm-lw2 .bp-line')) hmToCal(); else calOpen(null); },
   'hm-cal-m'(b, it, e, act) { const [y, m] = S.hmCal.split('-').map(Number), d = new Date(y, m - 1 + +b.dataset.d, 1), k = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
     if (k > todayIso().slice(0, 7)) return; S.hmCal = k; S.hmCalSel = calLatest(k); render(); },
   'hm-cal-day'(b, it, e, act) { S.hmCalSel = b.dataset.iso; render(); },
-  'hm-sc'(b, it, e, act) { const sel = b.dataset.sel; goTab(b.dataset.k, b); if (sel) setTimeout(() => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 450); },
   'wheel-open'(b, it, e, act) { openWheel(); },
-  'dock-back'(b, it, e, act) { if (S.tab === 'home' && S.hmCal) { S.hmCal = null; S.hmCalSel = null; render(); window.scrollTo(0, 0); pageAnim('back'); return; }
+  'dock-back'(b, it, e, act) { if (S.tab === 'home' && S.hmCal) { S.hmCal = null; S.hmCalSel = null; S.mxCmp = true; render(); window.scrollTo(0, 0); pageAnim('back'); return; }
     if (S.tab === 'settings' && S.setPage) { S.setPage = null; render(); window.scrollTo(0, 0); pageAnim('back'); return; }
     if (S.tab === 'me' && S.planFrom !== 'today' && S.meFrom) { const t = S.meFrom; S.meFrom = null; S.wpEdit = null; S.wpDay = null; S.wpDelAsk = null; S.wpAsk = false; goTab(t, null, 'back'); return; }
     if (S.tab === 'plans' && S.planFrom === 'today') { S.planFrom = null; S.wpEdit = null; S.wpDay = null; S.wpDelAsk = null; S.wpAsk = false; goTab('today', null, 'back'); return; } const o = S.draft && S.draft.items.find(x => x.open); if (o) { S.sp = null; ACTIONS['focus-back'](b, o, e, act); } },
@@ -9928,7 +9946,7 @@ const ACTIONS = {
     st.querySelectorAll('.mxd-b').forEach(x => { x.classList.toggle('on', x.classList.contains('d' + d)); });
     btn.setAttribute('aria-label', 'Showing ' + d + ' days. Tap for ' + (d === 7 ? 30 : 7) + ' days.');
     setTimeout(render, 460); },
-  'dock-home'(b, it, e, act) { if (S.tab === 'home' && S.hmCal) { S.hmCal = null; S.hmCalSel = null; render(); window.scrollTo(0, 0); pageAnim('back'); return; } goTab('home', b); },
+  'dock-home'(b, it, e, act) { if (S.tab === 'home' && S.hmCal) { S.hmCal = null; S.hmCalSel = null; S.mxCmp = true; render(); window.scrollTo(0, 0); pageAnim('back'); return; } goTab('home', b); },
   'soma'(b, it, e, act) { store.set(K_SOMA, b.dataset.k); render(); saveFoodSet();     toast('Body type: ' + SOMA[b.dataset.k].en + '. Targets updated.'); },
   'fu'(b, it, e, act) { { const i = $('#fkg'); S.fkgDraft = i ? i.value : ''; store.set(K_WUNIT, b.dataset.k); render(); saveFoodSet(); return; } },
   'dtype'(b, it, e, act) {

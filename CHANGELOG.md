@@ -2,9 +2,19 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
-## 0.5 · 12/20/2026
+## 0.4b.7 · 12/20/2026
 
-New number, matches the full app Ver 0.5 (with its 0.4b.4 and 0.4b.5).
+Matches the full app Ver 0.4b.7.
+- Home tidied, one job per card. Food card on top: calorie and protein rings drawn like the Food tab ring, and under them Carbs, Fat and Fiber left for today, each number right beside its name. Muscles chart in the middle: "vs before" at its top left and ticked each time Home opens; Chest, Legs and Core show their sets on the same line. Workout card: week ring and Last workout with that day's muscle line, above Start workout (softer on a rest day).
+- Tapping the workout card, the muscle line flies into the small line of the day card in My week; tapping the Food card, the calorie ring and the bars fly into their places on the Food tab and the protein ring rolls into the Protein bar.
+- My week day cards show the day's muscle line instead of the exercise and set count.
+- The muscle line is never bigger than the English one; in Chinese it leaves out the day's two least-worked body parts.
+- Food tab: the calorie ring turns red only when the day is more than 10% over.
+- Removed: the Food shortcut tile, the card titles, My week overview, the Last workout date line, the green check list, the Most worked line, the small scale number inside the chart, the tick style and gold check of the Home calorie and protein rings, the exercise and set count in My week day cards, the red ring for small overs.
+
+## 0.4b.6 · 12/20/2026
+
+Matches the full app Ver 0.4b.6 (first published as 0.5; the number was a mistake), with its 0.4b.4 and 0.4b.5.
 - Today no longer shows the muscle line while you train. It is on the summary after you save: title and numbers on the left, the day's muscle line at the top right (under the title in Chinese and Arabic). Tap a letter to light up its exercises in the list.
 - Muscle line order: Back, Shoulders, Chest, Biceps, Triceps, Forearms, Core, Legs. Triceps is pink, Legs purple (lighter purple in the dark look); body parts with no sets fade a little less in the dark look.
 - 11 exercise pictures fixed after a joint-by-joint check: Lat Pulldown, Hip Thrust, Incline Bench Rear Delt Raise (dark look), Cable Face Pull, Push Up, Incline Dumbbell Press, Overhead Triceps Extension; Barbell Back Squat, Goblet Squat, Front Squat and Bulgarian Split Squat go deeper.
