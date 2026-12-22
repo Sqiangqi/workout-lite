@@ -5,8 +5,11 @@ Newest first. The full claude.ai app uses the same version numbers. Generated fr
 ## 0.4b.18 · 12/22/2026
 
 Workout Lite and the full app.
-- Saving: sets you record while a save is still running stay on Today, ready for the next save; before, they were cleared.
+- Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared.
+- Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped.
 - Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed.
+- Privacy: the daily usage note no longer has your Gmail, only the name you set in the app.
+- Offline: the app no longer jumps to Google sign-in when there is no internet.
 - Code tidy: old unused saving code removed.
 
 ## 0.4b.17 · 12/21/2026
