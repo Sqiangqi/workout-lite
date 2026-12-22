@@ -1,6 +1,13 @@
 # Workout Lite version history
 
-Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
+Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
+
+## 0.4b.18 · 12/22/2026
+
+Workout Lite and the full app.
+- Saving: sets you record while a save is still running stay on Today, ready for the next save; before, they were cleared.
+- Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed.
+- Code tidy: old unused saving code removed.
 
 ## 0.4b.17 · 12/21/2026
 
