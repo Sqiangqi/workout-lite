@@ -12,7 +12,7 @@ Workout Lite.
 - Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly.
 - Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added.
 - Home: the spider chart keeps its place and size when you switch between Week and Month.
-- Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list.
+- Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons.
 - Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day.
 - Removed: the sync status at the top; it now shows only when something needs you.
 
