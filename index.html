@@ -3565,8 +3565,7 @@ const TZ_SEL = '.card[data-id], .td-grid > .tc, [data-rm], [data-drag], .wprow[d
 function tzBind() { let l; try { l = document.querySelectorAll(TZ_SEL); } catch (e) { l = document.querySelectorAll('.card[data-id], [data-rm], [data-drag], .wprow[data-wi], #plWheel, .uwheel, .cwheel, .az-idx, #bigPh, .sheet-bg'); }
   l.forEach(el => { if (el.__tz) return; el.__tz = 1; el.addEventListener('touchstart', tsAll, { passive: false }); el.addEventListener('touchmove', tmAll, { passive: false }); }); }
 { let r = 0; new MutationObserver(() => { if (!r) r = requestAnimationFrame(() => { r = 0; tzBind(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
-const K_ANIM =    'wlite.anim.v1',
-      K_BODY =    'wlite.body.v1',
+const K_BODY =    'wlite.body.v1',
       K_BW =      'wlite.showbw.v2',
       K_CACHE =   'wlite.cache.v1',
       K_DONUT =   'wlite.donut.v1',
