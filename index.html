@@ -77,7 +77,9 @@ button.me-psel.go { height: 28px; padding: 0 10px; border: 1px solid var(--line)
 .pc-hint { margin: 6px 0 10px; text-align: center; font-size: 12px; color: var(--muted); }
 
 /* Ver 0.3w.36: exercise detail sheet (hold a Library card) */
-.lx-card { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* Holding a finger selects nothing and opens no menu, except in text fields and in text to copy */
+body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+input, textarea, .share-msg, .prob-txt, .notice.err { -webkit-touch-callout: default; -webkit-user-select: text !important; user-select: text !important; }
 .lxd-hb { display: flex; align-items: center; gap: 8px; }
 .lxd-pic { display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; margin: 4px 0 10px; border: 0; border-radius: 16px; overflow: hidden; background: #fff; cursor: zoom-in; } .lxd-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
 :root[data-theme="dark"] .lxd-pic { background: #3d3d42; }
@@ -416,7 +418,6 @@ html:has(.lx-split.fit), .lx-split.fit .noscr { touch-action: pinch-zoom; }
 .card.done { opacity: .72; }
 .card.open { border-color: var(--accent); }
 #view .card[data-id] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-#view .card[data-id] input { -webkit-user-select: text; user-select: text; }
 .room { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; }
 .room .over { color: var(--bad, #c0392b); }
 .section-sub { font-size: 13px; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
@@ -602,7 +603,6 @@ header.top .sync.saved { color: #8fe0ad; border-color: #8fe0ad; font-weight: 600
 .nxbody { max-height: calc(50vh - 110px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: grid; gap: 10px; padding: 2px 4px 6px; }
 .nxsheet .fld { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
 .nxsheet .fld input, .nxsheet .fld textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 17px; font-family: inherit; }
-.nxseg { flex-wrap: wrap; }
 .tidy-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px dashed var(--gold); border-radius: var(--r); background: rgba(var(--gold-rgb), .1); }
 .tidy-card div { display: grid; gap: 2px; min-width: 0; } .tidy-card b { font-size: 15px; } .tidy-card span { font-size: 13px; color: var(--muted); }
 .tidy-it { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; text-align: left; padding: 11px 12px; border: 0; border-radius: 10px; background: var(--bg); color: var(--muted); font: inherit; }
@@ -643,7 +643,6 @@ html.sheet-kb .nx-pop > .nx-card { padding-top: max(12px, env(safe-area-inset-to
 .nxsugbox { display: grid; gap: 6px; margin-top: -4px; }
 .nxwarn { margin: 0; font-size: 13px; color: var(--muted); }
 .nxwarn b { color: var(--ink); }
-.nxseg .btn { flex: 1 1 auto; padding: 8px 6px; font-size: 15px; }
 .nxfoot { display: flex; gap: 8px; padding: 8px 4px 0; border-top: 1px solid var(--line); }
 .nxfoot .btn { flex: 1; padding-block: 12px; }
 @keyframes fabHalo { to { transform: rotate(360deg); } }
@@ -756,7 +755,6 @@ body.no-timer main .wrap { padding-bottom: calc(var(--tabbar-h) + 24px); }
 .panel .tin { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 17px; font-weight: 600; }
 .wpask .wpq { margin: 4px 4px 0; font-size: 17px; font-weight: 600; color: var(--ink); }
 .wpask .hint { margin: 0 4px 4px; }
-.nxseg .btn.on { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
 .wp-sel { display: grid; gap: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 .wprow { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--line); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: pan-y; transition: transform .15s ease; }
 .wprow.fixed { background: var(--bg); color: var(--muted); }
@@ -1159,7 +1157,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-block; }
   --bg: #0b0b0c; --surface: #17181a; --ink: #eceef1; --muted: #a2a7ae; --line: #2c2e32;
   --accent: #c3c7cd; --accent-ink: #111214; --accent-soft: #26282c; --lighter: #6e737a; }
 :root[data-pal="steel"] .btn.primary, :root[data-pal="steel"] .run-btn.fin,
-:root[data-pal="steel"] .sheet-it.on, :root[data-pal="steel"] .nxseg .btn.on, :root[data-pal="steel"] .switch input:checked + i,
+:root[data-pal="steel"] .sheet-it.on, :root[data-pal="steel"] .switch input:checked + i,
 :root[data-pal="steel"] .wh-band, :root[data-pal="steel"] .lmap .lm-pill.sel.sel {
   background: var(--metal); text-shadow: 0 1px 0 rgba(255,255,255,.45); }
 :root[data-pal="steel"] .switch input:checked + i, :root[data-pal="steel"] .wh-band { text-shadow: none; }
@@ -4240,8 +4238,8 @@ function outHere(x, sheet) { return !!sheet && (x.sheet === sheet || x.sheet ===
 function outOver(kind, since) { const sh = OUT[kind].sheet(), f = x => x.kind === kind && outHere(x, sh);
   return outSent.filter(x => f(x) && since != null && x.at >= since).concat(outList().filter(f)).map(x => x.data); }
 window.addEventListener('online', () => { connect(); outFlush(); animFlush(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { connect(); outFlush(); animFlush(); } });
-setInterval(() => { if (document.visibilityState === 'visible') { connect(); if (outList().length) outFlush(); animFlush(); } }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { connect(); outFlush(); } });
+setInterval(() => { if (document.visibilityState === 'visible') { connect(); if (outList().length) outFlush(); } }, 60000);
 /* workouts: sets already in the Sheet for that day are skipped, so sending twice adds nothing */
 function logSheet() { const c = CFG || store.get(K_CACHE), id = c && (c.sheetId || c.sheet); return id ? id + '|' + LOG_TAB : ''; }
 function canSave() { return !!(S.mcp || (S.loadedAt && S.exercises.length && logSheet())); }
@@ -7213,7 +7211,7 @@ const LM_ANCHOR = { head: 45, shoulders: 62, chest: 96, arms: 130, waist: 190, l
 function libRegion(e) {
   const c = catClass(e.cat), g = groupsOf(e);
   if (c === 'legs') return 'legs';
-  if (c === 'core' || g.includes('Core')) return 'waist';
+  if (c === 'core' || (!c && g.includes('Core'))) return 'waist';
   if (!c && g.includes('Legs')) return 'legs';
   if (g.includes('Back')) return 'head';
   if (g.includes('Biceps') || g.includes('Triceps') || g.includes('Forearms & grip')) return 'arms';
@@ -7527,7 +7525,7 @@ function addExSheet() {
       '<p class="hint">Sent with your Gmail and name when the exercise is added.</p>' +
       (added ? '<button class="btn" data-act="nx-req-off">Remove request</button>' : '<button class="btn primary" data-act="nx-req-on">Add request</button>') + '</div></div>' : '');
 }
-/* The animation request leaves after the exercise is saved, the same way as Feedback. It waits on this phone (K_AREQ) until it is sent, and says nothing */
+/* The animation request leaves after the exercise is saved, the same way as Feedback. It waits on this phone (K_AREQ), is tried right after saving and when the app opens or is online again, 5 times at most, and says nothing */
 const K_AREQ = 'wlite.animreq.v1';
 let animRun = false;
 function animPut(name, r) {
@@ -7539,14 +7537,16 @@ function animPut(name, r) {
 async function animFlush() {
   if (animRun || NU || !USAGE_URL || !(store.get(K_AREQ) || []).length) return;
   animRun = true;
-  try { for (let l; (l = store.get(K_AREQ) || []).length;) {
-    await fetch(USAGE_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(l[0]) });
-    const rest = (store.get(K_AREQ) || []).slice(1); if (rest.length) store.set(K_AREQ, rest); else store.del(K_AREQ);
-  } } catch (e) {}
+  for (let k = store.get(K_AREQ).length; k > 0; k--) { // each one once; one that fails goes to the end, with its saved picture, and does not hold up the others
+    const x = (store.get(K_AREQ) || [])[0]; if (!x) break;
+    let ok = false; try { await fetch(USAGE_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({}, x, { n: undefined })) }); ok = true; } catch (e) { if (navigator.onLine !== false) x.n = (x.n || 0) + 1; }
+    const rest = (store.get(K_AREQ) || []).slice(1).concat(ok || x.n >= 5 ? [] : [x]); if (rest.length) store.set(K_AREQ, rest); else store.del(K_AREQ);
+  }
   animRun = false;
 }
+setTimeout(animFlush, 5000);
 document.addEventListener('change', e => { const el = e.target, f = S.newEx; if (el.id !== 'nxPic' || !f || !el.files || !el.files[0]) return;
-  f.req = f.req || {}; f.req.msg = ''; fbShrink(el.files[0]).then(d => { f.req.img = d; render(); }).catch(err => { f.req.msg = err.message; render(); }); });
+  const q = f.req = f.req || {}; q.msg = ''; fbShrink(el.files[0]).then(d => { q.img = d; render(); }).catch(err => { q.msg = err.message; render(); }); });
 document.addEventListener('input', e => { if (e.target.id === 'nxReqTxt' && S.newEx) (S.newEx.req = S.newEx.req || {}).text = e.target.value; });
 /* Ver 0.3x.8 (user 2026-12-14): the web version keeps only the two exercises of the full app's own list that a person may not
    have yet; the rest of the old common list (exercises the owner never reviewed) is gone. */
@@ -7600,7 +7600,7 @@ async function addExercise() {
   if (c.err) { S.newExMsg = c.err; render(); return; }
   S.newExBusy = true; S.newExMsg = ''; render();
   try {
-    const r = await addExerciseRemote(c.row, c.full);
+    let r = 0; try { r = await addExerciseRemote(c.row, c.full); } catch (e) { if (S.newEx.tried !== c.full || !/already in the Exercises tab/.test(e && e.message)) throw e; } // saved by the try before, only its answer was lost
     const starIt = !!S.newEx.fav; animPut(c.full, S.newEx.req);
     S.newEx = null; S.newExOpen = false; S.newExBusy = false;
     await readSheet();
@@ -7608,7 +7608,7 @@ async function addExercise() {
     if (S.newExToday) { S.newExToday = false; adAdd(c.full); render(); toast(T_('* added to your list and to today.').replace('*', bareName(c.full))); return; }
     toast(c.full + ' added to the list' + (r ? ' (row ' + r + ' of the Exercises tab)' : '') + '.');
   } catch (err) {
-    S.newExBusy = false;
+    S.newExBusy = false; if (S.newEx && !/already in the Exercises tab/.test(err && err.message)) S.newEx.tried = c.full;
     S.newExMsg = err && err.code === 'check' ? err.message : 'Not added. ' + codeText(err).text;
     render();
   }
@@ -7617,7 +7617,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. An animation can be requested there, with a picture or a few words. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Code tidy: code the Add food page no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens."], ["Bug fixes", "Improved loading and display."]]],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Code tidy: code the Add food page no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens."], ["Bug fixes", "Improved loading and display."]]],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
@@ -9868,7 +9868,7 @@ const ACTIONS = {
       return; } saveSession(); },
   'discard'(b, it, e, act) { store.set(K_CLEAR, Date.now()); S.draft = freshDraft(todayIso()); S.draftClearPend = true; saveDraft(true); if (S.mcp && !draftRemoteReady) pushDraft(); render(); },
   'bw-tog'() { S.showBW = !S.showBW; store.set(K_BW, S.showBW); render(); },
-  'nx-open'(b, it, e, act) { if (!S.newEx) S.newEx = nxBlank(); S.newExOpen = true; S.newExMsg = ''; render(); },
+  'nx-open'(b, it, e, act) { if (!S.newExBusy) { S.newEx = nxBlank(); S.nxReq = false; } S.newExOpen = true; S.newExMsg = ''; render(); },
   'nx-hide'(b, it, e, act) {
     if (!S.newExBusy) { S.newExOpen = false; if (S.newExToday) { S.newExToday = false; S.newEx = null; } render(); }
   },

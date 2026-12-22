@@ -18,7 +18,7 @@ Workout Lite.
 - Home: the opening animation plays to the end, also when the phone comes back online during it.
 - Patch notes: a short window on Home, once after an update.
 - Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards.
-- New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. An animation can be requested there, with a picture or a few words.
+- New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words.
 - Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off.
 - Code tidy: code the Add food page no longer used was removed.
 - Removed: the sync status at the top; it now shows only when something needs you.
