@@ -197,6 +197,7 @@ header.top .wrap { padding-block: 12px 14px; display: grid; gap: 6px; }
 .day small { display: block; font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: .04em; }
 .dline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .sync { font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; line-height: 1.3; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.sync:not(.prob, .saved) { display: none; } /* Ver 0.5: shows only a problem, or that a workout was just saved */
 .sync.ok { color: var(--good); border-color: currentColor; }
 .sync.busy { color: var(--warn); border-color: currentColor; }
 .sync.err { color: var(--bad); border-color: currentColor; }
@@ -2322,12 +2323,7 @@ body.home .hm-rings > .hm-ring:not(:first-child) span { align-self: start; }
 .rt-t { transition: scale .25s cubic-bezier(.3, 1.6, .5, 1); }
 .rt.l3 .rt-t { scale: 1.35; }
 .rt.done .rt-dial { animation: rtPulse .55s ease 3; } @keyframes rtPulse { 50% { transform: scale(1.06); } }
-#view { transition: opacity .35s ease; }
-html.stale #view { opacity: .72; }
-html.stale::after { content: ""; position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 3px; z-index: 61; pointer-events: none;
-  background: linear-gradient(90deg, transparent 0, var(--gold-hi, #f6e3b8) 45%, #fff 50%, var(--gold-hi, #f6e3b8) 55%, transparent 100%) no-repeat; background-size: 35% 100%; animation: staleRun 1.1s ease-in-out infinite; }
-@keyframes staleRun { from { background-position: -60% 0; } to { background-position: 160% 0; } }
-@media (prefers-reduced-motion: reduce) { .sprow.pop, .sprow.pop .sck, .sprow.pop .sck svg, .rt.done .rt-dial, html.stale::after { animation: none; } .rt-t { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sprow.pop, .sprow.pop .sck, .sprow.pop .sck svg, .rt.done .rt-dial { animation: none; } .rt-t { transition: none; } }
 @keyframes setPop { 0% { transform: scale(1); } 35% { transform: scale(1.045); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .sprow.pop { animation: none; } }
 /* Ver 0.3w.1: week as a list; "This day is" chips in the day sheet */
@@ -2700,15 +2696,20 @@ function takeTokenFromUrl() {
 function token() { const t = ls.get(K_TOK); return t && t.exp > Date.now() + 30000 ? t.t : null; }
 function minutesLeft() { const t = ls.get(K_TOK); return t ? (t.exp - Date.now()) / 60000 : 0; }
 /* Ver 0.4b.18: the page only leaves for Google when the internet answers; offline, it used to leave the app for an error page */
+/* Ver 0.5: silent = when the app opens: Google renews without showing any page of its own, or refuses. Resolves false without internet */
+let leaving = false, refused = false;
+function hasCopy() { try { return !!(ls.get(K_EMAIL) && localStorage.getItem('wlite.cache.v1')); } catch (e) { return false; } }
 async function signIn(silent) {
+  if (leaving) return; leaving = true;
   if (silent) ls.set(K_BOUNCE, Date.now());
   try { if (navigator.onLine === false) throw 0; await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }); }
-  catch (e) { if (silent) ls.del(K_BOUNCE); else showGate('No internet connection. Your unsaved sets are kept. Try again when you are back online.'); return; }
+  catch (e) { leaving = false; if (silent) ls.del(K_BOUNCE); if (!hasCopy()) showGate('No internet connection. Your unsaved sets are kept. Try again when you are back online.'); return false; }
   const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
   ls.set(K_STATE, state);
   const q = new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: redirectUri(), response_type: 'token', scope: SCOPES + (ls.get(K_FULL) ? ' ' + SCOPE_SHEETS : ''),
     include_granted_scopes: 'true', state: state });
   const email = ls.get(K_EMAIL); if (email) q.set('login_hint', email); else if (!silent) q.set('prompt', 'select_account');
+  if (silent) q.set('prompt', 'none');
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + q.toString());
 }
 const KEEP_ON_SIGNOUT = ['wlite.theme.v1', 'wlite.pal.v1', 'wlite.setopen.v1', 'wlite.range.v1', 'wlite.showbw.v2', 'wlite.timer.v1', 'wlite.donut.v1', 'wlite.plan.v1'];
@@ -2722,14 +2723,13 @@ function signOut() {
 function hasScope(part) { const t = ls.get(K_TOK); return !!(t && String(t.sc || '').indexOf(part) >= 0); }
 function needFull() {
   ls.set(K_FULL, 1);
-  return needSignIn('Your Sheet was not made by this app, so Google needs to allow the app to open your Google Sheets. Sign in again; if Google says the app is not verified, tap Advanced, then Go to Workout Lite.');
+  return needSignIn('Your Sheet was not made by this app, so Google needs to allow the app to open your Google Sheets. Sign in again; if Google says the app is not verified, tap Advanced, then Go to Workout Lite.', true);
 }
 const SIGNED_OUT = 'Sign in with Google to continue. Your unsaved sets are kept.';
-function needSignIn(why) {
+/* Ver 0.5: never leaves the page. The sign-in screen shows only when this phone has nothing to show yet, or when Google must be asked for more (must) */
+function needSignIn(why, must) {
   if (navigator.onLine === false) return new Error('No connection to Google right now (network).');
-  /* Ver 0.3z.7: an expired sign-in is renewed quietly (Google remembers the person) instead of showing the sign-in screen */
-  if (!why && ls.get(K_EMAIL) && Date.now() - (ls.get(K_BOUNCE) || 0) > 30000) { signIn(true); const e = new Error(SIGNED_OUT); e.signin = true; return e; }
-  showGate(why);
+  if (!leaving && (must || !hasCopy())) showGate(why);
   const e = new Error(SIGNED_OUT); e.signin = true; return e;
 }
 function showGate(why) {
@@ -3231,28 +3231,26 @@ function runner() {
 }
 window.google = window.google || {};
 window.google.script = { get run() { return runner(); } };
-window.__wweb = { signIn, signOut, token, minutesLeft, sheets: sheetsCall, starterFoods: STARTER_FOODS, starterEx: STARTER_EXERCISES };
+window.__wweb = { signIn, signOut, token, refused: () => refused && !token(), sheets: sheetsCall, starterFoods: STARTER_FOODS, starterEx: STARTER_EXERCISES };
 const got = takeTokenFromUrl();
 if (token() && !hasScope('drive.file')) ls.del(K_TOK);
-const bounced = Date.now() - (ls.get(K_BOUNCE) || 0) < 30000;
+/* Ver 0.5: the Google pass (about an hour) is renewed only when the app opens, or is opened again after half an hour away. If it runs
+   out while the app is in use, nothing happens on screen: entries stay on this phone and go up the next time the app opens */
+const canRenew = () => ls.get(K_EMAIL) && minutesLeft() < 10 && navigator.onLine !== false && Date.now() - (ls.get(K_BOUNCE) || 0) > 30000;
 if (got && got.error) {
   ls.del(K_BOUNCE);
-  document.addEventListener('DOMContentLoaded', () => showGate(got.error === 'access_denied' ? 'Sign-in was cancelled. Tap the button to try again.' : 'Sign-in did not finish (' + got.error + '). Tap the button to try again.'));
-} else if (!token()) {
-  if (ls.get(K_EMAIL) && !bounced) signIn(true);
-  else document.addEventListener('DOMContentLoaded', () => showGate());
-}
+  if (hasCopy()) refused = true;
+  else document.addEventListener('DOMContentLoaded', () => showGate(got.error === 'access_denied' ? 'Sign-in was cancelled. Tap the button to try again.' : /_required$|^immediate_failed$/.test(got.error) ? '' : 'Sign-in did not finish (' + got.error + '). Tap the button to try again.'));
+} else if (canRenew()) signIn(true);
+else if (!token() && navigator.onLine !== false && hasCopy()) refused = true;
+else if (!token() && !hasCopy()) document.addEventListener('DOMContentLoaded', () => showGate());
+let awayAt = 0;
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState !== 'visible' || !ls.get(K_EMAIL)) return;
+  if (document.visibilityState !== 'visible') { awayAt = Date.now(); return; }
   const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
-  if (minutesLeft() < 10 && !typing && Date.now() - (ls.get(K_BOUNCE) || 0) > 30000) signIn(true);
+  if (awayAt && Date.now() - awayAt > 18e5 && !typing && canRenew()) signIn(true);
 });
-/* Ver 0.3z.7: while the app stays open, renew the sign-in a few minutes before it runs out (not while typing) */
-setInterval(() => {
-  if (document.visibilityState !== 'visible' || !ls.get(K_EMAIL) || !token()) return;
-  const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
-  if (minutesLeft() < 4 && !typing && !document.querySelector('.sheet-bg') && Date.now() - (ls.get(K_BOUNCE) || 0) > 30000) signIn(true);
-}, 60000);
+if (navigator.serviceWorker && /^https?:$/.test(location.protocol) && !window.claude && !window.__liteSrc) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>
 <script>
@@ -4191,9 +4189,9 @@ OUT.plans = {
 /* the entries a Sheet read may miss: still waiting, or sent after that read began */
 function outOver(kind, since) { const sh = OUT[kind].sheet(), f = x => x.kind === kind && x.sheet === sh;
   return outSent.filter(x => f(x) && since != null && x.at >= since).concat(outList().filter(f)).map(x => x.data); }
-window.addEventListener('online', () => outFlush());
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') outFlush(); });
-setInterval(() => { if (document.visibilityState === 'visible' && outList().length) outFlush(); }, 60000);
+window.addEventListener('online', () => { connect(); outFlush(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { connect(); outFlush(); } });
+setInterval(() => { if (document.visibilityState === 'visible') { connect(); if (outList().length) outFlush(); } }, 60000);
 /* workouts: sets already in the Sheet for that day are skipped, so sending twice adds nothing */
 function logSheet() { const c = CFG || store.get(K_CACHE), id = c && (c.sheetId || c.sheet); return id ? id + '|' + LOG_TAB : ''; }
 function canSave() { return !!(S.mcp || (S.loadedAt && S.exercises.length && logSheet())); }
@@ -4376,12 +4374,14 @@ function viewDone(d) {
 }
 function draftHasWork(d) { return !!(d && d.items.some(it => filledSets(it).length && !isWu(it))); }
 const GS_WRITE = /^api_(addExercise|create|deleteAll|draftSet|foodCreate|foodForget|foodUse|forget|iconDel|iconSet|plansSave|save|signOut|tidyNames|useExisting)$/;
+/* what a person asked for that only works signed in: these say so when the pass has run out; the rest stays quiet */
+const GS_ASK = /^api_(addExercise|tidyNames|create|useExisting|forget|foodCreate|foodUse|foodForget|iconSet|iconDel|deleteAll)$/;
 function gs(fn) {
   if (NU) { const a = arguments; if (GS_WRITE.test(fn)) return Promise.resolve({}); return NU.wait.then(() => gs.apply(null, a)); }
   const args = Array.prototype.slice.call(arguments, 1);
   return new Promise((ok, no) => {
     if (!(window.google && google.script && google.script.run)) { no({ code: 'nogs', message: 'This page only works from its Workout Lite link.' }); return; }
-    const r = google.script.run.withSuccessHandler(ok).withFailureHandler(e => no({ code: 'gs', message: (e && e.message) || String(e) }));
+    const r = google.script.run.withSuccessHandler(ok).withFailureHandler(e => { if (e && e.signin && GS_ASK.test(fn) && !NU) { S.problem = PASS(); setTimeout(render, 0); } no({ code: 'gs', message: (e && e.message) || String(e) }); });
     r[fn].apply(r, args);
   });
 }
@@ -4393,14 +4393,9 @@ function codeText(err) {
   if (/authori[sz]|permission|log ?in|sign ?in/i.test(m)) return { text: 'Google needs you to sign in again. Reload the page and sign in.', retry: true };
   return { text: m ? m.replace(/^(Exception|Error):\s*/, '') : 'Could not reach your Google Sheet.', retry: true };
 }
-/* Ver 0.3x.11 (user 2026-12-14: after updating to 0.3x.10, reopening from the Home Screen brought back 0.3x.7): GitHub lets a
-   phone keep the page for up to 10 minutes, and Update now loaded the new version from a different address (?v=…) than the
-   Home Screen icon opens. Now, a few seconds after each start, the app quietly asks GitHub for the page again (cache: reload),
-   which replaces the phone's stored copy, so the next open is the newest version. Nothing is forced: the open app is not
-   reloaded; Check for updates stays as the manual way. */
-function refreshStoredCopy() { try { if (navigator.onLine === false) return; fetch(location.pathname, { cache: 'reload' }).catch(() => {}); } catch (e) {} }
-setTimeout(refreshStoredCopy, 5000);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(refreshStoredCopy, 3000); });
+/* Ver 0.5: sw.js keeps the page on the phone and refreshes it at each opening; coming back to the open app refreshes it too, so the
+   next opening is the newest version. The open app is never reloaded */
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && navigator.onLine !== false) setTimeout(() => fetch(location.pathname, { cache: 'no-cache' }).catch(() => {}), 3000); });
 function applyData(d, since) {
   setData(d.ex, d.ar, since);
   setTimeout(() => pullFix(d.url || d.title || ''), 0); // Ver 0.3x.10: also on app start (api_init), not only on a Sheet re-read
@@ -4435,8 +4430,9 @@ async function readSheet() {
     setSync('ok', 'Synced ' + timeShort(S.loadedAt));
   } catch (err) {
     const t = codeText(err);
-    S.problem = { text: t.text + (S.loadedAt ? ' Showing the copy from ' + timeShort(S.loadedAt) + '.' : ''), retry: t.retry };
-    setSync('err', S.loadedAt ? 'Offline copy' : 'Not synced');
+    if (S.loadedAt && netErr(err)) toast(t.text);
+    else S.problem = { text: t.text + (S.loadedAt ? ' Showing the copy from ' + timeShort(S.loadedAt) + '.' : ''), retry: t.retry };
+    setSync('err', '');
   }
   ensureDraft();
   render();
@@ -5233,7 +5229,7 @@ function saveSession() { if (netStop() || !canSave()) return;
   }
   S.archive = mergeIntoArchive(S.archive || [], entries, d.date, old);
   const added = mergeIntoArchive.added, same = !mergeIntoArchive.changes;
-  setHistory(); S.problem = null;
+  setHistory(); S.problem = window.__wweb.refused() ? PASS() : null;
   if (same) toast('Already saved: every set is already in the sheet for ' + usOf(d.date) + '.');
   else { S.lastSave = { at: Date.now(), n: added, skipped: entries.length - added, date: d.date }; S.savedSync = '✓ Saved ' + clock12(S.lastSave.at); setSync('saved', S.savedSync); }
   clearSent(sent); render();
@@ -5841,7 +5837,7 @@ function problemBox() {
     '<p class="prob-txt">' + esc(S.problem.text) + '</p><div class="row-acts prob-acts"><button class="btn" data-act="prob-close">Close</button>' +
     (S.problem.retry ? '<button class="btn primary" data-act="' + (S.problem.act || 'retry') + '">' + esc(S.problem.label || 'Retry') + '</button>' : '') + '</div></div></div>';
 }
-function probLabel() { return /^Not saved/i.test((S.problem && S.problem.text) || '') ? 'Not saved' : 'Problem'; }
+function probLabel() { return S.problem && S.problem.act === 'sign-in' ? 'Sign in' : /^Not saved/i.test((S.problem && S.problem.text) || '') ? 'Not saved' : 'Problem'; }
 function probPill() {
   const el = document.getElementById('sync'); if (!el) return;
   if (S.problem) { if (el.className !== 'sync err prob') el.className = 'sync err prob'; setTxt(el, probLabel() + ' ⚠'); setAt(el, 'data-act', 'prob-open'); setAt(el, 'role', 'button'); setAt(el, 'tabindex', '0'); setAt(el, 'aria-label', probLabel() + '. Tap to see the problem.'); }
@@ -8970,7 +8966,7 @@ function startWith(r) {
   const cache = store.get(K_CACHE);
   if (cache && (cache.sheet !== CFG.sheetId || cache.tab !== CFG.tab)) { store.del(K_CACHE); store.del(K_DRAFT); store.del(K_PLANS); S.draft = null; S.exercises = []; S.history = new Map(); S.loadedAt = null; }
   if (r.data) { applyData(r.data); S.problem = null; setSync('ok', 'Synced ' + timeShort(S.loadedAt)); }
-  else if (r.error) { S.problem = { text: r.error, retry: true }; setSync('err', S.loadedAt ? 'Offline copy' : 'Not synced'); }
+  else if (r.error) { linkLost = netErr({ message: r.error }); if (!linkLost || !S.loadedAt) S.problem = { text: r.error, retry: true }; setSync('err', ''); }
   if (S.tab === 'setup') S.tab = 'home';
   ensureDraft(); render();
   if (changed || !draftRemoteReady) readDraftRemote();
@@ -8978,6 +8974,23 @@ function startWith(r) {
   syncIcon();
   if (S.foodSheet === undefined || changed) gs('api_foodGet').then(foodStart).catch(e => { S.foodSheet = { error: codeText(e).text }; render(); });
   outFlush();
+}
+/* Ver 0.5: without internet the app simply works from this phone's copy, and connects by itself when it can */
+let linkLost = false, linking = false;
+const PASS = () => ({ text: 'Google asks you to sign in again. Until then your entries stay on this phone.', retry: true, label: 'Sign in', act: 'sign-in' });
+function connect(first) {
+  if (linking || (!first && (!linkLost || NU || !window.__wweb.token() || navigator.onLine === false))) return;
+  linking = true; linkLost = false;
+  withTimeout(gs('api_init'), 60000).then(r => { if (!NU) startWith(r); }).catch(err => {
+    if (NU) return;
+    S.initState = 'ready'; linkLost = true;
+    const t = codeText(err);
+    if (S.tab === 'setup') S.setupMsg = t.text;
+    else if (window.__wweb.refused()) S.problem = PASS();
+    else if (!netErr(err)) S.problem = { text: t.text + (S.loadedAt ? ' Showing the copy from ' + timeShort(S.loadedAt) + '.' : ''), retry: true };
+    setSync('err', '');
+    render();
+  }).finally(() => { linking = false; });
 }
 async function setupRun(kind, fn) {
   S.setupBusy = kind; S.setupMsg = ''; render();
@@ -9810,10 +9823,9 @@ const ACTIONS = {
     const v = S.upd && S.upd.newer, go = () => location.replace(location.pathname + '?v=' + encodeURIComponent(v || '') + '&t=' + Date.now());
     S.upd = { busy: true, msg: 'Updating…' }; render();
     const jobs = [];
-    try { jobs.push(fetch(location.pathname, { cache: 'reload' }).catch(() => {})); } catch (x) {} // Ver 0.3x.11: refresh the Home Screen address's stored copy too
     try { if (window.caches && caches.keys) jobs.push(caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k))))); } catch (x) {}
     try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.unregister())))); } catch (x) {}
-    Promise.all(jobs).catch(() => {}).then(go);
+    Promise.all(jobs).catch(() => {}).then(() => fetch(location.pathname, { cache: 'reload' })).catch(() => {}).then(go);
   },
   'mode'(b, it, e, act) { const k = b.dataset.k; themeSwap(() => { if (k === 'auto') store.del(K_THEME); else store.set(K_THEME, k); applyTheme(); render(); }, b); },
   'tm-enter'(b, it, e, act) { S.testMode = true; goTab('test', b); },
@@ -9848,7 +9860,8 @@ const ACTIONS = {
   'prob-close'(b, it, e, act) { S.probOpen = false; render(); },
   'prob-test'(b, it, e, act) { S.problem = { text: 'Test: this is how a problem looks. Nothing is wrong; Retry just clears it.', retry: true, label: 'Retry', act: 'prob-test-end' }; render(); },
   'prob-test-end'(b, it, e, act) { S.problem = null; render(); toast('Test problem cleared.'); },
-  'retry'(b, it, e, act) { S.problem = null; readSheet(); if (S.wp.state === 'err') readPlans(); },
+  'sign-in'() { window.__wweb.signIn(false).then(r => { if (r === false) toast('No internet connection. Try again when you are back online.'); }); },
+  'retry'(b, it, e, act) { S.problem = null; if (!window.__wweb.token() && navigator.onLine !== false) { this['sign-in'](); return; } if (linkLost) { render(); connect(); return; } readSheet(); if (S.wp.state === 'err') readPlans(); },
   'retry-save'(b, it, e, act) { S.problem = null; saveSession(); },
   'pic'(b, it, e, act) { openPic(b.dataset.name); },
   'pic-mode'(b, it, e, act) { openPic(b.dataset.name, b.dataset.m); },
@@ -10933,14 +10946,7 @@ render();
 if (lookLost) lookLoad();
 S.hmReads = performance.now() + 8000; /* start reads: Home waits for them before it changes (hmPut) */
 if (fastStart) { S.startFrom = 'phone'; requestAnimationFrame(() => requestAnimationFrame(splashOff)); }     else hsnapLoad();
-withTimeout(gs('api_init'), 60000).then(startWith).catch(err => {
-  S.initState = 'ready';
-  const t = codeText(err);
-  if (S.tab === 'setup') { S.setupMsg = t.text; }
-  else S.problem = { text: t.text + (S.loadedAt ? ' Showing the copy from ' + timeShort(S.loadedAt) + '.' : ''), retry: false };
-  setSync('err', S.loadedAt ? 'Offline copy' : 'Not synced');
-  render();
-});
+connect(true);
 })();
 </script>
 
