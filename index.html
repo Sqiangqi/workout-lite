@@ -7525,21 +7525,21 @@ function addExSheet() {
       '<p class="hint">Sent with your Gmail and name when the exercise is added.</p>' +
       (added ? '<button class="btn" data-act="nx-req-off">Remove request</button>' : '<button class="btn primary" data-act="nx-req-on">Add request</button>') + '</div></div>' : '');
 }
-/* The animation request leaves after the exercise is saved, the same way as Feedback. It waits on this phone (K_ANIM) until it is sent, and says nothing */
-const K_ANIM = 'wlite.animreq.v1';
+/* The animation request leaves after the exercise is saved, the same way as Feedback. It waits on this phone (K_AREQ) until it is sent, and says nothing */
+const K_AREQ = 'wlite.animreq.v1';
 let animRun = false;
 function animPut(name, r) {
   if (!r || !r.on || !USAGE_URL) return;
   const text = 'Animation request: ' + name + (String(r.text || '').trim() ? '\n\n' + String(r.text).trim() : '');
-  store.set(K_ANIM, (store.get(K_ANIM) || []).concat({ kind: 'feedback', text, img: r.img || '', email: S.email || '', name: userName() || S.defName || '', v: APP_VERSIONS[0][0], id: (store.get(K_PING) || {}).id || '', lang: I18N.lang }));
+  store.set(K_AREQ, (store.get(K_AREQ) || []).concat({ kind: 'feedback', text, img: r.img || '', email: S.email || '', name: userName() || S.defName || '', v: APP_VERSIONS[0][0], id: (store.get(K_PING) || {}).id || '', lang: I18N.lang }));
   animFlush();
 }
 async function animFlush() {
-  if (animRun || NU || !USAGE_URL || !(store.get(K_ANIM) || []).length) return;
+  if (animRun || NU || !USAGE_URL || !(store.get(K_AREQ) || []).length) return;
   animRun = true;
-  try { for (let l; (l = store.get(K_ANIM) || []).length;) {
+  try { for (let l; (l = store.get(K_AREQ) || []).length;) {
     await fetch(USAGE_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(l[0]) });
-    const rest = (store.get(K_ANIM) || []).slice(1); if (rest.length) store.set(K_ANIM, rest); else store.del(K_ANIM);
+    const rest = (store.get(K_AREQ) || []).slice(1); if (rest.length) store.set(K_AREQ, rest); else store.del(K_AREQ);
   } } catch (e) {}
   animRun = false;
 }
