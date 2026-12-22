@@ -5,9 +5,11 @@ Newest first. The version number matches the full claude.ai app version at the t
 ## 0.4b.17 · 12/21/2026
 
 Matches the full app Ver 0.4b.17.
+- Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved.
+- Spider chart: vs before is a light blue line without a fill.
+- Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home.
 - Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change.
-- Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, no longer each time you come back to Home.
-- Spider chart: the vs before shape is much fainter.
+- Code tidy: unused code and styles removed.
 
 ## 0.4b.15 · 12/21/2026
 
