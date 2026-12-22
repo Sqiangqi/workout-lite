@@ -3573,6 +3573,7 @@ function tzBind() { let l; try { l = document.querySelectorAll(TZ_SEL); } catch 
   l.forEach(el => { if (el.__tz) return; el.__tz = 1; el.addEventListener('touchstart', tsAll, { passive: false }); el.addEventListener('touchmove', tmAll, { passive: false }); }); }
 { let r = 0; new MutationObserver(() => { if (!r) r = requestAnimationFrame(() => { r = 0; tzBind(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
 const K_BODY =    'wlite.body.v1',
+      K_CLEAR =   'wlite.draftclear.v1',
       K_BW =      'wlite.showbw.v2',
       K_CACHE =   'wlite.cache.v1',
       K_DONUT =   'wlite.donut.v1',
@@ -4031,7 +4032,7 @@ async function readPlans() {
     const r = await withTimeout(gs('api_plansGet'), SAVE_TIMEOUT);
     if (!outOver('plans', since).length) { const rows = (r && r.rows) || []; planUse(rows); store.set(K_PLANS, { rows, base: planSig(rows) }); }
     S.wp.state = 'ok';
-  } catch (err) { S.wp.state = 'err'; S.wp.err = netErr(err) ? '' : codeText(err).text; }
+  } catch (err) { missed = missed || netErr(err); S.wp.state = 'err'; S.wp.err = netErr(err) ? '' : codeText(err).text; }
   todayFollowPlan(); render();
 }
 function toggleFav(name) {
@@ -4106,7 +4107,7 @@ async function readDraftRemote() {
     if (raw) {
       const rd = normDraft(JSON.parse(raw));
       const ld = S.draft;
-      if (rd && Array.isArray(rd.items) && draftHasWork(rd) && !draftInSheet(rd) && !S.draftClearPend && (!draftHasWork(ld) || (+rd.at || 0) > (+(ld && ld.at) || 0))) {
+      if (rd && Array.isArray(rd.items) && draftHasWork(rd) && !draftInSheet(rd) && !S.draftClearPend && (+rd.at || 0) > (store.get(K_CLEAR) || 0) && (!draftHasWork(ld) || (+rd.at || 0) > (+(ld && ld.at) || 0))) {
         S.draft = rd; store.set(K_DRAFT, rd);
         toast('Restored your unsaved sets from the backup.');
         render();
@@ -4387,7 +4388,7 @@ function viewDone(d) {
   const ml = day.length ? bpLine(bpCount(day.map(g => [tdMusText({ name: g.name }), Math.max(1, gSets(g))]))) : '';
   let h = '<section class="wdone td-sum"><div class="td-segs all" aria-hidden="true">' + (day.length ? day.map(() => '<i></i>').join('') : '<i></i>') + '</div>' +
     '<div class="ds-hd"><div class="ds-tx"><b>Workout saved</b>' + (day.length ? '<span>' + day.length + ' exercise' + (day.length === 1 ? '' : 's') + (nSets ? ' · ' + nSets + ' set' + (nSets === 1 ? '' : 's') : '') + '</span>' : '') +
-    '<span>' + esc(wd) + ' ' + esc(usOf(d.date).replace(/\/\d{4}$/, '')) + (LS ? ' · saved at ' + esc(clock12(LS.at)) : ' · saved in the Sheet') + '</span></div>' + ml + '</div>';
+    '<span>' + esc(wd) + ' ' + esc(usOf(d.date).replace(/\/\d{4}$/, '')) + (LS ? ' · saved at ' + esc(clock12(LS.at)) : outList().some(x => x.kind === 'workout') ? '' : ' · saved in the Sheet') + '</span></div>' + ml + '</div>';
   if (day.length) h += '<div class="wd-list">' + day.map(g => '<div class="wd-it" data-g="' + tdGroups(g.name).join(' ') + '"><b>' + esc(bareName(g.name)) + '</b><span>' + esc(wdLine(g)) + '</span></div>').join('') + '</div>';
   else if (LS) h += '<p class="wd-sub">Saved.</p>';
   return h + '<p class="wd-note">Rest well. Tomorrow\'s plan shows here tomorrow.</p><div class="acts"><button class="btn" data-act="wd-more">Log more today</button></div></section>';
@@ -4535,7 +4536,7 @@ async function readBody() {
     const p = await call('get_values', { spreadsheetId: PRIV_ID, range: BODY_RANGE });
     S.body = bodyRowsFromSheet(valuesOf(p)); S.bodyState = 'ok'; S.bodyMsg = '';
     store.set(K_BODY, valuesOf(p));
-  } catch (err) { S.bodyState = 'err'; S.bodyMsg = netErr(err) ? '' : codeText(err).text; }
+  } catch (err) { missed = missed || netErr(err); S.bodyState = 'err'; S.bodyMsg = netErr(err) ? '' : codeText(err).text; }
   render();
 }
 const SOMA_TXT = {
@@ -4662,7 +4663,7 @@ async function writeFoodSet() {
   const rows = fsRows();
   if (fsTab !== true) {
     try { await call('update_spreadsheet', { spreadsheetId: PRIV_ID, requests: [{ addSheet: { properties: { title: FS_TAB, gridProperties: { rowCount: 300, columnCount: 3, frozenRowCount: 1 } } } }] }); }
-    catch (e) { if (e && e.signin) throw e; }
+    catch (e) { if (netErr(e)) throw e; } // else the tab is there already
     fsTab = true;
   }
   await call('update_values', { spreadsheetId: PRIV_ID, range: "'" + FS_TAB + "'!A1:C" + rows.length, values: rows });
@@ -4768,7 +4769,7 @@ async function readQuick() {
       kcal: num(r[3]) || 0, c: num(r[4]) || 0, p: num(r[5]) || 0, f: num(r[6]) || 0, usual: num(r[7]) || '', note: r[8] || '', max: num(r[9]) || '', fib: num(r[10]) || 0 }));
     S.qf = outOver('qf', t0).reduce(qfOver, S.qf);
     store.set(K_QF, S.qf);
-  } catch (err) {   }
+  } catch (err) { missed = missed || netErr(err); }
   if (S.tab === 'food') render();
 }
 const QF_UNITS = ['g', 'ml', 'oz', 'cup', 'tbsp', 'tsp', 'each'];
@@ -4988,7 +4989,7 @@ async function readFood() {
     const t0 = Date.now(), v = valuesOf(await call('get_values', { spreadsheetId: PRIV_ID, range: FOOD_RANGE }));
     foodSet(outOver('food', t0).reduce(foodApply, foodList(v)));
     S.foodState = 'ok'; S.foodMsg = '';
-  } catch (err) { S.foodState = 'err'; S.foodMsg = netErr(err) ? '' : codeText(err).text; }
+  } catch (err) { missed = missed || netErr(err); S.foodState = 'err'; S.foodMsg = netErr(err) ? '' : codeText(err).text; }
   if (S.tab === 'food') render();
 }
 function macroTxt(x) { return ' · <span class="mtc">C ' + fmt2(x.c) + '</span> · <span class="mtp">P ' + fmt2(x.p) + '</span> · <span class="mtf">F ' + fmt2(x.f) + '</span>' + (x.fib ? ' · <span class="mtb">Fib ' + fmt2(x.fib) + '</span>' : ''); }
@@ -5230,7 +5231,7 @@ function clearSent(sent) {
     return e.length && JSON.stringify(e) !== JSON.stringify(was);
   }) : [];
   S.draft = left.length ? Object.assign(d, { items: left, done: false }) : { date: todayIso(), items: [], done: true };
-  saveDraft(true);
+  store.set(K_CLEAR, Date.now()); saveDraft(true);
   if (left.length) toast('What you changed during the save is still on Today. Save again to add it.');
 }
 function saveSession() { if (netStop() || !canSave()) return;
@@ -8993,13 +8994,19 @@ function startWith(r) {
   if (changed || !draftRemoteReady) readDraftRemote();
   if (changed || S.wp.state !== 'ok') readPlans();
   syncIcon();
-  if (S.foodSheet === undefined || changed) gs('api_foodGet').then(foodStart).catch(e => { S.foodSheet = { error: codeText(e).text }; render(); });
+  if (S.foodSheet === undefined || changed) readFoodSheet();
   outFlush();
 }
 /* Ver 0.5: without internet the app simply works from this phone's copy, and connects by itself when it can */
-let linkLost = false, linking = false;
+let linkLost = false, linking = false, missed = false; // missed: a read failed for lack of a connection
 const PASS = () => ({ text: 'Google asks you to sign in again. Until then your entries stay on this phone.', retry: true, label: 'Sign in', act: 'sign-in' });
+function readFoodSheet() { gs('api_foodGet').then(foodStart).catch(e => { missed = missed || netErr(e); S.foodSheet = { error: codeText(e).text }; render(); }); }
 function connect(first) {
+  if (missed && !first && !linkLost && !linking && !NU && window.__wweb.token() && navigator.onLine !== false) {
+    missed = false; if (S.wp.state === 'err') readPlans();
+    if (!S.foodSheet || S.foodSheet.error) readFoodSheet(); else if (PRIV_ID) { readBody(); readFood(); readQuick(); }
+    return;
+  }
   if (linking || (!first && (!linkLost || NU || !window.__wweb.token() || navigator.onLine === false))) return;
   linking = true; linkLost = false;
   withTimeout(gs('api_init'), 60000).then(r => { if (NU) linkLost = true; else startWith(r); }).catch(err => {
@@ -9783,7 +9790,7 @@ const ACTIONS = {
       S.confirm = false; S.saving = true; render();
       setTimeout(() => { S.saving = false; S.lastSave = { n: buildEntries(S.draft).length, date: S.draft.date, at: Date.now(), test: true }; S.draft.items.forEach(x => { x.done = true; x.open = false; x.sets.forEach(st => { st.w = ''; st.r = ''; }); }); render(); }, 1500);
       return; } saveSession(); },
-  'discard'(b, it, e, act) { S.draft = freshDraft(todayIso()); S.draftClearPend = true; saveDraft(true); if (S.mcp && !draftRemoteReady) pushDraft(); render(); },
+  'discard'(b, it, e, act) { store.set(K_CLEAR, Date.now()); S.draft = freshDraft(todayIso()); S.draftClearPend = true; saveDraft(true); if (S.mcp && !draftRemoteReady) pushDraft(); render(); },
   'bw-tog'() { S.showBW = !S.showBW; store.set(K_BW, S.showBW); render(); },
   'nx-open'(b, it, e, act) { if (!S.newEx) S.newEx = nxBlank(); S.newExOpen = true; S.newExMsg = ''; render(); },
   'nx-hide'(b, it, e, act) {
