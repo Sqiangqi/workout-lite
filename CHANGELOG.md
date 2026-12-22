@@ -9,6 +9,8 @@ Workout Lite.
 - Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top.
 - Plans: a change made offline no longer replaces a newer one from another device.
 - Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be.
+- Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly.
+- Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added.
 - Removed: the sync status at the top; it now shows only when something needs you.
 
 ## 0.4b.18 · 12/22/2026
