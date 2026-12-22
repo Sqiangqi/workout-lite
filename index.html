@@ -6063,6 +6063,9 @@ function tdGroups(name) { return bpOfText(tdMusText({ name: name })); }   /* car
 function bpCount(list) { const v = {}; list.forEach(([txt, n]) => bpOfText(txt).forEach(k => { v[k] = (v[k] || 0) + n; })); return v; }
 function bpEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 function bpSplit(t) { if (t.length < 2) return [t]; const sp = t.indexOf(' '); if (sp > 0) return [t.slice(0, sp), t.slice(sp + 1)]; const h = Math.ceil(t.length / 2); return [t.slice(0, h), t.slice(h)]; }
+/* Motif-style muscle line. Idea by Qiangqiang Shao, inspired by the sequence logos used in transcription factor motif analysis:
+   there, the more often a DNA base occurs at a position, the taller its letter. Here, the more sets a body part got that day, the
+   taller its first letter (full height for the most-worked one, then 2/3 and 1/3; not worked = 1/3 and faded). */
 function bpLine(v, lang) {
   lang = lang || (I18N.lang === 'zh' ? 'zh' : I18N.lang === 'ar' ? 'ar' : 'en');
   const li = lang === 'zh' ? 1 : lang === 'ar' ? 2 : 0, mx = Math.max(0, ...BP.map(k => v[k] || 0)); if (!mx) return '';
