@@ -3786,7 +3786,7 @@ function splitReps(s, farmer) {
 const S = {
   tab: 'home',
   wp: { plans: [], favs: new Set(), state: 'wait', err: '' },
-  wpEdit: null, wpDay: null, wpAsk: false, wpDelAsk: null, wpMsg: '', wpSaving: false,
+  wpEdit: null, wpDay: null, wpAsk: false, wpDelAsk: null,
   exercises: [],
   archive: [],
   history: new Map(),
@@ -4010,38 +4010,30 @@ function planRows() {
   const tp = S.wp.tpls || []; if (tp.length) tp.forEach(t => rows.push([LOG_TAB, 'tpl', t.id, t.name, '', '', '', t.type || 'Custom', '', t.items.join(' | '), t.updated || ''])); else if (S.wp.tplSeen) rows.push([LOG_TAB, 'tpl', '', '', '', '', '', '', '', '', '']);
   return rows;
 }
-async function writePlansRemote() { if (NU) return; await gs('api_plansSave', planRows()); }
-let planQ = Promise.resolve();
-function savePlans(what) {
-  store.set(K_PLANS, { rows: planRows(), dirty: true });
-  S.wpSaving = true;
-  const run = planQ.then(() => withTimeout(writePlansRemote(), 2 * SAVE_TIMEOUT));
-  planQ = run.catch(() => {});
-  return run.then(() => {
-    S.wpMsg = ''; store.set(K_PLANS, { rows: planRows(), dirty: false });
-  }, err => {
-    S.wpMsg = (what || 'Your plan change') + ' is kept on this phone but did not reach the Sheet. ' + codeText(err).text;
-  }).then(() => { S.wpSaving = false; render(); });
+/* Ver 0.5: a plan change is kept on this phone and uploaded in the background. Only the newest one waits. 'base' marks the plans
+   as the Sheet last had them: if the Sheet still has those, the change is written; if another device changed them meanwhile, the
+   newer of the two stays */
+function planSig(rows) { return hsnapSig(rows.map(r => Array.from({ length: 11 }, (_, i) => String(r[i] == null ? '' : r[i]).trim()).join('\t')).join('\n')); }
+function planUse(rows) { const p = parsePlans(rows); S.wp.plans = p.plans; S.wp.favs = p.favs; S.wp.tpls = p.tpls; S.wp.tplSeen = p.tplSeen; S.wp.state = 'ok'; }
+function planBase(c) { return !c || c.dirty ? null : c.base || (Array.isArray(c.rows) ? planSig(c.rows) : null); }
+function savePlans() {
+  const rows = planRows(), base = planBase(store.get(K_PLANS));
+  store.set(K_PLANS, { rows, base });
+  if (!NU && (!outAdd('plans', logSheet(), { rows, base, at: Date.now() }) || K_PLANS in MEM)) toast('Not saved. ' + NO_ROOM);
 }
 async function readPlans() {
-  const c = store.get(K_PLANS);
-  const mineC = c && Array.isArray(c.rows) && (!c.rows.length || c.rows[0][0] === LOG_TAB);
-  if (c && c.dirty && mineC && c.rows.length) {
-    const p = parsePlans(c.rows); S.wp.plans = p.plans; S.wp.favs = p.favs; S.wp.tpls = p.tpls; S.wp.tplSeen = p.tplSeen; S.wp.state = 'ok';
-    todayFollowPlan(); render();
-    await savePlans();
-    return;
-  }
+  const c = store.get(K_PLANS), since = Date.now();
+  if (c && c.dirty && Array.isArray(c.rows) && c.rows.length && c.rows[0][0] === LOG_TAB) { planUse(c.rows); savePlans(); } // left over from before Ver 0.5
   try {
     const r = await withTimeout(gs('api_plansGet'), SAVE_TIMEOUT);
-    const p = parsePlans((r && r.rows) || []); S.wp.plans = p.plans; S.wp.favs = p.favs; S.wp.tpls = p.tpls; S.wp.tplSeen = p.tplSeen; S.wp.state = 'ok';
-    store.set(K_PLANS, { rows: planRows(), dirty: false });
-  } catch (err) { S.wp.state = 'err'; S.wp.err = codeText(err).text; }
+    if (!outOver('plans', since).length) { const rows = (r && r.rows) || []; planUse(rows); store.set(K_PLANS, { rows, base: planSig(rows) }); }
+    S.wp.state = 'ok';
+  } catch (err) { S.wp.state = 'err'; S.wp.err = netErr(err) ? '' : codeText(err).text; }
   todayFollowPlan(); render();
 }
 function toggleFav(name) {
   if (S.wp.favs.has(name)) S.wp.favs.delete(name); else S.wp.favs.add(name);
-  render(); savePlans('Your star');
+  render(); savePlans();
 }
 function starBtn(name) {
   const on = isFav(name);
@@ -4132,14 +4124,14 @@ function withTimeout(p, ms) {
    Google's sign-in: without a valid pass it waits for the next start. Each entry keeps the Sheet it belongs to.
    OUT holds one sender per kind; send() must be safe to repeat, because an answer can get lost after Google has written. */
 const OUT = {};
-let outRun = null, outMore = false, outSent = [];
+let outRun = null, outMore = false, outSent = [], outT = 0;
 function outList() { const l = NU ? null : store.get(K_OUT); return Array.isArray(l) ? l : []; }
 function outPut(l) { store.set(K_OUT, l); return !(K_OUT in MEM); }
 function outAdd(kind, sheet, data) {
   if (NU) return false;
-  const l = outList();
-  if (!outPut(l.concat({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), kind, sheet, data }))) { outPut(l); return false; }
-  setTimeout(outFlush, 0);
+  const l = outList(), K = OUT[kind];
+  if (!outPut((K.one ? l.filter(x => x.kind !== kind || x.sheet !== sheet) : l).concat({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), kind, sheet, data }))) { outPut(l); return false; }
+  clearTimeout(outT); outT = setTimeout(outFlush, K.wait || 0);
   return true;
 }
 function outLink() { return !NU && !!S.mcp && navigator.onLine !== false && !!window.__wweb.token(); }
@@ -4173,6 +4165,29 @@ async function outSend() {
     }
   } while (outMore);
 }
+/* plans: the whole list is written at once, so sending twice changes nothing */
+OUT.plans = {
+  one: true, sheet: () => logSheet(),
+  async send(d) {
+    const has = ((await withTimeout(gs('api_plansGet'), SAVE_TIMEOUT)) || {}).rows || [], sig = planSig(has);
+    let rows = d.rows;
+    if (sig !== planSig(rows)) {
+      const c = store.get(K_PLANS) || {};
+      if (has.length && !d.base && !c.base) { // the Sheet's plans were never seen here: keep them, and add these
+        const a = rows.filter(r => r[1] === 'plan'), on = a.some(r => r[4] === 'yes'), key = r => r[1] + '|' + r[2] + '|' + (r[1] === 'fav' ? r[9] : r[1] === 'plan' || r[1] === 'tpl' ? '' : r[6] + '|' + r[8]);
+        const mine = new Set(a.map(r => r[2])), seen = new Set(rows.map(key));
+        rows = has.filter(r => !mine.has(r[2]) || !r[2]).filter(r => !seen.has(key(r))).map(r => on && r[1] === 'plan' ? Object.assign(r.slice(), { 4: '' }) : r).concat(rows);
+      } else if (sig !== d.base && sig !== c.base) {
+        const last = Math.max(0, ...has.map(r => Date.parse(r[10]) || 0));
+        if (last > d.at) rows = has;
+      }
+      if (rows !== has) await withTimeout(gs('api_plansSave', rows), 2 * SAVE_TIMEOUT);
+    }
+    const c = store.get(K_PLANS), over = outList().some(x => x.kind === 'plans' && x.sheet === logSheet() && x.data.at > d.at);
+    store.set(K_PLANS, { rows: over && c ? c.rows : rows, base: planSig(rows) });
+    if (!over && rows !== d.rows) { planUse(rows); todayFollowPlan(); render(); }
+  }
+};
 /* the entries a Sheet read may miss: still waiting, or sent after that read began */
 function outOver(kind, since) { const sh = OUT[kind].sheet(), f = x => x.kind === kind && x.sheet === sh;
   return outSent.filter(x => f(x) && since != null && x.at >= since).concat(outList().filter(f)).map(x => x.data); }
@@ -4570,14 +4585,15 @@ function carbWeekFor(days) {
   return w;
 }
 const FS_TAB = 'Food settings', FS_RANGE = "'Food settings'!A1:C300";
-let fsTab = null, fsTimer = 0;
+let fsTab = null;
 async function readFoodSet() {
   if (!S.mcp || !PRIV_ID) return;
+  const since = Date.now();
   let v; try { v = valuesOf(await call('get_values', { spreadsheetId: PRIV_ID, range: FS_RANGE })); fsTab = true; }
-  catch (e) { const nt = /parse range|not found|no sheet|Requested entity/i.test(String((e && (e.message || e.code)) || '') + ' ' + codeText(e).text);
+  catch (e) { if (netErr(e)) return; const nt = /parse range|not found|no sheet|Requested entity/i.test(String((e && (e.message || e.code)) || '') + ' ' + codeText(e).text);
     if (nt || ++fsTry > 4) { fsTab = false; appSyncReady(false); return; }
     setTimeout(() => readFoodSet(), 4000 * fsTry); return; }
-  const week = {}, days = {}; let any = false, app = false;
+  const week = {}, days = {}, mine = outOver('set', since).length > 0; let any = false, app = false; // mine: a change made here is still on its way, so it stays
   const shAt = (() => { const r = v.find(r => String(r[0] || '').trim() === 'app' && String(r[1] || '').trim() === K_LOOKAT); const n = r ? +String(r[2] || '').replace(/^'/, '') : 0; return n > 0 ? n : 0; })();
   const shNewer = shAt > (store.get(K_LOOKAT) || 0);
   appSync.quiet = true;
@@ -4596,21 +4612,24 @@ async function readFoodSet() {
     if (k === 'week' && DAYTYPE[val] && WEEKDAYS.indexOf(key) >= 0) { week[WEEKDAYS.indexOf(key)] = val; any = true; }
     else if (k === 'day' && DAYTYPE[val] && /^\d{4}-\d{2}-\d{2}$/.test(key)) { days[key] = val; any = true; }
     else if (k === 'weight' && +val > 0) { const m = store.get(K_MKG), mk = /^(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?$/.exec(key), at = mk ? mk[1] : todayIso(), tm = mk && mk[2] ? mk[2] : '00:00';
-      if (!m || !m.at || !((m.at + ' ' + (m.tm || '00:00')) > (at + ' ' + tm))) store.set(K_MKG, { kg: +val, at, tm }); }
-    else if (k === 'body type' && SOMA[val]) store.set(K_SOMA, val);
-    else if (k === 'unit' && (val === 'kg' || val === 'lbs')) store.set(K_WUNIT, val);
+      const c = m && m.at ? (m.at + ' ' + (m.tm || '00:00')).localeCompare(at + ' ' + tm) : -1; if (c < 0 || (!c && !mine)) store.set(K_MKG, { kg: +val, at, tm }); }
+    else if (k === 'body type' && SOMA[val] && !mine) store.set(K_SOMA, val);
+    else if (k === 'unit' && (val === 'kg' || val === 'lbs') && !mine) store.set(K_WUNIT, val);
   });
-  if (any) { store.set(K_WEEK, week); store.set(K_CDAY, days); }
+  if (any && !mine) { store.set(K_WEEK, week); store.set(K_CDAY, days); }
   appSync.quiet = false;
   if (app) { iconPreSync(); applyTheme(); applyPal(); applyStyle(); }
   lookDone();
-  appSyncReady(true);
+  const flat = l => l.map(r => [0, 1, 2].map(i => String(r[i] == null ? '' : r[i]).replace(/^'/, '').trim()).join('\t')).join('\n').trim();
+  appSyncReady(flat(fsRows()) !== flat(v));
   if (app || S.tab === 'food') render();
 }
-function appSyncReady(read) { if (appSync.on) return; appSync.on = true; if (read) saveFoodSet(); }
-function saveFoodSet() { clearTimeout(fsTimer); fsTimer = setTimeout(() => { writeFoodSet().catch(e => toast('Food settings were not saved to your Sheet: ' + codeText(e).text)); }, 800); }
-async function writeFoodSet() { if (NU) return;
-  if (!S.mcp || !PRIV_ID || !appSync.on) return;
+function appSyncReady(send) { if (appSync.on) return; appSync.on = true; if (send) saveFoodSet(); }
+function saveFoodSet() { if (NU || !foodSheet()) return; if (!outAdd('set', foodSheet(), 0)) toast('Not saved. ' + NO_ROOM); }
+/* body weight and settings: all of them are written at once from what this phone has, so only one upload waits */
+OUT.set = { one: true, wait: 800, sheet: () => foodSheet(),
+  async send() { if (!appSync.on) await readFoodSet(); if (!appSync.on) throw { code: 'timeout', message: 'settings not read yet' }; await writeFoodSet(); } };
+function fsRows() {
   const w = weekPlan(), o = store.get(K_CDAY) || {}, m = store.get(K_MKG), lo = isoOf(new Date(Date.now() - 60 * 864e5));
   Object.keys(o).forEach(k => { if (k < lo) delete o[k]; }); store.set(K_CDAY, o);
   const rows = [['Setting', 'Day', 'Value']].concat(WK_ORDER.map(d => ['week', WEEKDAYS[d], w[d]]), Object.keys(o).sort().map(k => ['day', "'" + k, o[k]]));
@@ -4621,6 +4640,10 @@ async function writeFoodSet() { if (NU) return;
     if (s == null && !fsDel.has(k) && fsApp[k]) s = fsApp[k];
     if (s != null) fsApp[k] = s; else delete fsApp[k];
     rows.push(['app', k, s == null ? '-' : "'" + s]); });
+  return rows;
+}
+async function writeFoodSet() {
+  const rows = fsRows();
   if (fsTab !== true) {
     try { await call('update_spreadsheet', { spreadsheetId: PRIV_ID, requests: [{ addSheet: { properties: { title: FS_TAB, gridProperties: { rowCount: 300, columnCount: 3, frozenRowCount: 1 } } } }] }); }
     catch (e) { if (e && e.signin) throw e; }
@@ -5734,7 +5757,7 @@ function obApply() {
   let made = false;
   if (a.plan && S.wp.plans.length < MAX_PLANS) {
     const p = { id: 'p' + Date.now().toString(36), name: 'My start plan', active: true, warm: pickable().some(e => /warm.?up/i.test(e.name)), updated: stampNow(), days: obPlan(a), len: 7, start: mondayOf(todayIso()) };
-    S.wp.plans.forEach(x => { x.active = false; }); S.wp.plans.push(p); setPlanOn(true); todayFollowPlan(); savePlans('Your start plan'); made = true;
+    S.wp.plans.forEach(x => { x.active = false; }); S.wp.plans.push(p); setPlanOn(true); todayFollowPlan(); savePlans(); made = true;
   }
   const icK = a.icon, icChanged = icK && icK !== 'own' && icK !== S.ob.init.icon;
   store.set(K_ONB, todayIso()); S.ob = null; renderOb(); S.tab = 'home'; render();
@@ -5832,7 +5855,7 @@ function planPill() {
   let x = '<div class="pprow tdp"><div class="tdp-plan' + (S.ppOpen ? ' open' : '') + '"><button class="planpill' + (ap ? '' : ' off') + '" data-act="' + (S.ppOpen ? 'pp-close' : 'pp-open') + '" aria-haspopup="menu" aria-expanded="' + !!S.ppOpen + '" aria-label="Week plan: ' + esc(txt) + '. Tap for the plan menu."><b>' + esc(txt) + '</b><span class="pp-go" aria-hidden="true">▼</span></button>';
   if (S.ppOpen) {
     const it = (act, id, name, sub, on) => '<button class="tdp-mi" role="menuitemradio" aria-checked="' + on + '" data-act="' + act + '"' + (id ? ' data-id="' + esc(id) + '"' : '') + '><i aria-hidden="true">' + (on ? '✓' : '') + '</i><span>' + esc(name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></button>';
-    const full = S.wp.plans.length >= MAX_PLANS || !S.mcp;
+    const full = S.wp.plans.length >= MAX_PLANS || !canSave();
     x += '<button class="tdp-bg" data-act="pp-close" aria-label="Close" tabindex="-1"></button><div class="tdp-menu" role="menu">' +
       S.wp.plans.map(p => it('pp-use', p.id, p.name, planSummary(p), planOn() && p.active)).join('') +
       it('pp-none', '', 'No week plan', 'Today starts empty', planOn() && !activePlan()) + '<hr>' +
@@ -6091,8 +6114,7 @@ async function tidyRun() {
     step('Renaming in your week plans…');
     S.wp.plans.forEach(p => Object.values(p.days || {}).forEach(d => { d.items = (d.items || []).map(n => map.get(n) || n); }));
     S.wp.favs = new Set([...S.wp.favs].map(n => map.get(n) || n));
-    store.set(K_PLANS, { rows: planRows(), dirty: true });
-    await withTimeout(writePlansRemote(), 2 * SAVE_TIMEOUT); store.set(K_PLANS, { rows: planRows(), dirty: false });
+    savePlans();
     if (S.draft) { S.draft.items.forEach(it => { it.name = swap(it.name); }); saveDraft(); }
     if (S.pick) S.pick = swap(S.pick);
     S.tidyBusy = null; S.tidyOpen = false; S.tidySel = null;
@@ -7516,7 +7538,7 @@ async function addExercise() {
     const starIt = !!S.newEx.fav;
     S.newEx = null; S.newExOpen = false; S.newExBusy = false;
     await readSheet();
-    if (starIt) { S.wp.favs.add(c.full); savePlans('The star'); }
+    if (starIt) { S.wp.favs.add(c.full); savePlans(); }
     if (S.newExToday) { S.newExToday = false; adAdd(c.full); render(); toast(T_('* added to your list and to today.').replace('*', bareName(c.full))); return; }
     toast(c.full + ' added to the list' + (r ? ' (row ' + r + ' of the Exercises tab)' : '') + '.');
   } catch (err) {
@@ -8282,7 +8304,7 @@ function shPrev(sp) {
     h += '<div class="sh-d"><i>' + (I18N.lang === 'zh' ? '一二三四五六日' : I18N.lang === 'ar' ? 'نثرخجسح' : 'MTWRFSU')[j % 7] + '</i><span>' + (!d ? 'Not set' : d.type === 'Rest' ? 'Rest day' : '<b>' + esc(d.name || typeLabel(d.type)) + '</b><small>' + esc(d.items.map(bareName).join(' · ')) + '</small>') + '</span></div>'; }
   const full = S.wp.plans.length >= MAX_PLANS && !(S.shIn && S.shIn.test);
   return h + '</div>' + (full ? '<p class="hint">You can keep up to 3 plans; delete one to add this one.</p>' : '') +
-    '<div class="row-acts"><button class="btn primary" data-act="sh-add"' + (full || !S.mcp ? ' disabled' : '') + '>Add to my plans</button></div>';
+    '<div class="row-acts"><button class="btn primary" data-act="sh-add"' + (full || !canSave() ? ' disabled' : '') + '>Add to my plans</button></div>';
 }
 function shSheet() {
   if (S.shOut) { const p = planById(S.shOut); if (!p) { S.shOut = null; return ''; }
@@ -8306,7 +8328,7 @@ function wbSavePlan() {
   let tn = 0; S.wp.tpls = W.days.filter(d => d.tpl && d.items.length).map(d => ({ id: d.tid || 't' + Date.now().toString(36) + (tn++), name: d.name, type: wbTypeOf(d), items: d.items.slice(), updated: stampNow() })); S.wp.tplSeen = true;
   p.name = String(W.pname || '').trim() || 'My week'; p.len = W.len; p.start = start; p.days = days; p.warm = anyW; p.once = !W.rep; p.updated = stampNow();
   S.wbOpen = false; S.wb = null; todayFollowPlan(); render(); window.scrollTo(0, 0);
-  toast(p.name + (isNew ? ' saved and in use. Today follows it.' : ' saved.')); savePlans('The week plan');
+  toast(p.name + (isNew ? ' saved and in use. Today follows it.' : ' saved.')); savePlans();
 }
 function wbFl(i) { const W = S.wb, f = W && W.fl && W.fl[i]; return f || { wu: true, cd: true }; }
 /* the tag follows most of the exercises: 70% or more lower body = Lower; of the upper-body ones, 70% or more pushing = Push, pulling = Pull, else Upper; core and cardio don't count */
@@ -8483,7 +8505,7 @@ const WB_ACTIONS = {
     if (S.wp.plans.length >= MAX_PLANS) { toast('You can keep up to 3 plans. Delete one first.'); return; }
     let nm = sp.name, k = 2; while (S.wp.plans.some(p => p.name === nm)) nm = sp.name.slice(0, SH_NAME - 2) + ' ' + k++;
     const p = { id: 'p' + Date.now().toString(36), active: false, name: nm, len: sp.len, start: mondayOf(todayIso()), days: sp.days, warm: sp.warm, once: sp.once, updated: stampNow() };
-    S.wp.plans.push(p); S.shIn = null; render(); toast(nm + ' added to your plans. Turn on its switch to follow it.'); savePlans('The shared plan'); },
+    S.wp.plans.push(p); S.shIn = null; render(); toast(nm + ' added to your plans. Turn on its switch to follow it.'); savePlans(); },
   'wb-rm'(b) { const W = S.wb, v = W && W.sheet && W.cal[W.sheet.i], d = v && v !== 'rest' ? wbDay(v) : null; if (!d) return; const i = +b.dataset.i, n = d.items[i]; d.items.splice(i, 1); render(); toast(bareName(n) + ' removed from ' + d.name + '.'); },
   'wb-put'(b) { const W = S.wb, i = W.sheet.i; if (b.dataset.v) W.cal[i] = b.dataset.v; else delete W.cal[i]; render(); },
   'wb-len'(b) { const W = wbState(); W.len = Math.max(2, Math.min(10, W.len + +b.dataset.v)); Object.keys(W.cal).forEach(k => { if (+k >= W.len) delete W.cal[k]; }); render(); },
@@ -8964,9 +8986,6 @@ async function setupRun(kind, fn) {
     S.setupTabs = null; startWith(r); toast('Ready. Sessions save to your Sheet.');
   } catch (e) { S.setupBusy = null; S.setupMsg = codeText(e).text; render(); }
 }
-function wpMsgBox() {
-  return S.wpMsg ? '<div class="notice err" role="alert"><div>' + esc(S.wpMsg) + '</div><div class="acts"><button class="btn" data-act="wp-retry"' + (S.wpSaving ? ' disabled' : '') + '>' + (S.wpSaving ? 'Saving…' : 'Save again') + '</button></div></div>' : '';
-}
 function planSummary(p) {
   const keys = planKeys(p), set = keys.filter(k => p.days[k]);
   if (!set.length) return keys.length + '-day plan · no days set yet';
@@ -9029,11 +9048,11 @@ function weekPlansPanel() {
   const n = S.wp.plans.length, ap = activePlan(), td = todayIso(), mon = mondayOf(td), pool = wbPool();
   const wk = [...Array(7)].map((_, i) => { const d = new Date(mon + 'T12:00:00'); d.setDate(d.getDate() + i); return isoOf(d); });
   const work = pd => pd && pd.type !== 'Rest' && pd.items.length ? pd : null, exs = pd => pd.items.filter(x => !/warm.?up/i.test(x));
-  let h = wpMsgBox();
+  let h = '';
   if (S.wp.state === 'wait' && !n) h += '<div class="panel"><p>Reading your plans…</p></div>';
-  if (S.wp.state === 'err' && !n) h += '<div class="panel"><p>Could not read the Plan tab. ' + esc(S.wp.err || '') + '</p></div>';
+  if (S.wp.state === 'err' && S.wp.err && !n) h += '<div class="panel"><p>Could not read the Plan tab. ' + esc(S.wp.err || '') + '</p></div>';
   /* Ver 0.3w.26: one card per plan (its own compact dashboard, switch, Edit / Share / Delete), swiped left and right; the last card is Create plan */
-  const full = n >= MAX_PLANS, noNew = full || !S.mcp || S.wp.state === 'wait';
+  const full = n >= MAX_PLANS, noNew = full || !canSave() || S.wp.state === 'wait';
   if (n || S.wp.state !== 'wait') {
     h += '<div class="pc-car" id="pcCar">' + S.wp.plans.map(p => { const st = planStats(p, pool), hrs = Math.round(st.min / 6) / 10, avg = st.nw ? Math.round(st.min / st.nw) : 0;
       return '<div class="pc' + (p.active ? ' act' : '') + '" data-pid="' + esc(p.id) + '"><div class="pc-h"><div><small>' + (p.active ? 'IN USE' : 'NOT IN USE') + '</small><b>' + esc(p.name) + '</b></div>' +
@@ -9065,8 +9084,7 @@ function viewPlanEdit() {
   const p = planById(S.wpEdit);
   if (!p) { S.wpEdit = null; S.wpDay = null; return viewPlans(); }
   if (S.wpDay) { const out = dayPage(p); Promise.resolve().then(libFilter); return out; }
-  let h = wpMsgBox();
-  h += '<div class="wp-top"><button class="btn sm" data-act="wp-back">‹ Week plans</button>' + (p.active ? '<span class="wp-badge">★ In use</span>' : '<button class="btn sm" data-act="wp-use" data-id="' + esc(p.id) + '">Use this plan</button>') + '</div>';
+  let h = '<div class="wp-top"><button class="btn sm" data-act="wp-back">‹ Week plans</button>' + (p.active ? '<span class="wp-badge">★ In use</span>' : '<button class="btn sm" data-act="wp-use" data-id="' + esc(p.id) + '">Use this plan</button>') + '</div>';
   h += '<div class="panel"><label class="fld"><span>Plan name</span><input id="wpName" class="tin" value="' + esc(p.name) + '" autocomplete="off" maxlength="24" enterkeyhint="done"></label>' +
     '<label class="switch"><span>Warm-up &amp; cool-down on every workout day</span><input type="checkbox" role="switch" id="wpWarm"' + (p.warm ? ' checked' : '') + '><i aria-hidden="true"></i></label>' +
     (p.warm ? '<button class="wu-row" data-act="wc-open"><span>Warm-up &amp; cool-down</span><b>Choose</b><i class="wb-chev" aria-hidden="true"></i></button>' : '') + '</div>';
@@ -9105,11 +9123,11 @@ function whStep(d) {
 function setPlanLen(p, n) {
   n = wrapLen(n); if (n === planLen(p) && p.len) return;
   p.len = n; if (!p.start) p.start = mondayOf(todayIso()); p.updated = stampNow();
-  if (p.active) todayFollowPlan(); render(); savePlans('The plan length');
+  if (p.active) todayFollowPlan(); render(); savePlans();
 }
 function dayPage(p) {
-  const D = S.wpDay, i = ALLKEYS.indexOf(D.k), t = autoType(D.items), busy = S.wpSaving;
-  let h = wpMsgBox() + '<div class="wp-top"><button class="btn sm" data-act="wp-cancel">‹ ' + esc(p.name) + '</button><span class="wpd-t"><span class="wpc-c sm">' + (I18N.lang === 'zh' ? '一二三四五六日' : I18N.lang === 'ar' ? 'نثرخجسح' : 'MTWRFSU')[i % 7] + '</span>' + esc(dayTitle(D.k)) + '</span></div>';
+  const D = S.wpDay, i = ALLKEYS.indexOf(D.k), t = autoType(D.items);
+  let h = '<div class="wp-top"><button class="btn sm" data-act="wp-cancel">‹ ' + esc(p.name) + '</button><span class="wpd-t"><span class="wpc-c sm">' + (I18N.lang === 'zh' ? '一二三四五六日' : I18N.lang === 'ar' ? 'نثرخجسح' : 'MTWRFSU')[i % 7] + '</span>' + esc(dayTitle(D.k)) + '</span></div>';
   h += '<div class="wpd-sel"><div class="wpd-h"><b class="wp-tag">' + esc(typeLabel(t)) + '</b><span>' + D.items.length + ' picked</span></div><div class="wp-sel sm">';
   if (dayWu(p, D) && D.items.length && wuPicks().length) h += '<div class="wprow fixed"><span class="wph" aria-hidden="true"></span><span class="wpn">Warm-up</span><span class="wpt">first</span></div>';
   if (!D.items.length) h += '<div class="wp-empty sm">Nothing picked: this is a rest day. Tap exercises on the body below to add them.</div>';
@@ -9118,7 +9136,7 @@ function dayPage(p) {
   h += '</div></div>';
   const list = pickable().filter((e, j, a) => a.findIndex(x => x.name === e.name) === j && !/warm.?up/i.test(e.name));
   h += findCard('wpQ', S.wpQ, S.wpGrp, 'wp-grp', list, 'wpCount') + bodyMap(list, new Set(D.items), 'wp-add');
-  h += '<div class="wpd-foot"><button class="btn primary" data-act="wp-done"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Saving…' : 'Save day ' + (i + 1)) + '</button><button class="btn" data-act="wp-cancel">Cancel</button></div>';
+  h += '<div class="wpd-foot"><button class="btn primary" data-act="wp-done">Save day ' + (i + 1) + '</button><button class="btn" data-act="wp-cancel">Cancel</button></div>';
   return h;
 }
 const BODY_GROUPS = [
@@ -9885,7 +9903,7 @@ const ACTIONS = {
   'me-open'(b, it, e, act) { if (S.tab !== 'me') S.meFrom = S.tab; S.meDay = null; S.wpEdit = null; S.wpDay = null; goTab('me', null, 'in'); },
   'me-day'(b, it, e, act) { S.meDay = b.dataset.iso; render(); },
   'me-day-close'(b, it, e, act) { S.meDay = null; render(); },
-  'me-rep'(b, it, e) { const p = activePlan(); if (!p) return; p.once = !p.once; if (p.once && !p.start) p.start = mondayOf(todayIso()); p.updated = stampNow(); todayFollowPlan(); render(); savePlans('Repeat'); },
+  'me-rep'(b, it, e) { const p = activePlan(); if (!p) return; p.once = !p.once; if (p.once && !p.start) p.start = mondayOf(todayIso()); p.updated = stampNow(); todayFollowPlan(); render(); savePlans(); },
   'me-edit'(b, it, e, act) { const ap = activePlan(); if (!ap) return; S.meDay = null; S.tab = 'plans'; wbOpenPlan(ap, b.dataset.iso); render(); window.scrollTo(0, 0); },
   'name-cancel'(b, it, e, act) { S.nameOpen = false; renderNameSheet(); },
   'name-save'(b, it, e, act) {
@@ -9995,7 +10013,7 @@ const ACTIONS = {
       const same = p ? p.active : !activePlan();
       S.wp.plans.forEach(x => { x.active = x === p; });
       todayFollowPlan(); render();
-      if (!same) { toast(p ? p.name + ' is in use. Today follows it.' : 'No week plan: Today starts empty.'); savePlans('The plan change'); }
+      if (!same) { toast(p ? p.name + ' is in use. Today follows it.' : 'No week plan: Today starts empty.'); savePlans(); }
       if (draftHasWork(S.draft) && !same) toast('Plan switched. Today already has logged sets, so it was left as it is.');
       return; }
   },
@@ -10011,17 +10029,17 @@ const ACTIONS = {
       if (S.wp.plans.length >= MAX_PLANS) { toast('You already have 3 plans.'); render(); return; }
       const p = { id: 'p' + Date.now().toString(36), name: 'Untitled', active: false, warm: b.dataset.v === 'yes', updated: stampNow(), days: {}, len: 2, start: mondayOf(todayIso()) };
       S.wp.plans.push(p); S.wpEdit = p.id; S.wpDay = null; render(); window.scrollTo(0, 0);
-      savePlans('The new plan'); return; }
+      savePlans(); return; }
   },
   'wp-edit'(b, it, e, act) { const p = planById(b.dataset.id); if (!p) return; S.wpDelAsk = null; wbOpenPlan(p); render(); window.scrollTo(0, 0); },
   'wp-back'(b, it, e, act) { S.wpEdit = null; S.wpDay = null; S.wpFromMe = false; render(); window.scrollTo(0, 0); },
-  'wp-use'(b, it, e, act) { { const p = planById(b.dataset.id); if (!p) return; S.wp.plans.forEach(x => { x.active = x === p; }); todayFollowPlan(); render(); toast(p.name + ' is in use. Today follows it.'); savePlans('The plan in use'); return; } },
-  'wp-stop'(b, it, e, act) { S.wp.plans.forEach(x => { x.active = false; }); todayFollowPlan(); render(); toast('No plan in use: Today starts empty.'); savePlans('The plan change'); },
+  'wp-use'(b, it, e, act) { { const p = planById(b.dataset.id); if (!p) return; S.wp.plans.forEach(x => { x.active = x === p; }); todayFollowPlan(); render(); toast(p.name + ' is in use. Today follows it.'); savePlans(); return; } },
+  'wp-stop'(b, it, e, act) { S.wp.plans.forEach(x => { x.active = false; }); todayFollowPlan(); render(); toast('No plan in use: Today starts empty.'); savePlans(); },
   'wp-del'(b, it, e, act) {
     {
       const id = b.dataset.id; S.wpDelAsk = null; const p = planById(id); if (!p) { render(); return; }
       S.wp.plans = S.wp.plans.filter(x => x !== p); if (S.wpEdit === id) { S.wpEdit = null; S.wpDay = null; }
-      todayFollowPlan(); render(); toast(p.name + ' deleted.'); savePlans('The delete'); return; }
+      todayFollowPlan(); render(); toast(p.name + ' deleted.'); savePlans(); return; }
   },
   'wp-del-ask'(b) { S.wpDelAsk = b.dataset.id; render(); },
   'wp-del-no'() { S.wpDelAsk = null; render(); },
@@ -10041,9 +10059,8 @@ const ACTIONS = {
       p.days[D.k] = { type: ty, items: ty === 'Rest' ? [] : D.items.slice(), updated: stampNow() }; p.updated = stampNow();
       if (!p.start) p.start = mondayOf(todayIso()); if (!p.len) p.len = planLen(p);
       S.wpDay = null; if (S.wpFromMe) { S.wpEdit = null; S.wpFromMe = false; } if (p.active) todayFollowPlan(); render(); window.scrollTo(0, 0);
-      const k = D.k; savePlans(dayTitle(k)).then(() => { if (!S.wpMsg) toast(dayTitle(k) + ' saved to the plan.'); }); return; }
+      savePlans(); toast(dayTitle(D.k) + ' saved to the plan.'); return; }
   },
-  'wp-retry'(b, it, e, act) { savePlans(); render(); },
   'dr-go'(b, it, e, act) { const el = $('#drTl'); if (el && DR) el.scrollTo({ left: tlDays(DR.a, b.dataset.iso) * DR_PX, behavior: 'smooth' }); },
   'range'(b, it, e, act) { S.range = b.dataset.r; store.set(K_RANGE, S.range); render(); },
   'lang'(b, it, e, act) { const k = b.dataset.k; if (k === I18N.lang) return; I18N.set(k); if (S.ob) renderOb(); document.querySelectorAll('.lang-chip').forEach(c => { const on = c.dataset.k === k; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); }); try { localStorage.removeItem('qsapp.homesnap.v1'); } catch (x) {} render(); toast(k === 'zh' ? '应用语言：中文' : k === 'ar' ? 'لغة التطبيق: العربية' : 'App language: English'); },
@@ -10219,7 +10236,7 @@ document.addEventListener('change', e => { const el = e.target; if (el.id !== 'm
   if (v === '__plans') { goTab('plans'); return; }
   const p = v ? planById(v) : null; if ((activePlan() || {}).id === (p || {}).id) return;
   S.wp.plans.forEach(x => { x.active = x === p; }); todayFollowPlan(); render();
-  toast(p ? p.name + ' is in use. Today follows it.' : 'No plan in use: Today starts empty.'); savePlans('The plan in use'); });
+  toast(p ? p.name + ' is in use. Today follows it.' : 'No plan in use: Today starts empty.'); savePlans(); });
 document.addEventListener('focusin', e => {
   const inp = e.target; if (!inp.dataset || !inp.dataset.k) return;
   const it = itemOf(inp); if (!it) return;
@@ -10240,8 +10257,8 @@ document.addEventListener('change', e => {
   if (el.dataset && el.dataset.cmp) { S.cmp[+el.dataset.cmp] = el.value; render(); return; }
   if (el.id === 'phDate' && S.pending) { S.pending.date = el.value || todayIso(); return; }
   if (el.id === 'planSw') { setPlanOn(el.checked); return; }
-  if (el.id === 'wpName') { const p = planById(S.wpEdit); if (!p) return; const v = el.value.trim().replace(/\s+/g, ' ').slice(0, 40) || 'Untitled'; if (v === p.name) return; p.name = v; p.updated = stampNow(); render(); savePlans('The plan name'); return; }
-  if (el.id === 'wpWarm') { const p = planById(S.wpEdit); if (!p) return; p.warm = el.checked; Object.values(p.days).forEach(d => { if (d.type !== 'Rest') { d.wu = el.checked; d.cd = el.checked; } }); p.updated = stampNow(); if (p.active) todayFollowPlan(); render(); savePlans('The warm-up setting'); return; }
+  if (el.id === 'wpName') { const p = planById(S.wpEdit); if (!p) return; const v = el.value.trim().replace(/\s+/g, ' ').slice(0, 40) || 'Untitled'; if (v === p.name) return; p.name = v; p.updated = stampNow(); render(); savePlans(); return; }
+  if (el.id === 'wpWarm') { const p = planById(S.wpEdit); if (!p) return; p.warm = el.checked; Object.values(p.days).forEach(d => { if (d.type !== 'Rest') { d.wu = el.checked; d.cd = el.checked; } }); p.updated = stampNow(); if (p.active) todayFollowPlan(); render(); savePlans(); return; }
   if (el.id === 'nxFav') { if (S.newEx) S.newEx.fav = el.checked; return; }
   if (el.id === 'iconIn' && el.files && el.files[0]) { uploadIcon(el.files[0]); return; }
   if (el.id === 'themeAutoSw') { const on = el.checked, cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; themeSwap(() => { if (on) store.del(K_THEME); else store.set(K_THEME, cur); applyTheme(); render(); }, swKnob(el)); return; }
@@ -10905,7 +10922,7 @@ const cache = store.get(K_CACHE);
 if (cache && cache.ex) {
   LOG_TAB = cache.tab || '';
   setData(cache.ex, cache.ar); S.loadedAt = cache.at; S.sheetUrl = cache.url; S.sheetTitle = cache.title; S.sheetTab = cache.tab;
-  { const pc = store.get(K_PLANS); if (pc && Array.isArray(pc.rows)) { const p = parsePlans(pc.rows); S.wp.plans = p.plans; S.wp.favs = p.favs; } }
+  { const pc = store.get(K_PLANS); if (pc && Array.isArray(pc.rows)) planUse(pc.rows); }
   { const f = store.get('wweb.food.v1'); if (f && f.id) { PRIV_ID = f.id; S.food = store.get(K_FOOD) || []; S.qf = store.get(K_QF) || []; S.body = bodyRowsFromSheet(store.get(K_BODY)); } }
   setSync('busy', 'Copy from ' + timeShort(cache.at));
   ensureDraft();
