@@ -615,7 +615,7 @@ header.top .sync.saved { color: #8fe0ad; border-color: #8fe0ad; font-weight: 600
 .nxsug { display: flex; flex-wrap: wrap; gap: 6px; }
 .nxsug .qchip { padding: 6px 11px; font-size: 15px; }
 .nxsugbox:empty { display: none; }
-/* New exercise: same chips and labels as before, each body part with the round plus of Add an exercise; the animation request is its own window */
+/* New exercise: same chips and labels as before, each body part with a plus that turns into a check, a picked one filled like the unit; the animation request is its own window */
 .nx-ex .nxbody.nxbody { max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 146px); gap: 11px; }
 .nx-ex .fld small { font-size: inherit; margin: 0 6px; opacity: .8; }
 .nx-nm { display: flex; align-items: center; gap: 4px; }
@@ -626,10 +626,11 @@ header.top .sync.saved { color: #8fe0ad; border-color: #8fe0ad; font-weight: 600
 .nx-g.m { grid-template-columns: 1fr 1fr; }
 .nx-g .btn { min-height: 42px; padding: 4px 6px; font-size: 15px; white-space: nowrap; }
 .nx-g .btn.on { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
-.nx-g .qchip { min-height: 42px; min-width: 0; padding: 4px 6px 4px 11px; display: flex; align-items: center; justify-content: space-between; gap: 4px; white-space: nowrap; }
-html[dir="rtl"] .nx-g .qchip { padding: 4px 11px 4px 6px; }
-.nx-g .qchip.on { background: color-mix(in srgb, var(--gold) 20%, var(--bg)); border-color: var(--gold); color: var(--ink); }
-.nx-ex .ad-add { width: 22px; height: 22px; font-size: 16px; flex: none; font-style: normal; }
+.nx-g .qchip { min-height: 42px; min-width: 0; padding: 4px 9px 4px 11px; display: flex; align-items: center; justify-content: space-between; gap: 3px; font-size: 14px; white-space: nowrap; }
+html[dir="rtl"] .nx-g .qchip { padding: 4px 11px 4px 9px; }
+.nx-g .qchip.on { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+.nx-mk { flex: none; width: 13px; display: grid; place-items: center; font: 500 18px/1 var(--font-body); color: var(--pal-g, var(--gold)); }
+.nx-g .on .nx-mk { color: inherit; }
 .nx-rb { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 @media (max-width: 359px) { .nx-g { grid-template-columns: 1fr 1fr; } .nx-g.u { gap: 5px; } .nx-g.u .btn { padding: 4px 3px; font-size: 13.5px; } }
 html:not(.sheet-kb) .sheet-bg.nx-pop { align-items: center; padding: 20px; }
@@ -7502,7 +7503,7 @@ const NX_CK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" strok
 function addExSheet() {
   if (!S.newEx || !S.newExOpen) return '';
   const f = S.newEx, busy = !!S.newExBusy, r = f.req || {}, added = !!r.on;
-  const mark = on => '<i class="ad-add ' + (on ? 'in' : 'pls') + '" aria-hidden="true">' + (on ? NX_CK : '+') + '</i>';
+  const mark = on => '<i class="nx-mk" aria-hidden="true">' + (on ? NX_CK : '+') + '</i>';
   const chip = (act, v, on) => '<button class="qchip' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + v + '" aria-pressed="' + on + '"><span>' + v + '</span>' + mark(on) + '</button>';
   return '<div class="sheet-bg" data-act="nx-hide"><div class="sheet nxsheet nx-ex" role="dialog" aria-label="New exercise" data-act="noop">' +
     '<div class="sheet-h"><b>New exercise</b><button class="btn sm" data-act="nx-hide">Close</button></div>' +
