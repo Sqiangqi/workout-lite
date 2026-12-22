@@ -17,6 +17,8 @@ Workout Lite.
 - Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom.
 - Home: the opening animation plays to the end, also when the phone comes back online during it.
 - Patch notes: a short window on Home, once after an update.
+- Library: the page fits on one screen and only the exercise cards scroll; the body figure credit is now at the end of the cards.
+- Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off.
 - Code tidy: code the Add food page no longer used was removed.
 - Removed: the sync status at the top; it now shows only when something needs you.
 
