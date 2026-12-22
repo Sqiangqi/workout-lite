@@ -1,4 +1,14 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/* Ver 0.4b.16 (user: light for a moment, then dark, when opening): light or dark is settled here, before anything is painted. The
+   person's own choice first, else the phone's setting. The page behind the loading screen gets the same colour (it was white). */
+(function () { var r = document.documentElement, rd = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  try { var s = rd('wlite.splash.v1'), t = rd('wlite.theme.v1') || (s && s.k && s.k.theme) || 'auto';
+    var dk = t === 'dark' || (t !== 'light' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)), md = dk ? 'dark' : 'light', c = s && s.m && s.m[md];
+    if (!c && s && s.bg && s.style !== 'studio') c = { bg: s.bg, ink: s.ink, ring: s.ring };
+    if (!c) c = dk ? { bg: '#000000', ink: '#c7c7cc', ring: '#c7c7cc' } : { bg: '#f2f2f7', ink: '#6e6e73', ring: '#6e6e73' };
+    r.setAttribute('data-theme', md); window.__boot = { dark: dk, c: c };
+    var st = document.createElement('style'); st.id = 'bootBg'; st.textContent = 'html{color-scheme:' + md + '}html,html body{background:' + c.bg + '}'; document.head.appendChild(st);
+  } catch (e) {} })();
+</script><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
 /* Ver 0.3w.15: My workouts cards (three per row) and the Library-style exercise picker */
 .wb-my { margin-top: 4px; } .wb-my .wb-gh { margin-top: 14px; }
 .tp-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 6px 0 8px; }
@@ -128,7 +138,8 @@ html[lang="ar"] body :is(p, span, b, small, div, button, label, h1, h2, h3, h4, 
 (function () { try {
   var s = JSON.parse(localStorage.getItem('wlite.splash.v1') || 'null'), d = document.getElementById('splash'), im = document.getElementById('splashLogo');
   var n = new Date(), hr = n.getHours(), hi = hr < 5 ? 'Good evening' : hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
-  if (s) { if (s.bg) d.style.background = s.bg; if (s.ink) d.style.color = s.ink; if (s.logo && /^data:/.test(s.logo)) im.src = s.logo; if (s.ring) document.getElementById('splashRing').style.stroke = s.ring; }
+  var c = window.__boot && window.__boot.c; if (s && s.logo && /^data:/.test(s.logo)) im.src = s.logo;
+  if (c) { d.style.background = c.bg; d.style.color = c.ink; if (c.ring) document.getElementById('splashRing').style.stroke = c.ring; }
   else { var dk = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; d.style.background = dk ? '#000000' : '#f2f2f7'; d.style.color = dk ? '#c7c7cc' : '#6e6e73'; }
   d.className = s && s.style === 'studio' ? 'studio' : 'go';
   document.getElementById('splashHi').textContent = s && s.user ? hi + ', ' + s.user : hi;
@@ -1576,9 +1587,8 @@ body.setup .top-fb, html.sheetpin .top-fb { display: none; }
 .mx-num { font-family: var(--font-body); fill: var(--muted); font-variant-numeric: tabular-nums; }
 .mx-sum { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
 .mx-sum b { color: var(--ink); }
-.mx-card.anim .mx-area { animation: none; }
-.mx-card.hold * { animation-play-state: paused !important; }
 @keyframes mxIn { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+#view.still .mx-area { animation: none; }
 @media (prefers-reduced-motion: reduce) { .mx-area { animation: none; } }
 body.home main .wrap { padding-bottom: calc(var(--tabbar-h) + 20px - var(--hm-cut, 0px)); }
 .hm-rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
@@ -2320,7 +2330,8 @@ body.home .hm-rings > .hm-ring:not(:first-child) span { align-self: start; }
 .hm-tdot { fill: var(--accent); }
 .hm-dl { font: 700 9.5px var(--font-body); fill: var(--muted); text-anchor: middle; }
 .hm-dl.on { fill: var(--ink); font-weight: 800; }
-.mx-prev { fill: color-mix(in srgb, var(--muted) 30%, transparent); stroke: var(--muted); stroke-width: 1.2; opacity: 0; transition: opacity .35s ease; }
+/* Ver 0.4b.17 (user): the earlier period much fainter, it was disturbing */
+.mx-prev { fill: color-mix(in srgb, var(--muted) 10%, transparent); stroke: color-mix(in srgb, var(--muted) 60%, transparent); stroke-width: 1; opacity: 0; transition: opacity .35s ease; }
 .mx-prev.on { opacity: 1; }
 .mx-d { font-weight: 700; } .mx-d.up { fill: var(--good); } .mx-d.dn { fill: var(--warn); }
 .mx-cmp { margin-left: 10px; border: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; }
@@ -2546,7 +2557,7 @@ body.hm-cal #view, body.hm-cal #view * { -webkit-user-select: none; user-select:
   /* Ver 0.4a.9: a copy saved in another language is not shown (its texts would stay in that language), and with the Auto look
      the copy takes the phone's light/dark setting now, not the one it had when it was saved (it flashed light, then dark) */
   var lg = 'en'; try { lg = JSON.parse(localStorage.getItem('qsapp.lang.v1') || '"en"') || 'en'; } catch (e) {} if ((s.lang || '') !== lg) return;
-  if (s.auto && s.attr) s.attr['data-theme'] = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if (s.attr) { if (window.__boot) s.attr['data-theme'] = window.__boot.dark ? 'dark' : 'light'; else if (s.auto) delete s.attr['data-theme']; }
   var r = document.documentElement, k; for (k in s.attr) r.setAttribute(k, s.attr[k]); if (s.css) r.setAttribute('style', s.css);
   var lg = document.querySelector('img.logo'), orig = lg && lg.getAttribute('src');
   document.body.className = s.body || '';
@@ -4539,9 +4550,9 @@ function foodStart(f) {
   S.foodSheet = f || null;
   PRIV_ID = (f && f.id && !f.error) ? f.id : '';
   S.foodSetup = S.foodSetup || {};
-  if (!PRIV_ID) { S.bodyState = 'none'; render(); return; }
+  if (!PRIV_ID) { S.bodyState = 'none'; S.hmReads = 0; render(); return; }
   S.bodyState = 'wait'; render();
-  Promise.allSettled([readBody(), readFood(), readQuick(), readFoodSet()]).then(() => render());
+  Promise.allSettled([readBody(), readFood(), readQuick(), readFoodSet()]).then(() => { S.hmReads = 0; render(); });
 }
 async function foodSetupRun(kind, fn) {
   S.foodSetup = Object.assign(S.foodSetup || {}, { busy: kind, msg: '' }); render();
@@ -4575,8 +4586,8 @@ function splashOff() {
   const ir = im.getBoundingClientRect(), dx = lr.left + lr.width / 2 - (ir.left + ir.width / 2), dy = lr.top + lr.height / 2 - (ir.top + ir.height / 2);
   d.style.backgroundColor = getComputedStyle(d).backgroundColor;
   d.classList.add('fly'); lg.style.visibility = 'hidden';
+  { const v = document.getElementById('view'); if (v) { v.classList.add('tab-in'); v.addEventListener('animationend', e => { if (e.target === v) v.classList.remove('tab-in'); }); } } /* Ver 0.4b.16: starts with the loading screen's fade (120 ms later it blinked) */
   requestAnimationFrame(() => { mk.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + (lr.width / ir.width) + ')'; d.classList.add('bgout'); });
-  setTimeout(() => { const v = document.getElementById('view'); if (v) { v.classList.remove('tab-in'); void v.offsetWidth; v.classList.add('tab-in'); v.addEventListener('animationend', () => v.classList.remove('tab-in'), { once: true }); } }, 120);
   setTimeout(() => { lg.style.visibility = ''; d.remove(); hmStart(); }, 460);
 }
 setTimeout(splashOff, 2500);
@@ -5470,6 +5481,23 @@ function wdFit() {
     for (let k = 0; !fits(); k++) { const fs = 13 - k * .5; if (fs < 10) { row.classList.add('wr'); break; } b.style.fontSize = fs + .5 + 'px'; s.style.fontSize = fs + 'px'; } });
 }
 try { if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', wdFit); window.addEventListener('resize', wdFit); } catch (e) {}
+/* Ver 0.4b.16 (user: Home drew itself several times on opening). Home is drawn once and its opening animation plays once: a Sheet read
+   that brings nothing new leaves the page alone (p = the new markup, compared with what was drawn); one that
+   does bring something waits until the animation and the other reads of the start are over (8 s at most), and then only the cards that
+   changed are swapped, without an entrance. Your own taps still draw at once. */
+let hmT = 0;
+function hmKids(h) { const t = document.createElement('template'); t.innerHTML = h; return [...t.content.children]; }
+function hmPut(v) {
+  const p = viewHome(), bg = !window.event && v._vk === 'home' && !!v._vn && v.firstChild === v._vn; clearTimeout(hmT);
+  if (bg && v._vh === p) return false;
+  if (bg && !splashUp && S.loadedAt) {
+    const t = performance.now(), rd = t < (S.hmReads || 0), w = Math.max((S.hmBusy || 0) - t, rd || document.getElementById('splash') ? 250 : 0);
+    if (w > 0) { hmT = setTimeout(() => { if (S.tab === 'home' && !S.hmCal) render(); }, w + 20); return false; }
+    if (S.hmAnim) { const o = hmKids(v._vh), n = hmKids(p), k = [...v.children];
+      if (o.length === n.length && o.length === k.length) { v.classList.add('still'); o.forEach((x, i) => { if (x.outerHTML !== n[i].outerHTML) k[i].replaceWith(n[i]); }); v._vh = p; return true; } } }
+  v.classList.toggle('still', !S.hmAnim || (bg && !splashUp)); v._vk = ''; viewPut(v, 'home', p); S.hmJ = null;
+  return true;
+}
 function viewPut(v, key, html) {
   if (!window.event && v._vk === key && v._vh === html && v._vn && v.firstChild === v._vn) return false;
   const a = document.activeElement;
@@ -5559,12 +5587,11 @@ function render0() {
   { const hd = document.querySelector('header.top'), r = document.documentElement; if (hd) { const x = hd.offsetHeight + 'px'; if (r.style.getPropertyValue('--hdr-h') !== x) r.style.setProperty('--hdr-h', x); } }
   document.body.classList.toggle('setup', S.tab === 'setup');
   if (S.tab === 'setup') { v.classList.remove('today-view'); v.innerHTML = viewSetup(); v._vk = null; return; }
-  if (S.tab !== 'home') S.hmAnim = false;
   try { lastInCheck(); } catch (e) {}
   // Ver 0.3v.20: drew = the tab's markup was really put on screen; the fitting / animation steps after it only run then
   let drew = true;
   if (S.tab === 'home' && S.hmCal) { drew = viewPut(v, 'cal', viewCal()); if (drew) wdFit(); }
-  else if (S.tab === 'home') { drew = viewPut(v, 'home', viewHome()); if (drew) { mxFit(); hmFitScreen(); hmFitLater(); if (!S.hmAnim) hmStart(); snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 0), setTimeout(a2hsAuto, 1600)]; }
+  else if (S.tab === 'home') { drew = hmPut(v); if (drew) { mxFit(); hmFitScreen(); hmFitLater(); if (!S.hmAnim) { hmPrep(v); hmStart(); } snapSoon(); } clearTimeout(hmAutoT[0]); clearTimeout(hmAutoT[1]); hmAutoT = [setTimeout(obAuto, 0), setTimeout(a2hsAuto, 1600)]; }
   else if (S.tab === 'today') { const ap = $('#adPane'), ay = ap && !S.adTop ? ap.scrollTop : 0; S.adTop = false;
     drew = viewPut(v, 'today', viewToday() + (S.newExToday ? addExSheet() : '') + wcSheet()); { const ap2 = $('#adPane'); if (ap2 && drew) { ap2.scrollTop = ay; adFilter(); } } renderTimer(); renderSetPick(); rcPopRender(); if (drew) { tdFit(); requestAnimationFrame(tdFit); } setPop(); if (drew) fxFit(); }
   else if (S.tab === 'progress') drew = viewPut(v, 'progress', viewProgress() + msSheet());
@@ -7654,6 +7681,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, no longer each time you come back to Home. Spider chart: the vs before shape is much fainter.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
   ['0.4b.13', '12212026', 'Matches the full app Ver 0.4b.13. Swiping left or right on a page no longer switches to another tab; tabs change only from Home and the Go to wheel. Swipes inside a page work as before (removing a row, months in Workouts, plan cards).'],
   ["0.4b.12", "12212026", "Matches the full app Ver 0.4b.12. Workouts page: a long row in the day card (exercise name and sets) gets smaller type so all of it shows, instead of ending in dots. Food: Suggested to fill the day is hidden while picked foods are waiting on the page to be logged, and comes back once they are logged or cancelled. Food logged page: the back arrow at the bottom no longer sits on top of Add food; it is now a plain arrow to its left. The suggestion cards show kcal in full (or just the number when there is no room), and opening This week's targets no longer makes the page wider than the screen."],
@@ -9464,15 +9492,16 @@ let snapT = 0;
 function snapSoon() {
   clearTimeout(snapT);
   snapT = setTimeout(() => {
+    if (S.tab === 'home' && (!S.hmAnim || performance.now() < (S.hmBusy || 0))) { snapSoon(); return; }
     if ((NU && !NU.sample) || S.tab !== 'home' || S.ob || LOOK_PV || document.body.classList.contains('wheel-on')) return;
     const r = document.documentElement, attr = {};
     ['data-theme', 'data-pal', 'data-style'].forEach(a => { const x = r.getAttribute(a); if (x) attr[a] = x; });
     try { const th = store.get(K_THEME); localStorage.setItem(K_SNAP, JSON.stringify({ at: Date.now(), lang: I18N.lang, auto: !th || th === 'auto', attr, css: r.getAttribute('style') || '', body: document.body.className,
-      head: $('header.top').innerHTML, view: $('#view').innerHTML, dock: $('#dock').innerHTML })); } catch (e) {}
+      head: $('header.top').innerHTML, view: $('#view').innerHTML.replace(/ anim( hold)?"/g, '"'), dock: $('#dock').innerHTML })); } catch (e) {}
     splashSave();
   }, 1500);
 }
-function mxFit() {
+function mxFit() { if (S.hmJ || performance.now() < (S.hmBusy || 0)) return; /* Ver 0.4b.17: the labels are shorter while the sets count up; fitted before and after */
   document.querySelectorAll('.mx-card svg').forEach(svg => { try { const b = svg.getBBox(); if (b.width > 50) svg.setAttribute('viewBox', [b.x - 3, b.y - 3, b.width + 6, b.height + 6].map(x => x.toFixed(1)).join(' ')); } catch (e) {} });
 }
 function hmFitScreen() {
@@ -9553,9 +9582,9 @@ function muscleCard() {
   if (!total) svg += '<polygon class="mx-area" points="' + poly((m, i) => R * SMP[i] / 11) + '"/>';
   if (total && pTot) svg += '<polygon class="mx-prev' + (S.mxCmp ? ' on' : '') + '" points="' + poly(m => R * Math.max(.04, sc(pv[m]))) + '"/>';
   if (total) {
-    const anim = !S.hmAnim, to = poly(m => R * Math.max(.04, sc(v[m])));
-    svg += '<polygon class="mx-area" data-to="' + to + '" points="' + (anim ? MX_AXES.map(() => cx + ',' + cy).join(' ') : to) + '"/>';
-    MX_AXES.forEach((m, i) => { if (v[m]) { const [x, y] = pt(i, R * sc(v[m])); svg += '<circle class="mx-dot mg-' + (MX_GRP[m] || 'core') + '" data-i="' + i + '" data-x="' + x.toFixed(1) + '" data-y="' + y.toFixed(1) + '" cx="' + (anim ? cx : x.toFixed(1)) + '" cy="' + (anim ? cy : y.toFixed(1)) + '" r="' + (3 + 7 * (max ? v[m] / max : 0)).toFixed(1) + '" style="--t:' + (max ? v[m] / max : 0).toFixed(2) + '"' + (anim ? ' opacity="0"' : '') + '/>'; } });
+    const to = poly(m => R * Math.max(.04, sc(v[m])));
+    svg += '<polygon class="mx-area" data-to="' + to + '" points="' + to + '"/>';
+    MX_AXES.forEach((m, i) => { if (v[m]) { const [x, y] = pt(i, R * sc(v[m])); svg += '<circle class="mx-dot mg-' + (MX_GRP[m] || 'core') + '" data-i="' + i + '" data-x="' + x.toFixed(1) + '" data-y="' + y.toFixed(1) + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (3 + 7 * (max ? v[m] / max : 0)).toFixed(1) + '" style="--t:' + (max ? v[m] / max : 0).toFixed(2) + '"/>'; } });
   }
   /* Ver 0.4b.7: top and bottom labels (Chest, Legs, Core) carry their sets on the same line, so the chart needs less height */
   MX_AXES.forEach((m, i) => {
@@ -9570,7 +9599,7 @@ function muscleCard() {
   });
   svg += '</svg>';
   if (!total) svg = smpWrap(svg, '', 'Each saved set lights up the muscles it trains.');
-  return '<div class="mx-card' + (S.hmAnim ? '' : ' anim hold') + '" data-act="home-go" data-k="progress" role="link" aria-label="Muscles worked, open Progress"><div class="mx-h">' + (total && pTot ? '<button class="mx-cmp' + (S.mxCmp ? ' on' : '') + '" data-act="mx-cmp" aria-pressed="' + !!S.mxCmp + '">vs before</button>' : '<span></span>') + '<button class="mxd" data-act="mx-days" aria-label="' + (days === 30 ? 'Showing this month. Tap for this week.' : 'Showing this week. Tap for this month.') + '"><span class="mxd-st">' +
+  return '<div class="mx-card" data-act="home-go" data-k="progress" role="link" aria-label="Muscles worked, open Progress"><div class="mx-h">' + (total && pTot ? '<button class="mx-cmp' + (S.mxCmp ? ' on' : '') + '" data-act="mx-cmp" aria-pressed="' + !!S.mxCmp + '">vs before</button>' : '<span></span>') + '<button class="mxd" data-act="mx-days" aria-label="' + (days === 30 ? 'Showing this month. Tap for this week.' : 'Showing this week. Tap for this month.') + '"><span class="mxd-st">' +
     [30, 7].map(d => '<span class="mxd-b d' + d + (d === days ? ' on' : '') + '" aria-hidden="true">' + (d === 30 ? 'Month' : 'Week') + '</span>').join('') + '</span></button></div>' + svg +
     (total ? '' : '<p class="mx-sum">No saved sessions ' + (days === 30 ? 'this month' : 'this week') + '</p>') + '</div>';
 }
@@ -9600,34 +9629,36 @@ function hmRing(q, color, val, lab, k, o) {
   const cu = o && o.num != null ? ' data-cu="' + o.num + '" data-tpl="' + esc(o.tpl) + '" data-ms="' + Math.max(400, end - base) + '" data-d="' + base + '"' : '';
   return '<button class="hm-ring" data-act="' + (k === 'cal' ? 'hm-cal' : 'home-go') + '" data-k="' + k + '"' + (k === 'cal' ? ' aria-label="My week overview. Opens the calendar, where this week\'s workouts can be moved"' : '') + '><svg viewBox="0 0 100 100" aria-hidden="true">' + svg + '</svg><b' + cu + '>' + val + '</b><span>' + lab + '</span></button>';
 }
-function hmCountUp() {
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.hm-rings.anim b[data-cu]').forEach(b => {
-    const n = +b.dataset.cu, tpl = b.dataset.tpl, ms = +b.dataset.ms, t0 = performance.now() + (+b.dataset.d || 0), fin = b.textContent;
-    if (reduce || !n) return; b.textContent = tpl.replace('#', '0');
-    (function step(now) { if (!b.isConnected) return; const t = Math.max(0, Math.min(1, (now - t0) / ms)), e2 = 1 - Math.pow(1 - t, 2);
-      b.textContent = t >= 1 ? fin : tpl.replace('#', Math.round(n * e2).toLocaleString('en-US')); if (t < 1) requestAnimationFrame(step); })(performance.now());
-  });
-}
 function hmReady() { return !splashUp && !document.getElementById('splash') && (S.fastStart || !!S.sync && S.sync.state !== 'busy' && S.sync.state !== 'wait' && !/^(Connecting|Loading|Reading)/.test(S.sync.text || '')); }
-function hmStart() { const r = document.querySelectorAll('#view .hold'); if (!r.length || !hmReady()) return; S.hmAnim = true; r.forEach(x => x.classList.remove('hold')); hmCountUp(); mxTravel(); }
-function mxTravel() {
-  const card = document.querySelector('#view .mx-card.anim'), area = card && card.querySelector('.mx-area[data-to]'); if (!area) return;
-  const to = area.dataset.to.split(' ').map(p => p.split(',').map(Number)), cx = 160, cy = 132, n = to.length;
-  const nums = [...card.querySelectorAll('.mx-num [data-n]')];
-  const dots = [...card.querySelectorAll('.mx-dot[data-i]')], reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const D0 = 250, STEP = 0, DUR = 1500,     back = t => 1 - Math.pow(1 - t, 3);
-  const t0 = performance.now();
-  (function frame(now) {
-    if (!area.isConnected) return;
-    let done = true; const pts = to.map(([x, y], i) => { let t = reduce ? 1 : (now - t0 - D0 - i * STEP) / DUR; if (t < 1) done = false; t = Math.max(0, Math.min(1, t)); const e = t ? back(t) : 0; return [cx + (x - cx) * e, cy + (y - cy) * e]; });
-    area.setAttribute('points', pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '));
-    dots.forEach(d => { const i = +d.dataset.i, tx = +d.dataset.x, ty = +d.dataset.y; let t = reduce ? 1 : (now - t0 - D0 - i * STEP) / DUR; t = Math.max(0, Math.min(1, t)); const e = t ? back(t) : 0;
-      d.setAttribute('cx', (cx + (tx - cx) * e).toFixed(1)); d.setAttribute('cy', (cy + (ty - cy) * e).toFixed(1)); d.setAttribute('opacity', t > 0 ? 1 : 0); });
-    nums.forEach((el, i) => { const N = +el.dataset.n; let t = reduce ? 1 : (now - t0 - D0 - i * STEP) / DUR; t = Math.max(0, Math.min(1, t)); const k = Math.round(N * (1 - Math.pow(1 - t, 2)));
-      const txt = k + ' set' + (k === 1 ? '' : 's'); if (el.textContent !== txt) el.textContent = txt; });
-    if (!done) requestAnimationFrame(frame);
-  })(t0);
+/* Ver 0.4b.17 (user, mockup idea B): when the app opens, Home fills up once. Food rings, bars and numbers go up from 0, then the week
+   ring; the spider chart fills muscle by muscle around the circle (sets counting up), each ▲▼ change appears when its muscle is done,
+   and the earlier period's shape comes last. hmPrep puts the freshly drawn page at its start, hmStart runs it (only on opening). */
+function hmPrep(v) {
+  S.hmJ = null; if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const J = [], E = t => 1 - Math.pow(1 - t, 3), pc = (t, a, d) => Math.max(0, Math.min(1, (t - a) / d)); let end = 1700;
+  const num = (b, a, d) => { const n = +b.dataset.cu, fin = b.textContent; if (!n) return; J.push(t => { const k = E(pc(t, a, d)), x = k >= 1 ? fin : b.dataset.tpl.replace('#', hmNum(n * k)); if (b._t !== x) { b._t = x; b.textContent = x; } }); };
+  v.querySelectorAll('.hm-food .fring .fr-e').forEach((c, i) => { const d = (c.getAttribute('stroke-dasharray') || '').split(' '), L = +d[0]; if (!L) return;
+    J.push(t => { const k = E(pc(t, i * 120, 1300)); c.style.opacity = k >= 1 ? '' : L * k < .5 ? 0 : 1; c.setAttribute('stroke-dasharray', (L * k).toFixed(1) + ' ' + d[1]); }); });
+  v.querySelectorAll('.hm-food b[data-cu]').forEach((b, i) => num(b, i * 120, 1300));
+  v.querySelectorAll('.hm-mac .nbar').forEach((r, i) => { const e = r.querySelector('.ne'), nr = r.querySelector('.nr'); if (!e || !nr) return; const w = parseFloat(e.style.width) || 0, fin = nr.innerHTML, m = /^([^0-9]*)([0-9]+) g$/.exec(nr.textContent); let was = '';
+    J.push(t => { const k = E(pc(t, 250 + i * 110, 1200)); e.style.width = (w * k).toFixed(1) + '%'; if (!m) return; const x = k >= 1 ? fin : m[1] + Math.round(m[2] * k) + ' g'; if (x !== was) { was = x; nr.innerHTML = x; } }); });
+  const wk = v.querySelector('.hm-wr'); if (wk) { wk.classList.add('anim', 'hold'); wk.querySelectorAll('b[data-cu]').forEach(b => num(b, 900, 700)); J.push(t => { if (t >= 900) wk.classList.remove('hold'); }); }
+  const card = v.querySelector('.mx-card'), ar = card && card.querySelector('.mx-area[data-to]');
+  if (ar) {
+    const to = ar.dataset.to.split(' ').map(p => p.split(',').map(Number)), A = 350, D = 700, G = 170, last = A + D + G * (to.length - 1), kk = (t, i) => E(pc(t, A + i * G, D)), pv = card.querySelector('.mx-prev');
+    const dots = [...card.querySelectorAll('.mx-dot[data-i]')], sets = [...card.querySelectorAll('.mx-num [data-n]')].map(e => { const d = e.nextElementSibling; return { e, n: +e.dataset.n, d: d && d.classList.contains('mx-d') ? d : null, was: '' }; });
+    end = last + 700;
+    J.push(t => { ar.setAttribute('points', to.map(([x, y], i) => { const k = kk(t, i); return (160 + (x - 160) * k).toFixed(1) + ',' + (132 + (y - 132) * k).toFixed(1); }).join(' '));
+      dots.forEach(d => { const k = kk(t, +d.dataset.i); d.setAttribute('cx', (160 + (d.dataset.x - 160) * k).toFixed(1)); d.setAttribute('cy', (132 + (d.dataset.y - 132) * k).toFixed(1)); d.setAttribute('opacity', k > 0 ? 1 : 0); });
+      sets.forEach((o, i) => { const m = Math.round(o.n * kk(t, i)), x = m + ' set' + (m === 1 ? '' : 's'); if (x !== o.was) { o.was = x; o.e.textContent = x; } if (o.d) { const q = pc(t, A + D + i * G + 60, 260); o.d.style.opacity = q >= 1 ? '' : q; } });
+      if (pv) pv.style.opacity = t >= last + 150 ? '' : 0; });
+  }
+  J.forEach(f => f(0)); S.hmJ = { J, end, at: v.firstElementChild };
+}
+function hmStart() {
+  const o = S.hmJ; if (S.hmAnim || !o || !hmReady()) return;
+  S.hmAnim = true; S.hmJ = null; S.hmBusy = performance.now() + o.end + 100; const t0 = performance.now();
+  (function step(now) { if (!o.at || !o.at.isConnected) return; const t = Math.max(0, now - t0), z = t >= o.end; o.J.forEach(f => f(z ? 1e6 : t)); if (!z) requestAnimationFrame(step); else { S.hmBusy = 0; mxFit(); } })(t0);
 }
 function hmNum(x) { return Math.round(x).toLocaleString('en-US'); }
 function hmStPics(names, dn) {
@@ -9705,9 +9736,8 @@ function viewHome() {
     let k8 = 0; wkSt = wkSt.map(x => x.replace(/^\w+/, w => w !== 'rest' && k8 < nDone ? (k8++, 'done') : w === 'done' ? 'plan' : w));
   }
   /* Ver 0.4b.7 (user): one job per card, top to bottom Food, muscles chart, workout card, Start workout */
-  const RA = S.hmAnim ? '' : ' anim hold';
-  const ringW = hmRing(nDone / goal, 'var(--gold)', nDone + ' / ' + goal, '', 'cal', { i: 0, days: wkSt, done: nDone, num: nDone, tpl: '# / ' + goal });
-  let h = problemBox() + '<div class="hm-food" data-act="home-go" data-k="food" role="link" aria-label="Food, open the Food tab"><div class="hm-rings hm-fr' + RA + '"><span hidden></span>' +
+    const ringW = hmRing(nDone / goal, 'var(--gold)', nDone + ' / ' + goal, '', 'cal', { i: 0, days: wkSt, done: nDone, num: nDone, tpl: '# / ' + goal });
+  let h = problemBox() + '<div class="hm-food" data-act="home-go" data-k="food" role="link" aria-label="Food, open the Food tab"><div class="hm-rings hm-fr"><span hidden></span>' +
     hmFr(hmRing(Tg ? got.kcal / Tg.kcal : 0, 'var(--cw-high)', hmNum(got.kcal), Tg ? 'of ' + hmNum(Tg.kcal) + ' kcal' : 'kcal today', 'food', { i: 1, num: Math.round(got.kcal), tpl: '#', hit: !!Tg && Math.abs(got.kcal / Tg.kcal - 1) <= .1 + 1e-9, over: Tg && got.kcal / Tg.kcal > 1.1 + 1e-9 ? got.kcal / Tg.kcal - 1 : 0 }), Tg, got) +
     hmFr(hmRing(Tg ? got.p / Tg.p : 0, 'var(--cw-low)', hmNum(got.p) + ' g', Tg ? 'of ' + hmNum(Tg.p) + ' g protein' : 'protein today', 'food', { i: 2, num: Math.round(got.p), tpl: '# g', hit: !!Tg && Math.abs(got.p / Tg.p - 1) <= .1 + 1e-9, over: Tg && got.p / Tg.p > 1.1 + 1e-9 ? got.p / Tg.p - 1 : 0 }), Tg, got, 'p') + '</div>' + hmMacros(Tg, today) + '</div>';
   if (S.exercises && S.exercises.length) h += muscleCard();
@@ -9732,7 +9762,7 @@ function viewHome() {
   if (names.length) { const n0 = names[0], l = lastSession(n0), r0 = l && l.rows && l.rows[0];
     nx += '<span class="val nm">' + esc(bareName(n0)) + '</span><span class="chg">' + (r0 ? 'last ' + esc(r0.weight == null ? '–' : fmt(r0.weight)) + (splitReps(r0.reps).length ? ' × ' + esc(splitReps(r0.reps, isFarmer(n0)).join('/')) : '') : 'no earlier entries') + '</span>'; }
   else nx += '<span class="val nm">' + (items.length ? 'All done' : 'Nothing planned') + '</span><span class="chg">' + (items.length ? 'every exercise finished' : 'add exercises on Start workout') + '</span>';
-  h += '<div class="hm-wk" data-act="hm-cal" role="link" aria-label="My week and last workout, open the calendar"><div class="hm-rings hm-wr' + RA + '">' + ringW + '<div class="hm-lw2">' + wt + '</div></div></div>';
+  h += '<div class="hm-wk" data-act="hm-cal" role="link" aria-label="My week and last workout, open the calendar"><div class="hm-rings hm-wr">' + ringW + '<div class="hm-lw2">' + wt + '</div></div></div>';
   const all = S.draft && S.draft.date === today ? S.draft.items : null, n = all ? all.length : planNames(today).length;
   const wdn = todayDone(), wdN = wdn ? archiveDayOn(today).length : 0;
   const label = wdn ? 'Workout done ✓' : S.draft && S.draft.date === today && S.draft.done ? 'Workout saved ✓' : all && draftHasWork(S.draft) ? 'Continue workout' : 'Start workout';
@@ -10751,6 +10781,13 @@ function lookSync() {
   if (r.getAttribute('data-style') !== styleOf() || r.getAttribute('data-pal') !== palOf().k) { applyPal(); applyStyle(); }
 }
 let splashSaveT = 0;
+/* Ver 0.4b.16: m = the loading screen's colours in light and in dark, each noted while that look is on (kept until style or colour theme changes) */
+function splashModes(L) {
+  let o = null; try { o = JSON.parse(localStorage.getItem(K_SPLASH) || 'null'); } catch (e) {}
+  const id = styleOf() + '|' + palOf().k, m = o && o.mid === id && o.m ? o.m : {};
+  m[document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'] = { bg: L.bg, ink: L.ink, ring: L.ring };
+  return Object.assign(L, { mid: id, m });
+}
 function splashLook() {
   const r = document.documentElement, cs = getComputedStyle(r), v = n => cs.getPropertyValue(n).trim(), studio = styleOf() === 'studio';
   return { bg: studio ? v('--bg') : v('--brand'), ink: studio ? v('--ink') : v('--gold'), logo: iconSrc(), user: userName(), ring: v('--gold'), style: styleOf(),
@@ -10758,7 +10795,7 @@ function splashLook() {
 }
 function splashSave() {
   clearTimeout(splashSaveT);
-  splashSaveT = setTimeout(() => { if (LOOK_PV || NU) return; try { localStorage.setItem(K_SPLASH, JSON.stringify(splashLook())); } catch (e) {} }, 0);
+  splashSaveT = setTimeout(() => { if (LOOK_PV || NU) return; try { localStorage.setItem(K_SPLASH, JSON.stringify(splashModes(splashLook()))); } catch (e) {} }, 0);
 }
 function lookTry(k, v, from) {
   if (!LOOK_PV) return; if (LOOK_PV[k] === v) return;
@@ -10799,7 +10836,11 @@ function playSplash(fresh) {
   const off = () => { if (!d.isConnected || d.classList.contains('off')) return; d.classList.add('off'); setTimeout(() => d.remove(), 450); };
   d.addEventListener('click', off); setTimeout(off, 2600);
 }
-try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!store.get(K_THEME)) themeSwap(applyTheme); }); } catch (e) {}
+/* Ver 0.4b.16: iOS flips light / dark for a moment when the app goes to the background (it takes a picture of both), so a change counts
+   only while the app is on the screen and still holds a moment later; coming back, the look is put right at once, without a fade */
+{ const autoLook = fade => { if (store.get(K_THEME) || LOOK_PV || document.hidden || sysDark() === (document.documentElement.getAttribute('data-theme') === 'dark')) return; const go = () => { applyTheme(); render(); }; if (fade) themeSwap(go); else go(); };
+  let t = 0; try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { clearTimeout(t); t = setTimeout(() => autoLook(true), 250); }); } catch (e) {}
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) autoLook(false); }); }
 const lookLost = (() => { let sp = null; try { sp = JSON.parse(localStorage.getItem(K_SPLASH) || 'null'); } catch (e) { sp = null; }
   if (!sp) return true;
   const k = sp.k || {};
@@ -10820,7 +10861,7 @@ async function lookLoad() {
   } catch (e) {}
   lookDone();
 }
-applyTheme();
+applyTheme(); { const b = document.getElementById('bootBg'); if (b) b.remove(); }
 function palOf() { const k = LOOK_PV && LOOK_PV.pal ? LOOK_PV.pal : store.get(K_PAL); return PALS.find(p => p.k === k) || PALS[0]; }
 let LOGO_SVG = null;
 function defaultLogoSrc() {
@@ -11013,6 +11054,7 @@ const fastStart = S.fastStart = !!(cache && cache.ex && S.exercises && S.exercis
 const tm = store.get(K_TIMER); if (tm && tm.end > Date.now() - 60000) { T.end = tm.end; T.total = tm.total; runTimer(); } else renderTimer();
 render();
 if (lookLost) lookLoad();
+S.hmReads = performance.now() + 8000; /* start reads: Home waits for them before it changes (hmPut) */
 if (fastStart) { S.startFrom = 'phone'; requestAnimationFrame(() => requestAnimationFrame(splashOff)); }     else hsnapLoad();
 withTimeout(gs('api_init'), 60000).then(startWith).catch(err => {
   S.initState = 'ready';

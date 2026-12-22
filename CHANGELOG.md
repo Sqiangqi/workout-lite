@@ -2,6 +2,13 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4b.17 · 12/21/2026
+
+Matches the full app Ver 0.4b.17.
+- Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change.
+- Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, no longer each time you come back to Home.
+- Spider chart: the vs before shape is much fainter.
+
 ## 0.4b.15 · 12/21/2026
 
 Matches the full app Ver 0.4b.15.
