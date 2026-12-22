@@ -15,6 +15,7 @@ Workout Lite.
 - Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons.
 - Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day.
 - Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom.
+- Home: the opening animation plays to the end, also when the phone comes back online during it.
 - Removed: the sync status at the top; it now shows only when something needs you.
 
 ## 0.4b.18 · 12/22/2026

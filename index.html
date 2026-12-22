@@ -4966,7 +4966,7 @@ function qfFitRows() {
     if (c === undefined) { todo.push([r, k, ws[i]]); return; }
     r.classList.toggle('t1', c > 0); r.classList.toggle('t2', c > 1); });
   todo.forEach(([r, k, w]) => { r.classList.remove('t1', 't2'); if (!w) return;
-    const over = () => r.scrollWidth > r.clientWidth + 1 || [...r.children].some(c => c.scrollWidth > c.clientWidth + 1);
+    const rg = document.createRange(), over = () => r.scrollWidth > r.clientWidth || [...r.children].some(c => { rg.selectNodeContents(c); return c.scrollWidth > c.clientWidth + 1 || (c.matches('.qft-k') && rg.getBoundingClientRect().width > c.getBoundingClientRect().width + .1); }); /* to a tenth of a px: the l of kcal was cut */
     let c = 0; if (over()) { r.classList.add('t1'); c = 1; if (over()) { r.classList.add('t2'); c = 2; } } QF_ROW.set(k, c); }); }
 function qfFilter() {
   const box = document.getElementById('qfList'); if (!box) return;
@@ -5404,6 +5404,9 @@ document.addEventListener('touchstart', e => { if (e.target.closest && e.target.
 /* Ver 0.3v.20: a redraw that does not come from your own tap or typing (a Sheet read finishing, a timer) waits while a finger is
    on the screen and runs once it lifts, so a swipe or tap is never cut off by a background update. window.event is only set
    while the app is handling an event, so taps, typing and swipes still redraw at once. */
+/* Ver 0.5 (user): the browser also sets window.event for a Sheet answer that arrives as a message and for coming back online or to the
+   app. Those are not taps: Home was then redrawn in the middle of its opening animation. */
+function uiEv() { const e = window.event; return !!e && /^(click|dblclick|touch|pointer|mouse|key|input|change|submit|drag|drop|paste|cut|toggle)/.test(e.type); }
 var tchDown = false, tchT = 0, bgPend = false;
 function tchUp() { clearTimeout(tchT); if (!tchDown) return; tchDown = false; if (bgPend) { bgPend = false; render(); } }
 document.addEventListener('touchstart', () => { tchDown = true; clearTimeout(tchT); tchT = setTimeout(tchUp, 4000); }, { passive: true, capture: true });
@@ -5427,18 +5430,18 @@ try { if (document.fonts && document.fonts.addEventListener) document.fonts.addE
 let hmT = 0;
 function hmKids(h) { const t = document.createElement('template'); t.innerHTML = h; return [...t.content.children]; }
 function hmPut(v) {
-  const p = viewHome(), bg = !window.event && v._vk === 'home' && !!v._vn && v.firstChild === v._vn; clearTimeout(hmT);
+  const p = viewHome(), bg = !uiEv() && v._vk === 'home' && !!v._vn && v.firstChild === v._vn; clearTimeout(hmT);
   if (bg && v._vh === p) return false;
   if (bg && !splashUp && S.loadedAt) {
     const t = performance.now(), rd = t < (S.hmReads || 0), w = Math.max((S.hmBusy || 0) - t, rd || document.getElementById('splash') ? 250 : 0);
     if (w > 0) { hmT = setTimeout(() => { if (S.tab === 'home' && !S.hmCal) render(); }, w + 20); return false; }
     if (S.hmAnim) { const o = hmKids(v._vh), n = hmKids(p), k = [...v.children];
       if (o.length === n.length && o.length === k.length) { v.classList.add('still'); o.forEach((x, i) => { if (x.outerHTML !== n[i].outerHTML) k[i].replaceWith(n[i]); }); v._vh = p; return true; } } }
-  v.classList.toggle('still', !S.hmAnim || (bg && !splashUp)); v._vk = ''; viewPut(v, 'home', p); S.hmJ = null;
+  v.classList.toggle('still', !S.hmAnim || (bg && !splashUp)); v._vk = ''; viewPut(v, 'home', p); S.hmJ = null; if (S.hmAnim) S.hmBusy = 0; /* drawn anew during the animation: it is over, so the chart is fitted now */
   return true;
 }
 function viewPut(v, key, html) {
-  if (!window.event && v._vk === key && v._vh === html && v._vn && v.firstChild === v._vn) return false;
+  if (!uiEv() && v._vk === key && v._vh === html && v._vn && v.firstChild === v._vn) return false;
   const a = document.activeElement;
   if (a && a !== v && v.contains(a) && a.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), textarea')) {
     const tmp = document.createElement('div'); tmp.innerHTML = html;
@@ -5481,7 +5484,7 @@ function vpApply() {
   if (window.visualViewport) visualViewport.addEventListener('resize', () => dockCheck(300));
 }
 let holdRend = false;
-function render() { if (shTouch) { shPend = true; return; } shArrive(); if (tchDown && !window.event && !holdRend) { bgPend = true; return; } const rf = rtSpot(); EAT_IDX = null; EAT_ON = true; try { render0(); } finally { EAT_ON = false; EAT_IDX = null; renderTimer(); rtFly(rf); try { smpDeco(); } catch (x) {} } }
+function render() { if (shTouch) { shPend = true; return; } shArrive(); if (tchDown && !uiEv() && !holdRend) { bgPend = true; return; } const rf = rtSpot(); EAT_IDX = null; EAT_ON = true; try { render0(); } finally { EAT_ON = false; EAT_IDX = null; renderTimer(); rtFly(rf); try { smpDeco(); } catch (x) {} } }
 const DOCK_ADD = '<button class="dock-add" id="dockAdd" data-act="fadd-open" hidden><span class="da-c" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M3 11h18a9 9 0 0 1-18 0Z M8 7c0-2 2-2 2-4 M12 7c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="da-t">Add food</span></button>';
 let dayLockSig = '', hmAutoT = [0, 0];
 function render0() {
@@ -7617,7 +7620,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Removed: the sync status at the top; it now shows only when something needs you.'],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Removed: the sync status at the top; it now shows only when something needs you.'],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
