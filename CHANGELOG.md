@@ -11,6 +11,7 @@ Workout Lite and the full app.
 - Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does.
 - Privacy: the daily usage note no longer has your Gmail, only the name you set in the app.
 - Offline: the app no longer jumps to Google sign-in when there is no internet.
+- Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions.
 - Code tidy: old unused saving code removed.
 
 ## 0.4b.17 · 12/21/2026
