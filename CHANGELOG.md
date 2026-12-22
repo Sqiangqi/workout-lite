@@ -2,6 +2,15 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5 · 12/22/2026
+
+Workout Lite.
+- Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online.
+- Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top.
+- Plans: a change made offline no longer replaces a newer one from another device.
+- Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be.
+- Removed: the sync status at the top; it now shows only when something needs you.
+
 ## 0.4b.18 · 12/22/2026
 
 Workout Lite and the full app.
