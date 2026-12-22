@@ -1308,8 +1308,9 @@ html.sheet-kb .fadd-sheet:has(#foodText:focus) > .fadd-body { flex: 0 1 auto; }
 /* Ver 0.4b.9: never taller than the space under the status bar, so the Add food title row and buttons always show */
 html:not(.sheet-kb) .sheet-bg > .fadd-sheet { max-height: min(88vh, calc(100% - env(safe-area-inset-top, 0px) - 18px - max(34px, calc(env(safe-area-inset-bottom, 0px) + 20px)))); } /* 18 = 8 px gap + the 10 px top padding; the max() is the sheet's bottom padding */
 .fadd-sheet > .fa-bd { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 84px 1fr; margin: 0 -12px -12px; border-top: 1px solid var(--line); }
-.fa-rail { overflow-y: auto; scrollbar-width: none; padding: 4px 0 calc(16px + env(safe-area-inset-bottom, 0px)); border-right: 1px solid var(--line); background: var(--bg); }
-.fa-rail::-webkit-scrollbar { display: none; }
+.fa-rail { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--bg); }
+.fa-tabs { flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 0 8px; }
+.fa-tabs::-webkit-scrollbar { display: none; }
 .fa-tab { position: relative; display: grid; justify-items: center; gap: 3px; width: 100%; border: 0; background: none; padding: 14px 4px 13px; color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.15; cursor: pointer; }
 .fa-tab.ic { border-bottom: 1px solid var(--line); }
 .fa-tab.ic.on { background: var(--surface); color: var(--ink); }
@@ -1339,7 +1340,12 @@ html:not(.sheet-kb) .sheet-bg > .fadd-sheet { max-height: min(88vh, calc(100% - 
 .fa-stp b { min-width: 18px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
 .qft.fa-t.got { border-color: #4f9e6c; box-shadow: inset 0 0 0 1px #4f9e6c; }
 .fa-desc { display: block; margin: 10px auto 0; }
-.fa-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 0 2px; }
+/* New food and Full list stay at the bottom of the left panel, also above the keyboard; they get smaller when the panel is short */
+.fa-tab.fa-act { border-top: 1px solid var(--line); color: var(--accent); padding: 10px 4px; }
+html[lang=ar] .fa-tab.mc { font-size: 12px; }
+.fadd-sheet > .fa-bd { container: fabd / size; }
+@container fabd (max-height: 425px) { .fa-tab.ic { padding: 8px 4px 7px; } .fa-tab.mc { padding: 9px 2px; margin-top: 5px; } .fa-tab.fa-act { padding: 5px 4px; } }
+@container fabd (max-height: 215px) { .fa-acts { display: flex; border-top: 1px solid var(--line); } .fa-tab.fa-act { border-top: 0; padding: 10px 0; } .fa-act > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .fadd-tray .ftr-t { max-width: 100%; }
 .ftr-t { flex: none; display: inline-flex; align-items: center; gap: 5px; max-width: 220px; height: 28px; padding: 0 7px 0 10px; border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; }
 .ftr-n { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -7026,7 +7032,9 @@ function foodAddSheet() {
    Opens on Search if Search was used last (wlite.faddtab.v1), else Recent. */
 const K_FAT = 'wlite.faddtab.v1';
 const FA_TABS = [['search', 'Search'], ['recent', 'Recent'], ['p', 'Protein', 'var(--m-p)'], ['c', 'Carbs', 'var(--m-c)'], ['f', 'Fat', 'var(--m-f)']];
-const FA_IC = { search: '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+const FA_IC = { add: '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  all: '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  search: '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   recent: '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' };
 function faUnit(q) { return q.unit === 'each' ? 1 : (+q.usual || (qfBulk(q) ? 100 : 1)); }
 function faPicked(q) { const xs = S.est && S.est.items ? S.est.items : []; return xs.findIndex(x => x.src === 'Quick foods' && x.qf === q.name); }
@@ -7049,8 +7057,7 @@ function faTile(i) {
     (n ? '<span class="fa-stp"><button data-act="fa-minus" data-i="' + i + '" aria-label="One less">−</button><b>' + fmt2(n) + '</b><button data-act="qf-pick" data-i="' + i + '" aria-label="One more">+</button></span>' : '<span class="fa-plus" aria-hidden="true">+</span>') + '</div>';
 }
 function faPane() {
-  const t = S.faTab || 'recent', foot = '<div class="fa-foot"><button class="lnk" data-act="qf-new">+ New food</button><button class="lnk" data-act="qf-table">Full list</button></div>' +
-    ((() => { const n = S.isOwner ? 0 : qfStarterMissing().length; return n ? '<div class="qfst"><button class="btn sm" data-act="qf-starter"' + (S.qfSaving || !S.mcp ? ' disabled' : '') + '>' + (S.qfSaving ? 'Adding…' : '+ Add ' + n + ' new starter food' + (n === 1 ? '' : 's')) + '</button></div>' : ''; })());
+  const t = S.faTab || 'recent', foot = ((() => { const n = S.isOwner ? 0 : qfStarterMissing().length; return n ? '<div class="qfst"><button class="btn sm" data-act="qf-starter"' + (S.qfSaving || !S.mcp ? ' disabled' : '') + '>' + (S.qfSaving ? 'Adding…' : '+ Add ' + n + ' new starter food' + (n === 1 ? '' : 's')) + '</button></div>' : ''; })());
   const byName = ids => ids.sort((a, b) => nmCmpT(nmZ(S.qf[a].name), nmZ(S.qf[b].name)));
   if (t === 'search') return '<div class="fa-sb">' + searchBox('faQ', S.faQ || '', 'Search ' + S.qf.length + ' foods') + '</div><p class="fa-hint">Type a food, in English or Chinese.</p>' +
     '<div class="fa-list" id="faList">' + byName(S.qf.map((q, i) => i)).map(faTile).join('') + '</div><p class="fa-none" hidden>No food matches.</p>' +
@@ -7061,8 +7068,8 @@ function faPane() {
 }
 function faBody() {
   const t = S.faTab || 'recent';
-  return '<div class="fa-bd"><div class="fa-rail" role="tablist">' + FA_TABS.map(([k, lab, col]) => '<button class="fa-tab' + (col ? ' mc' : ' ic') + (t === k ? ' on' : '') + '" role="tab" aria-selected="' + (t === k) + '" data-act="fa-tab" data-k="' + k + '"' + (col ? ' style="--cc:' + col + '"' : '') + '>' + (FA_IC[k] || '') + esc(lab) + '</button>').join('') +
-    '</div><div class="fa-pane" id="faPane">' + faPane() + '</div></div>';
+  return '<div class="fa-bd"><div class="fa-rail"><div class="fa-tabs" role="tablist">' + FA_TABS.map(([k, lab, col]) => '<button class="fa-tab' + (col ? ' mc' : ' ic') + (t === k ? ' on' : '') + '" role="tab" aria-selected="' + (t === k) + '" data-act="fa-tab" data-k="' + k + '"' + (col ? ' style="--cc:' + col + '"' : '') + '>' + (FA_IC[k] || '') + esc(lab) + '</button>').join('') +
+    '</div><div class="fa-acts"><button class="fa-tab fa-act" data-act="qf-new">' + FA_IC.add + '<span>New food</span></button><button class="fa-tab fa-act" data-act="qf-table">' + FA_IC.all + '<span>Full list</span></button></div></div><div class="fa-pane" id="faPane">' + faPane() + '</div></div>';
 }
 function faFilter() {
   const p = document.getElementById('faPane'); if (!p || S.faTab !== 'search') return;
@@ -7592,7 +7599,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Removed: the sync status at the top; it now shows only when something needs you.'],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Removed: the sync status at the top; it now shows only when something needs you.'],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
