@@ -25,12 +25,7 @@
 .wb-sum3 { display: flex; align-items: center; gap: 8px; margin: 10px 4px 0; } .wb-sum3 .wb-sum2 { flex: 1; min-width: 0; margin: 0; }
 .wb-tpb { flex: none; height: 24px; padding: 0 9px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
 .wb-tpb.on { border-color: transparent; background: rgba(var(--gold-rgb), .22); color: var(--ink); }
-.wb-px { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; height: 58vh; min-height: 300px; margin-top: 10px; }
-.wb-px .lx-rail { padding-bottom: 16px; } .wb-px .lx-tab { font-size: 12.5px; padding: 0 6px; }
-.wb-px .lx-card { font-size: 11px; } .wb-px .lx-th { position: relative; }
 .wb-pcn { position: absolute; top: 5px; left: 5px; z-index: 1; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: var(--gold); color: #14284b; font-style: normal; font-size: 11.5px; font-weight: 700; line-height: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
-.wb-px .lx-nm .wb-new { margin-left: 2px; padding: 0 4px; font-size: 9.5px; }
-.wb-px .wb-none { grid-column: 1 / -1; margin: 10px 4px; }
 
 /* Ver 0.3w.18: day sheet exercise rows = number, picture, name, grip; every row the same height, long names get two smaller lines */
 .wb-in.wb-ex { height: 56px; min-height: 0; padding: 0 14px 0 10px; gap: 10px; box-sizing: border-box; }
@@ -1309,6 +1304,28 @@ html.sheet-kb .fadd-sheet:has(#foodText:focus) > .fadd-body { flex: 0 1 auto; }
 html:not(.sheet-kb) .sheet-bg > :is(.fadd-sheet, .qtsheet, .gd-sheet, .ob-sheet, .ms-sheet) { max-height: min(88vh, calc(100% - env(safe-area-inset-top, 0px) - 18px - max(34px, calc(env(safe-area-inset-bottom, 0px) + 20px)))); } /* 18 = 8 px gap + the 10 px top padding; the max() is the sheet's bottom padding */
 html:not(.sheet-kb) .sheet-bg > .wb-sheet { max-height: min(86vh, calc(100% - env(safe-area-inset-top, 0px) - 18px - max(34px, calc(env(safe-area-inset-bottom, 0px) + 20px)))); }
 html:not(.sheet-kb) .sheet-bg > .ad-sheet { max-height: calc(100% - env(safe-area-inset-top, 0px) - 18px); }
+/* Ver 0.5: Pick exercises (a week plan day) in the look of Add an exercise; the day on top, the picked ones in a strip at the bottom */
+.sheet.pk { display: flex; flex-direction: column; }
+.pk > * { flex: none; } .pk > .ad-bd { flex: 1 1 0; }
+.pk .sheet-h { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; }
+.pk .sheet-h .btn { justify-self: start; } .pk .sheet-h .btn:last-child { justify-self: end; }
+.pk .sheet-h .btn.primary:disabled { opacity: .4; }
+.pk .wb-back { display: inline-block; width: 7px; height: 7px; border-width: 0 0 2px 2px; margin: 0 5px 1px 1px; }
+.pk-top { padding: 0 14px 10px; border-bottom: 1px solid var(--line); }
+.pk-top .wb-dn { min-height: 42px; background: var(--bg); }
+.pk .ad-bd, .pk .ad-pane { min-width: 0; }
+.pk .ad-rail { padding-bottom: 8px; } .pk .ad-pane { padding-bottom: 12px; }
+.pk .ad-tab { padding-block: 10px; }
+.pk .ad-tab.mv { color: color-mix(in srgb, var(--pal-g, var(--gold)) 55%, var(--ink)); }
+.pk .ad-tab.mv + .ad-tab:not(.mv) { border-top: 1px solid var(--line); }
+.pk .ad-row { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pk .ad-add i { font-style: normal; font-size: 15px; font-weight: 700; }
+.pk-tray { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 10px 14px max(12px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--bg); }
+.pk-tray::-webkit-scrollbar { display: none; }
+.pk-tray:empty { display: none; }
+.pk-tray .wb-pcn { top: 3px; left: 3px; }
+html.sheet-kb .sheet-bg > .sheet.pk { padding: max(10px, env(safe-area-inset-top, 0px)) 0 0; box-sizing: border-box; overflow: hidden; }
+html.sheet-kb .pk > .pk-tray, html.sheet-kb .pk:has(#wbQ:focus) > .pk-top { display: none; }
 .fadd-sheet > .fa-bd { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 84px 1fr; margin: 0 -12px -12px; border-top: 1px solid var(--line); }
 .fa-rail { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--bg); }
 .fa-tabs { flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 0 8px; }
@@ -1911,12 +1928,9 @@ body { min-height: calc(100vh + env(safe-area-inset-top, 0px) + 1px); }
 .wb-th::before { content: ""; position: absolute; inset: 0; z-index: 1; border: 1px solid var(--line); border-radius: inherit; pointer-events: none; } /* 0.3w.20: a real border over the picture (the 1px outside shadow dropped out at the top and bottom) */
 .wb-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
 :root[data-theme="dark"] .wb-th:not(:has(img)) { background: var(--surface); }
-.wb-pk { display: flex; gap: 10px; overflow-x: auto; margin: 8px -18px 4px; padding: 6px 18px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.wb-pk::-webkit-scrollbar { display: none; }
-.wb-pk-i { position: relative; flex: none; width: 84px; display: grid; gap: 5px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-.wb-pk-i .wb-th { width: 84px; height: 58px; border-radius: 10px; }
-.wb-pk-n { font-size: 13px; line-height: 1.25; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.wb-pk-n em { font-style: normal; color: var(--muted); font-weight: 600; margin-right: 4px; }
+.wb-pk-i { position: relative; flex: none; width: 84px; display: grid; align-content: start; gap: 4px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.wb-pk-i .wb-th { width: 84px; height: 50px; border-radius: 10px; }
+.wb-pk-n { font-size: 11.5px; line-height: 1.2; font-weight: 500; overflow-wrap: anywhere; }
 .wb-pk-x { position: absolute; top: -5px; right: -5px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0,0,0,.15); }
 .wb-pk-x::before, .wb-pk-x::after { content: ""; position: absolute; left: 6px; top: 9.25px; width: 8px; height: 1.5px; border-radius: 1px; background: var(--muted); transform: rotate(45deg); }
 .wb-pk-x::after { transform: rotate(-45deg); }
@@ -1938,8 +1952,6 @@ body { min-height: calc(100vh + env(safe-area-inset-top, 0px) + 1px); }
 .wb-lift { opacity: .35; }
 body.wb-dragging { -webkit-user-select: none; user-select: none; }
 .wb-sheet { max-height: 86vh; overflow-y: auto; }
-.wb-q { display: block; width: 100%; box-sizing: border-box; height: 38px; margin: 8px 0 2px; padding: 0 12px; border: 0; border-radius: 10px; background: rgba(120,120,128,.16); color: var(--ink); font: inherit; font-size: 15px; }
-.wb-q:focus { outline: 2px solid rgba(var(--gold-rgb), .5); }
 .wb-title { display: flex; align-items: center; gap: 8px; margin: 6px 4px 10px; }
 .wb-title b { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
 .wb2 { display: grid; gap: 10px; }
@@ -5526,7 +5538,7 @@ function render0() {
     // Ver 0.3v.13: nothing changed (e.g. a background Sheet read that matches the saved copy) -> leave the page as it is
     if (!(fh === v._fh && v._fhNode && v.firstElementChild === v._fhNode)) { drew = true; faddPut(v, fh); v._fh = fh; v._fhNode = v.firstElementChild; qfFilter(); ['.fadd-pick', '.fadd-body', '.fa-pane'].forEach((q, k) => { const b = document.querySelector(q); if (b && keep[k]) b.scrollTop = keep[k]; }); if (document.getElementById('faPane')) { faFilter(); faFitNames(); } if (v.querySelector('.sugl')) qfFitNames(); /* Ver 0.4b.12: suggestion cards too, "kcal" was cut */ } const fi = S.faFocus && document.getElementById(S.faFocus); if (fi) { fi.focus(); S.faFocus = null; } }
   else if (S.tab === 'test') drew = viewPut(v, 'test', viewTest() + wcSheet());
-  else if (S.tab === 'plans') { const sb = $('#wpBody'), st = sb ? sb.scrollTop : 0; drew = viewPut(v, 'plans', viewPlans() + wcSheet()); const nb = $('#wpBody'); if (drew && nb) nb.scrollTop = st; pcSync(); }
+  else if (S.tab === 'plans') { const sb = $('#wpBody'), st = sb ? sb.scrollTop : 0, pk = ['.pk .ad-pane', '.pk .ad-rail', '.pk-tray'].map(q => { const e = $(q); return e && [q, e.scrollTop, e.scrollLeft]; }).filter(Boolean); drew = viewPut(v, 'plans', viewPlans() + wcSheet()); const nb = $('#wpBody'); if (drew && nb) nb.scrollTop = st; if (drew) pk.forEach(([q, y, x]) => { const e = $(q); if (e) { e.scrollTop = y; e.scrollLeft = x; } }); pcSync(); }
   else if (S.tab === 'me') { const sb = $('#wpBody'), st = sb ? sb.scrollTop : 0; drew = viewPut(v, 'me', viewMe() + dietSheets() + wcSheet()); const nb = $('#wpBody'); if (drew && nb) nb.scrollTop = st; }
   else if (S.tab === 'settings') { const sb = $('#wpBody'), st = sb ? sb.scrollTop : 0; drew = viewPut(v, 'settings', viewSettings() + wcSheet()); if (drew && !S.wpEdit) foldSettings(v); const nb = $('#wpBody'); if (drew && nb) nb.scrollTop = st; }
   else { const sb = $('#nxBody'), st = sb ? sb.scrollTop : 0; drew = viewPut(v, 'library', viewLibrary() + addExSheet()); const nb = $('#nxBody'); if (drew && nb) nb.scrollTop = st; }
@@ -7472,7 +7484,6 @@ const SRCH_SUG = {
   azQ: () => sugRows([...document.querySelectorAll('#sheetList .sheet-it:not([hidden])')], el => (el.querySelector('.sh-nm') || el).textContent.trim()),
   /* Ver 0.3w.38: in Add food a suggestion adds the food, the same as tapping its tile (was: scroll to it and flash) */
   qfQ: () => [...document.querySelectorAll('#qfList .qfr:not(.miss)')].map(el => ({ t: (el.querySelector('.qft-n') || el).textContent.trim(), s: (el.querySelector('.qft-a') || {}).textContent || '', go: () => qfSugAdd(el) })),
-  wbQ: () => sugRows([...document.querySelectorAll('#wbList .lx-card')], el => ((el.querySelector('.lx-nm') || el).firstChild || {}).textContent || ''),
   wpQ: () => sugRows([...document.querySelectorAll('.lmap .lm-pill.hit')], el => (el.querySelector('.t') || el).textContent.replace(/^[★✓]\s*/, '').trim())
 };
 let sugBox = null, sugFor = null, sugList = [];
@@ -7606,7 +7617,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Removed: the sync status at the top; it now shows only when something needs you.'],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Removed: the sync status at the top; it now shows only when something needs you.'],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
@@ -8486,31 +8497,41 @@ function wbSheet(pool) {
     }
     return h + '</div></div>';
   }
-  const groups = lxGroups(pool); if (!groups.includes(b.filt)) b.filt = groups.includes('Chest') ? 'Chest' : groups.find(g => g !== 'Push' && g !== 'Pull') || groups[0];
-  const f = b.filt, tpOn = b.tpl === true, uses = b.editId ? Object.values(W.cal).filter(v => v === b.editId).length : 0;
-  let h = open(b.editId ? 'Edit workday' : 'Pick exercises', b.editId ? cancel : back(''), '<button class="wb-navb b" data-act="wb-done"' + (b.pick.length ? '' : ' disabled') + '>Done</button>') +
-    '<label class="wb-dn"><span>Name</span><input id="wbDayName" value="' + esc(b.name != null ? b.name : (b.editId ? (wbDay(b.editId) || {}).name || '' : '')) + '" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="' + esc(b.pick.length ? wbFocusName(b.pick, pool) : 'Workday name') + '" aria-label="Workday name"><i class="wb-dn-pen" aria-hidden="true"></i></label>' +
-    '<div class="wb-sum3"><p class="wb-sum2">' + (b.pick.length ? '<b>' + b.pick.length + ' picked</b> · about ' + wbTime(b.pick, pool) + ' min' : 'Tap exercises to add them') + (uses > 1 ? ' · changes all ' + uses + ' days that use it' : '') + '</p>' +
-    '<button class="wb-tpb' + (tpOn ? ' on' : '') + '" aria-pressed="' + tpOn + '" data-act="wb-tpl" title="Keep it as a card in My workouts">' + (tpOn ? '✓ Template' : '+ Save as template') + '</button></div>' +
-    (b.pick.length ? '<div class="wb-pk" aria-label="Picked exercises">' + b.pick.map((n, i) => '<button class="wb-pk-i" data-act="wb-tog" data-n="' + esc(n) + '" aria-label="Remove ' + esc(bareName(n)) + '">' + wbThumb(n) + '<span class="wb-pk-n"><em>' + (i + 1) + '</em>' + esc(bareName(n)) + '</span><i class="wb-pk-x" aria-hidden="true"></i></button>').join('') + '</div>' : '') +
-    '<input id="wbQ" class="wb-q" type="search" value="' + esc(b.q || '') + '" placeholder="Search exercises" autocomplete="off" enterkeyhint="search" aria-label="Search exercises">' +
-    '<div class="wb-px"><div class="lx-rail" role="group" aria-label="Exercise groups">' + groups.map((g, i) => (i && groups[i - 1] === 'Pull' ? '<i class="lx-div" aria-hidden="true"></i>' : '') +
-      '<button class="lx-tab' + (g === f && !b.q ? ' on' : '') + (g === 'Push' || g === 'Pull' ? ' mv' : '') + '" aria-pressed="' + (g === f && !b.q) + '" data-act="wb-filt" data-v="' + esc(g) + '">' + esc(lxLab(g)) + '</button>').join('') +
-      '</div><div id="wbList" class="lx-list">' + wbPickList(b, pool) + '</div></div>';
-  return h + '</div></div>';
+  const groups = pkGroups(pool); if (b.filt !== 'search' && !groups.includes(b.filt)) b.filt = groups.includes('Chest') ? 'Chest' : groups[0];
+  const tpOn = b.tpl === true, title = b.editId ? 'Edit workday' : 'Pick exercises';
+  const tab = (k, lab, ic) => '<button class="ad-tab' + (ic ? ' srch' : '') + (k === 'Push' || k === 'Pull' ? ' mv' : '') + (b.filt === k ? ' on' : '') + '" role="tab" aria-selected="' + (b.filt === k) + '" data-act="wb-filt" data-v="' + esc(k) + '">' + (ic || '') + esc(lab) + '</button>';
+  return '<div class="sheet-bg" data-act="wb-close"><div class="sheet ad-sheet pk" role="dialog" aria-label="' + title + '" data-act="noop"><div class="sheet-h">' +
+    (b.editId ? '<button class="btn sm" data-act="wb-close">Cancel</button>' : '<button class="btn sm" data-act="wb-mode" data-v=""><i class="wb-back" aria-hidden="true"></i>Back</button>') +
+    '<b>' + title + '</b><button class="btn sm primary" data-act="wb-done"' + (b.pick.length ? '' : ' disabled') + '>Done</button></div>' +
+    '<div class="pk-top"><label class="wb-dn"><span>Name</span><input id="wbDayName" value="' + esc(b.name != null ? b.name : (b.editId ? (wbDay(b.editId) || {}).name || '' : '')) + '" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="' + esc(pkHint(b, pool)) + '" aria-label="Workday name"><i class="wb-dn-pen" aria-hidden="true"></i></label>' +
+    '<div class="wb-sum3"><p class="wb-sum2">' + pkSum(b, pool) + '</p><button class="wb-tpb' + (tpOn ? ' on' : '') + '" aria-pressed="' + tpOn + '" data-act="wb-tpl" title="Keep it as a card in My workouts">' + (tpOn ? '✓ Template' : '+ Save as template') + '</button></div></div>' +
+    '<div class="ad-bd"><div class="ad-rail" role="tablist" aria-label="Exercise groups">' + tab('search', 'Search', AD_SRCH) + groups.map(g => tab(g, lxLab(g))).join('') + '</div><div class="ad-pane">' + pkPane(b, pool) + '</div></div>' +
+    '<div class="pk-tray" aria-label="Picked exercises">' + pkTray(b) + '</div></div></div>';
 }
-/* Ver 0.3v.58: the Edit workday list, by muscle key or, while there is a search, by name across all exercises */
-/* Ver 0.3w.15: the exercises of the picked tab (or of a search) as Library cards, two per row; a picked card has a gold edge and its number */
+/* Push and Pull first, then the muscles in the order of Add an exercise */
+function pkGroups(pool) { const o = AD_TABS.map(t => t[0]), all = lxGroups(pool), r = g => g === 'Push' ? -2 : g === 'Pull' ? -1 : o.includes(g) ? o.indexOf(g) : 99; return all.sort((x, y) => r(x) - r(y)); }
+function pkHint(b, pool) { return b.pick.length ? wbFocusName(b.pick, pool) : 'Workday name'; }
+function pkSum(b, pool) { const uses = b.editId ? Object.values(S.wb.cal).filter(v => v === b.editId).length : 0;
+  return (b.pick.length ? '<b>' + b.pick.length + ' picked</b> · about ' + wbTime(b.pick, pool) + ' min' : 'Tap exercises to add them') + (uses > 1 ? ' · changes all ' + uses + ' days that use it' : ''); }
+function pkTray(b) { return b.pick.map((n, i) => '<button class="wb-pk-i" data-act="wb-tog" data-n="' + esc(n) + '" aria-label="Remove ' + esc(bareName(n)) + '">' + wbThumb(n) + '<i class="wb-pcn">' + (i + 1) + '</i><span class="wb-pk-n">' + esc(bareName(n)) + '</span><i class="wb-pk-x" aria-hidden="true"></i></button>').join(''); }
+function pkPane(b, pool) { return (b.filt === 'search' ? '<div class="ad-sb">' + searchBox('wbQ', b.q || '', 'Search exercises') + '</div>' : '<div class="ad-t">' + esc(lxLab(b.filt)) + '</div>') + '<div id="wbList">' + wbPickList(b, pool) + '</div>'; }
+/* A tap changes only what it must, in place: no redraw of the page, the scroll positions and the keyboard stay */
+function pkPaint(b, tabbed) {
+  const el = document.querySelector('.sheet.pk'), pool = wbPool(), $q = x => el && el.querySelector(x); if (!el) { render(); return; }
+  if (tabbed) { el.querySelectorAll('.ad-tab').forEach(t => { const on = t.dataset.v === b.filt; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); }); const p = $q('.ad-pane'); p.innerHTML = pkPane(b, pool); p.scrollTop = 0; return; }
+  $q('#wbList').innerHTML = wbPickList(b, pool); $q('.wb-sum2').innerHTML = pkSum(b, pool); $q('#wbDayName').placeholder = pkHint(b, pool); $q('[data-act="wb-done"]').disabled = !b.pick.length;
+  const t = $q('.pk-tray'), more = b.pick.length > t.children.length; t.innerHTML = pkTray(b); if (more) t.scrollLeft = getComputedStyle(t).direction === 'rtl' ? -t.scrollWidth : t.scrollWidth;
+}
+/* The exercises of the picked tab, or of a search, as rows; a picked one shows its number in place of the + */
 function wbPickList(b, pool) {
-  const q = String(b.q || '').trim().toLowerCase(), f = b.filt;
-  const list = pool.filter(e => q ? qMatch(q, bothNames(e.name) + ' ' + wbMusTxt(e) + ' ' + groupsOf(e).join(' ')) : groupsOf(e).includes(f)).sort((x, y) => (y.mine - x.mine) || lxByName(x, y));
-  if (!list.length) return '<p class="wb-sub wb-none">' + (q ? 'No exercise matches "' + esc(b.q) + '".' : 'No exercises here.') + '</p>';
-  return list.map(e => { const i = b.pick.indexOf(e.name), u = exImg(e.name);
-    return '<button class="lx-card' + (i >= 0 ? ' on' : '') + '" data-act="wb-tog" data-n="' + esc(e.name) + '" aria-pressed="' + (i >= 0) + '"><span class="lx-th">' + (u ? '<img src="' + u + '" alt="" loading="lazy">' : '') + (i >= 0 ? '<i class="wb-pcn">' + (i + 1) + '</i>' : '') + '</span>' +
-      '<span class="lx-nm">' + esc(bareName(e.name)) + (e.mine ? '' : ' <em class="wb-new">New</em>') + '</span></button>'; }).join('');
+  const f = b.filt, srch = f === 'search', q = srch ? String(b.q || '').trim().toLowerCase() : '';
+  if (srch && !q) return '<p class="ad-hint">Type a name, in English or Chinese. Spaces and dashes don\'t matter.</p>';
+  const list = pool.filter(e => srch ? qMatch(q, bothNames(e.name) + ' ' + wbMusTxt(e) + ' ' + groupsOf(e).join(' ')) : groupsOf(e).includes(f)).sort((x, y) => (y.mine - x.mine) || lxByName(x, y));
+  if (!list.length) return '<p class="ad-none">No exercise matches.</p>';
+  return list.map(e => { const i = b.pick.indexOf(e.name), n = bareName(e.name);
+    return '<div class="ad-row" data-act="wb-tog" data-n="' + esc(e.name) + '"><span class="ad-th">' + tdImg(e.name, true) + '</span><span class="ad-nm"><b>' + esc(n) + '</b>' + (e.mine ? (e.muscle ? '<small>' + esc(e.muscle) + '</small>' : '') : '<em>Not in your list</em>') + '</span>' +
+      '<button class="ad-add' + (i >= 0 ? ' in' : e.mine ? '' : ' pls') + '" aria-pressed="' + (i >= 0) + '" aria-label="' + esc(i >= 0 ? 'Remove ' + n : T_('Add *').replace('*', n)) + '">' + (i >= 0 ? '<i>' + (i + 1) + '</i>' : '+') + '</button></div>'; }).join('');
 }
-function wbKeep(fn) { const g = sel => { const el = document.querySelector(sel); return el ? el.scrollTop : 0; }, y = [g('.wb-sheet'), g('#wbList'), g('.wb-px .lx-rail')];
-  fn(); const p = (sel, v) => { const el = document.querySelector(sel); if (el) el.scrollTop = v; }; p('.wb-sheet', y[0]); p('#wbList', y[1]); p('.wb-px .lx-rail', y[2]); }
 function wbThumb(name) { const u = exImg(name); return '<i class="wb-th' + (u && picReview(name) ? ' rv' : '') + '">' + (u ? '<img src="' + u + '" alt="" loading="lazy">' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' + WB_IC.gym + '</svg>') + '</i>'; }
 function wbMusTxt(e) { const m = String(e.muscle || '').trim(); return m ? m.charAt(0).toUpperCase() + m.slice(1) : e.mus.join(', '); }
 function wbName(base, skip) { const W = wbState(), have = new Set(W.days.filter(d => d.id !== skip).map(d => d.name)); if (!have.has(base)) return base; for (let i = 2; ; i++) if (!have.has(base + ' ' + 'ABCDEFGHIJ'[i - 1])) return base + ' ' + 'ABCDEFGHIJ'[i - 1]; }
@@ -8541,8 +8562,8 @@ const WB_ACTIONS = {
   'wb-shuffle'() { const B = S.wb.b; B.shuf = (B.shuf || 0) + 3; const all = wbOptions(B); B.opts = all.length ? all : B.opts; B.oi = 0; render(); },
   'wb-oi'(b) { S.wb.b.oi = +b.dataset.v; render(); },
   'wb-use'() { const B = S.wb.b, o = B.opts[B.oi]; if (!o) return; const d = wbAddDay(WB_FOCUS.find(f => f[0] === B.focus)[1], o.map(e => e.name)); d.tpl = B.tpl === true; render(); toast(d.name + ' built. ' + (S.wb.sel ? 'Drag it onto a date, or tap a date.' : 'Added to the calendar.')); },
-  'wb-filt'(b) { S.wb.b.filt = b.dataset.v; S.wb.b.q = ''; wbKeep(render); const L = document.getElementById('wbList'); if (L) L.scrollTop = 0; },
-  'wb-tog'(b) { const B = S.wb.b, n = b.dataset.n, i = B.pick.indexOf(n); if (i < 0) B.pick.push(n); else B.pick.splice(i, 1); wbKeep(render); },
+  'wb-filt'(b) { const B = S.wb.b, k = b.dataset.v; if (B.filt === k) return; B.filt = k; B.q = ''; pkPaint(B, true); if (k === 'search') { const i = $('#wbQ'); if (i) try { i.focus({ preventScroll: true }); } catch (x) {} } },
+  'wb-tog'(b) { const B = S.wb.b, n = b.dataset.n, i = B.pick.indexOf(n); if (i < 0) B.pick.push(n); else B.pick.splice(i, 1); pkPaint(B); },
   'wb-tpl'(b) { const B = S.wb.b; B.tpl = B.tpl !== true; b.classList.toggle('on', B.tpl); b.setAttribute('aria-pressed', String(B.tpl)); b.textContent = B.tpl ? '✓ Template' : '+ Save as template'; },
   'wb-done'() { const W = S.wb, B = W.b, pool = wbPool(); if (!B.pick.length) return;
     const nm = String(B.name || '').trim().replace(/\s+/g, ' ');
@@ -10269,7 +10290,7 @@ document.addEventListener('input', e => {
   if (el.id === 'adQ') { S.adQ = el.value; adFilter(); return; }
   if (el.id === 'wbName') { if (S.wb) S.wb.pname = el.value; return; }
   if (el.id === 'shIn') { if (S.shIn) { S.shIn.txt = el.value; const pv = $('#shPrev'); if (pv) pv.innerHTML = shPrev(planFromLink(el.value)); } return; }
-  if (el.id === 'wbQ') { if (S.wb && S.wb.b) { S.wb.b.q = el.value; const L = $('#wbList'); if (L) L.innerHTML = wbPickList(S.wb.b, wbPool()); document.querySelectorAll('.wb-px .lx-tab').forEach(c => c.classList.toggle('on', !el.value.trim() && c.dataset.v === S.wb.b.filt)); } return; }
+  if (el.id === 'wbQ') { if (S.wb && S.wb.b) { S.wb.b.q = el.value; const L = $('#wbList'); if (L) L.innerHTML = wbPickList(S.wb.b, wbPool()); } return; }
   if (el.id === 'wbDayName') { if (S.wb && S.wb.b) S.wb.b.name = el.value; return; }
   if (el.id === 'wpQ') { S.wpQ = el.value; if (S.wpGrp) { S.wpGrp = ''; document.querySelectorAll('.lib-find .wp-grp.on').forEach(x => x.classList.remove('on')); } libFilter(); } else if (el.id === 'libQ') { S.libQ = el.value; }
 });
