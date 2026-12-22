@@ -2,6 +2,11 @@
 
 Newest first. The version number matches the full claude.ai app version at the time of each update; web-only updates in between add a sub-version (e.g. 0.2d.1). Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.4b.15 · 12/21/2026
+
+Matches the full app Ver 0.4b.15.
+- Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.
+
 ## 0.4b.13 · 12/21/2026
 
 Matches the full app Ver 0.4b.13.

@@ -1437,7 +1437,6 @@ body.home main .wrap { padding-top: 4px; }
 body.setup .top-fb, html.sheetpin .top-fb { display: none; }
 .lt { padding-right: 34px; } html body.home header.top .wrap { padding-right: calc(max(16px, env(safe-area-inset-right, 0px)) + 34px); }
 .fb-sheet { display: grid; gap: 10px; } .fb-sheet .fb-t { font-size: 19px; } .fb-sheet textarea { width: 100%; min-height: 110px; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; resize: vertical; } .fb-sheet .fb-pic img { max-height: 160px; border-radius: 10px; } .fb-sheet .hint { margin: 0; }
-.dock-back.by-add { right: calc(max(12px, env(safe-area-inset-right, 0px)) + 62px); color: var(--ink); }   /* Ver 0.4b.12: food list page, beside Add food */
 .dock-back:active { background: rgba(var(--brand-rgb), .08); color: var(--ink); }
 .dock-back.from { color: var(--ink); } .dock-back.from .db-arr { position: absolute; left: 3px; top: 5px; color: var(--muted); background: var(--surface, #fff); border-radius: 50%; padding: 1px; box-sizing: content-box; }
 #view .card[data-id].focus .fx-body { display: grid; gap: 8px; align-items: start; }
@@ -5546,13 +5545,12 @@ function render0() {
     if (bk) { const hid = !(pf || mf || (S.tab === 'today' && S.draft && S.draft.items.some(x => x.open))); if (bk.hidden !== hid) bk.hidden = hid;
     if (!bk.dataset.orig) bk.dataset.orig = bk.innerHTML;
     const to = pf ? 'today' : mf;
-    const ba = S.tab === 'food' && !!S.flogPage && !foodFuture();   /* Ver 0.4b.12: Add food keeps the right corner, so Back is a plain arrow to its left */
-    bk.classList.toggle('from', !!to && !ba); bk.classList.toggle('by-add', ba);
-    const bh = to && !ba ? navIcon(to, 22) + '<svg class="db-arr" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : bk.dataset.orig;
+    bk.classList.toggle('from', !!to);
+    const bh = to ? navIcon(to, 22) + '<svg class="db-arr" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : bk.dataset.orig;
     if (bk._h !== bh) { bk._h = bh; bk.innerHTML = bh; }
     const lb = to ? 'Back to ' + (to === 'home' ? 'Home' : navName(to)) : 'Back to all of today\'s exercises (keeps what you typed)'; setAt(bk, 'aria-label', lb); setAt(bk, 'title', to ? lb : 'Back to all exercises'); } }
   { let ad = $('#dockAdd'); const db0 = $('#dockBtn'); if (ad && ad.dataset.lg !== I18N.lang) { ad.remove(); ad = null; } /* Ver 0.4a.9: redrawn when the language changes */ if (!ad && db0) { db0.insertAdjacentHTML('afterend', DOCK_ADD); ad = $('#dockAdd'); if (ad) ad.dataset.lg = I18N.lang; }
-    if (ad) { const hid = !(S.tab === 'food' && !foodFuture() && PRIV_ID); if (ad.hidden !== hid) ad.hidden = hid; } }
+    if (ad) { const hid = !(S.tab === 'food' && !S.flogPage && !foodFuture() && PRIV_ID); /* Ver 0.4b.15 (user): no Add food on the Food logged page */ if (ad.hidden !== hid) ad.hidden = hid; } }
   { const db = $('#dockBtn'); if (db) { const dh = navIcon('home', 26); if (db._h !== dh || db.innerHTML === '') { db._h = dh; db.innerHTML = dh; } setAt(db, 'aria-label', 'Home (now on ' + navName(S.tab) + ')'); } }
   if (S.tab !== 'today' && S.sp) renderSetPick();
   if (S.tab !== 'today' && S.rcPop) rcPopRender();
@@ -7656,6 +7654,7 @@ async function addExercise() {
 // add a sub-version: 0.2d.1, 0.2d.2, ... until the artifact moves to 0.2e, then GitHub takes 0.2e (then 0.2e.1, ...).
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
   ['0.4b.13', '12212026', 'Matches the full app Ver 0.4b.13. Swiping left or right on a page no longer switches to another tab; tabs change only from Home and the Go to wheel. Swipes inside a page work as before (removing a row, months in Workouts, plan cards).'],
   ["0.4b.12", "12212026", "Matches the full app Ver 0.4b.12. Workouts page: a long row in the day card (exercise name and sets) gets smaller type so all of it shows, instead of ending in dots. Food: Suggested to fill the day is hidden while picked foods are waiting on the page to be logged, and comes back once they are logged or cancelled. Food logged page: the back arrow at the bottom no longer sits on top of Add food; it is now a plain arrow to its left. The suggestion cards show kcal in full (or just the number when there is no room), and opening This week's targets no longer makes the page wider than the screen."],
   ["0.4b.11", "12212026", "Matches the full app Ver 0.4b.11. Workouts page: tapping a day whose sets had several different weights (a long line) made the day card and the calendar wider than the screen; the line now ends in ... instead."],
