@@ -4674,6 +4674,7 @@ function qfRow(q) { return [String(q.name).trim(), qfUnit(q.unit), +q.per || (q.
 const QF_STARTER = (window.__wweb && window.__wweb.starterFoods) || [];
 function qfStarterMissing() { const have = new Set(S.qf.map(q => String(q.name).trim().toLowerCase())); return QF_STARTER.filter(r => !have.has(String(r[0]).trim().toLowerCase())); }
 async function qfAddStarter() {
+  if (netStop()) return;
   if (!S.mcp || S.qfSaving || !PRIV_ID) return;
   S.qfSaving = true; render();
   try {
@@ -4688,6 +4689,7 @@ async function qfAddStarter() {
   S.qfSaving = false; render();
 }
 async function saveQuickList(list, okMsg) {
+  if (netStop()) return false;
   if (!S.mcp || S.qfSaving) return false;
   const rows = list.filter(q => String(q.name).trim()).map(qfRow);
   S.qfSaving = true; render(); let ok = false;
@@ -4884,6 +4886,7 @@ function addFoodSheet() {
     '<button class="btn" data-act="fa-cancel"' + (busy ? ' disabled' : '') + '>Cancel</button></div></div></div>';
 }
 async function addFoodManual() {
+  if (netStop()) return;
   const f = S.addFood; if (!f || S.faBusy || !S.mcp) return;
   const name = String(f.name || '').trim().replace(/\s+/g, ' ').slice(0, 120), x = faNums(f);
   if (!name) { S.faMsg = 'Type the name of the food.'; S.faFocus = 'fa-name'; render(); return; }
@@ -4939,7 +4942,7 @@ function fplanSync() {
 }
 let fpT = 0;
 function fpSaveSoon() { clearTimeout(fpT); fpT = setTimeout(() => { try { fplanSync(); } catch (e) {} }, 600); }
-async function saveFood(one) { if (NU) { toast(smpOn() ? 'Sample data: nothing is saved.' : 'Test: nothing is saved in the new-user walkthrough.'); if (one) render(); return; }
+async function saveFood(one) { if (netStop()) { if (one) render(); return; }
   const E = S.est; if (!E || S.foodSaving || !S.mcp) { if (one) { if (!S.mcp) toast('Logging needs the Google Sheets connection.'); render(); } return; }
   if (one && foodFuture()) { toast(usOf(S.foodDay) + ' is still ahead: it stays in the plan. Log it on the day.'); render(); return; }
   if (one) { const x = one; if (!(String(x.name || '').trim() && (x.kcal || x.c || x.p || x.f))) { toast('Give it a name and some numbers first.'); render(); return; }
@@ -4987,6 +4990,7 @@ async function removeFoodRows(v, gone) {
   if (last > keepRows) await call('batch_clear_values', { spreadsheetId: PRIV_ID, ranges: ["'" + FOOD_TAB + "'!A" + (keepRows + 1) + ':J' + last] });
 }
 async function clearFoodDay() {
+  if (netStop()) return;
   if (!S.mcp) return;
   S.est = null; S.foodText = ''; S.foodPhoto = null;
   S.foodSaving = true; render();
@@ -5000,6 +5004,7 @@ async function clearFoodDay() {
   S.foodSaving = false; render();
 }
 async function deleteFood(row) {
+  if (netStop()) { render(); return; }
   if (!S.mcp) return;
   try {
     const v = valuesOf(await call('get_values', { spreadsheetId: PRIV_ID, range: FOOD_RANGE }));
@@ -5137,7 +5142,7 @@ function clearSent(sent) {
   saveDraft(true);
   if (left.length) toast('What you changed during the save is still on Today. Save again to add it.');
 }
-async function saveSession() { if (NU) { toast(smpOn() ? 'Sample data: nothing is saved.' : 'Test: nothing is saved in the new-user walkthrough.'); return; }
+async function saveSession() { if (netStop()) return;
   if (S.saving || !S.mcp) return;
   const d = S.draft;
   const entries = buildEntries(d);
@@ -5153,6 +5158,7 @@ async function saveSession() { if (NU) { toast(smpOn() ? 'Sample data: nothing i
   try {
     const res = await withTimeout(gs('api_save', entries, d.date, old), 60000);
     if (!res.added && !res.gone) {
+      if (S.archive) S.archive = mergeIntoArchive(S.archive, entries, d.date, old);
       S.problem = null;
       toast('Already saved: every set is already in the sheet for ' + usOf(d.date) + '.');
       setSync('ok', 'Synced ' + timeShort(Date.now()));
@@ -6030,6 +6036,7 @@ function tidySheet(l) {
     '<div class="row-acts tidy-acts"><button class="btn primary" data-act="tidy-run"' + (n && !busy ? '' : ' disabled') + '>' + (busy ? esc(S.tidyBusy) : 'Rename ' + n + ' exercise' + (n === 1 ? '' : 's')) + '</button></div></div></div>';
 }
 async function tidyRun() {
+  if (netStop()) return;
   const l = tidyList().filter(x => S.tidySel && S.tidySel.has(x[0])); if (!l.length || S.tidyBusy || !S.mcp) return;
   const map = new Map(l), swap = c => { const s0 = String(c == null ? '' : c), pre = (s0.match(/^\d+ /) || [''])[0], b = s0.slice(pre.length).trim(); return map.has(b) ? pre + map.get(b) : s0; };
   const step = t => { S.tidyBusy = t; render(); };
@@ -6738,7 +6745,7 @@ function manualAdjSheet() {
     '<div class="row-acts"><button class="btn primary" data-act="madj-save"' + (!any || S.foodSaving || !S.mcp ? ' disabled' : '') + '>' + (S.foodSaving ? 'Saving…' : 'Add to ' + (S.foodDay === todayIso() ? 'today' : usOf(S.foodDay))) + '</button><button class="btn" data-act="madj-cancel">Cancel</button></div>' +
     (!S.mcp ? '<p class="hint">Saving needs the Google Sheets connection.</p>' : '') + '</div></div>';
 }
-async function saveManualAdj() { if (NU) { toast(smpOn() ? 'Sample data: nothing is saved.' : 'Test: nothing is saved in the new-user walkthrough.'); return; }
+async function saveManualAdj() { if (netStop()) return;
   const m = S.manualAdj; if (!m || S.foodSaving || !S.mcp) return;
   const now = new Date(), time = "'" + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
   const rows = ADJ.filter(([k]) => +m[k]).map(([k, l, , kc]) => { const v = Math.round(+m[k] * 10) / 10;
@@ -7462,6 +7469,7 @@ async function addExerciseRemote(row, full) {
   return res && res.row;
 }
 async function addExercise() {
+  if (netStop()) return;
   if (S.newExBusy || !S.mcp) return;
   const c = nxCheck(S.newEx);
   if (c.err) { S.newExMsg = c.err; render(); return; }
@@ -7484,7 +7492,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Code tidy: old unused saving code removed.'],
+  ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
   ['0.4b.13', '12212026', 'Matches the full app Ver 0.4b.13. Swiping left or right on a page no longer switches to another tab; tabs change only from Home and the Go to wheel. Swipes inside a page work as before (removing a row, months in Workouts, plan cards).'],
@@ -7780,6 +7788,7 @@ function delCard() {
     '<button class="btn" data-act="del-close"' + (D.busy ? ' disabled' : '') + '>Cancel, keep my data</button></div></div></div>';
 }
 async function delEverything() {
+  if (netStop()) { S.delAll = null; render(); return; }
   if (S.isOwner) { S.delAll = null; render(); toast('Test only: nothing was deleted (the owner\'s Sheets are kept).'); return; }
   S.delAll = { busy: true }; render();
   try {
@@ -7878,6 +7887,10 @@ function nuEnd() {
    shows it is on, with Back to my data; it never changes the page height. */
 const K_SMPTIP = 'wlite.smptip.v1';
 function smpOn() { return !!(NU && NU.sample); }
+function netMsg() { return smpOn() ? 'Sample data: nothing is saved.' : 'Test: nothing is saved in the new-user walkthrough.'; }
+/* Ver 0.4b.18: every action that writes stops here while sample data or the walkthrough is on. Before, one that reads first
+   (deleting a food) waited, then ran on your own data after Back to my data. */
+function netStop() { if (NU) toast(netMsg()); return !!NU; }
 function smpPick(re, used) { return (S.exercises || []).find(e => re.test(e.name) && !used.has(e.name)); }
 function smpBase(n) {
   const T = [[/^bench press$/i, 65, 5], [/incline/i, 50, 5], [/lateral raise/i, 10, 1.25], [/triceps|pushdown|skull/i, 30, 2.5], [/pulldown/i, 70, 5],
@@ -8081,6 +8094,7 @@ const WC_ACTIONS = {
   },
   'wc-mk'() { S.wcPick.mk = true; render(); setTimeout(() => { const i = document.getElementById('wcName'); if (i) i.focus(); }, 60); },
   async 'wc-mk-add'(b) {
+    if (netStop()) return;
     const P = S.wcPick, el = document.getElementById('wcName'), k = b.dataset.w; if (!P || P.busy) return; P.mkName = el ? el.value : '';
     const c = nxCheck({ name: P.mkName, cat: 'core & cardio', unit: 'mins', muscle: 'cardio' });
     if (c.err) { P.msg = c.err; render(); return; }
@@ -8653,16 +8667,16 @@ function wkFx(fx) {
       a.onfinish = a.oncancel = () => { if (--left <= 0) el.style.zIndex = ''; }; }); }));
 }
 function wkDirty() { return !!S.wkBase && !wkSame(wkSnap(), S.wkBase); }
-function wkEdit(ask) { if (!S.wkBase) { S.wkBase = wkSnap(); try { localStorage.setItem(K_WBASE, JSON.stringify(S.wkBase)); } catch (e) {} } wkRec(() => wkApply(ask)); }
-function wkStartEdit() { if (S.wkEd) return; S.wkEd = true; if (!S.wkBase) { S.wkBase = wkSnap(); try { localStorage.setItem(K_WBASE, JSON.stringify(S.wkBase)); } catch (e) {} } }
-function wkClose() { S.wkEd = false; S.wkBase = null; try { localStorage.removeItem(K_WBASE); } catch (e) {} }
+function wkEdit(ask) { if (!S.wkBase) { S.wkBase = wkSnap(); store.set(K_WBASE, S.wkBase); } wkRec(() => wkApply(ask)); }
+function wkStartEdit() { if (S.wkEd) return; S.wkEd = true; if (!S.wkBase) { S.wkBase = wkSnap(); store.set(K_WBASE, S.wkBase); } }
+function wkClose() { S.wkEd = false; S.wkBase = null; store.del(K_WBASE); }
 /* Ver 0.3z.19: leaving the calendar (or closing the app) with unsaved week changes = Cancel. The start snapshot is also
    kept in localStorage (K_WBASE, this phone only) so a closed app puts the week back on its next start, once plans and
    the synced settings have loaded. Called at the top of render0. */
 const K_WBASE = K_WEEK.replace('carbweek', 'wkbase');
 function wkLeaveCheck() {
   document.body.classList.toggle('hm-cal', S.tab === 'home' && !!S.hmCal);
-  if (!S.wkBase) { try { const r = localStorage.getItem(K_WBASE); if (r) S.wkBase = JSON.parse(r); } catch (e) {} if (!S.wkBase) return; }
+  if (!S.wkBase) { S.wkBase = store.get(K_WBASE); if (!S.wkBase) return; }
   if ((S.tab === 'home' && S.hmCal) || !S.wp || S.wp.state !== 'ok' || !appSync.on) return;
   const b = S.wkBase; wkClose(); if (!wkSame(wkSnap(), b)) { wkRestore(b, true); setTimeout(() => toast('Unsaved week changes were discarded'), 0); }
 }
@@ -10680,6 +10694,7 @@ function iconPreSync() {
   const k = store.get(K_ICONP), ic = store.get(K_ICON); if (!k || (ic && ic.preset === k && ic.data)) return; const data = icPreUri(k); if (!data) return;
   store.set(K_ICON, { preset: k, data }); applyLogo(); }
 async function iconPreset(k) {
+  if (netStop()) return;
   const data = icPreUri(k); if (!data || !S.iconSheet) return;
   S.iconSheet = { busy: 'Setting your picture…' }; render();
   try { if (S.mcp) await withTimeout(gs('api_iconDel'), 60000); } catch (e) {   }
@@ -10809,6 +10824,7 @@ function renderIconSheet() {
     (I.busy || I.msg ? '<p class="hint fsh-note"' + (I.err ? ' style="color:var(--bad)"' : '') + '>' + esc(I.busy ? I.busy : I.msg) + '</p>' : '') + '</div></div>';
 }
 async function uploadIcon(file) {
+  if (netStop()) return;
   if (!S.iconSheet) return;
   S.iconSheet = { busy: 'Saving your icon to Google Drive…' }; render();
   let url = '';
@@ -10824,6 +10840,7 @@ async function uploadIcon(file) {
   finally { if (url) URL.revokeObjectURL(url); }
 }
 async function iconDefault() {
+  if (netStop()) return;
   const ic = store.get(K_ICON); if (!(ic && ic.data)) { S.iconSheet = null; render(); return; }
   S.iconSheet = { busy: 'Going back to the default logo…' }; render();
   try { await withTimeout(gs('api_iconDel'), 60000); store.del(K_ICON); store.del(K_ICONP); S.iconSheet = null; applyLogo(); render(); toast('Back to the default logo.'); }
