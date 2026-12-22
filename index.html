@@ -1709,7 +1709,7 @@ body.home header.top .sync { order: 4; flex: none; align-self: center; margin-to
 body.home .mx-card svg { max-width: min(330px, 40dvh); }
 body.home .mx-card { padding: 10px 10px 6px; gap: 0; margin-top: 0; }
 body.home main .wrap { gap: 12px; }
-body.home .mx-sum { font-size: 13px; }
+body.home .mx-sum { font-size: 13px; } .mx-h .mx-sum { text-align: start; }
 .nm-sheet .fld { display: grid; color: var(--muted); }
 .nm-sheet input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 17px; font-family: inherit; }
 .nm-sheet .acts { display: flex; gap: 8px; } .nm-sheet .acts .btn { flex: 1; padding-block: 12px; }
@@ -7592,7 +7592,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Removed: the sync status at the top; it now shows only when something needs you.'],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Removed: the sync status at the top; it now shows only when something needs you.'],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
@@ -9448,6 +9448,7 @@ function mxFit() { if (S.hmJ || performance.now() < (S.hmBusy || 0)) return; /* 
 function hmFitScreen() {
   if (S.tab !== 'home') return;
   const root = document.documentElement, svg = document.querySelector('body.home .mx-card svg'), st = document.querySelector('body.home .hm-start'), dock = $('#dock');
+  const y = performance.now() < (S.mxKeep || 0) ? window.scrollY : 0;   /* Week/Month was just tapped: stay where the page was scrolled to */
   root.style.removeProperty('--hm-cut'); if (svg) svg.style.maxWidth = ''; window.scrollTo(0, 0);
   const over = () => { if (!st || !dock || !st.previousElementSibling) return root.scrollHeight - innerHeight;
     /* Ver 0.4b.7: count the real gap above Start and its sticky offset, so Start never sits on the workout card */
@@ -9460,6 +9461,7 @@ function hmFitScreen() {
     svg.style.maxWidth = w + 'px';
   }
   const cut = root.scrollHeight - innerHeight; if (cut > 0 && over() <= 1) root.style.setProperty('--hm-cut', cut + 'px');
+  if (y) window.scrollTo(0, y);
 }
 function hmFitLater() { requestAnimationFrame(hmFitScreen); clearTimeout(window.__hfl); window.__hfl = setTimeout(hmFitScreen, 500); }
 try { document.fonts && document.fonts.ready.then(() => hmFitLater()); } catch (x) {}
@@ -9527,21 +9529,25 @@ function muscleCard() {
     MX_AXES.forEach((m, i) => { if (v[m]) { const [x, y] = pt(i, R * sc(v[m])); svg += '<circle class="mx-dot mg-' + (MX_GRP[m] || 'core') + '" data-i="' + i + '" data-x="' + x.toFixed(1) + '" data-y="' + y.toFixed(1) + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (3 + 7 * (max ? v[m] / max : 0)).toFixed(1) + '" style="--t:' + (max ? v[m] / max : 0).toFixed(2) + '"/>'; } });
   }
   /* Ver 0.4b.7: top and bottom labels (Chest, Legs, Core) carry their sets on the same line, so the chart needs less height */
-  MX_AXES.forEach((m, i) => {
+  const labs = (v, pv, total, pTot, max, seen) => MX_AXES.forEach((m, i) => {
     const c = Math.cos(ang(i)), sn = Math.sin(ang(i)), an = Math.abs(c) < .2 ? 'middle' : c > 0 ? 'start' : 'end', vert = Math.abs(sn) > .8 && I18N.lang !== 'ar';   /* Arabic reads right to left: keep the name over the sets there */
     const dl = total && pTot && v[m] !== pv[m] ? '<tspan class="mx-d ' + (v[m] > pv[m] ? 'up' : 'dn') + '"> ' + (v[m] > pv[m] ? '▲' : '▼') + Math.abs(v[m] - pv[m]) + '</tspan>' : '';
-    const num = '<tspan data-n="' + v[m] + '">' + v[m] + ' set' + (v[m] === 1 ? '' : 's') + '</tspan>' + dl, lc = 'mx-lab' + (total && v[m] === max ? ' top' : '');
+    const num = '<tspan' + (seen ? ' data-n="' + v[m] + '"' : '') + '>' + v[m] + ' set' + (v[m] === 1 ? '' : 's') + '</tspan>' + dl, lc = 'mx-lab' + (total && v[m] === max ? ' top' : '');
     if (vert) { const [x, y] = pt(i, R + 12), yy = sn < 0 ? y - 2 : y + 12;
       svg += '<text text-anchor="' + an + '" x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '"><tspan class="' + lc + '">' + m + '</tspan><tspan class="mx-num" dx="6">' + num + '</tspan></text>'; return; }
     const [x, y] = pt(i, R + 16);
     svg += '<text class="' + lc + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + an + '">' + m + '</text>' +
       '<text class="mx-num" x="' + x.toFixed(1) + '" y="' + (y + 17).toFixed(1) + '" text-anchor="' + an + '">' + num + '</text>';
   });
-  svg += '</svg>';
-  if (!total) svg = smpWrap(svg, '', 'Each saved set lights up the muscles it trains.');
-  return '<div class="mx-card" data-act="home-go" data-k="progress" role="link" aria-label="Muscles worked, open Progress"><div class="mx-h">' + (total && pTot ? '<button class="mx-cmp' + (S.mxCmp ? ' on' : '') + '" data-act="mx-cmp" aria-pressed="' + !!S.mxCmp + '">vs before</button>' : '<span></span>') + '<button class="mxd" data-act="mx-days" aria-label="' + (days === 30 ? 'Showing the last 28 days. Tap for the last 7 days.' : 'Showing the last 7 days. Tap for the last 28 days.') + '"><span class="mxd-st">' +
+  labs(v, pv, total, pTot, max, true);
+  /* Ver 0.5 (user): the other period's labels are in the chart too, unseen, so mxFit gives Week and Month the same size and place */
+  const sum = o => MX_AXES.reduce((a, m) => a + o[m], 0), od = days === 30 ? 7 : 30, ov = muscleSets(od), op = muscleSets(od, true), oTot = sum(ov);
+  svg += '<g opacity="0" aria-hidden="true">'; labs(ov, op, oTot, sum(op), Math.max.apply(null, MX_AXES.map(m => ov[m])), false); svg += '</g></svg>';
+  const none = total ? '' : '<p class="mx-sum">No saved sessions in the last ' + (days === 30 ? '28' : '7') + ' days</p>';   /* beside the switch when only this period is empty, so the chart stays put */
+  if (!total) svg = smpWrap(svg, '', oTot ? '' : 'Each saved set lights up the muscles it trains.');
+  return '<div class="mx-card" data-act="home-go" data-k="progress" role="link" aria-label="Muscles worked, open Progress"><div class="mx-h">' + (total && pTot ? '<button class="mx-cmp' + (S.mxCmp ? ' on' : '') + '" data-act="mx-cmp" aria-pressed="' + !!S.mxCmp + '">vs before</button>' : oTot && none || '<span></span>') + '<button class="mxd" data-act="mx-days" aria-label="' + (days === 30 ? 'Showing the last 28 days. Tap for the last 7 days.' : 'Showing the last 7 days. Tap for the last 28 days.') + '"><span class="mxd-st">' +
     [30, 7].map(d => '<span class="mxd-b d' + d + (d === days ? ' on' : '') + '" aria-hidden="true">' + (d === 30 ? 'Month' : 'Week') + '</span>').join('') + '</span></button></div>' + svg +
-    (total ? '' : '<p class="mx-sum">No saved sessions in the last ' + (days === 30 ? '28' : '7') + ' days</p>') + '</div>';
+    (oTot ? '' : none) + '</div>';
 }
 function hmRing(q, color, val, lab, k, o) {
   const C = 2 * Math.PI * 40, f = Math.max(0, Math.min(1, q || 0)), i = (o && o.i) || 0, base = i * 140, T = 38;
@@ -10018,10 +10024,11 @@ const ACTIONS = {
   'mx-cmp'(b, it, e, act) { S.mxCmp = !S.mxCmp; const card = b.closest('.mx-card'); if (card) { const p = card.querySelector('.mx-prev'); if (p) p.classList.toggle('on', S.mxCmp); } b.classList.toggle('on', S.mxCmp); b.setAttribute('aria-pressed', String(S.mxCmp)); },
   'mx-days'(btn, it, e, act) { const d = S.mxDays === 30 ? 7 : 30; S.mxDays = d; store.set('wlite.mxdays.v1', d);
     const st = btn.querySelector('.mxd-st'), reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!st || reduce) { render(); return; }
+    const go = () => { S.mxKeep = performance.now() + 900; render(); };
+    if (!st || reduce) { go(); return; }
     st.querySelectorAll('.mxd-b').forEach(x => { x.classList.toggle('on', x.classList.contains('d' + d)); });
     btn.setAttribute('aria-label', 'Showing ' + d + ' days. Tap for ' + (d === 7 ? 30 : 7) + ' days.');
-    setTimeout(render, 460); },
+    setTimeout(go, 460); },
   'dock-home'(b, it, e, act) { if (S.tab === 'home' && S.hmCal) { S.hmCal = null; S.hmCalSel = null; S.mxCmp = true; render(); window.scrollTo(0, 0); pageAnim('back'); return; } goTab('home', b); },
   'soma'(b, it, e, act) { store.set(K_SOMA, b.dataset.k); render(); saveFoodSet();     toast('Body type: ' + SOMA[b.dataset.k].en + '. Targets updated.'); },
   'fu'(b, it, e, act) { { const i = $('#fkg'); S.fkgDraft = i ? i.value : ''; store.set(K_WUNIT, b.dataset.k); render(); saveFoodSet(); return; } },
