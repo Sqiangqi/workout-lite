@@ -126,6 +126,8 @@ html.smp-on #sync { display: none; } html.smp-on header.top .hrow { position: re
 .smp-flag > span { display: grid; line-height: 1.05; } .smp-flag > span small { opacity: .8; }
 .lt.smp .lt-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .smp-card { display: grid; gap: 8px; padding: 16px 16px 14px; border: 1.5px dashed rgba(var(--gold-rgb), .75); } .smp-card b { font-size: 17px; } .smp-card span { font-size: 14px; opacity: .8; } .smp-card .btn { justify-self: start; margin-top: 4px; }
+#verNote { align-items: center; padding: 24px; } .vn { display: grid; gap: 12px; width: min(350px, 100%); max-height: 100%; overflow: auto; background: var(--surface); border-radius: 14px; padding: 20px 20px 16px; box-shadow: 0 12px 36px rgba(0,0,0,.35); } #vnT { font: 700 18px/1.3 var(--font-display); }
+html[lang="ar"] .vn { direction: rtl; } html[lang="ar"] body .vn li { unicode-bidi: normal; } .vn ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 12px; } .vn li::marker { font-weight: 700; } .vn p { margin: 2px 0 0; font-size: 14px; color: var(--muted); } .vn .btn { justify-self: end; min-width: 72px; }
 .smp-tip { display: grid; gap: 10px; } .smp-tip-t { font-size: 19px; } .smp-tip p { margin: 0; }
 html[lang="ar"] body :is(p, span, b, small, div, button, label, h1, h2, h3, h4, li, td, th, i, em, strong, a, option, input, textarea, text, tspan) { unicode-bidi: plaintext; }
 </style>
@@ -3599,6 +3601,8 @@ I18N.load({"Remove *?": "去掉*？", "Remove exercise": "去掉动作", "Its re
 I18N.load({"Remove *?": "إزالة *؟", "Remove exercise": "إزالة التمرين", "Its recorded set is removed too.": "ستُزال مجموعته المسجلة أيضًا.", "Its # recorded sets are removed too.": "ستُزال مجموعاته المسجلة (#) أيضًا."}, 'ar');
 I18N.load({"# exercises": "# 个动作", "# exercise": "# 个动作", "Change rest time": "修改休息时间", "Rest time": "休息时间", "Start rest #": "开始休息 #", "My week overview. Opens the calendar, where this week's workouts can be moved": "我的一周概览。打开日历，可以移动本周的训练"});
 I18N.load({"Change rest time": "تغيير وقت الراحة", "Rest time": "وقت الراحة", "Start rest #": "ابدأ الراحة #", "My week overview. Opens the calendar, where this week's workouts can be moved": "نظرة عامة على أسبوعي. يفتح التقويم، حيث يمكن نقل تمارين هذا الأسبوع"}, 'ar');
+I18N.load({"Patch # is live": "补丁 # 已上线", "Offline use": "离线使用", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "无网络时可记录训练和饮食，恢复连接后同步至 Google 表格。", "Improved interface": "界面改进", "Updated Add food and exercise selection screens.": "更新了添加食物和选择动作页面。", "Bug fixes": "问题修复", "Improved loading and display.": "改进了加载和显示。", "OK": "确定"});
+I18N.load({"Patch # is live": "التحديث # متاح الآن", "Offline use": "الاستخدام دون إنترنت", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "يمكن تسجيل التمارين والطعام دون إنترنت، وتتم المزامنة مع جداول بيانات Google بعد عودة الاتصال.", "Improved interface": "تحسين الواجهة", "Updated Add food and exercise selection screens.": "تحديث شاشتي إضافة الطعام واختيار التمارين.", "Bug fixes": "إصلاح الأخطاء", "Improved loading and display.": "تحسين التحميل والعرض.", "OK": "موافق"}, 'ar');
 /* Ver 0.3v.21 (user 2026-11-30: right after opening the app, the food box in Add food ignored the first swipes for a couple of
    seconds): touch handlers that can block a scroll (passive: false) used to sit on the whole document, so on the iPhone EVERY
    scroll had to wait for the app to answer first, and while the app was busy loading the Sheet the swipe stalled or was lost.
@@ -4547,7 +4551,7 @@ function splashOff() {
   if (window.__away > Date.now()) { setTimeout(splashOff, 150); return; } /* on the way to Google and back: the loading screen stays */
   if (window.__boot && window.__boot.was != null && !store.get(K_THEME) && window.__boot.was !== sysDark() && Date.now() < (S.lookHeld = S.lookHeld || Date.now() + 600)) { setTimeout(splashOff, 100); return; } /* Auto: the phone can report light first and dark a moment later */
   if (!store.get(K_THEME) && !LOOK_PV && sysDark() !== (document.documentElement.getAttribute('data-theme') === 'dark')) { applyTheme(); render(); }
-  splashUp = false; setTimeout(() => { if (S.tab !== 'food') exPicsFetch(); }, 900); // Ver 0.3v.13: no picture download while on Food; Today / Library load them when shown
+  splashUp = false; setTimeout(verNote, 500); setTimeout(() => { if (S.tab !== 'food') exPicsFetch(); }, 900); // Ver 0.3v.13: no picture download while on Food; Today / Library load them when shown
   const d = document.getElementById('splash'); if (!d) { setTimeout(hmStart, 480); return; }
   const mk = d.querySelector('.sp-mark'), im = d.querySelector('#splashLogo'), lg = document.querySelector('img.logo'), lr = lg && lg.getBoundingClientRect();
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7620,7 +7624,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Removed: the sync status at the top; it now shows only when something needs you.'],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens."], ["Bug fixes", "Improved loading and display."]]],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
@@ -8014,6 +8018,7 @@ function nuEnd() {
    typed weight if none is set. smpEnd() puts the real state back. Offered in Settings > Sample data (above About), on an empty
    Home (card), and once in a pop-up for someone with nothing logged. A small flag beside the page title (header on Home)
    shows it is on, with Back to my data; it never changes the page height. */
+const K_VERNOTE = 'wlite.vernote.v1';
 const K_SMPTIP = 'wlite.smptip.v1';
 function smpOn() { return !!(NU && NU.sample); }
 function netMsg() { return smpOn() ? 'Sample data: nothing is saved.' : 'Test: nothing is saved in the new-user walkthrough.'; }
@@ -8101,6 +8106,14 @@ function smpSection() {
     '<p>See the app filled with about six weeks of workouts, two weeks of food and a sample week plan, so you can see what every tab does.</p>' +
     '<p class="hint">It stays on this phone only: nothing goes to your Google Sheet, and nothing you do while it is on is saved.</p>' +
     '<div class="row-acts">' + (on ? '<button class="btn primary" data-act="smp-end">Back to my data</button>' : '<button class="btn primary" data-act="smp-start">Try with sample data</button>') + '</div></div>';
+}
+/* Ver 0.5: the short notes of the newest version that has them (4th part of its APP_VERSIONS entry). Once per version, only right after opening on Home; not for new users */
+function verNote() {
+  const n = APP_VERSIONS.find(x => x[3]); if (!n || store.get(K_VERNOTE) === n[0]) return;
+  if (!S.fastStart) { store.set(K_VERNOTE, n[0]); return; }
+  if (S.tab !== 'home' || S.hmCal || S.testMode || NU || S.ob || S.welcome || S.a2hs || draftHasWork(S.draft) || T.end > Date.now() || document.querySelector('.sheet-bg')) return;
+  document.body.insertAdjacentHTML('beforeend', '<div id="verNote" class="sheet-bg" data-act="vn-x"><div class="vn" role="dialog" aria-modal="true" aria-labelledby="vnT" data-act="noop"><b id="vnT">Patch ' + esc(n[0]) + ' is live</b><ol>' +
+    n[3].map(x => '<li><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p></li>').join('') + '</ol><button class="btn primary" data-act="vn-x">OK</button></div></div>');
 }
 function smpDeco() {
   const on = smpOn(), v = document.getElementById('view');
@@ -9799,6 +9812,7 @@ function itemOf(el) { const c = el.closest('[data-id]'); return c && S.draft ? S
 const ACTIONS = {
   'smp-start'(b, it, e, act) { S.smpTip = false; const t = document.getElementById('smpTip'); if (t) t.remove(); if (smpOn()) return; if (NU) { toast('Test: in the app this turns on sample data.'); nuA2hs(); return; } if (S.testMode) { toast('Leave test mode first.'); return; } smpStart(); },
   'smp-end'(b, it, e, act) { smpEnd(); },
+  'vn-x'() { store.set(K_VERNOTE, APP_VERSIONS.find(x => x[3])[0]); const w = document.getElementById('verNote'); if (w) w.remove(); },
   'smp-tip-x'(b, it, e, act) { S.smpTip = false; const t = document.getElementById('smpTip'); if (t) t.remove(); nuA2hs(); },
   ...WB_ACTIONS,
   ...WK_ACTIONS,
@@ -10935,7 +10949,7 @@ function a2hsStandalone() { try { return navigator.standalone === true || matchM
 function a2hsAuto() {
   let framed = true; try { framed = window.top !== window.self; } catch (e) {}
   const E = a2hsEnv();
-  if (framed || a2hsStandalone() || store.get(K_A2HS) || S.a2hs || S.ob) return;
+  if (framed || a2hsStandalone() || store.get(K_A2HS) || S.a2hs || S.ob || document.getElementById('verNote')) return;
   S.a2hs = { test: false, desk: !(E.ios || E.android) }; renderA2hs();
 }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.a2hsPrompt = e; if (S.a2hs) renderA2hs(); });
