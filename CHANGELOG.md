@@ -24,7 +24,8 @@ Workout Lite.
 - Progress: the labels on the chart no longer overlap, and the newest weight is beside its point.
 - Home: on short phones, Start workout no longer covers the last workout.
 - Home: the food card shows calories and protein with larger numbers and the ring on the right; the cards sit closer together.
-- Color themes: all eight are redrawn for the Studio style, light and dark, with a soft background on Home, one accent color that goes from pale to deep, and a bottom bar that belongs to the theme, with a thin line on top. Animal Crossing (mint and sky blue) takes the place of Forest + Mint.
+- Color themes: all eight are redrawn, light and dark, with a soft background on Home, one accent color that goes from pale to deep, and a bottom bar that belongs to the theme, with a thin line on top. Animal Crossing (mint and sky blue) takes the place of Forest + Mint.
+- Style: Studio is now the only style, so there is no Style choice in Settings and setup any more. The color theme Navy + Gold is now called Go Blue. The picked color theme and light or dark stay as they were.
 - Food rings and meters have a thin edge in the light look, so the empty part is easier to see. The tab wheel icons are dark in the light Studio look.
 - Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too.
 - Google Drive: a warning shows when the Sheet is in the trash.
