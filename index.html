@@ -2007,10 +2007,6 @@ body.wb-dragging { -webkit-user-select: none; user-select: none; }
 .wb-sum2 { margin: 10px 4px 0; font-size: 15px; color: var(--muted); } .wb-sum2 b { color: var(--ink); }
 :root[data-theme="dark"] .wb-navb, :root[data-theme="dark"] .wb-blue, :root[data-theme="dark"] .wb-new { color: #4ea1ff; }
 .wb-r { box-sizing: border-box; }
-.wu-tabs { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
-.wu-tabs::-webkit-scrollbar { display: none; }
-.wu-tab { flex: 0 0 auto; height: 32px; padding: 0 14px; border: 0; border-radius: 16px; background: rgba(120,120,128,.14); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1; font-family: inherit; cursor: pointer; transition: background .2s, color .2s; }
-.wu-tab.on { background: var(--brand); color: var(--gold); }
 /* Ver 0.4a.8: recording page for weight and pull-up exercises (cardRec). Fixed layout, nothing scrolls: the picture takes
    the space left over; the set card and the bottom row (Finished tile, rest timer) have fixed heights. */
 #view .card[data-id].focus.rc { --rcg: var(--pal-g, var(--gold)); gap: 8px; }
@@ -2075,7 +2071,6 @@ button.tm-ring { border: 0; background: none; color: var(--ink); cursor: pointer
 .rcp::before { content: ''; position: absolute; left: 14px; right: 14px; top: 112px; height: 40px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--pal-g, var(--gold)); pointer-events: none; }
 :root[data-theme="dark"] .rc-rec { color: var(--rcg); }
 @media (prefers-reduced-motion: reduce) { .rcp, .rcp-bg, .rc-num.flash { animation: none; } }
-.wu-tab { display: inline-flex; align-items: center; } /* Ver 0.4a.4: the name sits in the middle of the pill (it is a span, so it sat at the top) */
 .wu-ed { flex: 0 0 auto; width: 32px; height: 32px; border: 1.5px dashed rgba(120,120,128,.5); border-radius: 50%; background: none; color: var(--muted); font-size: 17px; font-weight: 600; line-height: 1; font-family: inherit; display: grid; place-items: center; cursor: pointer; }
 .wu-row { width: 100%; display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 10px 2px; border: 0; border-top: .5px solid var(--line); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .wu-row span { flex: 1; } .wu-row b { font-weight: 500; color: var(--muted); }
@@ -6484,7 +6479,7 @@ function cardToday(it) { return isTimed(it.name) && !isCount(it.name) ? cardTime
    space left), name, one info line (body weight chip on pull-ups), the current set big with dots for the others and one
    Record button, then the square Finished tile and the rest timer at the bottom. Tapping a number pops a wheel out of it;
    where the wheel stops is saved. Record marks the set done (s.dn = 1), starts the rest and moves to the next set. */
-function rcDone(it, s) { return s.dn != null ? !!s.dn : String(s.w == null ? '' : s.w).trim() !== '' && (isTimed(it.name) || String(s.r == null ? '' : s.r).trim() !== ''); }
+function rcDone(it, s) { return s.t0 || s.m ? false : s.dn != null ? !!s.dn : String(s.w == null ? '' : s.w).trim() !== '' && (isTimed(it.name) || String(s.r == null ? '' : s.r).trim() !== ''); }
 function rcCur(it) { const n = it.sets.length; if (it.cur != null && it.cur < n) return it.cur; const i = it.sets.findIndex(x => !rcDone(it, x)); return i < 0 ? n - 1 : i; }
 function rcFields(it) { return isCount(it.name) ? [['w', 'reps']].concat(noBand(it.name) ? [] : [['b', 'band help']]) : [['w', unitOf(it.name)], ['r', 'reps']]; }
 function rcVal(it, i, k) { const s = it.sets[i]; if (k === 't') return tmVal(it, i); if (k === 'b') return s.bo != null || s.dn != null ? (sBandOn(it, s) ? +sBandLbs(it, s) || 0 : 0) : (sBandOn(it, s) ? +sBandLbs(it, s) || 0 : 0);
@@ -6492,14 +6487,14 @@ function rcVal(it, i, k) { const s = it.sets[i]; if (k === 't') return tmVal(it,
 function rcShow(it, k, v) { return k === 't' ? (tmU(it) === 60 ? fmt(+v) + ' min' : fmtSw(v * 1000)) : k === 'b' ? (+v ? fmt(+v) + ' lbs' : 'no band') : fmt(+v); }
 const RC_PEN = '<svg class="rc-pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
 function tmU(it) { return unitOf(it.name) === 'mins' ? 60 : 1; }
-/* it.goal = the time chosen (the timer stops there; Dead Hang counts on), set.t0 = running since, set.tb = seconds before that, set.ts = seconds shown */
+/* it.goal = the time chosen (the timer stops there; Dead Hang counts on), set.t0 = running since, set.tb = seconds before that, set.ts = seconds shown, set.m = measured by the timer: it counts at once, Record or Finished only checks it off */
 function tmGoal(it) { return it.goal || (parseFloat(lastTime(it.name)) || (tmU(it) === 60 ? 10 : 30)) * tmU(it); }
 function tmSec(it, i) { const st = it.sets[i]; if (st.t0) { const v = (st.tb || 0) + (Date.now() - st.t0) / 1000; return isStopwatch(it.name) ? v : Math.min(v, tmGoal(it)); }
   return st.ts > 0 ? st.ts : +st.w > 0 ? +st.w * tmU(it) : tmGoal(it); }
 function tmVal(it, i) { const v = tmSec(it, i); return tmU(it) === 60 ? Math.max(.1, Math.round(v / 6) / 10) : Math.max(1, Math.round(v)); }
-function tmStop(it) { let any = false; it.sets.forEach((y, i) => { if (!y.t0) return; const v = tmSec(it, i); delete y.t0; if (v < 1) { if (y.was) y.dn = 1; return; } y.tb = y.ts = v; y.w = String(tmVal(it, i)); y.dn = 0; it.ran = 1; any = true; }); return any; }
-/* a time the timer measured counts without a tap on Record */
-function tmCount(it) { tmStop(it); const y = it.sets[rcCur(it)]; if (it.ran && !rcDone(it, y)) y.dn = 1; it.ran = 0; }
+function tmStop(it) { let any = false; it.sets.forEach((y, i) => { if (!y.t0) return; const v = tmSec(it, i); delete y.t0; if (v < 1) return; y.tb = y.ts = v; y.w = String(tmVal(it, i)); delete y.dn; y.m = 1; any = true; }); return any; }
+/* checks off what the timer measured; Finished also takes a time chosen by hand */
+function tmCount(it, fin) { tmStop(it); const c = it.sets[rcCur(it)]; it.sets.forEach(y => { if (y.m || (fin && y === c && y.w !== '')) { y.dn = 1; delete y.m; } }); }
 function tmText(it, i) { return fmtSw(Math.floor(tmSec(it, i) + .001) * 1000); }
 function tmPct(it, i) { const st = it.sets[i]; return isStopwatch(it.name) ? (st.t0 ? tmSec(it, i) % 60 / 60 : 0) : st.t0 || st.tb ? Math.min(1, tmSec(it, i) / tmGoal(it)) : 0; }
 function tmRing(it, c) { const st = it.sets[c], run = !!st.t0, p = tmPct(it, c), part = !run && st.tb && !rcDone(it, st);
@@ -6512,7 +6507,7 @@ setInterval(() => { if (!S.draft) return; const it = S.draft.items.find(x => x.o
     const pg = document.querySelector('.tm-ring .rt-pg'), ck = document.querySelector('.tm-ring .rt-clk'), p = tmPct(it, i); if (el && pg) pg.setAttribute('stroke-dashoffset', rtOff('run', p)); if (el && ck) ck.style.setProperty('--a', rtDeg(p) + 'deg'); }
   if (!T.end && document.querySelector('#view .tm-pg #restTimer')) render();
 }, 200);
-function wuPill(it) { return '<button class="rc-bw rc-wm" data-act="wc-open" data-w="w" data-id="' + it.id + '" aria-label="Change your warm-up">' + '<span>' + esc(wuLabel(it.name)) + '</span> ✎</button>'; }
+function wuPill(it) { return '<button class="rc-bw rc-wm" data-act="wc-open" data-w="w" data-id="' + it.id + '" aria-label="Change your warm-up"' + (it.sets.some(y => y.t0) ? ' disabled' : '') + '>' + '<span>' + esc(wuLabel(it.name)) + '</span> ✎</button>'; }
 function cardTime(it) {
   const warm = isWu(it), n = it.sets.length, sets = n > 1 || isStopwatch(it.name), c = rcCur(it), x = it.sets[c], dn = rcDone(it, x), run = !!x.t0, add = n < 8, all = it.sets.every(y => rcDone(it, y));
   const dots = !sets ? '' : '<span class="rc-dts">' + it.sets.map((y, i) => { const d = rcDone(it, y); return '<button class="rc-dt' + (d ? ' ok' : '') + (i === c ? ' cur' : '') + '" data-act="rc-pick" data-i="' + i + '" aria-label="Set ' + (i + 1) + (d ? ', recorded' : '') + '"' + (run ? ' disabled' : '') + '>' +
@@ -6550,7 +6545,7 @@ function T_(t) { const a = [].slice.call(arguments, 1); let i = 0; return t.repl
 let rcSaveT = 0;
 function rcSet(it, i, k, v) {
   const st = it.sets[i]; if (!st) return;
-  if (k === 't') { const d = rcDone(it, st); st.w = String(v); st.ts = v * tmU(it); st.tb = 0; it.goal = st.ts; it.ran = 0; if (!d) st.dn = 0; return; }
+  if (k === 't') { const d = rcDone(it, st); st.w = String(v); st.ts = v * tmU(it); st.tb = 0; it.goal = st.ts; if (!d && !st.m) st.dn = 0; return; }
   if (k === 'b') { pinBands(it); st.bo = +v > 0; st.b = +v > 0 ? String(v) : ''; if (+v > 0) it.band = { on: true, lbs: String(v) }; }
   else { if (isCount(it.name) && st.bo == null) { st.bo = sBandOn(it, st); st.b = sBandLbs(it, st); } st[k] = String(v); }
   if (!st.dn) st.dn = 0;
@@ -10037,7 +10032,7 @@ const ACTIONS = {
   },
   'focus-back'(b, it, e, act) { if (it) { if (isTimed(it.name) && !isCount(it.name) && (isStopwatch(it.name) || !it.sets.some(y => y.t0))) tmCount(it); it.open = false; if (S.active && S.active.id === it.id) S.active = null; saveDraft(); render(); pageAnim('back'); revealCard(it.id); } },
   'finish'(b, it, e, act) {
-    if (it) { if (isTimed(it.name) && !isCount(it.name)) tmCount(it); it.open = false; it.done = true; if (S.active && S.active.id === it.id) S.active = null;
+    if (it) { if (isTimed(it.name) && !isCount(it.name)) tmCount(it, true); it.open = false; it.done = true; if (S.active && S.active.id === it.id) S.active = null;
       S.justDone = it.id; setTimeout(() => { if (S.justDone === it.id) S.justDone = null; }, 900);
       saveDraft(); render(); }
   },
@@ -10057,7 +10052,7 @@ const ACTIONS = {
   'ad-common'(b) { const c = NX_COMMON.find(x => x[0] === b.dataset.name); if (!c) return; S.newEx = nxFrom(c); S.newExOpen = true; S.newExMsg = ''; S.newExToday = true; render(); },
   'add-close'(b, it, e, act) { S.addOpen = false; render(); },
   'add-ex'(b, it, e, act) { const re = adAdd(b.dataset.name); render(); toast(re ? 'Your saved sets are open again. The next save replaces them.' : bareName(b.dataset.name) + ' added.'); },
-  'save'(b, it, e, act) { S.confirm = true; render(); },
+  'save'(b, it, e, act) { S.draft.items.forEach(x => { if (isTimed(x.name) && !isCount(x.name)) { x.sets.forEach(y => { if (y.dn) delete y.t0; }); tmCount(x); } }); S.confirm = true; render(); },
   'wd-more'(b, it, e, act) { S.moreDate = todayIso(); if (S.draft && !draftHasWork(S.draft)) { S.draft = { date: todayIso(), items: [], done: true }; saveDraft(); } render(); },
   'save-no'(b, it, e, act) { S.confirm = false; render(); },
   'save-yes'(b, it, e, act) { if (S.tmDemo) {
@@ -10450,8 +10445,8 @@ const ACTIONS = {
   'sp-top'(b, it, e, act) { const c = spItem(); if (c) { const t = topSet(c.name), st = c.sets[S.sp.i]; st.w = t.w; if (t.r) st.r = t.r; $('#setPick').dataset.sig = ''; saveDraft(); render(); } },
   'sp-clear'(b, it, e, act) { const c = spItem(); if (c) { const st = c.sets[S.sp.i]; st.w = ''; st.r = ''; $('#setPick').dataset.sig = ''; saveDraft(); render(); } },
   /* Ver 0.4a.8: recording page */
-  'rc-pick'(b, it) { if (it) { it.cur = +b.dataset.i; S.rcPop = null; render(); } },
-  'rc-add'(b, it) { if (!it || it.sets.length >= 8) return; const prev = it.sets[it.sets.length - 1];
+  'rc-pick'(b, it) { if (it) { if (isTimed(it.name) && !isCount(it.name)) tmCount(it); it.cur = +b.dataset.i; S.rcPop = null; render(); } },
+  'rc-add'(b, it) { if (!it || it.sets.length >= 8) return; if (isTimed(it.name) && !isCount(it.name)) tmCount(it); const prev = it.sets[it.sets.length - 1];
     it.sets.push({ w: '', r: '', pw: prev ? (prev.w || prev.pw || '') : '', pr: prev ? (prev.r || prev.pr || '') : '' }); it.cur = it.sets.length - 1; saveDraft(); render(); },
   'rc-rec'(b, it) { if (!it) return; const i = +b.dataset.i, st = it.sets[i]; if (!st) return;
     if (rcDone(it, st)) { st.dn = 0; it.cur = i; saveDraft(); render(); return; }
@@ -10463,11 +10458,11 @@ const ACTIONS = {
     saveDraft(); startTimer(restSec()); render(); },
   'rc-wheel'(b, it) { if (!it) return; const r = b.getBoundingClientRect(); S.rcPop = { id: it.id, i: +b.dataset.i, k: b.dataset.k, x: r.left + r.width / 2, y: r.top + r.height / 2 }; rcPopRender(); },
   'tm-go'(b, it) { if (!it) return; const i = +b.dataset.i, st = it.sets[i];
-    if (st.t0) tmStop(it); else { primeBeep(); st.was = rcDone(it, st); if (st.was) { st.dn = 0; st.tb = 0; } st.t0 = Date.now(); }
+    if (st.t0) tmStop(it); else { primeBeep(); if (rcDone(it, st)) st.tb = 0; st.t0 = Date.now(); }
     saveDraft(); render(); },
   'tm-rec'(b, it) { if (!it) return; const i = +b.dataset.i, st = it.sets[i]; if (!st) return;
-    if (rcDone(it, st)) { st.dn = 0; it.cur = i; saveDraft(); render(); return; }
-    tmStop(it); st.w = String(tmVal(it, i)); st.dn = 1; st.tb = 0; it.ran = 0; const nx = it.sets.findIndex(y => !rcDone(it, y)); it.cur = nx >= 0 ? nx : i;
+    if (rcDone(it, st)) { st.dn = 0; st.w = ''; it.cur = i; saveDraft(); render(); return; }
+    tmStop(it); st.w = String(tmVal(it, i)); st.dn = 1; delete st.m; st.tb = 0; const nx = it.sets.findIndex(y => !rcDone(it, y)); it.cur = nx >= 0 ? nx : i;
     try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {} saveDraft(); if (!isWu(it)) startTimer(restSec()); render(); },
   'rc-close'() { const box = document.getElementById('rcPop'), p = box && box.querySelector('.rcp');
     if (p && !matchMedia('(prefers-reduced-motion: reduce)').matches) { p.classList.add('out'); box.querySelector('.rcp-bg').classList.add('out'); setTimeout(() => { S.rcPop = null; render(); }, 150); }
