@@ -19,10 +19,12 @@ Workout Lite.
 - Patch notes: a short window on Home, once after an update.
 - Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards.
 - New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words.
-- Last workout on Home: swiping up or down on the body part letters switches between them and the names of the most trained body parts, up to four; a tap still opens the summary, which shows the same look.
+- Last workout on Home shows the names of the most trained body parts, up to four; a tap still opens the summary.
 - Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off.
 - Progress: the labels on the chart no longer overlap, and the newest weight is beside its point.
 - Home: on short phones, Start workout no longer covers the last workout.
+- Black + Gold: cleaner page and gray colors, a clearer gold with a faint shine, dark text on light pages, and thin edges in the dark look.
+- Food rings and meters have a thin edge, so the empty part is easier to see. The tab wheel icons are dark in the light Studio look.
 - Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too.
 - Google Drive: a warning shows when the Sheet is in the trash.
 - Code tidy: code that was no longer used was removed.
