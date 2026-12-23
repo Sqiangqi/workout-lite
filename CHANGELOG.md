@@ -23,7 +23,7 @@ Workout Lite.
 - Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off.
 - Progress: the labels on the chart no longer overlap, and the newest weight is beside its point.
 - Home: on short phones, Start workout no longer covers the last workout.
-- Black + Gold: cleaner page and gray colors, a clearer gold with a faint shine, dark text on light pages, and solid grays in the dark look.
+- Black + Gold: cleaner page and gray colors, a clearer gold with a faint shine, dark text on light pages, and a calmer dark look in charcoal and pale gold.
 - Food rings and meters have a thin edge in the light look, so the empty part is easier to see. The tab wheel icons are dark in the light Studio look.
 - Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too.
 - Google Drive: a warning shows when the Sheet is in the trash.
