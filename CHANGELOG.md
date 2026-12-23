@@ -21,7 +21,11 @@ Workout Lite.
 - New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words.
 - Last workout on Home: swiping up or down on the body part letters switches between them and the names of the most trained body parts, up to four; a tap still opens the summary, which shows the same look.
 - Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off.
-- Code tidy: code the Add food page no longer used was removed.
+- Progress: the labels on the chart no longer overlap, and the newest weight is beside its point.
+- Home: on short phones, Start workout no longer covers the last workout.
+- Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too.
+- Google Drive: a warning shows when the Sheet is in the trash.
+- Code tidy: code that was no longer used was removed.
 - Removed: the sync status at the top; it now shows only when something needs you.
 
 ## 0.4b.18 · 12/22/2026
