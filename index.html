@@ -1079,33 +1079,14 @@ a.btn { text-decoration: none; color: inherit; display: inline-block; }
 @media (prefers-reduced-motion: no-preference) { .toast { animation: toastIn .25s ease-out; } @keyframes toastIn { from { transform: translate(-50%, -14px); opacity: 0 } } }
 .toast .undo { pointer-events: auto; flex: none; padding: 2px 10px; border: 0; border-radius: 999px; background: var(--brand); color: var(--gold); font: inherit; font-weight: 700; }
 
-.cd { display: grid; gap: 8px; margin: 2px 0 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
-.cd-main { display: flex; align-items: center; justify-content: center; gap: 18px; }
-.cd-main b { font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; min-width: 4.2ch; text-align: center; }
-.cd-adj { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 24px; font-weight: 600; line-height: 1; }
-.cd-adj:disabled { opacity: .35; }
-.cd-btns { display: flex; gap: 10px; justify-content: center; }
-.cd-btns .btn.sm:disabled { opacity: .4; }
-.cd-note { font-size: 13px; color: var(--muted); text-align: center; }
-.pu { display: grid; gap: 8px; margin: 2px 0 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
 .pu-row { display: flex; align-items: center; gap: 10px; min-height: 36px; }
 .pu-row .switch { flex: none; gap: 10px; }
 .pu-row .field { flex: 1; max-width: 140px; }
 .pu-lab { font-size: 15px; color: var(--muted); flex: none; }
 .pu-val { font-size: 17px; font-variant-numeric: tabular-nums; }
-.pu-src { font-size: 13px; color: var(--muted); flex: 1; min-width: 0; }
 .pu-row .btn.sm { flex: none; }
 .pu-ask.need .field { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(var(--gold-rgb), .35); }
 .pu-note { font-size: 13px; color: var(--muted); line-height: 1.35; }
-.pu-off { opacity: .4; pointer-events: none; }
-#view .card[data-id] .set.swset, .set.swset { grid-template-columns: 24px 1fr; row-gap: 4px; }
-.sw { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.sw b { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
-.sw-btn { border: 0; border-radius: 10px; padding: 10px 22px; font-weight: 700; font-size: 17px; background: var(--brand); color: var(--gold); }
-.sw-btn.stop { background: var(--bad); color: #fff; }
-.swman { grid-column: 2; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
-.swman input { width: 6.5em; font-size: 13px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
-.swman input::placeholder { color: var(--lighter); font-style: italic; }
 :root[data-pal="ember"] {
   --brand: #222222; --gold: #d9774f; --gold-ink: #222222; --gold-rgb: 217,119,79; --brand-rgb: 34,34,34; --gold-hi: #f3b99e;
   --on-brand-muted: #c9c0b9; --on-brand-warn: #f0c9a2;
@@ -1420,7 +1401,6 @@ html[lang=ar] .fa-tab.mc { font-size: 12px; }
 #view .card[data-id].focus .last { font-size: 13px; padding: 4px 8px; }
 #view .card[data-id].focus .sets { gap: 6px; }
 #view .card[data-id].focus .set { grid-template-columns: 26px 1fr 1fr 28px; gap: 6px; }
-#view .card[data-id].focus .set.swset { grid-template-columns: 26px 1fr; }
 #view .card[data-id].focus .field input { padding: 0; }
 #view .card[data-id].focus .sethead span { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-left: 8px; line-height: 1; }
 #view .card[data-id].focus .set .field { height: 42px; background: var(--surface); }
@@ -1488,7 +1468,6 @@ html.smp-on .lt { padding-right: 34px; } html.smp-on body.home #dayName { max-wi
 .dock-back.from { color: var(--ink); } .dock-back.from .db-arr { position: absolute; left: 3px; top: 5px; color: var(--muted); background: var(--surface, #fff); border-radius: 50%; padding: 1px; box-sizing: content-box; }
 #view .card[data-id].focus .fx-body { display: grid; gap: 8px; align-items: start; }
 #view .card[data-id].focus .fx-body .set { grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) 16px; gap: 4px; }
-#view .card[data-id].focus .fx-body .set.swset { grid-template-columns: 24px 1fr; }
 .rt { display: grid; justify-items: center; padding-top: 14px; }
 .rt-dial { position: relative; width: 136px; height: 136px; }
 .rt-dial > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -2044,7 +2023,7 @@ body.wb-dragging { -webkit-user-select: none; user-select: none; }
 .rc-bw { flex: none; border: 0; background: var(--surface); border-radius: 999px; padding: 2px 9px; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .rc-one { height: 160px; flex: none; background: var(--surface); border-radius: 16px; padding: 10px 12px; display: grid; grid-template-rows: 28px 1fr 46px; gap: 4px; box-shadow: 0 0 0 1px var(--line); }
 :root[data-style="studio"] .rc-one { box-shadow: none; }
-.rc-one.off { opacity: .45; }
+.rc-ask { grid-template-rows: auto auto; align-content: center; gap: 10px; }
 .rc-oh { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
 .rc-dts { display: flex; gap: 6px; min-width: 0; }
 .rc-dt { flex: none; width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1.5px solid var(--line); background: none; font: 700 11.5px var(--font-display); color: var(--muted); display: grid; place-items: center; }
@@ -2073,6 +2052,13 @@ body.wb-dragging { -webkit-user-select: none; user-select: none; }
 html:root #view .card[data-id].focus.rc .rt-opt { min-width: 0; background: none; box-shadow: none; border-radius: 999px; padding: 2px 14px; font-size: calc(var(--dial) * .15); font-weight: 700; color: var(--ink); }
 html:root #view .card[data-id].focus.rc .rt-opt:not(.alt) { color: color-mix(in srgb, var(--rcg) 50%, var(--ink)); }
 html:root #view .card[data-id].focus.rc .rt-opt:active { background: var(--bg); }
+.rc-tm { font: inherit; } .rc-pen { flex: none; width: 18px; height: 18px; margin-inline-start: 9px; fill: none; stroke: var(--rcg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#view .card[data-id].focus.tm-pg .rc-bot { min-height: calc(var(--dial) + 16px); }
+.tm-num { display: flex; align-items: center; justify-content: center; font-size: 48px; line-height: 1; min-height: 56px; }
+button.tm-ring { border: 0; background: none; color: var(--ink); cursor: pointer; } .tm-ring .rt-dial { display: block; } .tm-ring .rt-in { display: grid; justify-items: center; align-content: center; gap: 4px; }
+.tm-ring .tm-ic { position: static; width: 30px; height: 30px; fill: var(--rcg); } .tm-ring b { font: 700 18px var(--font-display); }
+.tm-ring:active .rt-dial { transform: scale(.96); } .tm-ring .rt-pg { stroke: var(--rcg); }
+.rc-wm { align-self: center; font-size: 13px; padding: 4px 11px; }
 /* the wheel pops out of the tapped number */
 .rcp-bg { position: fixed; inset: 0; z-index: 70; background: rgba(20, 20, 22, .18); animation: rcFade .18s ease-out; }
 .rcp { position: fixed; z-index: 71; width: 150px; background: var(--surface); border-radius: 20px; box-shadow: 0 18px 40px rgba(0, 0, 0, .25); padding: 10px; animation: rcPopIn .22s cubic-bezier(.2, 1.3, .4, 1); }
@@ -2237,7 +2223,7 @@ body:not(.home) #tmBanner { top: env(safe-area-inset-top, 0px); }
 .chartbox > .ch-head.big ~ div { margin-top: 16px; }
 .mx-lab { font-size: 19px; } .mx-num { font-size: 15px; }
 body { font-variant-numeric: tabular-nums; }
-:is(.hm-ring b, .tile .val, .us-t b, .me-tile b, .cd-main b, .sw b, .rt-t, .sp-sum, .sp-it, .pu-val, .mx-num, .fnum input, .set .n, .field input, .drl b) { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+:is(.hm-ring b, .tile .val, .us-t b, .me-tile b, .rt-t, .sp-sum, .sp-it, .pu-val, .mx-num, .fnum input, .set .n, .field input, .drl b) { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
 .lt { margin: 2px 2px -4px; font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: var(--ink); }
 :root[data-style="studio"] .lt { color: var(--brand); } :root[data-theme="dark"][data-style="studio"] .lt { color: var(--gold); }
 #ltBar { position: fixed; left: 0; right: 0; top: 0; z-index: 7; display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -3770,8 +3756,8 @@ I18N.load({"Notes on recent app errors on this phone are added, to help find the
 /* Ver 0.4a.8: recording page */
 I18N.load({"Muscles worked today, head to toe; tap one to see its exercises": "今天练到的肌肉，从头到脚；点一个看它的动作"});
 I18N.load({"Muscles worked today, head to toe; tap one to see its exercises": "العضلات المتمرنة اليوم من الرأس إلى القدم؛ اضغط واحدة لرؤية تمارينها"}, 'ar');
-I18N.load({"Record set #": "记录第 # 组", "Set # recorded · tap to undo": "第 # 组已记录 · 点按撤销", "All # sets done · + add a set": "# 组全部完成 · + 加一组", "Set # of #": "第 # 组 / 共 # 组", "Set # · band help": "第 # 组 · 弹力带助力", "Set # · reps": "第 # 组 · 次数", "Set # · *": "第 # 组 · *", "BW # lbs ✎": "体重 # lbs ✎", "Edit body weight": "修改体重", "Add a set": "加一组", "Set #, recorded": "第 # 组，已记录"});
-I18N.load({"Record set #": "سجّل المجموعة #", "Set # recorded · tap to undo": "سُجّلت المجموعة # · اضغط للتراجع", "All # sets done · + add a set": "اكتملت المجموعات الـ# · + أضف مجموعة", "Set # of #": "المجموعة # من #", "Set # · band help": "المجموعة # · مساعدة الشريط", "Set # · reps": "المجموعة # · التكرارات", "Set # · *": "المجموعة # · *", "BW # lbs ✎": "الوزن # lbs ✎", "Edit body weight": "عدّل وزن الجسم", "Add a set": "أضف مجموعة", "Set #, recorded": "المجموعة #، مسجّلة"}, 'ar');
+I18N.load({"Record time": "记录时间", "Recorded · tap to undo": "已记录 · 点一下撤销", "Change the time": "更改时间", "* done.": "*已完成。", "Record set #": "记录第 # 组", "Set # recorded · tap to undo": "第 # 组已记录 · 点按撤销", "All # sets done · + add a set": "# 组全部完成 · + 加一组", "Set # of #": "第 # 组 / 共 # 组", "Set # · band help": "第 # 组 · 弹力带助力", "Set # · reps": "第 # 组 · 次数", "Set # · *": "第 # 组 · *", "BW # lbs ✎": "体重 # lbs ✎", "Edit body weight": "修改体重", "Add a set": "加一组", "Set #, recorded": "第 # 组，已记录"});
+I18N.load({"Record time": "سجّل الوقت", "Recorded · tap to undo": "تم التسجيل · اضغط للتراجع", "Change the time": "تغيير الوقت", "* done.": "انتهى *.", "Record set #": "سجّل المجموعة #", "Set # recorded · tap to undo": "سُجّلت المجموعة # · اضغط للتراجع", "All # sets done · + add a set": "اكتملت المجموعات الـ# · + أضف مجموعة", "Set # of #": "المجموعة # من #", "Set # · band help": "المجموعة # · مساعدة الشريط", "Set # · reps": "المجموعة # · التكرارات", "Set # · *": "المجموعة # · *", "BW # lbs ✎": "الوزن # lbs ✎", "Edit body weight": "عدّل وزن الجسم", "Add a set": "أضف مجموعة", "Set #, recorded": "المجموعة #، مسجّلة"}, 'ar');
 I18N.load({"Signed in as": "已登录：", "Use a different account": "使用其他账号", "Connecting to Google…": "正在连接 Google…"});
 I18N.load({"Signed in as": "مسجّل الدخول باسم", "Use a different account": "استخدم حسابًا آخر", "Connecting to Google…": "جارٍ الاتصال بـ Google…"}, 'ar');
 I18N.load({"In the bar at the bottom of Safari (on some iPhones, tap": "在 Safari 底部的栏里（有些 iPhone 要先点", "first).": "）。", "Scroll down and tap \"Add to Home Screen\"": "向下滑动，点\"添加到主屏幕\"", "Test mode: on this device it would show as *.": "测试模式：在这台设备上会显示为*。", "a computer (the iPhone steps are shown)": "电脑（这里显示 iPhone 的步骤）", "an in-app browser": "应用内浏览器", "Android Chrome": "安卓 Chrome", "another iPhone browser": "其他 iPhone 浏览器", "Safari on iPhone": "iPhone 上的 Safari"});
@@ -4019,12 +4005,6 @@ function countRows(name) {
 function lastBand(name) { const l = lastSession(name); if (!l) return 0; const b = countRows(name).filter(x => x.iso === l.iso && x.band > 0).map(x => x.band); return b.length ? Math.min.apply(null, b) : 0; }
 function isStopwatch(name) { return !!exRule(name, 'stopwatch'); }
 function fmtSw(ms, tenths) { const t = Math.max(0, ms) / 1000, m = Math.floor(t / 60), sec = Math.floor(t % 60); return m + ':' + pad2(sec) + (tenths ? '.' + pad2(Math.floor((Math.max(0, ms) % 1000) / 10)) : ''); }
-function swText(st) { return st.t0 ? fmtSw(Date.now() - st.t0, true) : fmtSw((parseFloat(st.w) || 0) * 1000); }
-function swStop(st) { if (!st || !st.t0) return false; st.w = String(Math.max(1, Math.round((Date.now() - st.t0) / 1000))); delete st.t0; return true; }
-setInterval(() => {
-  const els = document.querySelectorAll('[data-sw]'); if (!els.length || !S.draft) return;
-  els.forEach(el => { const [id, i] = el.dataset.sw.split('|'); const it = S.draft.items.find(x => x.id === id); const st = it && it.sets[+i]; if (st && st.t0) { const t = swText(st); if (el.textContent !== t) el.textContent = t; } });
-}, 16);
 function isFarmer(name) { return !!exRule(name, 'farmer'); }
 function isBench(name) { return !!exRule(name, 'bench'); }
 const BENCH_WARMUP_MAX = 10;
@@ -4538,7 +4518,7 @@ function draftInSheet(d) {
   try { mergeIntoArchive(S.archive, en, d.date, [].concat(...d.items.map(it => it.old || []))); if (!mergeIntoArchive.changes) return true; } catch (e) { return false; }
   const have = archiveNamesOn(d.date); if (!have.size) return false;
   const keys = new Set([].concat(...archiveDayOn(d.date).map(g => g.rows)).map(r => dupKey(r[0], r[1], r[3])));
-  return d.items.filter(it => filledSets(it).length && !isWu(it)).every(it => have.has(String(it.name).trim().toLowerCase()) && !(it.old || []).some(o => keys.has(dupKey(o.name, o.w, o.r))));
+  return d.items.filter(it => filledSets(it).length).every(it => have.has(String(it.name).trim().toLowerCase()) && !(it.old || []).some(o => keys.has(dupKey(o.name, o.w, o.r))));
 }
 function archiveNamesOn(iso) {
   const key = keyOfIso(iso), out = new Set(), rows = S.archive || [];
@@ -4650,7 +4630,7 @@ function viewDone(d) {
   else if (LS) h += '<p class="wd-sub">Saved.</p>';
   return h + '<p class="wd-note">Rest well. Tomorrow\'s plan shows here tomorrow.</p><div class="acts"><button class="btn" data-act="wd-more">Log more today</button></div></section>';
 }
-function draftHasWork(d) { return !!(d && d.items.some(it => filledSets(it).length && !isWu(it))); }
+function draftHasWork(d) { return !!(d && d.items.some(it => filledSets(it).length)); }
 const GS_WRITE = /^api_(addExercise|create|deleteAll|draftSet|foodCreate|foodForget|foodUse|forget|iconDel|iconSet|plansSave|save|signOut|tidyNames|useExisting)$/;
 /* what a person asked for that only works signed in: these say so when the pass has run out; the rest stays quiet */
 const GS_ASK = /^api_(addExercise|tidyNames|create|useExisting|forget|foodCreate|foodUse|foodForget|iconSet|iconDel|deleteAll)$/;
@@ -6163,7 +6143,7 @@ function viewToday() {
   } else if (d.date !== todayIso()) {
     S.draft = freshDraft(todayIso()); saveDraft(); return viewToday();
   }
-  { const fo = d.items.find(x => x.open); if (fo) return problemBox() + cardToday(fo, d.items.indexOf(fo)); }
+  { const fo = d.items.find(x => x.open); if (fo) return problemBox() + cardToday(fo); }
   if (todayDone()) return h + viewDone(d);
   if (d.done && !d.items.length) {
     h += '<div class="empty grow">Session saved. Tap + Add exercise to log more today.</div>';
@@ -6198,22 +6178,23 @@ function adStart() {
   let best = 'Chest', n = 0; AD_TABS.forEach(([k]) => { if ((cnt[k] || 0) > n) { n = cnt[k]; best = k; } }); return best;
 }
 function adOwn() { const seen = new Set(); return pickable().filter(e => !/^warm.?up$/i.test(bareName(e.name)) && !seen.has(e.name) && seen.add(e.name)).sort((a, b) => nmCmp(a.name, b.name)); }
+function adWu() { const w = wuDefault()[0]; return w && /^warm.?up$/i.test(bareName(w)) ? adRow(w, wuLabel(w), false, S.adTab === 'search') : ''; }
 function adCommon() { return []; } /* web: Add an exercise lists only your own exercises (user, Web 0.3x.9) */
 function adRow(n, sub, common, still) {
   const inT = !!(S.draft && S.draft.items.some(x => x.name === n));
   const act = inT ? 'ad-in' : common ? 'ad-common' : 'add-ex', lab = inT ? T_('* is in today').replace('*', bareName(n)) : T_('Add *').replace('*', bareName(n));
-  return '<div class="ad-row" data-q="' + esc(bothNames(n)) + '"><span class="ad-th">' + tdImg(n, still) + '</span><span class="ad-nm"><b>' + esc(bareName(n)) + '</b>' + (common ? '<em>Not in your list</em>' : sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+  return '<div class="ad-row" data-q="' + esc(bothNames(n) + (/^warm.?up$/i.test(bareName(n)) ? ' ' + bothNames('Treadmill') : '')) + '"><span class="ad-th">' + tdImg(n, still) + '</span><span class="ad-nm"><b>' + esc(bareName(n)) + '</b>' + (common ? '<em>Not in your list</em>' : sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
     '<button class="ad-add' + (inT ? ' in' : common ? ' pls' : '') + '" data-act="' + act + '" data-name="' + esc(n) + '" aria-label="' + esc(lab) + '">' + (inT ? '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '+') + '</button></div>';
 }
 function adPane() {
   if (S.adTab === 'search') {
     const own = adOwn(), com = adCommon();
     return '<div class="ad-sb">' + searchBox('adQ', S.adQ || '', 'Search exercises') + '</div><p class="ad-hint">Type a name, in English or Chinese. Spaces and dashes don\'t matter.</p>' +
-      '<div class="ad-sec" data-sec="own">Your exercises</div>' + own.map(e => adRow(e.name, e.muscle || '', false, true)).join('') +
+      '<div class="ad-sec" data-sec="own">Your exercises</div>' + adWu() + own.map(e => adRow(e.name, e.muscle || '', false, true)).join('') +
       (com.length ? '<div class="ad-sec" data-sec="com">Not in your list</div>' : '') + com.map(c => adRow(c[0], c[2], true, true)).join('') + '<p class="ad-none" hidden>No exercise matches.</p>';
   }
   const tabs = adTabs(), t = tabs.find(x => x[0] === S.adTab) || tabs[0], L = adOwn().filter(e => groupsOf(e).includes(t[0]));
-  return '<div class="ad-t">' + esc(t[1]) + '</div>' + (L.length ? L.map(e => adRow(e.name, e.muscle || '', false, false)).join('') : '<p class="ad-none">None of your exercises work this muscle yet.</p>');
+  return '<div class="ad-t">' + esc(t[1]) + '</div>' + (t[0] === 'Cardio' ? adWu() : '') + (L.length ? L.map(e => adRow(e.name, e.muscle || '', false, false)).join('') : t[0] === 'Cardio' && adWu() ? '' : '<p class="ad-none">None of your exercises work this muscle yet.</p>');
 }
 function adSheet() {
   const tab = (k, lab, ic) => '<button class="ad-tab' + (ic ? ' srch' : '') + (S.adTab === k ? ' on' : '') + '" role="tab" aria-selected="' + (S.adTab === k) + '" data-act="ad-tab" data-k="' + esc(k) + '">' + (ic || '') + esc(lab) + '</button>';
@@ -6227,7 +6208,7 @@ function adFilter() {
   p.querySelectorAll('.ad-sec').forEach(x => { x.hidden = !(x.dataset.sec === 'own' ? nOwn : nCom); });
   const h = p.querySelector('.ad-hint'); if (h) h.hidden = !!q; const no = p.querySelector('.ad-none'); if (no) no.hidden = !q || nOwn + nCom > 0;
 }
-function adAdd(name) { if (!S.draft) return; const ni = savedItem(bareName(name), S.draft.date) || newItem(name), L = S.draft.items, k = dayRank(ni.name) === 2 ? -1 : L.findIndex(x => dayRank(x.name) === 2 && !x.done); if (k >= 0) L.splice(k, 0, ni); else L.push(ni); saveDraft(); return !!ni.old; }
+function adAdd(name) { if (!S.draft) return; const ni = savedItem(bareName(name), S.draft.date) || newItem(name), L = S.draft.items, k = dayRank(ni.name) === 2 ? -1 : dayRank(ni.name) === 0 ? 0 : L.findIndex(x => dayRank(x.name) === 2 && !x.done); if (k >= 0) L.splice(k, 0, ni); else L.push(ni); saveDraft(); return !!ni.old; }
 /* the cool-down item: flagged by planFor, or (older drafts) the last item when it is the chosen cool-down */
 function tdCool(d) { const L = d.items, f = L.find(x => x.cool); if (f) return f; const z = L[L.length - 1], c = coolPick(); return z && L.length > 1 && c && z.name === c && !isWu(z) ? z : null; }
 function tdState(it) { return it.done && !it.open ? 2 : filledSets(it).length ? 1 : 0; }
@@ -6339,7 +6320,8 @@ function tdGrid(d) {
     (S.tdEd ? '<p class="td-tip">Drag a card to move it. Tap Done when finished.</p>' : '');
 }
 /* fit: long card names get a smaller font (down to 9 px) to fit in three lines */
-function tdFit() {
+function rcFit() { document.querySelectorAll('#view .card.rc .ex-name').forEach(n => { const w = n.closest('.fx-title').clientWidth; let f = 28; n.style.fontSize = ''; while (f > 15 && n.offsetWidth > w) { f -= .5; n.style.setProperty('font-size', f + 'px', 'important'); } }); }
+function tdFit() { rcFit();
   document.querySelectorAll('#view .tc-nm').forEach(n => { n.style.fontSize = ''; let f = parseFloat(getComputedStyle(n).fontSize);
     while (f > 9 && n.scrollHeight > 3 * f * 1.2 + 6) { f -= .5; n.style.fontSize = f + 'px'; } });
 }
@@ -6496,68 +6478,60 @@ function setPop() {
     if (any) try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} }
   setPopSeen = now;
 }
-function cardToday(it, idx) {
-  /* Ver 0.4: only the open (recording) card is drawn here; closed cards are the picture cards of tdGrid */
-  const timed = isTimed(it.name), unit = unitOf(it.name);
-  const warm = isWu(it), wtabs = warm ? wuTabs(it) : '';
-  let h = '<section class="card open focus' + (warm ? ' warm' : '') + '" data-id="' + it.id + '" style="--n:' + Math.max(3, it.sets.length) + '">' +
-    pics(it.name, false) + '<div class="titles fx-title">' + nameBlock(warm ? wuTitle() : it.name, true) + '</div>' + wtabs;
-  if (!warm && (!timed || unit === 'reps') && !isStopwatch(it.name)) return cardRec(it);
-  if (!warm) h += lastLine(it.name);
-  const cnt = unit === 'reps', noBw = cnt && !bwFor(todayIso());
-  if (cnt) h += pullTop(it);
-  if (timed && !cnt && !isStopwatch(it.name)) h += cdBlock(it, unit);
-  h += '<div class="fx-body' + (warm ? ' no-rt' : '') + '"><div class="sets' + (noBw ? ' pu-off' : '') + '">';
-  if (!timed) h += '<div class="set sethead" aria-hidden="true"><span>Set</span><span>' + esc(unit) + '</span><span>reps</span><span></span></div>';
-  else if (cnt) h += '<div class="set sethead" aria-hidden="true"><span>Set</span><span>reps</span><span>' + (noBand(it.name) ? '' : 'band') + '</span><span></span></div>';
-  if (!timed) { const t = topSet(it.name); it.sets.forEach(s => { s.pw = t.w; s.pr = t.r; }); }
-  const sw = isStopwatch(it.name);
-  if (sw) it.sets.forEach((s, i) => {
-    const run = !!s.t0, lt = i === 0 ? lastTime(it.name) : '';
-    h += '<div class="set swset" data-i="' + i + '"><span class="n">' + (i + 1) + '</span>' +
-      '<div class="sw"><b data-sw="' + it.id + '|' + i + '" aria-live="off">' + swText(s) + '</b>' +
-      '<button class="sw-btn' + (run ? ' stop' : '') + '" data-act="sw" data-i="' + i + '">' + (run ? 'Stop' : s.w !== '' ? 'Restart' : 'Start') + '</button></div>' +
-      '<label class="swman"><span>or type</span><input id="' + it.id + '-w' + i + '" data-k="w" data-i="' + i + '" inputmode="decimal" placeholder="' + esc(lt ? 'last ' + lt : 'seconds') + '" value="' + esc(s.w) + '"' + (run ? ' disabled' : '') + '><span>sec</span></label></div>';
-  });
-  else if (!timed || cnt) it.sets.forEach((s, i) => {
-    const act = S.active && S.active.id === it.id && S.active.i === i, rec = recordOf(it.name, s.w, s.r);
-    const v = x => '<span class="spv' + (x === '' ? ' nil' : '') + '">' + (x === '' ? '–' : esc(x)) + '</span>';
-    const fill = s.w !== '' && s.w != null && (cnt || s.r !== '' && s.r != null);
-    h += '<button class="set sprow' + (act ? ' act' : '') + (fill ? ' fill' : '') + '" data-act="sp-open" data-i="' + i + '"' + (noBw ? ' disabled' : '') + ' aria-label="Set ' + (i + 1) + (fill ? ', done' : '') + ', tap to choose ' + (cnt ? 'reps' : 'weight and reps') + '"><span class="n">' + (fill ? '<i class="sck"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i>' : (i + 1)) + '</span>' +
-      v(s.w) + (cnt ? (noBand(it.name) ? '<span></span>' : '<span class="spv spb' + (sBand(it, s) ? '' : ' nil') + '">' + (sBand(it, s) ? esc(fmt(sBand(it, s))) : 'none') + '</span>') : v(s.r)) + '<span class="rec" id="' + it.id + '-rec' + i + '" title="' + recTitle(rec) + '">' + recBadge(rec) + '</span></button>';
-  });
-  else it.sets.forEach((s, i) => {
-    const hasLast = !!(s.pw || s.pr);
-    const act = S.active && S.active.id === it.id && S.active.i === i;
-    const rec = recordOf(it.name, s.w, s.r);
-    h += '<div class="set' + (act ? ' act' : '') + '" data-i="' + i + '">' + (hasLast ? '<button class="n fill" data-act="fill-set" data-i="' + i + '" aria-label="Set ' + (i + 1) + ': use ' + (timed ? 'last session\'s time' : 'top weight and its reps') + '" title="' + (timed ? 'Use last session\'s time' : 'Use top weight and its reps') + '">' + (i + 1) + '</button>' : '<span class="n">' + (i + 1) + '</span>') +
-      '<label class="field' + (s.w === '' ? ' ghost' : '') + '"><input id="' + it.id + '-w' + i + '" data-k="w" data-i="' + i + '" inputmode="decimal" placeholder="' + esc(timed ? ((i === 0 && lastTime(it.name)) ? (unit === 'reps' ? 'last workout ' : 'last workout time ') + lastTime(it.name) : (unit === 'reps' ? 'reps' : 'time')) : (s.pw ? 'top weight ' + s.pw : 'weight')) + '" value="' + esc(s.w) + '"' + (noBw ? ' disabled' : '') + '><span>' + unit + '</span></label>' +
-      (timed ? '<span></span>' : '<label class="field' + (s.r === '' ? ' ghost' : '') + '"><input id="' + it.id + '-r' + i + '" data-k="r" data-i="' + i + '" inputmode="numeric" placeholder="' + esc(s.pr ? 'reps at top ' + s.pr : 'reps') + '" value="' + esc(s.r) + '"><span>reps</span></label>') +
-      '<span class="rec" id="' + it.id + '-rec' + i + '" title="' + recTitle(rec) + '">' + recBadge(rec) + '</span></div>';
-  });
-  h += '</div>' + (warm ? '' : '<div class="rt" id="restTimer" aria-label="Rest timer"></div>') + '</div>';
-  const setBtns = !timed || sw || unit === 'reps';
-  return h + '<div class="fx-row' + (setBtns ? '' : ' one') + '">' + (setBtns ? '<button class="add-set" data-act="add-set"' + (noBw ? ' disabled' : '') + '>+ set</button>' +
-    '<button class="add-set" data-act="rem-set"' + (it.sets.length < 2 || noBw ? ' disabled' : '') + '>− set</button>' : '') +
-    '<button class="run-btn fin fx-fin" data-act="finish">Finished</button></div></section>';
-}
+/* Ver 0.4: only the open (recording) card is drawn here; closed cards are the picture cards of tdGrid */
+function cardToday(it) { return isTimed(it.name) && !isCount(it.name) ? cardTime(it) : cardRec(it); }
 /* Ver 0.4a.8: recording page for weight and pull-up exercises. One fixed layout with no scrolling: picture (takes the
    space left), name, one info line (body weight chip on pull-ups), the current set big with dots for the others and one
    Record button, then the square Finished tile and the rest timer at the bottom. Tapping a number pops a wheel out of it;
    where the wheel stops is saved. Record marks the set done (s.dn = 1), starts the rest and moves to the next set. */
-function rcDone(it, s) { return s.dn != null ? !!s.dn : String(s.w == null ? '' : s.w).trim() !== '' && (isCount(it.name) || String(s.r == null ? '' : s.r).trim() !== ''); }
+function rcDone(it, s) { return s.dn != null ? !!s.dn : String(s.w == null ? '' : s.w).trim() !== '' && (isTimed(it.name) || String(s.r == null ? '' : s.r).trim() !== ''); }
 function rcCur(it) { const n = it.sets.length; if (it.cur != null && it.cur < n) return it.cur; const i = it.sets.findIndex(x => !rcDone(it, x)); return i < 0 ? n - 1 : i; }
 function rcFields(it) { return isCount(it.name) ? [['w', 'reps']].concat(noBand(it.name) ? [] : [['b', 'band help']]) : [['w', unitOf(it.name)], ['r', 'reps']]; }
-function rcVal(it, i, k) { const s = it.sets[i]; if (k === 'b') return s.bo != null || s.dn != null ? (sBandOn(it, s) ? +sBandLbs(it, s) || 0 : 0) : (sBandOn(it, s) ? +sBandLbs(it, s) || 0 : 0);
+function rcVal(it, i, k) { const s = it.sets[i]; if (k === 't') return tmVal(it, i); if (k === 'b') return s.bo != null || s.dn != null ? (sBandOn(it, s) ? +sBandLbs(it, s) || 0 : 0) : (sBandOn(it, s) ? +sBandLbs(it, s) || 0 : 0);
   const v = s[k]; return v !== '' && v != null ? v : spGuess(it, i, k); }
-function rcShow(it, k, v) { return k === 'b' ? (+v ? fmt(+v) + ' lbs' : 'no band') : fmt(+v); }
+function rcShow(it, k, v) { return k === 't' ? (tmU(it) === 60 ? fmt(+v) + ' min' : fmtSw(v * 1000)) : k === 'b' ? (+v ? fmt(+v) + ' lbs' : 'no band') : fmt(+v); }
+const RC_PEN = '<svg class="rc-pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+function tmU(it) { return unitOf(it.name) === 'mins' ? 60 : 1; }
+/* it.goal = the time chosen (the timer stops there; Dead Hang counts on), set.t0 = running since, set.tb = seconds before that, set.ts = seconds shown */
+function tmGoal(it) { return it.goal || (parseFloat(lastTime(it.name)) || (tmU(it) === 60 ? 10 : 30)) * tmU(it); }
+function tmSec(it, i) { const st = it.sets[i]; if (st.t0) { const v = (st.tb || 0) + (Date.now() - st.t0) / 1000; return isStopwatch(it.name) ? v : Math.min(v, tmGoal(it)); }
+  return st.ts > 0 ? st.ts : +st.w > 0 ? +st.w * tmU(it) : tmGoal(it); }
+function tmVal(it, i) { const v = tmSec(it, i); return tmU(it) === 60 ? Math.max(.1, Math.round(v / 6) / 10) : Math.max(1, Math.round(v)); }
+function tmStop(it) { let any = false; it.sets.forEach((y, i) => { if (!y.t0) return; const v = tmSec(it, i); delete y.t0; if (v < 1) { if (y.was) y.dn = 1; return; } y.tb = y.ts = v; y.w = String(tmVal(it, i)); y.dn = 0; it.ran = 1; any = true; }); return any; }
+/* a time the timer measured counts without a tap on Record */
+function tmCount(it) { tmStop(it); const y = it.sets[rcCur(it)]; if (it.ran && !rcDone(it, y)) y.dn = 1; it.ran = 0; }
+function tmText(it, i) { return fmtSw(Math.floor(tmSec(it, i) + .001) * 1000); }
+function tmPct(it, i) { const st = it.sets[i]; return isStopwatch(it.name) ? (st.t0 ? tmSec(it, i) % 60 / 60 : 0) : st.t0 || st.tb ? Math.min(1, tmSec(it, i) / tmGoal(it)) : 0; }
+function tmRing(it, c) { const st = it.sets[c], run = !!st.t0, p = tmPct(it, c), part = !run && st.tb && !rcDone(it, st);
+  return '<button class="rt rc-rt tm-ring run" data-act="tm-go" data-i="' + c + '"><span class="rt-dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rt-bg" cx="50" cy="50" r="44"/><circle class="rt-pg" cx="50" cy="50" r="44" stroke-dasharray="' + RT_C.toFixed(2) + '" stroke-dashoffset="' + rtOff('run', p) + '" transform="rotate(-90 50 50)"/></svg>' +
+    '<i class="rt-clk" style="--a:' + rtDeg(p) + 'deg">' + RT_CLOCK + '</i><span class="rt-in"><svg class="tm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (run ? 'M7 6h10v12H7z' : 'M8 5l11 7-11 7z') + '"/></svg><b>' + (run ? 'Stop' : part ? 'Resume' : 'Start') + '</b></span></span></button>'; }
+setInterval(() => { if (!S.draft) return; const it = S.draft.items.find(x => x.open && x.sets.some(y => y.t0)) || S.draft.items.find(x => x.sets.some(y => y.t0 && isTimed(x.name)));
+  if (it && isTimed(it.name) && !isCount(it.name)) { const i = it.sets.findIndex(y => y.t0);
+    if (!isStopwatch(it.name) && tmSec(it, i) >= tmGoal(it)) { tmStop(it); it.sets[i].tb = 0; if (!it.open) tmCount(it); playBeep(); saveDraft(); render(); toast(bareName(it.name) + ' done.'); return; }
+    const el = document.querySelector('[data-tm="' + it.id + '|' + i + '"]'), t = tmText(it, i); if (el && el.textContent !== t) el.textContent = t;
+    const pg = document.querySelector('.tm-ring .rt-pg'), ck = document.querySelector('.tm-ring .rt-clk'), p = tmPct(it, i); if (el && pg) pg.setAttribute('stroke-dashoffset', rtOff('run', p)); if (el && ck) ck.style.setProperty('--a', rtDeg(p) + 'deg'); }
+  if (!T.end && document.querySelector('#view .tm-pg #restTimer')) render();
+}, 200);
+function wuPill(it) { return '<button class="rc-bw rc-wm" data-act="wc-open" data-w="w" data-id="' + it.id + '" aria-label="Change your warm-up">' + '<span>' + esc(wuLabel(it.name)) + '</span> ✎</button>'; }
+function cardTime(it) {
+  const warm = isWu(it), n = it.sets.length, sets = n > 1 || isStopwatch(it.name), c = rcCur(it), x = it.sets[c], dn = rcDone(it, x), run = !!x.t0, add = n < 8, all = it.sets.every(y => rcDone(it, y));
+  const dots = !sets ? '' : '<span class="rc-dts">' + it.sets.map((y, i) => { const d = rcDone(it, y); return '<button class="rc-dt' + (d ? ' ok' : '') + (i === c ? ' cur' : '') + '" data-act="rc-pick" data-i="' + i + '" aria-label="Set ' + (i + 1) + (d ? ', recorded' : '') + '"' + (run ? ' disabled' : '') + '>' +
+    (d ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>' : (i + 1)) + '</button>'; }).join('') + (add && !run ? '<button class="rc-dt rc-add" data-act="rc-add" aria-label="Add a set">+</button>' : '') + '</span>';
+  const btn = sets && all ? '<button class="rc-rec alld" data-act="rc-add"' + (add ? '' : ' disabled') + '>' + esc(T_('All # sets done · + add a set', n)) + '</button>'
+    : '<button class="rc-rec' + (dn ? ' was' : '') + '" data-act="tm-rec" data-i="' + c + '">' + esc(dn ? (sets ? T_('Set # recorded · tap to undo', c + 1) : 'Recorded · tap to undo') : sets ? T_('Record set #', c + 1) : 'Record time') + '</button>';
+  const rest = !warm && T.end && !run;
+  return '<section class="card open focus rc tm-pg" data-id="' + it.id + '">' + pics(it.name, false) + '<div class="titles fx-title">' + nameBlock(warm ? wuTitle() : it.name, true) +
+    (warm ? wuPill(it) : '') + '</div>' + (lastLine(it.name) || '') +
+    '<div class="rc-one"><div class="rc-oh"><span>' + (sets ? esc(T_('Set # of #', c + 1, n)) : 'Time') + '</span>' + dots + '</div>' +
+    '<div class="rc-nums"><button class="rc-num tm-num' + (dn || run || x.w ? '' : ' soft') + '" data-act="rc-wheel" data-i="' + c + '" data-k="t" aria-label="Change the time"' + (run ? ' disabled' : '') + '><b class="rc-tm" data-tm="' + it.id + '|' + c + '">' + tmText(it, c) + '</b>' + (run ? '' : RC_PEN) + '</button></div>' + btn + '</div>' +
+    '<div class="rc-bot"><button class="run-btn fin fx-fin rc-fin" data-act="finish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Finished</button>' + (rest ? '<div class="rt rc-rt" id="restTimer" aria-label="Rest timer"></div>' : tmRing(it, c)) + '</div></section>';
+}
 function cardRec(it) {
   const cnt = isCount(it.name), bw = cnt ? bwFor(todayIso()) : null, noBw = cnt && !bw, n = it.sets.length, c = rcCur(it), x = it.sets[c];
-  let h = '<section class="card open focus rc" data-id="' + it.id + '">' + pics(it.name, false) + '<div class="titles fx-title">' + nameBlock(it.name, true) + '</div>';
+  let h = '<section class="card open focus rc" data-id="' + it.id + '">' + pics(it.name, false) + '<div class="titles fx-title">' + (isWu(it) ? nameBlock(wuTitle(), true) + wuPill(it) : nameBlock(it.name, true)) + '</div>';
   let ln = lastLine(it.name);
   if (cnt && bw) ln = ln.replace(/<\/div>$/, ' · <button class="rc-bw" data-act="pu-bw-edit" aria-label="Edit body weight">BW ' + esc(fmt(bw.kg * LB)) + ' lbs ✎</button></div>');
   h += ln;
-  if (noBw || S.puEdit === it.id) h += pullTop(it);
   const all = it.sets.every(y => rcDone(it, y)), dn = rcDone(it, x), add = n < 8;
   const dots = it.sets.map((y, i) => { const d = rcDone(it, y); return '<button class="rc-dt' + (d ? ' ok' : '') + (i === c ? ' cur' : '') + '" data-act="rc-pick" data-i="' + i + '" aria-label="Set ' + (i + 1) + (d ? ', recorded' : '') + '">' +
     (d ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>' : (i + 1)) + '</button>'; }).join('') +
@@ -6568,13 +6542,15 @@ function cardRec(it) {
   const btn = all ? '<button class="rc-rec alld" data-act="rc-add"' + (add ? '' : ' disabled') + '>' + esc(T_('All # sets done · + add a set', n)) + '</button>'
     : dn ? '<button class="rc-rec was" data-act="rc-rec" data-i="' + c + '">' + esc(T_('Set # recorded · tap to undo', c + 1)) + '</button>'
     : '<button class="rc-rec" data-act="rc-rec" data-i="' + c + '">' + esc(T_('Record set #', c + 1)) + '</button>';
-  h += '<div class="rc-one' + (noBw ? ' off' : '') + '"' + (noBw ? ' inert' : '') + '><div class="rc-oh"><span>' + esc(T_('Set # of #', c + 1, n)) + '</span><span class="rc-dts">' + dots + '</span></div><div class="rc-nums' + (cnt ? ' rc-pu' : '') + '">' + nums + '</div>' + btn + '</div>';
+  if (noBw || S.puEdit === it.id) h += pullTop();
+  else h += '<div class="rc-one"><div class="rc-oh"><span>' + esc(T_('Set # of #', c + 1, n)) + '</span><span class="rc-dts">' + dots + '</span></div><div class="rc-nums' + (cnt ? ' rc-pu' : '') + '">' + nums + '</div>' + btn + '</div>';
   return h + '<div class="rc-bot"><button class="run-btn fin fx-fin rc-fin" data-act="finish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Finished</button><div class="rt rc-rt" id="restTimer" aria-label="Rest timer"></div></div></section>';
 }
 function T_(t) { const a = [].slice.call(arguments, 1); let i = 0; return t.replace(/#/g, () => a[i++]); }
 let rcSaveT = 0;
 function rcSet(it, i, k, v) {
   const st = it.sets[i]; if (!st) return;
+  if (k === 't') { const d = rcDone(it, st); st.w = String(v); st.ts = v * tmU(it); st.tb = 0; it.goal = st.ts; it.ran = 0; if (!d) st.dn = 0; return; }
   if (k === 'b') { pinBands(it); st.bo = +v > 0; st.b = +v > 0 ? String(v) : ''; if (+v > 0) it.band = { on: true, lbs: String(v) }; }
   else { if (isCount(it.name) && st.bo == null) { st.bo = sBandOn(it, st); st.b = sBandLbs(it, st); } st[k] = String(v); }
   if (!st.dn) st.dn = 0;
@@ -6607,9 +6583,9 @@ function rcPopRender() {
   if (!it || !it.sets[p.i]) { if (p) S.rcPop = null; if (box.firstChild) box.innerHTML = ''; box.dataset.sig = ''; return; }
   const sig = p.id + '|' + p.i + '|' + p.k; if (box.dataset.sig === sig) return; box.dataset.sig = sig;
   const cnt = isCount(it.name), cur = +rcVal(it, p.i, p.k);
-  let vals = p.k === 'b' ? Array.from({ length: 31 }, (_, n) => n * 5) : p.k === 'r' || cnt ? Array.from({ length: 50 }, (_, n) => n + 1) : Array.from({ length: 161 }, (_, n) => n * 2.5);
+  let vals = p.k === 't' ? (tmU(it) === 60 ? Array.from({ length: 120 }, (_, n) => n + 1) : Array.from({ length: 120 }, (_, n) => n * 5 + 5)) : p.k === 'b' ? Array.from({ length: 31 }, (_, n) => n * 5) : p.k === 'r' || cnt ? Array.from({ length: 50 }, (_, n) => n + 1) : Array.from({ length: 161 }, (_, n) => n * 2.5);
   if (!isNaN(cur) && !vals.includes(cur)) vals = vals.concat([cur]).sort((a, b) => a - b);
-  const lab = p.k === 'b' ? T_('Set # · band help', p.i + 1) : p.k === 'r' || cnt ? T_('Set # · reps', p.i + 1) : T_('Set # · *', p.i + 1).replace('*', unitOf(it.name));
+  const lab = p.k === 't' ? 'Time' : p.k === 'b' ? T_('Set # · band help', p.i + 1) : p.k === 'r' || cnt ? T_('Set # · reps', p.i + 1) : T_('Set # · *', p.i + 1).replace('*', unitOf(it.name));
   const pw = 150, ph = 242, x = Math.max(10, Math.min(innerWidth - pw - 10, p.x - pw / 2)), y = Math.max(10, Math.min(innerHeight - ph - 10, p.y - ph / 2));
   box.innerHTML = '<div class="rcp-bg" data-act="rc-close"></div><div class="rcp" role="dialog" aria-label="' + esc(lab) + '" style="left:' + x + 'px;top:' + y + 'px;transform-origin:' + (p.x - x) + 'px ' + (p.y - y) + 'px"><div class="rcp-h">' + esc(lab) + '</div><div class="rcp-wv">' +
     vals.map(n => '<span data-v="' + n + '"' + (n === cur ? ' class="on"' : '') + '>' + esc(rcShow(it, p.k, n)) + '</span>').join('') + '</div></div>';
@@ -6624,56 +6600,17 @@ function rcPopRender() {
     const it2 = S.draft && S.draft.items.find(q => q.id === p.id); if (!it2) return;
     rcSet(it2, p.i, p.k, best.dataset.v);
     const cell = document.querySelector('#view .card[data-id="' + p.id + '"] .rc-num[data-i="' + p.i + '"][data-k="' + p.k + '"]');
-    if (cell) { cell.textContent = rcShow(it2, p.k, +best.dataset.v); cell.classList.remove('soft', 'flash'); void cell.offsetWidth; cell.classList.add('flash'); }
+    if (cell) { if (p.k === 't') cell.querySelector('.rc-tm').textContent = tmText(it2, p.i); else cell.textContent = rcShow(it2, p.k, +best.dataset.v); cell.classList.remove('soft', 'flash'); void cell.offsetWidth; cell.classList.add('flash'); }
     try { if (navigator.vibrate) navigator.vibrate(6); } catch (x) {}
     clearTimeout(rcSaveT); rcSaveT = setTimeout(saveDraft, 400);
   }, 120); }, { passive: true });
 }
-function cdStep(unit) { return unit === 'mins' ? 60 : 10; }
-function cdInit(it, unit) {
-  if (it.cd) return it.cd;
-  const lt = parseFloat(lastTime(it.name)), dur = lt > 0 ? Math.round(unit === 'mins' ? lt * 60 : lt) : (unit === 'mins' ? 600 : 30);
-  return (it.cd = { dur, end: 0, left: null });
-}
-function cdLeft(cd) { return cd.end ? Math.max(0, (cd.end - Date.now()) / 1000) : (cd.left != null ? cd.left : cd.dur); }
-function cdText(cd) { return fmtSw(Math.ceil(cdLeft(cd)) * 1000); }
-function cdEnter(it, sec) {
-  const unit = unitOf(it.name), st = it.sets[0]; if (!st || !(sec > 0)) return '';
-  st.w = String(unit === 'mins' ? Math.round(sec / 60 * 10) / 10 : Math.round(sec)); return st.w + ' ' + unit;
-}
-function cdBlock(it, unit) {
-  const cd = cdInit(it, unit), run = !!cd.end, paused = !run && cd.left != null && cd.left < cd.dur, step = cdStep(unit);
-  return '<div class="cd"><div class="cd-main">' +
-    '<button class="cd-adj" data-act="cd-adj" data-d="-' + step + '"' + (run || paused ? ' disabled' : '') + ' aria-label="Less time">−</button>' +
-    '<b data-cd="' + it.id + '" aria-live="off">' + cdText(cd) + '</b>' +
-    '<button class="cd-adj" data-act="cd-adj" data-d="' + step + '"' + (run || paused ? ' disabled' : '') + ' aria-label="More time">+</button></div>' +
-    '<div class="cd-btns"><button class="sw-btn' + (run ? ' stop' : '') + '" data-act="cd-go">' + (run ? 'Pause' : paused ? 'Resume' : 'Start') + '</button>' +
-    '<button class="btn sm" data-act="cd-reset"' + (run || paused ? '' : ' disabled') + '>Reset</button></div>' +
-    '<div class="cd-note">Timer, or type the time below.</div></div>';
-}
-setInterval(() => {
-  if (!S.draft) return;
-  S.draft.items.forEach(it => { const cd = it.cd; if (!cd || !cd.end) return;
-    const el = document.querySelector('[data-cd="' + it.id + '"]'); if (el) el.textContent = cdText(cd);
-    if (cdLeft(cd) <= 0) { cd.end = 0; cd.left = null; playBeep(); const t = cdEnter(it, cd.dur); saveDraft(); render(); toast(bareName(it.name) + ' done' + (t ? ': ' + t + ' entered.' : '.')); }
-  });
-}, 250);
-function pullTop(it) {
-  const bw = bwFor(todayIso()), b = it.band || (it.band = { on: false, lbs: '' });
-  let h = '<div class="pu">';
-  if (!bw || S.puEdit === it.id) {
-    h += '<div class="pu-row pu-ask' + (bw ? '' : ' need') + '"><span class="pu-lab">Body weight</span>' +
-      '<label class="field"><input id="puBw" inputmode="decimal" placeholder="' + (bw ? esc(fmt(bw.kg * LB)) : 'e.g. 160') + '"><span>lbs</span></label>' +
-      '<button class="btn sm' + (bw ? '' : ' glowbtn') + '" data-act="pu-bw-save">Save</button>' + (bw ? '<button class="btn sm" data-act="pu-bw-cancel">Cancel</button>' : '') + '</div>';
-    if (!bw) h += '<div class="pu-note">Enter your body weight to log pull-ups. The chart shows the weight you pull: body weight − band help. Kept private with your Food weight, never in the workout Sheet.</div>';
-  } else {
-    h += '<div class="pu-row"><span class="pu-lab">Body weight</span><b class="pu-val">' + esc(fmt(bw.kg * LB)) + ' lbs</b>' +
-      '<span class="pu-src">' + esc(usOf(bw.iso).replace(/\/\d{4}$/, '')) + '</span><button class="btn sm" data-act="pu-bw-edit">Edit</button></div>';
-  }
-  if (noBand(it.name)) { b.on = false; return h + '</div>'; }
-  h += '<div class="pu-row pu-band' + (bw ? '' : ' pu-off') + '"><label class="switch"><span>Band</span><input type="checkbox" role="switch" data-puband="1"' + (b.on ? ' checked' : '') + (bw ? '' : ' disabled') + '><i aria-hidden="true"></i></label>' +
-    (b.on ? '<label class="field' + (b.lbs === '' ? ' ghost' : '') + '"><input data-pulbs="1" inputmode="decimal" placeholder="band help" value="' + esc(b.lbs) + '"' + (bw ? '' : ' disabled') + '><span>lbs</span></label>' : '<span class="pu-src">No band: full pull-ups</span>') + '</div>';
-  return h + '</div>';
+function pullTop() {
+  const bw = bwFor(todayIso());
+  return '<div class="rc-one rc-ask"><div class="pu-row pu-ask' + (bw ? '' : ' need') + '"><span class="pu-lab">Body weight</span>' +
+    '<label class="field"><input id="puBw" inputmode="decimal" placeholder="' + (bw ? esc(fmt(bw.kg * LB)) : 'e.g. 160') + '"><span>lbs</span></label>' +
+    '<button class="btn sm' + (bw ? '' : ' glowbtn') + '" data-act="pu-bw-save">Save</button>' + (bw ? '<button class="btn sm" data-act="pu-bw-cancel">Cancel</button>' : '') + '</div>' +
+    (bw ? '' : '<div class="pu-note">Enter your body weight to log pull-ups. The chart shows the weight you pull: body weight − band help. Kept private with your Food weight, never in the workout Sheet.</div>') + '</div>';
 }
 function placeholder(name) {
   const title = exKey(name); const short = title.length > 30 ? title.slice(0, 29) + '…' : title;
@@ -7907,7 +7844,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Last workout on Home shows the names of the most trained body parts, up to four; a tap still opens the summary. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Progress: the labels on the chart no longer overlap, and the newest weight is beside its point. Home: on short phones, Start workout no longer covers the last workout. Home: the food card shows calories and protein with larger numbers and the ring on the right; the cards sit closer together. Color themes: all eight are redrawn, light and dark, with a soft background on Home, one accent color that goes from pale to deep, and a bottom bar that belongs to the theme, with a thin line on top. Animal Crossing (mint and sky blue) takes the place of Forest + Mint. Style: Studio is now the only style, so there is no Style choice in Settings and setup any more. The color theme Navy + Gold is now called Go Blue. The picked color theme and light or dark stay as they were. Speed: tabs open faster and can be tapped sooner, also after turning the wheel; the Progress chart animation takes much less work; the opening logo animation is shorter. Food rings and meters have a thin edge in the light look, so the empty part is easier to see. The tab wheel icons are dark in the light Studio look. Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too. Google Drive: a warning shows when the Sheet is in the trash. Code tidy: code that was no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you. Feedback and animation requests are anonymous: no name or Gmail is sent.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface and theme appearance"], ["Bug fixes"]]],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Last workout on Home shows the names of the most trained body parts, up to four; a tap still opens the summary. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Progress: the labels on the chart no longer overlap, and the newest weight is beside its point. Home: on short phones, Start workout no longer covers the last workout. Home: the food card shows calories and protein with larger numbers and the ring on the right; the cards sit closer together. Color themes: all eight are redrawn, light and dark, with a soft background on Home, one accent color that goes from pale to deep, and a bottom bar that belongs to the theme, with a thin line on top. Animal Crossing (mint and sky blue) takes the place of Forest + Mint. Style: Studio is now the only style, so there is no Style choice in Settings and setup any more. The color theme Navy + Gold is now called Go Blue. The picked color theme and light or dark stay as they were. Speed: tabs open faster and can be tapped sooner, also after turning the wheel; the Progress chart animation takes much less work; the opening logo animation is shorter. Food rings and meters have a thin edge in the light look, so the empty part is easier to see. The tab wheel icons are dark in the light Studio look. Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too. Google Drive: a warning shows when the Sheet is in the trash. Code tidy: code that was no longer used was removed. Warm-up or treadmill: a new first row in Cardio and in Search of Add an exercise, also without a plan. Timed exercises and the warm-up have the same page as the others: one time that can be set or counted by the timer, a Record time button and the square Finished tile. A day with only a warm-up is no longer lost when it was not saved. Long exercise names shrink to fit. The body weight question on pull-ups takes the place of the set card, so Finished stays on the screen. Removed: the sync status at the top; it now shows only when something needs you. Feedback and animation requests are anonymous: no name or Gmail is sent.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface and theme appearance"], ["Bug fixes"]]],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
@@ -8473,10 +8410,6 @@ function coolPick() { const have = new Set(pickable().map(e => e.name)), p = sto
 function wuTitle() { const w = pickable().find(e => /^warm.?up$/i.test(bareName(e.name))); return w ? w.name : 'Warm-up'; }
 function wuLabel(n) { return /^warm.?up$/i.test(bareName(n)) ? 'Treadmill' : bareName(n); }
 function isWu(it) { return !!(it && (it.wu || /warm.?up/i.test(it.name))); }
-function wuTabs(it) {
-  return '<div class="wu-tabs"><span class="wu-tab on">' + esc(wuLabel(it.name)) + '</span>' +
-    '<button class="wu-ed" data-act="wc-open" data-w="w" data-id="' + it.id + '" aria-label="Change your warm-up"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>';
-}
 function wuSwitch(it, n) {
   if (!it || it.name === n) return;
   const had = filledSets(it).length; it.name = n; it.wu = true;
@@ -10102,25 +10035,12 @@ const ACTIONS = {
     if (it) { S.draft.items.forEach(x => { if (x !== it && x.open) { x.open = false; if (filledSets(x).length) x.done = true; } }); it.open = true;
       saveDraft(); render(); window.scrollTo(0, 0); pageAnim('in'); }
   },
-  'focus-back'(b, it, e, act) { if (it) { it.sets.forEach(swStop); it.open = false; if (S.active && S.active.id === it.id) S.active = null; saveDraft(); render(); pageAnim('back'); revealCard(it.id); } },
-  'sw'(b, it, e, act) {
-    if (it) { const st = it.sets[+b.dataset.i]; if (!st) return;
-      if (!swStop(st)) { it.sets.forEach(swStop); st.t0 = Date.now(); }
-      saveDraft(); render(); }
-  },
+  'focus-back'(b, it, e, act) { if (it) { if (isTimed(it.name) && !isCount(it.name) && (isStopwatch(it.name) || !it.sets.some(y => y.t0))) tmCount(it); it.open = false; if (S.active && S.active.id === it.id) S.active = null; saveDraft(); render(); pageAnim('back'); revealCard(it.id); } },
   'finish'(b, it, e, act) {
-    if (it) { it.sets.forEach(swStop); if (it.cd && it.cd.end) { it.cd.left = cdLeft(it.cd); it.cd.end = 0; cdEnter(it, it.cd.dur - it.cd.left); } it.open = false; it.done = true; if (S.active && S.active.id === it.id) S.active = null;
+    if (it) { if (isTimed(it.name) && !isCount(it.name)) tmCount(it); it.open = false; it.done = true; if (S.active && S.active.id === it.id) S.active = null;
       S.justDone = it.id; setTimeout(() => { if (S.justDone === it.id) S.justDone = null; }, 900);
       saveDraft(); render(); }
   },
-  'cd-adj'(b, it, e, act) { if (it && it.cd && !it.cd.end) { it.cd.dur = Math.max(cdStep(unitOf(it.name)), it.cd.dur + +b.dataset.d); it.cd.left = null; saveDraft(); render(); } },
-  'cd-go'(b, it, e, act) {
-    if (it) { const cd = cdInit(it, unitOf(it.name));
-      if (cd.end) { cd.left = cdLeft(cd); cd.end = 0; const t = cdEnter(it, cd.dur - cd.left); if (t) toast('Paused: ' + t + ' entered so far.'); }
-      else { primeBeep(); const l = cdLeft(cd); cd.end = Date.now() + (l > 0 ? l : cd.dur) * 1000; }
-      saveDraft(); render(); }
-  },
-  'cd-reset'(b, it, e, act) { if (it && it.cd) { it.cd.end = 0; it.cd.left = null; saveDraft(); render(); } },
   'pu-bw-edit'(b, it, e, act) { if (it) { S.puEdit = it.id; render(); setTimeout(() => { const i = $('#puBw'); if (i) i.focus(); }, 50); } },
   'pu-bw-cancel'(b, it, e, act) { S.puEdit = null; render(); },
   'pu-bw-save'(b, it, e, act) {
@@ -10128,15 +10048,6 @@ const ACTIONS = {
       if (!(lbs >= 66 && lbs <= 550)) { toast('Type your body weight in lbs, e.g. 160.'); return; }
       setTypedKg(lbs / LB); S.puEdit = null; render(); saveFoodSet(); toast('Body weight saved: ' + fmt(lbs) + ' lbs.'); return; }
   },
-  'add-set'(b, it, e, act) {
-    {
-      const prev = it.sets[it.sets.length - 1];
-      it.sets.push({ w: '', r: '', pw: prev ? (prev.w || prev.pw || '') : '', pr: prev ? (prev.r || prev.pr || '') : '' }); saveDraft(); render();
-      const inp = document.getElementById(it.id + '-r' + (it.sets.length - 1)); if (inp) inp.focus();
-      return; }
-  },
-  'fill-set'(b, it, e, act) { { const st = it.sets[+b.dataset.i]; if (st.w === '' && st.pw) st.w = st.pw; if (st.r === '' && st.pr) st.r = st.pr; saveDraft(); render(); return; } },
-  'rem-set'(b, it, e, act) { if (it.sets.length > 1) { it.sets.pop(); saveDraft(); render(); } },
   'lx-all'(b, it, e, act) { S.lxAllOpen = true; S.azQ = ''; render(); },
   'lx-all-close'(b, it, e, act) { S.lxAllOpen = false; S.azQ = ''; render(); },
   'lx-all-go'(b, it, e, act) { S.lxAllOpen = false; S.azQ = ''; lxGo(b.dataset.name); },
@@ -10551,6 +10462,13 @@ const ACTIONS = {
     try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {}
     saveDraft(); startTimer(restSec()); render(); },
   'rc-wheel'(b, it) { if (!it) return; const r = b.getBoundingClientRect(); S.rcPop = { id: it.id, i: +b.dataset.i, k: b.dataset.k, x: r.left + r.width / 2, y: r.top + r.height / 2 }; rcPopRender(); },
+  'tm-go'(b, it) { if (!it) return; const i = +b.dataset.i, st = it.sets[i];
+    if (st.t0) tmStop(it); else { primeBeep(); st.was = rcDone(it, st); if (st.was) { st.dn = 0; st.tb = 0; } st.t0 = Date.now(); }
+    saveDraft(); render(); },
+  'tm-rec'(b, it) { if (!it) return; const i = +b.dataset.i, st = it.sets[i]; if (!st) return;
+    if (rcDone(it, st)) { st.dn = 0; it.cur = i; saveDraft(); render(); return; }
+    tmStop(it); st.w = String(tmVal(it, i)); st.dn = 1; st.tb = 0; it.ran = 0; const nx = it.sets.findIndex(y => !rcDone(it, y)); it.cur = nx >= 0 ? nx : i;
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {} saveDraft(); if (!isWu(it)) startTimer(restSec()); render(); },
   'rc-close'() { const box = document.getElementById('rcPop'), p = box && box.querySelector('.rcp');
     if (p && !matchMedia('(prefers-reduced-motion: reduce)').matches) { p.classList.add('out'); box.querySelector('.rcp-bg').classList.add('out'); setTimeout(() => { S.rcPop = null; render(); }, 150); }
     else { S.rcPop = null; render(); } },
@@ -10585,13 +10503,6 @@ document.addEventListener('input', e => {
   if (el.id === 'wbQ') { if (S.wb && S.wb.b) { S.wb.b.q = el.value; const L = $('#wbList'); if (L) L.innerHTML = wbPickList(S.wb.b, wbPool()); } return; }
   if (el.id === 'wbDayName') { if (S.wb && S.wb.b) S.wb.b.name = el.value; return; }
   if (el.id === 'wpQ') { S.wpQ = el.value; if (S.wpGrp) { S.wpGrp = ''; document.querySelectorAll('.lib-find .wp-grp.on').forEach(x => x.classList.remove('on')); } libFilter(); } else if (el.id === 'libQ') { S.libQ = el.value; lxFilter(); $('#lxList').scrollTop = 0; }
-});
-document.addEventListener('input', e => {
-  const el = e.target; if (!el.dataset || !el.dataset.pulbs) return;
-  const it = itemOf(el); if (!it) return; pinBands(it); it.band = it.band || { on: true, lbs: '' };
-  const v = el.value.replace(/[^\d.]/g, ''); if (v !== el.value) el.value = v; it.band.lbs = v;
-  const cd = el.closest('[data-id]'); if (cd) cd.querySelectorAll('.sprow').forEach(r => { const st = it.sets[+r.dataset.i], x = r.querySelector('.spb'); if (st && x && st.bo == null) { const n = sBand(it, st); x.textContent = n ? fmt(n) : 'none'; x.classList.toggle('nil', !n); } });
-  const fl = el.closest('.field'); if (fl) fl.classList.toggle('ghost', v === ''); saveDraft();
 });
 document.addEventListener('input', e => {
   const inp = e.target; if (!inp.dataset || !inp.dataset.k) return;
@@ -10646,7 +10557,6 @@ document.addEventListener('focusin', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'pickSel') { S.pick = el.value; S.pickMine = true; render(); return; }
-  if (el.dataset && el.dataset.puband) { const it = itemOf(el); if (it) { pinBands(it); it.band = it.band || { on: false, lbs: '' }; it.band.on = el.checked; if (el.checked && !it.band.lbs) { const lb = lastBand(it.name); if (lb > 0) it.band.lbs = String(lb); } saveDraft(); render(); if (el.checked && !it.band.lbs) setTimeout(() => { const c = document.querySelector('[data-id="' + it.id + '"] [data-pulbs]'); if (c) c.focus(); }, 50); } return; }
   if (el.id === 'bwToggle') { S.showBW = el.checked; store.set(K_BW, S.showBW); render(); return; }
   if (el.id === 'metricSel') { S.metric = el.value; S.metricMine = true; render(); return; }
   if (el.id === 'faQf' && S.addFood) { S.addFood.qf = el.checked; render(); return; }
