@@ -9761,6 +9761,7 @@ function warmTick(n) {
 function warmGo() { if (warmOn) return; warmOn = true; warmLast = performance.now(); requestAnimationFrame(warmTick); }
 window.addEventListener('scroll', () => { warmHold = performance.now() + 180; }, { passive: true, capture: true });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) warmGo(); });
+window.addEventListener('resize', () => { document.querySelectorAll('.warm').forEach(c => c.remove()); warmGo(); });
 function mxFit() { if (S.hmJ || performance.now() < (S.hmBusy || 0)) return; /* Ver 0.4b.17: the labels are shorter while the sets count up; fitted before and after */
   document.querySelectorAll('.mx-card svg').forEach(svg => { try { const b = svg.getBBox(); if (b.width > 50) svg.setAttribute('viewBox', [b.x - 3, b.y - 3, b.width + 6, b.height + 6].map(x => x.toFixed(1)).join(' ')); } catch (e) {} });
 }
