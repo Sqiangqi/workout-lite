@@ -6220,7 +6220,7 @@ function viewToday() {
 const AD_TABS = [['Chest', 'Chest'], ['Back', 'Back'], ['Shoulders', 'Shoulders'], ['Biceps', 'Biceps'], ['Triceps', 'Triceps'], ['Forearms & grip', 'Forearms'], ['Core', 'Core'], ['Legs', 'Legs'], ['Cardio', 'Cardio']];
 /* Own exercises: names the app does not know, so not from the starter list, the suggested names or the pictures. EX_MORE has the known names that are not in SH_EX or NX_COMMON. Nothing is saved for it */
 const EX_MORE = 'Dumbbell Pullover|Incline Bench Rear Delt Raise|Decline Medicine Ball Sit-Up|Dumbbell Preacher Curl|Cable Straight-Arm Pulldown|Low-to-High Cable Chest Fly|Cable Serratus Punch|Elliptical';
-const exK = n => exKey(n).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim().split(/\s+/).map(w => w.replace(/(es|e|s)$/, '')).join('');
+const exK = n => exKey(n).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim().split(/\s+/).map(w => w.replace(/sses$/, 'ss').replace(/(es|e|s)$/, '')).join('');
 let exBase = null;
 const FAV_TIP = 'Tap the star on an exercise to keep it here.';
 function exOwn(e) { exBase = exBase || new Set(SH_EX.concat(NX_COMMON.map(c => c[0]), EX_MORE.split('|')).map(exK)); return e.mine !== false && !NOT_EX.test(e.name) && !/^warm.?up$/i.test(bareName(e.name)) && !exBase.has(exK(e.name)); }
