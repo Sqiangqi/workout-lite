@@ -6502,7 +6502,7 @@ function tmSec(it, i) { const st = it.sets[i]; if (st.t0) { const v = (st.tb || 
 function tmVal(it, i) { const v = tmSec(it, i); return tmU(it) === 60 ? Math.max(.1, Math.round(v / 6) / 10) : Math.max(1, Math.round(v)); }
 function tmStop(it) { let any = false; it.sets.forEach((y, i) => { if (!y.t0) return; const v = tmSec(it, i); delete y.t0; if (v < 1) return; y.tb = y.ts = v; y.w = String(tmVal(it, i)); delete y.dn; y.m = 1; any = true; }); return any; }
 /* checks off what the timer measured; Finished also takes a time chosen by hand */
-function tmCount(it, fin) { tmStop(it); const c = it.sets[rcCur(it)]; it.sets.forEach(y => { if (y.m || (fin && y === c && y.w !== '')) { y.dn = 1; delete y.m; } }); }
+function tmCount(it, fin) { tmStop(it); const c = it.sets[rcCur(it)]; it.sets.forEach(y => { if (y.m || (fin && y === c && y.w !== '')) { y.dn = 1; delete y.m; y.tb = 0; } }); }
 function tmText(it, i) { return fmtSw(Math.floor(tmSec(it, i) + .001) * 1000); }
 function tmPct(it, i) { const st = it.sets[i]; return isStopwatch(it.name) ? (st.t0 ? tmSec(it, i) % 60 / 60 : 0) : st.t0 || st.tb ? Math.min(1, tmSec(it, i) / tmGoal(it)) : 0; }
 function tmRing(it, c) { const st = it.sets[c], run = !!st.t0, p = tmPct(it, c), part = !run && st.tb && !rcDone(it, st);
@@ -10507,7 +10507,7 @@ const ACTIONS = {
   'sp-clear'(b, it, e, act) { const c = spItem(); if (c) { const st = c.sets[S.sp.i]; st.w = ''; st.r = ''; $('#setPick').dataset.sig = ''; saveDraft(); render(); } },
   /* Ver 0.4a.8: recording page */
   'rc-pick'(b, it) { if (it) { if (isTimed(it.name) && !isCount(it.name)) tmCount(it); it.cur = +b.dataset.i; S.rcPop = null; render(); } },
-  'rc-add'(b, it) { if (!it || it.sets.length >= 8) return; if (isTimed(it.name) && !isCount(it.name)) tmCount(it); const prev = it.sets[it.sets.length - 1];
+  'rc-add'(b, it) { if (!it || it.sets.length >= 8) return; if (isTimed(it.name) && !isCount(it.name)) tmCount(it, true); const prev = it.sets[it.sets.length - 1];
     it.sets.push({ w: '', r: '', pw: prev ? (prev.w || prev.pw || '') : '', pr: prev ? (prev.r || prev.pr || '') : '' }); it.cur = it.sets.length - 1; saveDraft(); render(); },
   'rc-rec'(b, it) { if (!it) return; const i = +b.dataset.i, st = it.sets[i]; if (!st) return;
     if (rcDone(it, st)) { st.dn = 0; it.cur = i; saveDraft(); render(); return; }
@@ -10519,7 +10519,7 @@ const ACTIONS = {
     saveDraft(); startTimer(restSec()); render(); },
   'rc-wheel'(b, it) { if (!it) return; const r = b.getBoundingClientRect(); S.rcPop = { id: it.id, i: +b.dataset.i, k: b.dataset.k, x: r.left + r.width / 2, y: r.top + r.height / 2 }; rcPopRender(); },
   'tm-go'(b, it) { if (!it) return; const i = +b.dataset.i, st = it.sets[i];
-    if (st.t0) tmStop(it); else { primeBeep(); if (rcDone(it, st)) st.tb = 0; st.t0 = Date.now(); }
+    if (st.t0) tmStop(it); else { primeBeep(); if (st.m && !st.tb) { st.dn = 1; delete st.m; } if (rcDone(it, st)) st.tb = 0; st.t0 = Date.now(); }
     saveDraft(); render(); },
   'tm-rec'(b, it) { if (!it) return; const i = +b.dataset.i, st = it.sets[i]; if (!st) return;
     if (rcDone(it, st)) { st.dn = 0; st.w = ''; it.cur = i; saveDraft(); render(); return; }
