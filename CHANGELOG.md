@@ -38,6 +38,7 @@ Workout Lite.
 - Long exercise names shrink to fit.
 - The body weight question on pull-ups takes the place of the set card, so Finished stays on the screen.
 - Feedback and animation requests are anonymous: no name or Gmail is sent.
+- New exercise: Stiff-Leg Deadlift and Core Ab Isolator are suggested when the name is typed, in English, Chinese or Arabic, each with a moving picture, muscles and short instructions.
 - Removed: the sync status at the top; it now shows only when something needs you.
 
 ## 0.4b.18 · 12/22/2026
