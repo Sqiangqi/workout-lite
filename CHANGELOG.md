@@ -24,9 +24,10 @@ Workout Lite.
 - Progress: the labels on the chart no longer overlap, and the newest weight is beside its point.
 - Home: on short phones, Start workout no longer covers the last workout.
 - Home: the food card shows calories and protein with larger numbers and the ring on the right; the cards sit closer together.
-- Color themes: all eight are redrawn, light and dark, with a soft background on Home, one accent color that goes from pale to deep, and a bottom bar that belongs to the theme, with a thin line on top. Animal Crossing (mint and sky blue) takes the place of Forest + Mint.
-- Style: Studio is now the only style, so there is no Style choice in Settings and setup any more. The color theme Navy + Gold is now called Go Blue. The picked color theme and light or dark stay as they were.
-- Black + Gold: a light moves slowly inside the gold on Home and Food. In dark mode, small sparks rise from the gold on Home, and the icons in the bottom bar and the menu wheel have the same gold.
+- Color themes: all eight are redrawn, light and dark, each with its own background on every page, one accent color that goes from pale to deep, and a bottom bar that belongs to the theme, with a thin line on top. Animal Crossing (mint and sky blue) takes the place of Forest + Mint.
+- Style: Studio is now the only style, so there is no Style choice in Settings and setup any more. The color themes have new names: Go Blue (Navy + Gold), Stardust (Black + Gold), Ink (Black + Silver), Lucky Clouds (Crimson + Gold), Begonia (Blush), Afterglow (Soft ember) and M.R. Style (Blue + Purple). The picked color theme and light or dark stay as they were.
+- Ink: flat ink and paper tones, also in the exercise pictures. Buttons such as Week, Month and vs before have a thin border.
+- Stardust: a light moves slowly inside the gold on Home and Food. In dark mode, small sparks rise from the gold on Home, and the icons in the bottom bar and the menu wheel have the same gold.
 - Speed: tabs open faster and can be tapped sooner, also after turning the wheel; the Progress chart animation takes much less work; the opening logo animation is shorter.
 - Food rings and meters have a thin edge in the light look, so the empty part is easier to see. The tab wheel icons are dark in the light Studio look.
 - Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too.
