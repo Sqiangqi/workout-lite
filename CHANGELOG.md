@@ -32,6 +32,12 @@ Workout Lite.
 - Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too.
 - Google Drive: a warning shows when the Sheet is in the trash.
 - Code tidy: code that was no longer used was removed.
+- Warm-up or treadmill: a new first row in Cardio and in Search of Add an exercise, also without a plan.
+- Timed exercises and the warm-up have the same page as the others: one time that can be set or counted by the timer, a Record time button and the square Finished tile.
+- A day with only a warm-up is no longer lost when it was not saved.
+- Long exercise names shrink to fit.
+- The body weight question on pull-ups takes the place of the set card, so Finished stays on the screen.
+- Feedback and animation requests are anonymous: no name or Gmail is sent.
 - Removed: the sync status at the top; it now shows only when something needs you.
 
 ## 0.4b.18 · 12/22/2026
