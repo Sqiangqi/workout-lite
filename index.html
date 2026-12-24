@@ -890,6 +890,7 @@ html.framed, html.framed body { overscroll-behavior-y: none; }
 /* Ver 0.3v.22: bottom of the app cut off by the screen: lift the bar and sheets by --vp-cut (set from #vpProbe) */
 html.vpcut { --dock-pad: calc(max(30px, calc(env(safe-area-inset-bottom, 0px) + 8px)) + var(--vp-cut, 0px)); }
 html.vpcut:not(.sheet-kb) .sheet-bg { bottom: var(--vp-cut, 0px); }
+html.vpcut :is(.twheel, .wname, .mt, .wk-bin) { margin-bottom: var(--vp-cut, 0px); }
 .wp-grps { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .wp-grps::-webkit-scrollbar { display: none; }
 .wp-grp { flex: none; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
