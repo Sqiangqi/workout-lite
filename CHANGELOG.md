@@ -29,7 +29,7 @@ Workout Lite.
 - Ink: flat ink and paper tones, also in the exercise pictures. Buttons such as Week, Month and vs before have a thin border.
 - Stardust: a light moves slowly inside the gold on Home and Food. In dark mode, small sparks rise from the gold on Home, and the icons in the bottom bar and the menu wheel have the same gold.
 - Speed: tabs open faster and can be tapped sooner, also after turning the wheel; the Progress chart animation takes much less work; the opening logo animation is shorter.
-- Food rings and meters have a thin edge in the light look, so the empty part is easier to see. The tab wheel icons are dark in the light Studio look.
+- Food rings and meters have a thin edge in the light look, so the empty part is easier to see. The tab wheel icons are dark in the light look.
 - Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too.
 - Google Drive: a warning shows when the Sheet is in the trash.
 - Code tidy: code that was no longer used was removed.
