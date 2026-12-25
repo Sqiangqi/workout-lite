@@ -43,6 +43,7 @@ Workout Lite.
 - Add an exercise: New exercise at the bottom of the left panel, and in Search when nothing matches. The new exercise goes into the list and into the workout of the day.
 - Favorites: a new tab in Add an exercise, Library and Pick exercises with the starred exercises. In Add an exercise and Pick exercises, each picture has a star.
 - My own: a new tab in the same three places with the exercises a person added under a name the app does not know; it shows once there is one. The words in the left panel are closer together.
+- Home chart: thin lines mark the muscle growth sweet spot, from 10 sets a week to the edge; ? opens a short summary with its studies. Presses and push-ups also count for triceps, rows, pulldowns and pull-ups for biceps. The chart always reaches at least 20 sets a week.
 - Removed: the sync status at the top; it now shows only when something needs you.
 
 ## 0.4b.18 · 12/22/2026
