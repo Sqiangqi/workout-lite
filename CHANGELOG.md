@@ -16,7 +16,7 @@ Workout Lite.
 - Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day.
 - Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom.
 - Home: the opening animation plays to the end, also when the phone comes back online during it.
-- Patch notes: a short window on Home, once after an update.
+- Patch notes: a short window on Home, once after an update for all devices together.
 - Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards.
 - New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words.
 - Last workout on Home shows the names of the most trained body parts, up to four; a tap still opens the summary.
