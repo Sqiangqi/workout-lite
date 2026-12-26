@@ -1233,49 +1233,30 @@ label.sheet-it { display: block; cursor: pointer; }
 .fkey { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; } .fkey.open { grid-template-rows: 1fr; } .fkey > div { min-height: 0; overflow: hidden; } .fkey .wlegend { flex-wrap: wrap; margin: 2px 0; font-size: 11px; }
 @media (prefers-reduced-motion: reduce) { .fkey { transition: none; } }
 .fstreak i { width: 9px; height: 9px; border-radius: 50%; background: var(--good); }
-.dp-l { display: grid; justify-items: start; }
-.dp-cday { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; }
-.dp-boxes.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .dp-boxes.three .dp-box { padding: 8px 9px; } .dp-boxes.three .dp-box b { font-size: 17px; }
-.dp-boxes.three .dp-box span { font-size: 11px; } .dp-box.md { background: var(--bg); } .dp-boxes.three .dp-box.rs { background: color-mix(in srgb, var(--good) 14%, transparent); }
-.dp-opts { padding: 10px 0 2px; }
-.dp-pic { width: 88px; height: 88px; border-radius: 16px; display: grid; place-items: center; background: var(--bg); color: var(--lighter); box-shadow: inset 0 0 0 1px var(--line); transition: background .2s, color .2s; }
-.xp-opt.on .dp-pic { background: rgba(var(--gold-rgb), .16); color: var(--accent); box-shadow: inset 0 0 0 2px var(--gold); }
-.xp-opt.pressing .dp-pic { transform: scale(.96); }
-.dp-tip { margin: 4px 0 2px; text-align: center; font-size: 13px; color: var(--muted); }
+/* two plans */
+.dp-sheet { max-height: 92vh; overflow-y: auto; }
+.dp-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dp-pk { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 6px; border: 0; border-radius: 12px; background: var(--bg); color: var(--muted); font: inherit; font-size: 15px; font-weight: 600; } .dp-pk svg { width: 26px; height: 26px; flex: none; }
+.dp-pk.on { background: rgba(var(--gold-rgb), .16); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--gold); } :root[data-theme="dark"] .dp-pk.on svg { color: var(--accent); }
+.dp-pk { --cut: var(--bg); } .dp-pk.on { --cut: color-mix(in srgb, var(--gold) 16%, var(--surface)); } .dp-pk .st { width: 36px; height: 52px; margin: 5px 0; } .st path, .st ellipse, .st circle { fill: currentColor; } .st .c { fill: none; stroke: var(--cut); stroke-linecap: round; }
+.dq { display: grid; gap: 8px; margin-top: 12px; }
+.dq-k { display: flex; align-items: center; justify-content: center; gap: 10px; } .dq-k strong { font-family: var(--font-num); font-size: 38px; line-height: 1; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+:root:not([data-theme="dark"]) .dq-k strong { color: var(--ink); }
+.dq-k > span { display: grid; font-size: 15px; font-weight: 600; line-height: 1.2; } .dq-k small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.dq-m { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px 16px; font-size: 15px; } .dq-m div { display: flex; gap: 5px; } .dq-m b { font-variant-numeric: tabular-nums; } .dq-m span { font-weight: 600; }
+.dp-row > span { white-space: nowrap; } .dp-row > span { text-align: start; } .dp-row > span small { display: block; font-size: 12px; line-height: 1.2; color: var(--muted); } .dq-s { flex-wrap: wrap; line-height: 1.2; } .dq-s > div { display: flex; margin-inline: auto -6px; }
+.dq-o { min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; white-space: nowrap; } .dq-o span { display: inline-block; padding: 3px 0; border-bottom: 2px solid transparent; }
+.dq-o.on { color: var(--ink); font-weight: 600; } .dq-o.on span { border-color: var(--gold); }
+@media (max-width: 350px) { .dp-pk { font-size: 14px; gap: 5px; padding: 0 4px; white-space: nowrap; } .dq-m { font-size: 14px; gap: 2px 10px; } }
 .dp-rows { display: grid; border-top: 1px solid var(--line); margin-top: 6px; }
 .dp-row { display: flex; justify-content: space-between; align-items: center; min-height: 46px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 15px; }
 .dp-row b { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; color: var(--muted); }
-.dp-t { display: grid; gap: 1px; } .dp-t small { font-size: 13px; color: var(--muted); }
-.dp-boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.dp-box { display: grid; gap: 3px; padding: 9px 11px; border-radius: 12px; background: var(--bg); }
-.dp-box.tr { background: rgba(var(--gold-rgb), .14); }
-.dp-box span { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
-.dp-box b { font-size: 22px; font-variant-numeric: tabular-nums; } .dp-box b small { font-size: 13px; font-weight: 500; color: var(--muted); }
-.dp-box em { font-style: normal; font-size: 13px; } .dp-box em i { font-style: normal; font-weight: 600; }
-.dp-facts { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 15px; padding: 2px 4px; } .dp-facts span { color: var(--muted); }
-.dp-why { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--bg); font-size: 13px; line-height: 1.45; }
-.mh { display: grid; gap: 8px; }
-.mh-l { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-.mh-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
-.mh-wh { display: flex; justify-content: center; align-items: center; gap: 8px; }
-.mh-u { font-size: 15px; color: var(--muted); }
-.mh-row .seg .btn { white-space: nowrap; }
+.mh { display: grid; } .mh > .hint { margin: 0; }
+.dq-s .fkgrow { align-items: center; gap: 0; margin: 0; } .dq-s .fkgrow .tin { width: 76px; min-height: 36px; padding: 4px 8px; margin-inline-end: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+.mh-s { position: relative; display: inline-flex; align-items: center; } .mh-s select { -webkit-appearance: none; appearance: none; min-height: 44px; padding: 0 20px 0 8px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; text-align: end; text-align-last: end; } .mh-s i { position: absolute; right: 7px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
 .mh-save { width: 100%; min-height: 46px; margin-top: 6px; }
-.whl-w { position: relative; width: 84px; height: 108px; }
-.whl-band { position: absolute; left: 0; right: 0; top: 36px; height: 36px; border-radius: 10px; background: rgba(var(--gold-rgb), .16); box-shadow: inset 0 0 0 1.5px var(--gold); pointer-events: none; }
-.whl { position: relative; height: 108px; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
-.whl::-webkit-scrollbar { display: none; }
-.whl-pad { height: 36px; }
-.whl-i { height: 36px; display: grid; place-items: center; scroll-snap-align: center; font-size: 17px; font-variant-numeric: tabular-nums; color: var(--muted); cursor: pointer; }
-.whl-i.on { font-weight: 700; color: var(--ink); }
 .gd-sheet { max-height: 88vh; grid-template-rows: auto minmax(0, 1fr); }
 .gd-body { overflow-y: auto; display: grid; gap: 10px; padding: 2px 2px 8px; }
-.gd-s { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: 15px; line-height: 1.45; }
-.gd-s > b { font-size: 17px; } .gd-s p { margin: 0; }
-.gd-key { padding: 8px 10px; border-radius: 8px; background: rgba(var(--gold-rgb), .16); }
-.gd-m { font-size: 13px; color: var(--muted); }
-.gd-t { display: grid; grid-template-columns: 86px 1fr; gap: 6px 10px; } .gd-t > b { color: var(--accent); }
-.gd-foot { text-align: center; }
 .wc-h { margin: 8px 4px 0; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .wc-opts { padding: 6px 0 2px; gap: 6px; }
 .wc-opt .xp-pics { width: 100px; height: 68px; border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; }
@@ -1886,7 +1867,7 @@ body { min-height: calc(100vh + env(safe-area-inset-top, 0px) + 1px); }
 .mc-top b { font-size: 20px; font-weight: 700; } .mc-top small { font-size: 13px; color: var(--muted); }
 /* Ver 0.3w.5: My week = this week only */
 .mw-g { display: grid; grid-template-columns: 38px repeat(7, minmax(0, 1fr)); gap: 4px; }
-.mw-labs, .mw-c { display: grid; grid-template-rows: 54px 56px 30px; align-items: center; }
+.mw-labs, .mw-c { display: grid; grid-template-rows: 54px 56px; align-items: center; }
 .mw-labs span { font-size: 11px; font-weight: 700; color: var(--muted); }
 .mw-c { justify-items: center; min-width: 0; padding: 4px 0 6px; border: 0; border-radius: 12px; background: rgba(var(--pal-g-rgb, var(--gold-rgb)), .1); color: var(--ink); font: inherit; cursor: pointer; }
 .mw-c:active { background: rgba(var(--pal-g-rgb, var(--gold-rgb)), .22); }
@@ -1900,15 +1881,10 @@ body { min-height: calc(100vh + env(safe-area-inset-top, 0px) + 1px); }
 .mw-t .mc-ic { width: 28px; height: 28px; }
 .mw-t b { font-size: 11.5px; font-weight: 700; } .mw-t b.rest { color: var(--muted); font-weight: 500; }
 .mc-ic { color: var(--muted); }
-.mw-f { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 5px; border-radius: 7px; font-style: normal; font-size: 13px; font-weight: 800; line-height: 1; }
-.mw-f.f-high, .mw-f.f-train { background: rgba(var(--pal-g-rgb, var(--gold-rgb)), .75); color: #2b1f00; }
-.mw-f.f-mid, .mw-f.f-rest { background: color-mix(in srgb, var(--muted) 35%, transparent); color: var(--ink); }
-.mw-f.f-low { background: rgba(52, 162, 106, .45); color: var(--ink); }
 .mw-key { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 4px; align-items: center; margin: 14px 0 0; padding-top: 12px; border-top: .5px solid var(--line); font-size: 12px; color: var(--muted); }
 .mw-kv { display: flex; flex-wrap: wrap; gap: 6px 12px; }
 .mw-kv > span { display: inline-flex; align-items: center; gap: 5px; }
 .mw-kv .mc-ic { width: 18px; height: 18px; }
-.mw-kv .mw-f { min-width: 20px; height: 18px; font-size: 11px; }
 .me-cal .wb-tg.mw-ft { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-content: flex-end; margin: 0 0 0 6px; padding: 0; border-top: 0; }
 .mw-rep { padding: 0 11px; }
  :root[data-theme="dark"] .wb-tg .wb-tgb.on svg { color: var(--gold); }
@@ -1935,11 +1911,6 @@ body { min-height: calc(100vh + env(safe-area-inset-top, 0px) + 1px); }
 .wb-pk-x::after { transform: rotate(-45deg); }
 .wb-r:has(.wb-th) + .wb-r::before { left: 82px; }
 .wb-dn-pen { width: 14px; height: 14px; flex: none; background: var(--muted); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/contain no-repeat; }
-.so-opts { padding: 14px 0 6px; }
-.so-pic { display: block; color: var(--muted); transition: color .2s; }
-.xp-opt.on .so-pic { color: var(--accent); }
-.so-desc { margin: 10px 4px 6px; padding: 12px 14px; border-radius: 12px; background: var(--bg); }
-.so-desc b { font-size: 15px; } .so-desc p { margin: 4px 0 6px; font-size: 15px; line-height: 1.4; } .so-desc small { font-size: 13px; color: var(--muted); }
 .wu-ed svg { width: 12px; height: 12px; }
 .hm-st-t small { font-weight: 500; letter-spacing: 0; text-transform: none; opacity: .7; }
 .wb-tag { font-size: 10px; font-weight: 700; letter-spacing: .08em; padding: 2px 6px; border-radius: 6px; background: #f2b84b; color: #3a2a00; vertical-align: 2px; margin-left: 4px; }
@@ -2330,10 +2301,13 @@ body.home .hm-rings > .hm-ring:not(:first-child) span { align-self: start; }
 .ws-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; } .ws-bar i { height: 14px; background: color-mix(in srgb, var(--ink) 13%, transparent); } .ws-bar i:first-child { border-radius: 7px 0 0 7px; } .ws-bar i:last-child { border-radius: 0 7px 7px 0; } .ws-bar i.on { background: var(--gold); } .ws-bar i.hi { background: color-mix(in srgb, var(--gold) 38%, transparent); }
 .ws-tk { display: flex; justify-content: space-between; margin-top: 5px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; } .ws-tk span { width: 20px; text-align: center; } .ws-tk span:first-child { text-align: left; } .ws-tk span:last-child { text-align: right; }
 .ws-lb { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 14px; margin-top: 4px; color: var(--muted); } .ws-lb b { color: var(--ink); }
+/* food guide: the protein scale runs from 0 to 3.2 g */
+.ws-p .ws-bar, .ws-p .ws-lb { grid-template-columns: 3fr 2fr 3fr; }
+.ws-p .ws-tk { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr 2.5fr; } .ws-p .ws-tk span { width: auto; text-align: center; } .ws-p .ws-tk span:first-child { text-align: start; } .ws-p ~ .ws-list .ws-t > span { text-wrap: balance; }
 .ws-list { border-radius: 14px; background: var(--bg); padding: 2px 14px; } .ws-r { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: center; padding: 9px 0; color: inherit; text-decoration: none; } .ws-r + .ws-r { border-top: 1px solid var(--line); }
 .ws-n { display: grid; justify-items: center; line-height: 1.1; } .ws-n b { font-family: var(--font-num); font-size: 30px; font-weight: 700; } .ws-r small { font-size: 12.5px; color: var(--muted); font-weight: 400; } .ws-t { display: grid; gap: 3px; font-size: 16px; line-height: 1.3; }
 .ws-sum { margin: 0; text-align: center; font-size: 16px; line-height: 1.45; padding: 0 6px; text-wrap: balance; }
-.ws-ref { display: grid; gap: 5px; font-size: 11px; line-height: 1.35; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; } .ws-ref > div { display: grid; gap: 5px; } .ws-ref p { margin: 0; padding-left: 12px; text-indent: -12px; }
+.ws-ref { display: grid; gap: 5px; font-size: 11px; line-height: 1.35; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; } .ws-ref > div { display: grid; gap: 5px; } .ws-ref p { margin: 0; } .ws-ref > div p { padding-left: 12px; text-indent: -12px; }
 .mx-cmp { margin-left: 10px; border: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; }
 .mx-cmp.on { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
 .hm-st-pics i.dn { position: relative; }
@@ -2436,8 +2410,7 @@ body.home .hm-rings > .hm-ring:not(:first-child) span { align-self: start; }
 .cl-wk .cl-ic .mc-ic { width: 24px; height: 24px; }
 .cl-wk b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 700; }
 .cl-wk b.rest { color: var(--muted); font-weight: 500; }
-.cl-wk .mw-f { min-width: 20px; height: 18px; font-size: 11px; }
-.cl-wk.past .cl-ic, .cl-wk.past b, .cl-wk.past .mw-f { opacity: .28; }
+.cl-wk.past .cl-ic, .cl-wk.past b { opacity: .28; }
 /* the picked day: only its number sits on gold, and it is not dimmed when it is past */
 .cl-d.cl-wk.sel { color: var(--ink); }
 .cl-wk.sel .cl-n, .cl-wk.sel .cl-ic, .cl-wk.sel b { opacity: 1; }
@@ -2480,7 +2453,7 @@ body.hm-cal #view, body.hm-cal #view * { -webkit-user-select: none; user-select:
 .wk-ghost { border-radius: 9px; background: var(--surface); box-shadow: 0 8px 20px rgba(0, 0, 0, .25), inset 0 0 0 1.5px var(--pal-g, var(--gold)); }
 .wk-ghost { transition: background .15s, box-shadow .15s, opacity .15s; }
 .wk-ghost.rm { background: #c0392b; color: #fff; opacity: .85; box-shadow: 0 10px 24px rgba(0,0,0,.3), inset 0 0 0 1.5px #ff8a7a; }
-.wk-ghost.rm .cl-n, .wk-ghost.rm b, .wk-ghost.rm .mw-f { color: #fff; background: transparent; }
+.wk-ghost.rm .cl-n, .wk-ghost.rm b { color: #fff; background: transparent; }
 .wk-bin { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); transform: translateX(-50%); z-index: 89; pointer-events: none; padding: 10px 18px; border-radius: 22px;
   background: var(--surface); color: var(--muted); border: 1.5px dashed var(--line); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.18); transition: background .15s, color .15s, border-color .15s; }
 .wk-bin .b, .wk-bin.on .a { display: none; } .wk-bin.on .b { display: inline; }
@@ -3865,6 +3838,9 @@ I18N.load({"Muscle growth":"النطاق الأمثل","sweet spot":"لنمو ا
 /* Ver 0.4b.17: spider chart periods */
 I18N.load({"No saved sessions in the last # days":"最近 # 天没有保存的训练","Showing the last 28 days. Tap for the last 7 days.":"显示最近 28 天。点击切换为最近 7 天。","Showing the last 7 days. Tap for the last 28 days.":"显示最近 7 天。点击切换为最近 28 天。"});
 I18N.load({"No saved sessions in the last # days":"لا توجد جلسات محفوظة في آخر # يومًا","Showing the last 28 days. Tap for the last 7 days.":"يُعرض آخر 28 يومًا. اضغط لعرض آخر 7 أيام.","Showing the last 7 days. Tap for the last 28 days.":"يُعرض آخر 7 أيام. اضغط لعرض آخر 28 يومًا."}, 'ar');
+/* Ver 0.5b.1: two diet plans, daily style, guide */
+I18N.load({"More carbs":"多碳水","More protein":"多蛋白质","Food preference":"饮食偏好","same calories":"热量相同","Food preference: *. Targets updated.":"饮食偏好：*。目标已更新。","Sedentary":"久坐","Regular":"一般","Heavy work":"重体力","Daily style":"日常活动","without workouts":"不含训练","Body metrics":"身体数据","# less than you burn":"比每日消耗少 #","the same as you burn":"与每日消耗相同","Add your gender, height and birth year for a better estimate.":"填写性别、身高和出生年份，估算会更准。","Gender":"性别","Birth year":"出生年份","Body metrics saved.":"身体数据已保存。","This helps to suggest your diet plan.":"用于建议饮食方案。","Daily style: *. Targets updated.":"日常活动：*。目标已更新。","My daily style, without workouts":"日常活动量（不含训练）","This sets how much I burn in a day.":"它决定我一天消耗多少热量。","Mostly sitting":"大部分时间坐着","Some walking and standing":"有时走动和站立","On my feet or lifting most of the day":"大部分时间站着或搬重物","Get stronger and fitter at a steady weight":"体重稳定，更强壮、更健康","# kcal a day: # g carbs, # g protein, # g fat.":"每天 # 千卡：碳水 # 克，蛋白质 # 克，脂肪 # 克。","The same target every day. Not medical or dietitian advice.":"每天的目标相同。不构成医疗或营养师建议。","g of protein a day":"克蛋白质/天","per kg of weight":"每公斤体重","Low for lifting":"对力量训练偏低","NIH range":"NIH 范围","No clear gain":"无明显益处","Muscle gain levels off near # g.":"约 # 克起，增肌效果趋于平稳。","The most to cut in a day. A bigger cut can cost muscle.":"每天最多减少的热量。减得更多可能损失肌肉。","More carbs made no difference to lifting in # of them.":"其中 # 项里，多吃碳水对力量训练没有影响。","fiber":"膳食纤维","A good daily goal, linked to less heart disease and diabetes.":"合适的每日目标，与较少的心脏病和糖尿病相关。","Protein first, then calories for the goal. A quarter of the calories from fat, the rest from carbs.":"先定蛋白质，再按目标定热量。四分之一热量来自脂肪，其余来自碳水。","For healthy adults. Not medical advice.":"适用于健康成年人。不构成医疗建议。"});
+I18N.load({"More carbs":"كربوهيدرات أكثر","More protein":"بروتين أكثر","Food preference":"تفضيل الطعام","same calories":"بالسعرات نفسها","Food preference: *. Targets updated.":"تفضيل الطعام: *. تم تحديث الأهداف.","Sedentary":"قليل الحركة","Regular":"عادي","Heavy work":"عمل شاق","Daily style":"نمط اليوم","without workouts":"من دون التمارين","Body metrics":"قياسات الجسم","# less than you burn":"أقل بـ # مما تحرقه","the same as you burn":"مساوٍ لما تحرقه","Add your gender, height and birth year for a better estimate.":"أضف الجنس والطول وسنة الميلاد لتقدير أدق.","Gender":"الجنس","Birth year":"سنة الميلاد","Body metrics saved.":"تم حفظ قياسات الجسم.","This helps to suggest your diet plan.":"يساعد هذا في اقتراح خطة الغذاء.","Daily style: *. Targets updated.":"نمط اليوم: *. تم تحديث الأهداف.","My daily style, without workouts":"نمط يومي، من دون التمارين","This sets how much I burn in a day.":"يحدد هذا كم أحرق في اليوم.","Mostly sitting":"جلوس معظم الوقت","Some walking and standing":"بعض المشي والوقوف","On my feet or lifting most of the day":"وقوف أو حمل معظم اليوم","Get stronger and fitter at a steady weight":"قوة ولياقة أفضل مع وزن ثابت","# kcal a day: # g carbs, # g protein, # g fat.":"# سعرة في اليوم: # غ كربوهيدرات، # غ بروتين، # غ دهون.","The same target every day. Not medical or dietitian advice.":"الهدف نفسه كل يوم. ليست نصيحة طبية أو من اختصاصي تغذية.","g of protein a day":"غ بروتين في اليوم","per kg of weight":"لكل كغ من الوزن","Low for lifting":"قليل لتمارين القوة","NIH range":"نطاق NIH","No clear gain":"لا فائدة واضحة","Muscle gain levels off near # g.":"يستقر نمو العضلات قرب # غ.","The most to cut in a day. A bigger cut can cost muscle.":"أقصى خفض في اليوم. الخفض الأكبر قد يُفقد العضلات.","More carbs made no difference to lifting in # of them.":"لم تُحدث زيادة الكربوهيدرات فرقًا في الأداء في # منها.","fiber":"ألياف","A good daily goal, linked to less heart disease and diabetes.":"هدف يومي جيد، يرتبط بأمراض قلب وسكري أقل.","Protein first, then calories for the goal. A quarter of the calories from fat, the rest from carbs.":"البروتين أولًا، ثم السعرات حسب الهدف. ربع السعرات من الدهون والباقي من الكربوهيدرات.","For healthy adults. Not medical advice.":"للبالغين الأصحاء. ليست نصيحة طبية."}, 'ar');
 I18N.apply();
 /* Ver 0.3x.3 (user 2026-12-14): in Chinese, names are listed by the pinyin of their Chinese name, so 高位下拉 (Lat Pulldown) sits
    under G (gao), not L. nmInit gives the A-Z letter (pinyin initial for Chinese, the first letter for English names); nmCmpT
@@ -4896,26 +4872,13 @@ async function readBody() {
   } catch (err) { missed = missed || netErr(err); S.bodyState = 'err'; S.bodyMsg = netErr(err) ? '' : codeText(err).text; }
   render();
 }
-const SOMA_TXT = {
-  ecto: 'Slim, narrow frame and long limbs. Hard to gain weight or muscle whatever you eat, because the body burns energy fast. Gets more carbs.',
-  meso: 'Athletic, medium frame with broad shoulders. Builds muscle and loses fat fairly easily, and responds quickly to training.',
-  endo: 'Wider, rounder frame. Gains weight easily and finds fat harder to lose, so carbs are kept lower.'
-};
-function somaPic(k) {
-  const f = { ecto: { sh: 10, wa: 6.5, hp: 7.5, ar: 3, lg: 3.4, bu: 0 }, meso: { sh: 19, wa: 8, hp: 10, ar: 5.2, lg: 5.4, bu: 0 }, endo: { sh: 14, wa: 13, hp: 14, ar: 5.4, lg: 6.6, bu: 3.5 } }[k];
-  const c = 30, t = 26, w = 66, hipY = 60;
-  const torso = 'M' + (c - f.sh) + ' ' + t + ' Q' + c + ' ' + (t - 3) + ' ' + (c + f.sh) + ' ' + t + ' C' + (c + f.wa + 2 + f.bu) + ' ' + (t + 12) + ' ' + (c + f.wa + f.bu) + ' ' + (t + 28) + ' ' + (c + f.hp) + ' ' + hipY + ' L' + (c - f.hp) + ' ' + hipY + ' C' + (c - f.wa - f.bu) + ' ' + (t + 28) + ' ' + (c - f.wa - 2 - f.bu) + ' ' + (t + 12) + ' ' + (c - f.sh) + ' ' + t + 'Z';
-  const arm = s => '<path d="M' + (c + s * (f.sh - 1)) + ' ' + (t + 2) + ' L' + (c + s * (f.sh + 3 + f.bu * 1.6)) + ' ' + (t + 32) + '" stroke="currentColor" stroke-width="' + f.ar + '" stroke-linecap="round" fill="none"/>';
-  const leg = s => '<path d="M' + (c + s * (f.hp - f.lg / 2 - 1)) + ' ' + (hipY - 2) + ' L' + (c + s * (f.hp - f.lg / 2)) + ' 104" stroke="currentColor" stroke-width="' + f.lg + '" stroke-linecap="round" fill="none"/>';
-  return '<svg class="so-pic" viewBox="0 0 60 110" width="54" height="99" aria-hidden="true"><circle cx="30" cy="12" r="8" fill="currentColor"/><rect x="27.5" y="18" width="5" height="6" rx="2" fill="currentColor"/><path d="' + torso + '" fill="currentColor"/>' + arm(1) + arm(-1) + leg(1) + leg(-1) + '</svg>';
-}
 const SOMA = { ecto: { zh: '外胚型', en: 'Ectomorph', carb: 3, fat: 1.0 }, meso: { zh: '中胚型', en: 'Mesomorph', carb: 2.5, fat: 1.0 }, endo: { zh: '内胚型', en: 'Endomorph', carb: 2, fat: 1.0 } };
 const LB = 2.20462;
 function autoW() { return S.ownerKnown ? !!S.isOwner : true; }
 function wUnit() { return store.get(K_WUNIT) === 'lbs' ? 'lbs' : 'kg'; }
 function wShow(kg) { return wUnit() === 'lbs' ? (Math.round(kg * LB * 10) / 10).toFixed(1) + ' lbs' : fmt1(kg) + ' kg'; }
 function somaKey() { const k = store.get(K_SOMA); return SOMA[k] ? k : 'meso'; }
-const CYC = { carb: 2.5, fat: 1.0, prot: 1.5, fibPer1000: 14 };
+const CYC = { prot: 1.5, fibPer1000: 14 };
 const DAYTYPE = { train: { name: 'Training day', zh: 'Training day' }, rest: { name: 'Rest day', zh: 'Rest day' }, high: { name: 'High-carb day', zh: 'High carb', n: 2, cr: 0.50, fr: 0.15 }, mid: { name: 'Mid-carb day', zh: 'Mid carb', n: 3, cr: 0.35, fr: 0.35 }, low: { name: 'Low-carb day', zh: 'Low carb', n: 2, cr: 0.15, fr: 0.50 } };
 const DEFAULT_WEEK = { 0: 'low', 1: 'high', 2: 'mid', 3: 'high', 4: 'mid', 5: 'mid', 6: 'low' };
 const FOOD_TAB = 'Food log', FOOD_RANGE = "'Food log'!A1:J";
@@ -4937,7 +4900,7 @@ function autoCarbWeek(iso) {
 }
 const AUTO_FROM = '2026-11-29';
 function cycleKind(iso) { const o = store.get(K_CDAY) || {}; if (o[iso] === 'high' || o[iso] === 'mid' || o[iso] === 'low') return o[iso]; const wd = new Date(iso + 'T12:00:00').getDay(); return (iso < AUTO_FROM ? weekPlan()[wd] : autoCarbWeek(iso)[wd]) || 'mid'; }
-function dayKindFor(iso, key) { return DPLANS[key || dpKey()].cycle ? cycleKind(iso) : dayIsWork(iso) ? 'train' : 'rest'; }
+function dayKindFor(iso, key) { return (OLD_PLANS[key] || {}).cycle ? cycleKind(iso) : dayIsWork(iso) ? 'train' : 'rest'; }
 function dayKind(iso) { const sn = dpSnap(iso); return sn ? sn.d : dayKindFor(iso, dpHist(iso)); }
 function weekIsos(iso) {
   const d0 = new Date(iso + 'T12:00:00'), mon = new Date(d0); mon.setDate(d0.getDate() - ((d0.getDay() + 6) % 7));
@@ -4979,7 +4942,7 @@ async function readFoodSet() {
       if (SYNC_KEYS.includes(k) && val !== '-' && val !== '') fsApp[k] = val;
       if (k === K_VERNOTE) { const n = APP_VERSIONS.find(x => x[3]); if (n && val === JSON.stringify(n[0])) store.set(k, n[0]); return; }
       if (k === 'wlite.dphist.v1' && val !== '-' && val !== '') { try { const sh = JSON.parse(val), cur = store.get(K_DPH) || {}, m = Object.assign({}, sh, cur); Object.keys(sh).forEach(d => { if (sh[d] && typeof sh[d] === 'object' && typeof cur[d] !== 'object') m[d] = sh[d]; }); if (JSON.stringify(m) !== JSON.stringify(cur)) { store.set(K_DPH, m); app = true; } } catch (e) {} return; }
-      if (k === K_OBA && val !== '-' && val !== '') { try { const sh = JSON.parse(val), cur = store.get(K_OBA); if (sh && typeof sh === 'object' && (!cur || (+sh.at || 0) >= (+cur.at || 0)) && JSON.stringify(sh) !== JSON.stringify(cur)) { store.set(K_OBA, sh); app = true; } } catch (e) {} return; }
+      if (k === K_OBA && val !== '-' && val !== '') { if (obaTake(val)) app = true; return; }
       const lookK = shNewer && (LOOK_KEYS.includes(k) || k === K_LOOKAT);
       if (lookK && (val === '-' || val === '')) { lookRestoring = true; try { if (rawGet(k) != null) { store.del(k); app = true; } fsDel.add(k); delete fsApp[k]; } finally { lookRestoring = false; } return; }
       if (SYNC_KEYS.includes(k) && val !== '-' && val !== '') { let x = null; try { (lookK || rawGet(k) == null) && (x = JSON.parse(val)); } catch (e) { x = null; } if (x != null) { lookRestoring = lookK || LOOK_KEYS.includes(k); try { store.set(k, x); } finally { lookRestoring = false; } app = true; } }
@@ -5020,6 +4983,9 @@ function fsRows() {
   return rows;
 }
 async function writeFoodSet() {
+  /* another device may have changed the plan since this phone last read it: its newer answers are taken first, not written over */
+  if (fsTab === true) { let v = []; try { v = valuesOf(await call('get_values', { spreadsheetId: PRIV_ID, range: FS_RANGE })); } catch (e) { if (netErr(e)) throw e; }
+    const r = v.find(r => String(r[1] || '').trim() === K_OBA); if (r && obaTake(String(r[2] || '').replace(/^'/, '')) && S.tab === 'food' && !S.foodSetOpen) render(); }
   const rows = fsRows();
   if (fsTab !== true) {
     try { await call('update_spreadsheet', { spreadsheetId: PRIV_ID, requests: [{ addSheet: { properties: { title: FS_TAB, gridProperties: { rowCount: 300, columnCount: 3, frozenRowCount: 1 } } } }] }); }
@@ -5042,52 +5008,66 @@ function nowHm() { const d = new Date(); return pad2(d.getHours()) + ':' + pad2(
 function setTypedKg(kg) { store.set(K_MKG, { kg: Math.round(kg * 100) / 100, at: todayIso(), tm: nowHm() }); store.del(K_WMODE); }
 function latestRenpho() { let best = null; (S.body || []).forEach(x => { const kg = x.v && x.v['Weight(kg)']; if (!(kg > 0)) return; const st = x.iso + ' ' + hm24(x.time); if (!best || st > best.st) best = { kg: +kg, iso: x.iso, st }; }); return best; }
 const K_HT = 'wlite.height.v1', K_HUNIT = 'wlite.hunit.v1', K_BYEAR = 'wlite.byear.v1', K_SEX = 'wlite.sex.v1';
-const DP_LIFE = 400, DP_WORK = 350;
-const DPLANS = {
-  fat: { goal: 'lose', name: 'Lose fat', sub: 'Carb cycle: high, mid and low days', cycle: true, plus: 0, pace: 'about -0.3 to -0.4 kg a week',
-    why: 'Your previous carb cycle: carbs per kg from your body type, fat 1 g/kg, protein 1.5 g/kg. High on your two hardest workout days, low on two rest days.' },
-  fit: { goal: 'fit', name: 'Get fitter', sub: 'Carb cycle: high, mid and low days', cycle: true, plus: 0, pace: 'slow, steady change',
-    why: 'Your previous carb cycle (the same as Lose fat): carbs per kg from your body type, fat 1 g/kg, protein 1.5 g/kg. Used when you skip the choice.' },
-  gain: { goal: 'muscle', name: 'Build muscle', sub: 'The guide: carbs 50 · protein 25 · fat 25', tr: 250, rs: -400, guide: true, pace: 'weight flat to slightly up',
-    why: '+250 kcal on training days, a deficit on rest days that never goes below your resting burn. Eat 30% of the day\'s carbs after training.' }
-};
-const DP_ORDER = ['fat', 'fit', 'gain'];
+/* Ver 0.5b.1: two plans with the same target every day. Days from before keep the old plan's name (fat, fit, gain) in the history, so
+   a day that was not locked yet still gets its old target (oldTargets). The daily style is kept with the goal, which syncs newest first. */
+const DPLANS = { cut: { goal: 'lose', name: 'Lose fat', under: .2 }, build: { goal: 'muscle', name: 'Build muscle', under: 0 } };
+const DP_ORDER = ['cut', 'build'];
+const OLD_PLANS = { fat: { cycle: true }, fit: { cycle: true }, gain: {} };
+const DSTYLES = { sed: { name: 'Sedentary', x: 1.4 }, reg: { name: 'Regular', x: 1.6 }, hvy: { name: 'Heavy work', x: 2 } };
+/* food preference: g of protein per kg; the calories stay the same, carbs fill the rest */
+const DPREFS = { carbs: { name: 'More carbs', p: 1.6 }, protein: { name: 'More protein', p: 2 } };
 const SPLIT = { ecto: [0.55, 0.25, 0.20], meso: [0.50, 0.25, 0.25], endo: [0.40, 0.30, 0.30] };
-function dpKey() { const g = (store.get(K_OBA) || {}).goal; return g === 'lose' ? 'fat' : g === 'muscle' ? 'gain' : 'fit'; }
-function dpSet(k) { const o = Object.assign({}, store.get(K_OBA) || {}); o.goal = DPLANS[k].goal; o.at = Date.now(); store.set(K_OBA, o); dpMark(); saveFoodSet(); }
+function dpOfGoal(g) { return g === 'lose' ? 'cut' : 'build'; }
+function dpKey() { return dpOfGoal((store.get(K_OBA) || {}).goal); }
+function dStyle() { const k = (store.get(K_OBA) || {}).style; return DSTYLES[k] ? k : 'reg'; }
+function dPref() { return (store.get(K_OBA) || {}).pref === 'protein' ? 'protein' : 'carbs'; }
+/* plan answers: each one carries the time it was picked (t), so a change to one never brings back an old choice of another, from this
+   phone or another device. An app from before 0.5b.1 stamps the whole record (at) when the plan is picked: that time counts for its plan */
+const OBA_F = ['goal', 'exp', 'style', 'pref'];
+function obaT(o, k) { if (!o || !o[k]) return -1; const at = +o.at || 0, t = o.t; return !t ? at : k === 'goal' && at > Math.max(0, ...Object.values(t)) ? at : +t[k] || 0; }
+function obaOf(pick) { const n = { at: 0, t: {} }; OBA_F.forEach(k => { const x = pick(k); if (x && x.t >= 0) { n[k] = x.v; n.t[k] = x.t; n.at = Math.max(n.at, x.t); } }); return n; }
+function obaSet(o) { const cur = store.get(K_OBA), at = Date.now(); store.set(K_OBA, obaOf(k => o[k] ? { v: o[k], t: at } : cur && { v: cur[k], t: obaT(cur, k) })); }
+/* the Sheet's answers join this phone's, the newest of each; true when something changed here */
+function obaTake(val) {
+  let sh; try { sh = JSON.parse(val); } catch (e) { return false; } if (!sh || typeof sh !== 'object') return false;
+  const cur = store.get(K_OBA), n = obaOf(k => { const a = obaT(cur, k), b = obaT(sh, k); return b >= a ? { v: sh[k], t: b } : { v: cur[k], t: a }; });
+  if (JSON.stringify(n) === JSON.stringify(cur)) return false; const q = appSync.quiet; appSync.quiet = true; store.set(K_OBA, n); appSync.quiet = q; return true;
+}
+function foodPick(o) { obaSet(o); saveFoodSet(); render(); }
+function dpSet(k) { obaSet({ goal: DPLANS[k].goal }); dpMark(); saveFoodSet(); }
 function heightCm() { const v = +store.get(K_HT); return v >= 100 && v <= 250 ? v : 0; }
 function birthYear() { const y = +store.get(K_BYEAR); return y > 1900 && y <= new Date().getFullYear() ? y : 0; }
 function ageY() { const y = birthYear(); return y ? new Date().getFullYear() - y : 0; }
-function sexOf() { return store.get(K_SEX) === 'f' ? 'f' : 'm'; }
+function sexOf() { const k = store.get(K_SEX); return k === 'f' || k === 'm' ? k : ''; }
 function hUnit() { return store.get(K_HUNIT) === 'ft' ? 'ft' : 'cm'; }
 function hShow(cm) { if (!cm) return 'Not set'; if (hUnit() === 'ft') { const t = Math.round(cm / 2.54), f = Math.floor(t / 12); return f + ' ft ' + (t - f * 12) + ' in'; } return Math.round(cm) + ' cm'; }
-function bmrOf(kg) { const h = heightCm() || 170, a = ageY() || 35; return sexOf() === 'f' ? 655 + 9.6 * kg + 1.8 * h - 4.7 * a : 66 + 13.7 * kg + 5 * h - 6.8 * a; }
-function targetsFor(kind, kg, key) {
-  const P = DPLANS[key || dpKey()], bmr = bmrOf(kg), base = bmr + DP_LIFE, sp = SPLIT[somaKey()];
-  if (P.cycle) {
-    const k = DAYTYPE[kind] && DAYTYPE[kind].n ? kind : (kind === 'train' ? 'high' : kind === 'rest' ? 'low' : 'mid'), d = DAYTYPE[k], so = SOMA[somaKey()];
-    const c = kg * (so.carb + P.plus) * 7 * d.cr / d.n, f = kg * so.fat * 7 * d.fr / d.n, p = kg * CYC.prot;
-    const kcal = c * 4 + p * 4 + f * 9;
-    return { c, f, p, kind: k, kcal, fib: kcal / 1000 * CYC.fibPer1000 };
-  }
-  const kcal = kind === 'train' ? Math.max(bmr, base + DP_WORK + P.tr) : Math.max(bmr, base + P.rs);
-  let c, p, f;
-  if (P.guide) { c = kcal * sp[0] / 4; p = kcal * sp[1] / 4; f = kcal * sp[2] / 9; }
-  else { p = kg * CYC.prot; f = kcal * sp[2] / 9; c = Math.max(0, (kcal - p * 4 - f * 9) / 4); }
-  return { c, f, p, kind, kcal: c * 4 + p * 4 + f * 9, fib: kcal / 1000 * CYC.fibPer1000 };
+/* resting burn: Mifflin-St Jeor; halfway between the two when the sex is not set. o: answers not saved yet (Get started) */
+function bmrOf(kg, o) { const p = o || {}, sex = p.sex || sexOf(); return 10 * kg + 6.25 * (p.cm || heightCm() || 170) - 5 * (p.age || ageY() || 35) + ({ m: 5, f: -161 }[sex] || -78); }
+function needOf(kg, o) { return bmrOf(kg, o) * DSTYLES[(o && o.style) || dStyle()].x; }
+function targetsFor(kind, kg, key, o) {
+  if (OLD_PLANS[key]) return oldTargets(kind, kg, key);
+  const need = needOf(kg, o), kcal = Math.max(bmrOf(kg, o), need - Math.min(500, need * DPLANS[key || dpKey()].under)), p = kg * DPREFS[dPref()].p, f = kcal * .25 / 9;
+  return { c: (kcal - p * 4 - f * 9) / 4, f, p, kind, kcal, fib: 25 };
 }
-function dpWeekAvg(kg, key) { let t = 0; for (let k = 0; k < 7; k++) { const iso = tlAdd(mondayOf(todayIso()), k); t += targetsFor(dayKindFor(iso, key), kg, key).kcal; } return t / 7; }
+function oldTargets(kind, kg, key) {
+  const so = SOMA[somaKey()], sp = SPLIT[somaKey()], res = (c, p, f, kcal) => ({ c, p, f, kind, kcal, fib: kcal / 1000 * CYC.fibPer1000 });
+  if (OLD_PLANS[key].cycle) { const d = DAYTYPE[kind], c = kg * so.carb * 7 * d.cr / d.n, f = kg * so.fat * 7 * d.fr / d.n, p = kg * CYC.prot; return res(c, p, f, c * 4 + p * 4 + f * 9); }
+  const h = heightCm() || 170, a = ageY() || 35, bmr = sexOf() === 'f' ? 655 + 9.6 * kg + 1.8 * h - 4.7 * a : 66 + 13.7 * kg + 5 * h - 6.8 * a;
+  const kcal = kind === 'train' ? bmr + 1000 : bmr;
+  return res(kcal * sp[0] / 4, kcal * sp[1] / 4, kcal * sp[2] / 9, kcal);
+}
 const K_DPH = 'wlite.dphist.v1';
 let DPH_RAW, DPH_VAL = {}, DPH_DAYS = null;
 function dphRead() { const raw = rawGet(K_DPH); if (raw !== DPH_RAW) { DPH_RAW = raw; DPH_DAYS = null; try { DPH_VAL = (raw && JSON.parse(raw)) || {}; } catch (e) { DPH_VAL = {}; } } return DPH_VAL; }
-function dphPlanDays() { const h = dphRead(); if (!DPH_DAYS) { const pk = v => v && typeof v === 'object' ? v.k : v; DPH_DAYS = Object.keys(h).filter(d => DPLANS[pk(h[d])]).sort(); } return DPH_DAYS; }
+function isPlan(k) { return !!(DPLANS[k] || OLD_PLANS[k]); }
+function dphPlanDays() { const h = dphRead(); if (!DPH_DAYS) { const pk = v => v && typeof v === 'object' ? v.k : v; DPH_DAYS = Object.keys(h).filter(d => isPlan(pk(h[d]))).sort(); } return DPH_DAYS; }
 function dpHist(iso) {
   const td = todayIso(); if (iso >= td) return dpKey(); const h = dphRead(), pk = v => v && typeof v === 'object' ? v.k : v;
-  if (DPLANS[pk(h[iso])]) return pk(h[iso]);
-  const prev = dphPlanDays().filter(d => d < iso).pop(); return prev ? pk(h[prev]) : dpKey();
+  if (isPlan(pk(h[iso]))) return pk(h[iso]);
+  const days = dphPlanDays(), near = days.filter(d => d < iso).pop() || days[0]; return near ? pk(h[near]) : dpKey();
 }
 function dpSnap(iso) { if (iso >= todayIso()) return null; const v = dphRead()[iso]; return v && typeof v === 'object' && v.t > 0 ? v : null; }
-function dayT(iso, kg) { const sn = dpSnap(iso); return sn ? { c: sn.c, p: sn.p, f: sn.f, kcal: sn.t, fib: sn.fib, kind: sn.d } : targetsFor(dayKind(iso), kg); }
+function dayT(iso, kg) { const sn = dpSnap(iso); return sn ? { c: sn.c, p: sn.p, f: sn.f, kcal: sn.t, fib: sn.fib, kind: sn.d } : targetsFor(dayKind(iso), kg, iso < todayIso() ? dpHist(iso) : ''); }
 function weightOn(iso) {
   let best = null; (autoW() ? (S.body || []) : []).forEach(x => { const kg = x.v && x.v['Weight(kg)']; if (kg > 0 && x.iso <= iso && (!best || x.iso > best.iso)) best = { iso: x.iso, kg: +kg }; });
   const m = store.get(K_MKG); if (m && m.kg > 0 && m.at && m.at <= iso && (!best || m.at >= best.iso)) return +m.kg;
@@ -5098,7 +5078,7 @@ function lockDays() {
   if (!S.ownerKnown || (S.isOwner && S.bodyState !== 'ok')) return;
   const lw = foodWeight(); if (!lw) return;
   const td = todayIso(), h = store.get(K_DPH) || {}, firstFood = S.food.reduce((a, x) => (!a || x.iso < a ? x.iso : a), '');
-  const known = Object.keys(h).filter(d => DPLANS[typeof h[d] === 'object' ? (h[d] || {}).k : h[d]]).sort()[0] || '';
+  const known = Object.keys(h).filter(d => isPlan(typeof h[d] === 'object' ? (h[d] || {}).k : h[d])).sort()[0] || '';
   let from = [firstFood, known].filter(Boolean).sort()[0]; if (!from) return;
   const lo = tlAdd(td, -120); if (from < lo) from = lo;
   let changed = false;
@@ -5858,7 +5838,6 @@ function render0() {
   if (S.tab === 'food' && drew && !faddBgKept) { fdInit(); foodBarsAnim(); }
   try { if (appSync.on) { const sg = [todayIso(), dpKey(), S.wp.state, S.foodState, S.bodyState, S.ownerKnown, S.isOwner, S.food.length, (S.body || []).length, rawGet(K_MKG), (rawGet(K_DPH) || '').length].join('|');
       if (sg !== dayLockSig) { dayLockSig = sg; dpMark(); lockDays(); freezeBw(); } } } catch (e) {}
-  wheelsInit();
   if (drew) startGlows();
   if (drew && (S.tab === 'progress' || S.tab === 'body')) { drInit(); fitPicks(); chartAnim(); if (S.azQ) azFilter(); }
   tzBind();
@@ -5977,43 +5956,24 @@ function nmWeightHint() {
 const K_ONB = 'wlite.onboard.v1';
 const OB_DAYS = [['Mon', 1], ['Tue', 2], ['Wed', 3], ['Thu', 4], ['Fri', 5], ['Sat', 6], ['Sun', 0]];
 function obS() { return (S.ob && S.ob.steps) || OB_STEPS; } // Ver 0.3z.7: the language step is left out when the first screen already offered languages
-const OB_STEPS = ['lang', 'hi', 'name', 'pic', 'weight', 'height', 'mode', 'theme', 'days', 'pq', 'exp', 'goal', 'build', 'trend', 'sum'];
-const OB_SKIP = { exp: 'some', goal: 'fit', build: 'same', trend: 'same' };
+const OB_STEPS = ['lang', 'hi', 'name', 'pic', 'weight', 'height', 'mode', 'theme', 'days', 'pq', 'exp', 'goal', 'style', 'sum'];
+const OB_SKIP = { exp: 'some', goal: 'muscle', style: 'reg' };
 const K_OBA = 'wlite.obanswers.v1';
 function obStart() {
   const ap = activePlan(), saved = store.get(K_OBA) || {}, u = wUnit(), lw = foodWeight();
   const days = ap ? OB_DAYS.filter(([k]) => { const d = ap.days[k]; return d && d.type !== 'Rest' && d.items.length; }).map(([k]) => k) : [];
   const per = ap ? (() => { const n = OB_DAYS.map(([k]) => ap.days[k]).filter(d => d && d.type !== 'Rest' && d.items.length).map(d => d.items.length); return n.length ? n.reduce((x, y) => x + y, 0) / n.length : 0; })() : 0;
-  const soma = store.get(K_SOMA) ? somaKey() : '';
   const a = { name: shownName(), kg: lw ? String(Math.round((u === 'lbs' ? lw.kg * LB : lw.kg) * 10) / 10) : '', unit: u,
-    goal: saved.goal || (soma || ap || userName() ? 'fit' : ''),     exp: saved.exp || (per ? (per <= 4.4 ? 'new' : per < 5.6 ? 'some' : 'pro') : ''),
-    build: saved.build || ({ ecto: 'lean', meso: 'same', endo: 'gain' }[soma] || ''), trend: saved.trend || (soma ? 'same' : ''),
+    goal: saved.goal ? DPLANS[dpOfGoal(saved.goal)].goal : store.get(K_SOMA) || ap || userName() ? 'muscle' : '',     exp: saved.exp || (per ? (per <= 4.4 ? 'new' : per < 5.6 ? 'some' : 'pro') : ''),
+    style: saved.style || '',
     days: days.length ? days : ['Mon', 'Wed', 'Fri'], plan: !ap && S.wp.plans.length < MAX_PLANS };
   S.mh = null;
   LOOK_PV = { pal: palOf().k, theme: store.get(K_THEME) || 'auto', src: 'ob' };
   { const ic = store.get(K_ICON); a.icon = ic && ic.data ? (ic.preset || 'own') : 'logo'; }
-  S.ob = { step: 0, steps: OB_STEPS.filter(x => (x !== 'lang' || !(S.langOffered || window.__langOffered || (NU && NU.langOffered))) && (x !== 'pq' || S.wp.plans.length < MAX_PLANS)), a, look: Object.assign({}, LOOK_PV), init: { icon: a.icon, name: a.name, kg: a.kg, unit: a.unit, goal: a.goal, build: a.build, trend: a.trend, days: days.slice().sort().join(','), soma, hasWeek: !!store.get(K_WEEK), hasPlan: !!ap } };
+  S.ob = { step: 0, steps: OB_STEPS.filter(x => (x !== 'lang' || !(S.langOffered || window.__langOffered || (NU && NU.langOffered))) && (x !== 'pq' || S.wp.plans.length < MAX_PLANS)), a, look: Object.assign({}, LOOK_PV), init: { icon: a.icon, name: a.name, kg: a.kg, unit: a.unit, days: days.slice().sort().join(','), hasPlan: !!ap } };
   renderOb();
 }
-function obSame(a, what) {
-  const i = S.ob && S.ob.init; if (!i) return false;
-  if (what === 'soma') return !!i.soma && a.build === i.build && a.trend === i.trend && a.goal === i.goal;
-  if (what === 'days') return a.days.slice().sort().join(',') === i.days;
-  return false;
-}
-function obSomaFor(a) { return obSame(a, 'soma') ? S.ob.init.soma : obSoma(a); }
-function obWeekFor(a) { return obSame(a, 'days') && S.ob.init.hasWeek ? weekPlan() : obCarbWeek(a); }
-function obSoma(a) {
-  const sc = ({ lean: -1, same: 0, gain: 1 }[a.build] || 0) + 0.5 * ({ down: -1, same: 0, up: 1 }[a.trend] || 0) + 0.5 * ({ lose: 1, muscle: -1 }[a.goal] || 0);
-  return sc <= -1 ? 'ecto' : sc >= 1 ? 'endo' : 'meso';
-}
 function obPlanTypes(n) { return n <= 3 ? Array(n).fill('Custom') : n === 4 ? ['Upper', 'Lower', 'Upper', 'Lower'] : n === 5 ? ['Push', 'Pull', 'Lower', 'Upper', 'Lower'] : ['Push', 'Pull', 'Lower', 'Push', 'Pull', 'Lower', 'Upper'].slice(0, n); }
-function obCarbWeek(a) {
-  const train = OB_DAYS.filter(([k]) => a.days.includes(k)), types = obPlanTypes(train.length), w = {};
-  OB_DAYS.forEach(([, d]) => { w[d] = 'mid'; });
-  const days = {}; train.forEach((x, i) => { days[x[1]] = { work: true, mins: 60, lower: types[i] === 'Lower' }; });
-  return Object.assign(w, carbWeekFor(days));
-}
 function obPlan(a) {
   const per = { new: 4, some: 5, pro: 6 }[a.exp] || 5;
   const pool = pickable().filter(e => !/warm.?up/i.test(e.name) && !isTimed(e.name) || isCount(e.name)).filter(e => !/warm.?up/i.test(e.name))
@@ -6035,10 +5995,9 @@ function obPlan(a) {
   return days;
 }
 const OB_TXT = {
-  goal: [['lose', 'Lose fat', 'Get leaner while keeping your strength'], ['muscle', 'Build muscle', 'Get bigger and stronger'], ['fit', 'Get fitter', 'Feel better and keep a steady weight']],
+  goal: [['lose', 'Lose fat', 'Get leaner while keeping your strength'], ['muscle', 'Build muscle', 'Get stronger and fitter at a steady weight']],
   exp: [['new', 'New to the gym', 'Shorter days: 4 exercises'], ['some', 'Some experience', 'I know my way around: 5 exercises'], ['pro', 'Experienced', 'Longer days: 6 exercises']],
-  build: [['lean', 'I stay lean', 'Even when I eat a lot, I hardly gain'], ['same', 'I keep about the same weight', 'Some weeks up, some down'], ['gain', 'I gain weight easily', 'A few big meals show up on the scale']],
-  trend: [['down', 'Going down', ''], ['same', 'About the same', ''], ['up', 'Going up', ''], ['unsure', 'Not sure', 'That is fine: we go by your other answers']]
+  style: [['sed', 'Sedentary', 'Mostly sitting'], ['reg', 'Regular', 'Some walking and standing'], ['hvy', 'Heavy work', 'On my feet or lifting most of the day']]
 };
 function obOpts(key) { const a = S.ob.a; return OB_TXT[key].map(([v, t, sub]) => '<button class="ob-opt' + (a[key] === v ? ' on' : '') + '" data-act="ob-pick" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (a[key] === v) + '"><b>' + t + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</button>').join(''); }
 function renderOb() {
@@ -6062,25 +6021,19 @@ function renderOb() {
   if (st === 'weight') { q = 'My weight'; sub = lw ? 'Now ' + wShow(lw.kg) + '. Leave it empty to keep it.' : 'This helps to suggest your daily food targets. A rough number is fine.';
     body = '<div class="nm-w"><input class="ob-in" id="obKg" inputmode="decimal" autocomplete="off" placeholder="' + (u === 'lbs' ? 'e.g. 153' : 'e.g. 69.5') + '" value="' + esc(a.kg) + '"><div class="seg nm-u" role="group" aria-label="Unit">' +
       ['kg', 'lbs'].map(k => '<button class="btn' + (k === u ? ' on' : '') + '" data-act="ob-unit" data-k="' + k + '">' + k + '</button>').join('') + '</div></div>'; }
-  if (st === 'height') { const m = S.mh || mhInit(); q = 'My info'; sub = 'This helps to suggest the workout and diet plan. Scroll the wheels.';
-    body = '<div class="mh ob-mh"><div class="mh-row"><span class="mh-l">Height</span><div class="seg">' + [['cm', 'cm'], ['ft', 'ft · in']].map(([k, n]) => '<button class="btn sm' + (k === m.hu ? ' on' : '') + '" data-act="ob-hu" data-k="' + k + '">' + n + '</button>').join('') + '</div></div>' +
-      '<div class="mh-wh">' + (m.hu === 'cm' ? wheelHtml('mhCm', rng(140, 210), m.cm, 'Height in cm') + '<span class="mh-u">cm</span>' : wheelHtml('mhFt', rng(4, 7), m.ft, 'Feet') + '<span class="mh-u">ft</span>' + wheelHtml('mhIn', rng(0, 11), m.inch, 'Inches') + '<span class="mh-u">in</span>') + '</div>' +
-      '<div class="mh-row"><span class="mh-l">Age</span><div class="seg">' + [['m', 'Male'], ['f', 'Female']].map(([k, n]) => '<button class="btn sm' + (k === m.sex ? ' on' : '') + '" data-act="ob-sex" data-k="' + k + '">' + n + '</button>').join('') + '</div></div>' +
-      '<div class="mh-wh">' + wheelHtml('mhAge', rng(14, 90), m.age, 'Age') + '<span class="mh-u">years</span></div></div>'; }
+  if (st === 'height') { const m = S.mh || mhInit(); q = 'My info'; sub = 'This helps to suggest your diet plan.'; body = '<div class="dp-rows">' + mhRows(m) + '</div>'; ok = mhFull(m); }
   if (st === 'goal') { q = 'My main goal'; sub = 'This helps to suggest your diet plan. Change it any time on the Food tab or your Profile.'; body = obOpts('goal'); ok = !!a.goal; }
   if (st === 'days') { q = 'What days would you like to train?'; sub = a.days.length + ' day' + (a.days.length === 1 ? '' : 's') + ' a week. Pick the days that usually work for you.';
     body = '<div class="ob-days">' + OB_DAYS.map(([k]) => '<button class="ob-day' + (a.days.includes(k) ? ' on' : '') + '" data-act="ob-day" data-k="' + k + '" aria-pressed="' + a.days.includes(k) + '">' + k.slice(0, 2) + '</button>').join('') + '</div>'; ok = a.days.length > 0; }
   if (st === 'exp') { q = 'My training experience'; body = obOpts('exp'); ok = !!a.exp; }
-  if (st === 'build') { q = 'How my body usually responds to food'; body = obOpts('build'); ok = !!a.build; }
-  if (st === 'trend') { q = 'Eating the way I do now, my weight this past week has been…'; body = obOpts('trend'); ok = !!a.trend; }
+  if (st === 'style') { q = 'My daily style, without workouts'; sub = 'This sets how much I burn in a day.'; body = obOpts('style'); ok = !!a.style; }
   if (st === 'sum') {
-    const so = obSomaFor(a), wk = obWeekFor(a), pl = obPlan(a), SO = SOMA[so], keepSo = obSame(a, 'soma'), keepWk = obSame(a, 'days') && S.ob.init.hasWeek, keepPl = S.ob.init.hasPlan && !a.plan;
+    const pl = obPlan(a), keepPl = S.ob.init.hasPlan && !a.plan;
     const same = '<span class="ob-same">Same as now</span>';
     q = (a.name ? a.name + ', here' : 'Here') + ' is a suggested setup'; next = 'Use this setup';
-    const why = { ecto: 'You stay lean easily, so your days get more carbs to fuel training and growth.', meso: 'Your weight holds steady, so your carbs sit in the middle.', endo: 'You gain easily, so your days get fewer carbs; protein stays high.' }[so];
-    body = '<div class="ob-sum"><div class="ob-card"><span class="lab">Look</span><b class="big">' + esc({ light: 'Light', dark: 'Dark' }[LOOK_PV && LOOK_PV.theme] || 'Automatic') + ' · ' + esc(palOf().n) + '</b></div><div class="ob-card"><span class="lab">Body type' + (keepSo ? same : '') + '</span><b class="big">' + SO.en + '</b><p>' + why + ' Carbs · protein · fat share of calories: ' + SPLIT[so].map(v => Math.round(v * 100)).join(' · ') + '.</p></div>' +
-      (() => { const k = a.goal === 'lose' ? 'fat' : a.goal === 'muscle' ? 'gain' : 'fit', kg = a.kg ? (wUnit() === 'lbs' ? parseFloat(a.kg) / LB : parseFloat(a.kg)) : (lw ? lw.kg : 0), tr = kg ? targetsFor('train', kg, k) : null, rs = kg ? targetsFor('rest', kg, k) : null;
-        return '<div class="ob-card"><span class="lab">Diet plan</span><b class="big">' + DPLANS[k].name + '</b><p>' + (tr ? (DPLANS[k].cycle ? 'About ' + Math.round(dpWeekAvg(kg, k)).toLocaleString('en-US') + ' kcal a day on average, with high, mid and low carb days. ' : 'Training days about ' + Math.round(tr.kcal).toLocaleString('en-US') + ' kcal, rest days about ' + Math.round(rs.kcal).toLocaleString('en-US') + ' kcal. ') : '') + 'The days follow your week plan.</p></div>'; })() +
+    body = '<div class="ob-sum"><div class="ob-card"><span class="lab">Look</span><b class="big">' + esc({ light: 'Light', dark: 'Dark' }[LOOK_PV && LOOK_PV.theme] || 'Automatic') + ' · ' + esc(palOf().n) + '</b></div>' +
+      (() => { const k = dpOfGoal(a.goal), m = S.mh && S.mh.ok ? S.mh : null, kg = a.kg ? (wUnit() === 'lbs' ? parseFloat(a.kg) / LB : parseFloat(a.kg)) : (lw ? lw.kg : 0), t = kg ? targetsFor('', kg, k, Object.assign({ style: a.style }, m ? { cm: m.cm, age: new Date().getFullYear() - m.by, sex: m.sex } : {})) : null, n = v => Math.round(v).toLocaleString('en-US');
+        return '<div class="ob-card"><span class="lab">Diet plan</span><b class="big">' + DPLANS[k].name + '</b>' + (t ? '<p>' + n(t.kcal) + ' kcal a day: ' + n(t.c) + ' g carbs, ' + n(t.p) + ' g protein, ' + n(t.f) + ' g fat.</p>' : '') + '</div>'; })() +
       '<div class="ob-card"><span class="lab">' + (keepPl ? 'Week plan' + same : 'Week plan') + '</span><div class="ob-pl">' + OB_DAYS.map(([k]) => { const d = keepPl ? (activePlan().days[k] || { type: 'Rest', items: [] }) : pl[k]; return '<div><b>' + k + '</b><span>' + (d.type === 'Rest' ? 'Rest' : esc(typeLabel(d.type)) + ' · ' + (d.items.length ? esc(d.items.slice(0, 3).join(', ')) + (d.items.length > 3 ? ' +' + (d.items.length - 3) : '') : 'no exercises found')) + '</span></div>'; }).join('') + '</div>' +
       (S.wp.plans.length >= MAX_PLANS && !activePlan() ? '<p>You already have 3 week plans, so no new one is made.</p>' :
         '<button class="ob-opt' + (a.plan ? ' on' : '') + '" data-act="ob-plan" aria-pressed="' + !!a.plan + '"><b>' + (a.plan ? '✓ ' : '') + 'Make this my week plan</b><span>' + (activePlan() ? (a.plan ? 'Your plan in use now (' + esc(activePlan().name) + ') is kept and switched off; you can switch back in Settings.' : 'Off: you keep ' + esc(activePlan().name) + ' (shown above). Tap to use a new plan from your answers instead.') : 'Start workout then lists each day\'s exercises. Edit it any time in Settings › Week plan.') + '</span></button>') + '</div></div>';
@@ -6092,7 +6045,6 @@ function renderOb() {
     '<div class="ob-body">' + body + '</div>' +
     '<div class="ob-foot">' + (S.ob.step ? '<button class="btn" data-act="ob-back">Back</button>' : '') + (st !== 'lang' && st !== 'hi' && st !== 'sum' ? '<button class="btn ob-skip" data-act="ob-skip">Skip</button>' : '') + '<button class="btn primary' + (S.ob.step ? '' : ' only') + '" data-act="ob-next"' + (ok ? '' : ' disabled') + '>' + next + '</button></div>' +
     '</div></div>';
-  wheelsInit();
   const inp = $('#obName') || $('#obKg'); if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ACTIONS['ob-next'](); } });
 }
 /* Ver 0.3z.9: Get started > Pick your picture. A preset or the app logo is applied at the end; in the test walkthrough only in
@@ -6125,8 +6077,8 @@ function obApply() {
   if (a.name && a.name !== defName()) store.set(K_UNAME, a.name);
   if (a.unit) store.set(K_WUNIT, a.unit);
   if (a.kg && (a.kg !== S.ob.init.kg || a.unit !== S.ob.init.unit)) { let kg = parseFloat(a.kg); if (wUnit() === 'lbs') kg = kg / LB; setTypedKg(kg); }
-  if (S.mh && S.mh.ok) { const m = S.mh; store.set(K_HT, mhCm(m)); store.set(K_HUNIT, m.hu); store.set(K_BYEAR, new Date().getFullYear() - m.age); store.set(K_SEX, m.sex); S.mh = null; }
-  store.set(K_SOMA, obSomaFor(a)); store.set(K_WEEK, obWeekFor(a)); store.set(K_OBA, { goal: a.goal, exp: a.exp, build: a.build, trend: a.trend, at: Date.now() }); saveFoodSet();
+  if (S.mh && S.mh.ok) { mhStore(S.mh); S.mh = null; }
+  obaSet({ goal: a.goal, exp: a.exp, style: a.style }); saveFoodSet();
   let made = false;
   if (a.plan && S.wp.plans.length < MAX_PLANS) {
     const p = { id: 'p' + Date.now().toString(36), name: 'My start plan', active: true, warm: pickable().some(e => /warm.?up/i.test(e.name)), updated: stampNow(), days: obPlan(a), len: 7, start: mondayOf(todayIso()) };
@@ -7284,79 +7236,85 @@ function fdInit() {
 }
 const IC_BOOK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg>';
 const IC_CHEV = '<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-function foodInfoLine(lw, kind) {
-  return '<div class="dp-head"><span class="dp-l"><button class="dp-cur" data-act="dp-open" aria-haspopup="dialog"><span>Current plan</span><b>' + esc(DPLANS[dpKey()].name) + '</b>' + IC_CHEV + '</button>' +
-    (DPLANS[dpKey()].cycle && DAYTYPE[kind] && DAYTYPE[kind].n && !dpSnap(S.foodDay || todayIso()) ? '<button class="dp-cday" data-act="fs-open" data-k="c" aria-haspopup="dialog">' + esc(DAYTYPE[kind].name) + IC_CHEV + '</button>' : '') + '</span>' +
+function foodInfoLine() {
+  return '<div class="dp-head"><button class="dp-cur" data-act="dp-open" aria-haspopup="dialog"><span>Current plan</span><b>' + esc(DPLANS[dpKey()].name) + '</b>' + IC_CHEV + '</button>' +
     '<button class="dp-guide" data-act="guide-open" aria-haspopup="dialog">' + IC_BOOK + 'Guide</button></div>';
 }
 function rng(a, b) { const o = []; for (let v = a; v <= b; v++) o.push(v); return o; }
-const WH_ROW = 36;
-function wheelHtml(id, vals, sel, lab) {
-  return '<div class="whl-w"><i class="whl-band" aria-hidden="true"></i><div class="whl" id="' + id + '" role="listbox" aria-label="' + esc(lab) + '" data-sel="' + sel + '"><div class="whl-pad"></div>' +
-    vals.map(v => '<div class="whl-i' + (v === sel ? ' on' : '') + '" role="option" aria-selected="' + (v === sel) + '" data-v="' + v + '">' + v + '</div>').join('') + '<div class="whl-pad"></div></div></div>';
+/* body metrics, in Get started and on their own page: one line each, nothing picked in advance. m: S.mh, by: birth year.
+   A pick changes the line in place; the empty choice sits next to a common value, so the phone's list opens near it. */
+function mhInit() { return S.mh = { hu: hUnit(), cm: heightCm(), by: birthYear(), sex: sexOf() }; }
+function mhFull(m) { return !!(m.sex && m.cm && m.by); }
+function mhHeights(m) {
+  const ft = m.hu === 'ft', at = ft ? Math.round(m.cm / 2.54) : Math.round(m.cm), L = ft ? rng(55, 83) : rng(140, 210); if (at && !L.includes(at)) L.push(at);
+  return L.sort((a, b) => a - b).map(v => (v === (ft ? 67 : 170) ? '<option value=""' + (at ? '' : ' selected') + '>–</option>' : '') +
+    '<option value="' + (ft ? Math.round(v * 2.54) : v) + '"' + (v === at ? ' selected' : '') + '>' + (ft ? Math.floor(v / 12) + ' ft ' + v % 12 + ' in' : v + ' cm') + '</option>').join('');
 }
-function wheelsInit() {
-  document.querySelectorAll('.whl:not([data-ok])').forEach(el => {
-    el.dataset.ok = '1';
-    const items = [...el.querySelectorAll('.whl-i')], i0 = Math.max(0, items.findIndex(x => x.dataset.v === el.dataset.sel));
-    el.scrollTop = i0 * WH_ROW;
-    let t = 0;
-    el.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
-      const i = Math.max(0, Math.min(items.length - 1, Math.round(el.scrollTop / WH_ROW))), v = +items[i].dataset.v;
-      items.forEach((x, k) => { x.classList.toggle('on', k === i); x.setAttribute('aria-selected', k === i); });
-      el.dataset.sel = v; if (S.mh) S.mh[{ mhCm: 'cm', mhFt: 'ft', mhIn: 'inch', mhAge: 'age' }[el.id]] = v;
-    }, 90); }, { passive: true });
-    items.forEach((x, k) => x.addEventListener('click', () => el.scrollTo({ top: k * WH_ROW, behavior: 'smooth' })));
-  });
+function mhYears(m) {
+  const y = new Date().getFullYear(), L = rng(y - 90, y - 14); if (m.by && !L.includes(m.by)) L.push(m.by);
+  return L.sort((a, b) => b - a).map(v => (v === y - 30 ? '<option value=""' + (m.by ? '' : ' selected') + '>–</option>' : '') + '<option' + (v === m.by ? ' selected' : '') + '>' + v + '</option>').join('');
 }
-function mhInit() {
-  const cm = heightCm() || 170, t = Math.round(cm / 2.54);
-  S.mh = { hu: hUnit(), cm: Math.round(cm), ft: Math.floor(t / 12), inch: t % 12, age: ageY() || 35, sex: sexOf() };
-  return S.mh;
+function mhPick(act, O, on) { return O.map(([k, n]) => '<button class="dq-o' + (k === on ? ' on' : '') + '" data-act="' + act + '" data-k="' + k + '" aria-pressed="' + (k === on) + '"><span>' + n + '</span></button>').join(''); }
+function mhRows(m) {
+  const sel = (id, lab, o) => '<label class="mh-s"><select id="' + id + '" aria-label="' + lab + '">' + o + '</select><i aria-hidden="true"></i></label>';
+  return '<div class="dp-row dq-s"><span>Gender</span><div>' + mhPick('mh-sex', [['m', 'Male'], ['f', 'Female']], m.sex) + '</div></div>' +
+    '<div class="dp-row dq-s"><span>Height</span><div>' + sel('mhH', 'Height', mhHeights(m)) + mhPick('mh-hu', [['cm', 'cm'], ['ft', 'ft']], m.hu) + '</div></div>' +
+    '<div class="dp-row dq-s"><span>Birth year</span><div>' + sel('mhBy', 'Birth year', mhYears(m)) + '</div></div>';
 }
-function mhCm(m) { return m.hu === 'ft' ? Math.round((m.ft * 12 + m.inch) * 2.54) : m.cm; }
+function mhSet(b) {
+  const m = S.mh || mhInit(), w = $('#fkg'); if (w) S.fkgDraft = w.value;
+  if (b.id === 'mhH') m.cm = +b.value; else if (b.id === 'mhBy') m.by = +b.value; else {
+    m[b.dataset.act === 'mh-hu' ? 'hu' : 'sex'] = b.dataset.k;
+    b.parentNode.querySelectorAll('.dq-o').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    if (b.dataset.act === 'mh-hu') $('#mhH').innerHTML = mhHeights(m);
+  }
+  const n = S.ob && $('[data-act=ob-next]'); if (n) n.disabled = !mhFull(m);
+}
+function mhStore(m) { if (m.cm) store.set(K_HT, m.cm); store.set(K_HUNIT, m.hu); if (m.by) store.set(K_BYEAR, m.by); if (m.sex) store.set(K_SEX, m.sex); }
+document.addEventListener('change', e => { if (e.target.id === 'mhH' || e.target.id === 'mhBy') mhSet(e.target); });
+/* slim and strong busts by sex: Apollo, Hercules, Aphrodite, Athena (own drawings); DP_PIC while the sex is not set */
+const ST_PIC = {"ms": '<svg class="st" viewBox="7 -1 50 73" aria-hidden="true"><ellipse cx="32" cy="12.5" rx="5.6" ry="7.6"/><circle cx="25.8" cy="8.4" r="2.4"/><circle cx="27.7" cy="5.2" r="2.5"/><circle cx="32" cy="3.9" r="2.7"/><circle cx="36.3" cy="5.2" r="2.5"/><circle cx="38.2" cy="8.4" r="2.4"/><path class="c" d="M25.600 9.400c4 1.500 8.800 1.500 12.800 0" stroke-width="1.3"/><path d="M35.4 20 C35.4 24 36.4 25 38.82 26.4 C41.9 27 46.2 30 46.2 36 C46 39.6667 45.8 43.3333 45.6 47 C44.4667 46.4667 43.3333 45.9333 42.2 45.4 C42 42.9333 41.8 40.4667 41.6 38 C41 44 39.4 47 39.4 53 C39.4 57 40.8 58 40.8 64 L23.2 64 C23.2 58 24.6 57 24.6 53 C24.6 47 23 44 22.4 38 C22.2 40.4667 22 42.9333 21.8 45.4 C20.6667 45.9333 19.5333 46.4667 18.4 47 C18.2 43.3333 18 39.6667 17.8 36 C17.8 30 22.1 27 25.18 26.4 C27.6 25 28.6 24 28.6 20Z"/><path class="c" d="M24.500 37c2.500 1.800 5.500 1.700 7.500 0 2 1.700 5 1.800 7.500 0" stroke-width="1.5"/><path class="c" d="M32 38v17" stroke-width="1.2"/><path d="M17 66h30v4.5H17z"/></svg>', "mb": '<svg class="st" viewBox="7 -1 50 73" aria-hidden="true"><ellipse cx="32" cy="12" rx="6" ry="8"/><circle cx="25.8" cy="8.4" r="2.4"/><circle cx="27.7" cy="5.2" r="2.5"/><circle cx="32" cy="3.9" r="2.7"/><circle cx="36.3" cy="5.2" r="2.5"/><circle cx="38.2" cy="8.4" r="2.4"/><circle cx="26.9" cy="16.2" r="2"/><circle cx="28.6" cy="19" r="2.1"/><circle cx="32" cy="20.3" r="2.4"/><circle cx="35.4" cy="19" r="2.1"/><circle cx="37.1" cy="16.2" r="2"/><path class="c" d="M25.600 9.400c4 1.500 8.800 1.500 12.800 0" stroke-width="1.3"/><path d="M37.8 18 C37.8 22 38.8 24 42.54 25.4 C47.3 26 54.5 29 54.5 35 C54.3 39.6667 54.1 44.3333 53.9 49 C51.6667 48.4667 49.4333 47.9333 47.2 47.4 C47 43.9333 46.8 40.4667 46.6 37 C46 43 41.8 46 41.8 52 C41.8 56 42.6 57 42.6 63 L21.4 63 C21.4 57 22.2 56 22.2 52 C22.2 46 18 43 17.4 37 C17.2 40.4667 17 43.9333 16.8 47.4 C14.5667 47.9333 12.3333 48.4667 10.1 49 C9.9 44.3333 9.7 39.6667 9.5 35 C9.5 29 16.7 26 21.46 25.4 C25.2 24 26.2 22 26.2 18Z"/><path class="c" d="M19.500 37.500c4 3.300 9.800 3.200 12.500-.2 2.700 3.400 8.500 3.500 12.500.2" stroke-width="1.7"/><path class="c" d="M32 37v20M25.500 45.500h13M26 51.500h12" stroke-width="1.4"/><path d="M17 66h30v4.5H17z"/></svg>', "fs": '<svg class="st" viewBox="7 -1 50 73" aria-hidden="true"><circle cx="32" cy="3.800" r="3"/><ellipse cx="32" cy="12.500" rx="5.600" ry="7.300"/><path d="M25.600 13.500c-1.400-5.500 1.800-9 6.400-9s7.800 3.500 6.400 9c-1.700-3.600-3.700-5.300-6.400-5.300s-4.700 1.700-6.400 5.300z"/><path d="M34.8 20 C34.8 24 35.8 25 37.828 26.4 C40.46 27 44 30 44 36 C43.8 39.3333 43.6 42.6667 43.4 46 C42.5333 45.4667 41.6667 44.9333 40.8 44.4 C40.6 42.2667 40.4 40.1333 40.2 38 C39.6 44 38 47 38 53 C38 57 42.6 58 42.6 64 L21.4 64 C21.4 58 26 57 26 53 C26 47 24.4 44 23.8 38 C23.6 40.1333 23.4 42.2667 23.2 44.4 C22.3333 44.9333 21.4667 45.4667 20.6 46 C20.4 42.6667 20.2 39.3333 20 36 C20 30 23.54 27 26.172 26.4 C28.2 25 29.2 24 29.2 20Z"/><path class="c" d="M24.300 29.500c4 7 11.400 7 15.400 0" stroke-width="1.5"/><path class="c" d="M26 47.500c4 2 8 2 12 0M28.500 50.500c-1.800 4-3 8-3.300 13M35.500 50.500c1.800 4 3 8 3.300 13M32 51v13" stroke-width="1.3"/><path d="M17 66h30v4.5H17z"/></svg>', "fb": '<svg class="st" viewBox="7 -1 50 73" aria-hidden="true"><ellipse cx="32" cy="13" rx="5.700" ry="7.200"/><path d="M25.300 14.500C24 8 27 4.800 32 4.800S40 8 38.700 14.500l-3-3.700h-7.400z"/><path d="M27.500 4.500C29-.6 43.800-.8 43.600 15.500c-.1 2.500-.8 4.300-1.800 5.800.3-6.800-1.200-12-5.300-15.300-2.500-1.400-6-1.900-9-1.500z"/><path d="M36 20 C36 24 37 25 40.68 26.4 C44.6 27 50.4 30 50.4 36 C50.2 40 50 44 49.8 48 C48 47.4667 46.2 46.9333 44.4 46.4 C44.2 43.6 44 40.8 43.8 38 C43.2 44 39.6 47 39.6 53 C39.6 57 43 58 43 64 L21 64 C21 58 24.4 57 24.4 53 C24.4 47 20.8 44 20.2 38 C20 40.8 19.8 43.6 19.6 46.4 C17.8 46.9333 16 47.4667 14.2 48 C14 44 13.8 40 13.6 36 C13.6 30 19.4 27 23.32 26.4 C27 25 28 24 28 20Z"/><path class="c" d="M27.600 12.300h8.800M32 12.300v5" stroke-width="1.2"/><path class="c" d="M23 29.500c5 7.500 13 7.500 18 0" stroke-width="1.6"/><path class="c" d="M24.500 46.500h15M28 50c-1.600 4-2.400 8-2.700 14M36 50c1.600 4 2.400 8 2.700 14M32 50v14" stroke-width="1.4"/><path d="M17 66h30v4.5H17z"/></svg>'};
+function dpPic(k) { const x = sexOf(); return x ? ST_PIC[x + (k === 'cut' ? 's' : 'b')] : DP_PIC[k]; }
 const DP_PIC = {
-  fat: '<svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="34" height="32" rx="7"/><path d="M17 19a10 10 0 0 1 14 0"/><path d="M24 19l2.5-3"/><path d="M24 27v9"/><path d="M20 32l4 4 4-4"/></svg>',
-  fit: '<svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v32"/><path d="M16 40h16"/><path d="M10 14h28"/><path d="M10 14l-6 12h12z"/><path d="M38 14l-6 12h12z"/></svg>',
-  gain: '<svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 24h18"/><rect x="9" y="15" width="6" height="18" rx="2"/><rect x="33" y="15" width="6" height="18" rx="2"/><path d="M5 20v8"/><path d="M43 20v8"/></svg>'
+  cut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+  build: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 24h18"/><rect x="9" y="15" width="6" height="18" rx="2"/><rect x="33" y="15" width="6" height="18" rx="2"/><path d="M5 20v8"/><path d="M43 20v8"/></svg>'
 };
 function dietSheets() {
   let h = '';
-  const lw = foodWeight(), kg = lw ? lw.kg : 0, cur = dpKey();
   if (S.dpOpen) {
-    const row = (act, k, lab, val) => '<button class="dp-row" data-act="' + act + '"' + (k ? ' data-k="' + k + '"' : '') + '><span>' + lab + '</span><b>' + esc(val) + IC_CHEV + '</b></button>';
+    const lw = foodWeight(), kg = lw ? lw.kg : 0, cur = dpKey(), n = v => Math.round(v).toLocaleString('en-US');
+    const me = lw ? [wShow(lw.kg)].concat(heightCm() ? hShow(heightCm()) : [], birthYear() || [], { m: 'Male', f: 'Female' }[sexOf()] || []).join(' · ') : 'Not set';
+    const seg = (lab, sub, act, O, on) => '<div class="dp-row dq-s"><span>' + lab + '<small>' + sub + '</small></span><div role="radiogroup" aria-label="' + lab + '">' + Object.keys(O).map(k => '<button class="dq-o' + (k === on ? ' on' : '') + '" role="radio" aria-checked="' + (k === on) + '" data-act="' + act + '" data-k="' + k + '"><span>' + O[k].name + '</span></button>').join('') + '</div></div>';
+    const t = kg ? targetsFor('', kg) : null, under = kg ? Math.round(needOf(kg) - t.kcal) : 0;
     h += '<div class="sheet-bg" data-act="dp-close"><div class="sheet dp-sheet" role="dialog" aria-label="Diet plan" data-act="noop"><div class="sheet-h"><b>Diet plan</b><button class="btn sm" data-act="dp-close">Close</button></div>' +
-      '<div class="xp-opts dp-opts" role="radiogroup" aria-label="Diet plan">' + DP_ORDER.map(k => '<button class="xp-opt' + (k === cur ? ' on' : '') + '" role="radio" aria-checked="' + (k === cur) + '" data-act="dp-pick" data-hold="dp-info" data-k="' + k + '"><span class="dp-pic">' + DP_PIC[k] + '</span><b>' + DPLANS[k].name + '</b><i class="xp-dot" aria-hidden="true"></i></button>').join('') + '</div>' +
-      '<p class="dp-tip">Tap to choose · Hold for details</p><div class="dp-rows">' +
-      row('fs-open', 'w', 'Weight', lw ? wShow(lw.kg) : 'Not set') + row('fs-open', 'w', 'Height', hShow(heightCm())) + row('fs-open', 'b', 'Body type', SOMA[somaKey()].en) + '</div></div></div>';
-  }
-  if (S.dpInfo && DPLANS[S.dpInfo]) {
-    const P = DPLANS[S.dpInfo], tr = kg ? targetsFor('train', kg, S.dpInfo) : null, rs = kg ? targetsFor('rest', kg, S.dpInfo) : null;
-    const box = (cls, lab, t) => '<div class="dp-box ' + cls + '"><span>' + lab + '</span><b>' + (t ? Math.round(t.kcal).toLocaleString('en-US') : '–') + ' <small>kcal</small></b>' + (t ? '<em><i class="mtc">C ' + Math.round(t.c) + '</i> · <i class="mtp">P ' + Math.round(t.p) + '</i> · <i class="mtf">F ' + Math.round(t.f) + '</i></em>' : '') + '</div>';
-    const burn = kg ? bmrOf(kg) + DP_LIFE + DP_WORK * 4 / 7 : 0, avg = kg ? dpWeekAvg(kg, S.dpInfo) : 0, gap = Math.round((avg - burn) / 10) * 10;
-    h += '<div class="sheet-bg" data-act="dp-info-close"><div class="sheet dp-sheet" role="dialog" aria-label="' + P.name + '" data-act="noop"><div class="sheet-h"><div class="dp-t"><b>' + P.name + '</b><small>' + esc(P.sub) + '</small></div><button class="btn sm" data-act="dp-info-close">Close</button></div>' +
-      (P.cycle ? (() => { const wkc = autoCarbWeek(todayIso()), cnt = k => [0, 1, 2, 3, 4, 5, 6].filter(d => wkc[d] === k).length;
-        return '<div class="dp-boxes three">' + [['high', 'tr', 'HIGH-CARB'], ['mid', 'md', 'MID-CARB'], ['low', 'rs', 'LOW-CARB']].map(([k, c, l]) => box(c, l + ' · ' + cnt(k), kg ? targetsFor(k, kg, S.dpInfo) : null)).join('') + '</div>'; })()
-        : '<div class="dp-boxes">' + box('tr', 'TRAINING DAY', tr) + box('rs', 'REST DAY', rs) + '</div>') +
-      (kg ? '<div class="dp-facts"><span>Week average</span><b>' + Math.round(avg).toLocaleString('en-US') + ' kcal a day</b><span>Versus burn</span><b>' + (Math.abs(gap) < 50 ? 'about the same' : 'about ' + Math.abs(gap) + ' kcal ' + (gap < 0 ? 'under' : 'over')) + '</b><span>Expect</span><b>' + esc(P.pace) + '</b></div>' : '<p class="hint">Enter your weight to see the numbers.</p>') +
-      '<p class="dp-why">' + esc(P.why) + '</p><p class="hint">From your resting burn ' + (kg ? Math.round(bmrOf(kg)).toLocaleString('en-US') : '') + ' + daily life ' + DP_LIFE + ' + about ' + DP_WORK + ' per workout' + (heightCm() && ageY() ? '' : '. Add your height and age for a better estimate') + '.</p></div></div>';
+      '<div class="dp-opts" role="radiogroup" aria-label="Diet plan">' + DP_ORDER.map(k => '<button class="dp-pk' + (k === cur ? ' on' : '') + '" role="radio" aria-checked="' + (k === cur) + '" data-act="dp-pick" data-k="' + k + '">' + dpPic(k) + '<span>' + DPLANS[k].name + '</span></button>').join('') + '</div>' +
+      (t ? '<div class="dq"><div class="dq-k"><strong>' + n(t.kcal) + '</strong><span><span>kcal a day</span><small>' + (under ? n(under) + ' less than you burn' : 'the same as you burn') + '</small></span></div>' +
+        '<div class="dq-m">' + [['mtc', 'Carbs', t.c], ['mtp', 'Protein', t.p], ['mtf', 'Fat', t.f]].map(([c, l, v]) => '<div><b>' + n(v) + ' g</b><span class="' + c + '">' + l + '</span></div>').join('') + '</div></div>' : '') +
+      '<div class="dp-rows">' + seg('Food preference', 'same calories', 'dpf-pick', DPREFS, dPref()) + seg('Daily style', 'without workouts', 'ds-pick', DSTYLES, dStyle()) +
+      '<button class="dp-row" data-act="fs-open" data-k="w"><span>Body metrics<small>' + esc(me) + '</small></span><b>' + IC_CHEV + '</b></button></div>' +
+      (heightCm() && ageY() && sexOf() ? '' : '<p class="hint">Add your gender, height and birth year for a better estimate.</p>') + '</div></div>';
   }
   if (S.guideOpen) h += guideSheet();
   return h;
 }
 function guideSheet() {
-  const sec = (t, b) => '<section class="gd-s"><b>' + t + '</b>' + b + '</section>';
-  return '<div class="sheet-bg" data-act="guide-close"><div class="sheet gd-sheet" role="dialog" aria-label="Diet guide" data-act="noop"><div class="sheet-h"><b>Diet guide</b><button class="btn sm" data-act="guide-close">Close</button></div><div class="gd-body">' +
-    sec('Calories', '<p>Resting burn (BMR) = what you burn lying still all day. Harris-Benedict, men: 66 + 13.7 × kg + 5 × cm - 6.8 × age. Women: 655 + 9.6 × kg + 1.8 × cm - 4.7 × age.</p><p>Add daily life (training counted separately): heavy physical work +500 to 800, light work +300 to 500.</p>' +
-      '<p class="gd-key"><b>Core rule:</b> on top of BMR + daily life + training, eat <b>200 to 300 kcal over</b> on training days and <b>500 to 700 under</b> on rest days. Never eat less than your BMR, whether losing fat or building muscle.</p><p class="gd-m">A long deficit shrinks strength and muscle gain, and can bring hair loss, slower metabolism, hormone and immune problems and tiredness.</p>') +
-    sec('Carbs : protein : fat = 50 : 25 : 25', '<p>Share of calories, counted across all foods (rice also has protein and fat; eggs have protein and fat).</p><p><b class="mtc">Carbs:</b> stored as sugar in liver and muscle; extra becomes fat. After training, eat quick carbs (banana, apple, grapes, pure juice, honey); the rest from whole grains, which help the gut.</p>' +
-      '<p><b class="mtp">Protein:</b> don\'t overdo it (calcium loss, kidney load, dehydration, poor digestion). Pick complete protein: meat, fish, eggs, dairy. Split it over meals. Protein powder is for when food is hard to get, or right after training.</p>' +
-      '<p><b class="mtf">Fat:</b> aim for saturated : mono : polyunsaturated about 1 : 1 : 1. Good fats: olive, flaxseed and fish oil, nuts. Limit poultry skin, lard, butter, fatty meat, full-fat cheese and cream.</p>') +
-    sec('Water and vegetables', '<p>Drink back what you lose in a workout. Winter minimum: men 2.5 to 3.5 L, women 1.5 L; more in summer. Clear to lemon-colored urine is normal; darker means drink more. Being dry slows fat burning.</p><p>Eat 500 g of raw vegetables a day, in many colors, for fiber.</p>') +
-    sec('When to eat', '<div class="gd-t"><b>Before</b><span>Main meal about 3 hours before training. No time? Easy carbs 15 min before (glucose, a sports drink, noodles, rice). Don\'t overeat, and no jumping on a full stomach. Sports drinks during training are fine.</span>' +
-      '<b>After</b><span>Put 30% of the day\'s carbs after training, when muscles refill first.</span><b>Cardio after lifting</b><span>Eat after the cardio. Keep it 25 to 35 min at an easier pace.</span>' +
-      '<b>Bedtime</b><span>Stop eating 3 hours before sleep. Too hungry to sleep? Vegetables or fat only, no carbs or protein.</span></div>') +
-    '<p class="hint gd-foot">Translated from your diet guide. General advice, not medical advice.</p></div></div></div>';
+  const row = (n, unit, t, by, yr, doi) => '<a class="ws-r" href="https://doi.org/' + doi + '" target="_blank" rel="noopener"><span class="ws-n"><b>' + n + '</b><small>' + unit + '</small></span><span class="ws-t"><span>' + t + '</span><small translate="no" dir="ltr">' + by + ', ' + yr + ' ›</small></span></a>';
+  return '<div class="sheet-bg" data-act="guide-close"><div class="sheet gd-sheet" role="dialog" aria-label="Diet guide" data-act="noop"><div class="sheet-h"><b>Diet guide</b><button class="btn sm" data-act="guide-close">Close</button></div><div class="gd-body ws">' +
+    '<div class="ws-hero"><strong>1.6</strong><span><span>g of protein a day</span><br><span>per kg of weight</span></span></div>' +
+    '<div class="ws-scale ws-p"><div class="ws-bar" aria-hidden="true"><i></i><i class="on"></i><i class="hi"></i></div><div class="ws-tk"><span>0</span><span>1.2</span><span>1.6</span><span>2.0</span></div><div class="ws-lb"><span>Low for lifting</span><b>NIH range</b><span>No clear gain</span></div></div>' +
+    '<div class="ws-list">' +
+      row(49, 'studies', 'Muscle gain levels off near 1.6 g.', 'Morton <i>et al.</i>', 2018, '10.1136/bjsports-2017-097608') +
+      row(500, 'kcal', 'The most to cut in a day. A bigger cut can cost muscle.', 'Murphy and Koehler', 2022, '10.1111/sms.14075') +
+      row(17, 'studies', 'More carbs made no difference to lifting in 15 of them.', 'Henselmans <i>et al.</i>', 2022, '10.3390/nu14040856') +
+      row('25 g', 'fiber', 'A good daily goal, linked to less heart disease and diabetes.', 'Reynolds <i>et al.</i>', 2019, '10.1016/S0140-6736(18)31809-9') + '</div>' +
+    '<p class="ws-sum">Protein first, then calories for the goal. A quarter of the calories from fat, the rest from carbs.</p>' +
+    '<div class="ws-ref"><b>References</b><div translate="no" dir="ltr">' +
+      '<p>Henselmans, M. <i>et al.</i> (2022) ‘The effect of carbohydrate intake on strength and resistance training performance: a systematic review’, <i>Nutrients</i>, 14(4), 856.</p>' +
+      '<p>Morton, R.W. <i>et al.</i> (2018) ‘A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults’, <i>British Journal of Sports Medicine</i>, 52(6), pp. 376–384.</p>' +
+      '<p>Murphy, C. and Koehler, K. (2022) ‘Energy deficiency impairs resistance training gains in lean mass but not strength: a meta-analysis and meta-regression’, <i>Scandinavian Journal of Medicine &amp; Science in Sports</i>, 32(1), pp. 125–137.</p>' +
+      '<p>National Institutes of Health (no date) <i>Dietary supplements for exercise and athletic performance</i>. Office of Dietary Supplements.</p>' +
+      '<p>Reynolds, A. <i>et al.</i> (2019) ‘Carbohydrate quality and human health: a series of systematic reviews and meta-analyses’, <i>The Lancet</i>, 393(10170), pp. 434–445.</p></div><p>For healthy adults. Not medical advice.</p></div>' +
+    '</div></div></div>';
 }
 // Ver 0.3v.3: preview tray at the top of Add food: picked foods as small name-only tiles (colour kept); tap one to take it out (Undo in the toast)
 function faddTray() {
@@ -7452,22 +7410,22 @@ function viewFood() {
   if (!PRIV_ID) return h + (S.foodSheet === undefined ? '<div class="empty">Opening your food Sheet…</div>' : foodSetupView());
   if (!lw && S.bodyState === 'wait') return h + '<div class="empty">Reading your food Sheet…</div>';
   if (S.bodyMsg) h += '<div class="notice err"><div>The Body metrics tab could not be read. ' + esc(S.bodyMsg) + '</div></div>';
-  const plan = weekPlan(); const wd = new Date(S.foodDay + 'T12:00:00').getDay(); const kind = dayKind(S.foodDay), wIso = weekIsos(S.foodDay);
+  const wd = new Date(S.foodDay + 'T12:00:00').getDay();
   const dayHead = '<div class="row-acts fday"><button class="btn" data-act="fd-step" data-d="-1" aria-label="Previous day">‹</button>' +
     '<button class="fday-t" data-act="fd-today" title="Tap to go back to today"><b>' + (S.foodDay === todayIso() ? 'Today' : esc(WEEKDAYS[wd])) + ' · ' + esc(usOf(S.foodDay)) + '</b></button>' +
     '<button class="btn" data-act="fd-step" data-d="1" aria-label="Next day">›</button></div>' + weekDots(S.foodDay);
   const day = S.food.filter(x => x.iso === S.foodDay);
   const got = day.reduce((a, x) => ({ kcal: a.kcal + x.kcal, c: a.c + x.c, p: a.p + x.p, f: a.f + x.f, fib: a.fib + (x.fib || 0) }), { kcal: 0, c: 0, p: 0, f: 0, fib: 0 });
-  if (lw) h += '<div class="panel fpanel">' + dayHead + viewPlan(dayT(S.foodDay, lw.kg), got, pendingHtml(), foodInfoLine(lw, kind)) + '</div>' + foodSetSheet(lw, kind, wd) + manualAdjSheet();
+  if (lw) h += '<div class="panel fpanel">' + dayHead + viewPlan(dayT(S.foodDay, lw.kg), got, pendingHtml(), foodInfoLine()) + '</div>' + foodSetSheet(lw) + manualAdjSheet();
   else {
     h += '<div class="panel">' + dayHead + '<div class="needw"><p><b>Enter your weight to see your daily targets.</b> Carbs, protein, fat and calories for each day are worked out from your body weight. ' +
       'You can already log food below; the targets fill in as soon as a weight is set.</p>' +
       '<div class="row-acts"><button class="btn primary" data-act="fs-open" data-k="w">Enter my weight</button>' +
       (day.length ? '<span class="hint">' + Math.round(got.kcal) + ' kcal logged so far</span>' : '') + '</div></div>' +
-      foodInfoLine(lw, kind) + pendingHtml() + '</div>' + foodSetSheet(lw, kind, wd) + manualAdjSheet();
+      foodInfoLine() + pendingHtml() + '</div>' + foodSetSheet(lw) + manualAdjSheet();
   }
   if (foodFuture()) h += '<div class="notice fut-note"><div><b>' + esc(usOf(S.foodDay)) + ' is still ahead.</b> Food can be logged only for today or an earlier day. <button class="lnk" data-act="fd-today">Go to today</button></div></div>';
-  if (!S.flogPage) return h + (lw ? '' : flogBtn()) + foodAddSheet() + foodWeekDetails(lw, wIso);
+  if (!S.flogPage) return h + (lw ? '' : flogBtn()) + foodAddSheet();
   h = problemBox() + '<div class="flog-top"><button class="btn" data-act="flog-close" aria-label="Back to Food">‹ Food</button><b>' + (S.foodDay === todayIso() ? 'Today' : esc(WEEKDAYS[wd])) + ' · ' + esc(usOf(S.foodDay)) + '</b></div>';
   h += '<div class="hrow"><p class="section-h">Food logged for the day · ' + day.length + '</p>' + (day.length || (S.est && S.est.items.length) ? '<button class="btn sm' + (S.clearArmed ? ' danger' : '') + '" data-act="f-clear">' + (S.clearArmed ? 'Tap again to clear the day' : 'Reset day') + '</button>' : '') + '</div>';
   if (S.foodMsg) h += '<div class="notice err">The Food log could not be read. ' + esc(S.foodMsg) + '</div>';
@@ -7481,14 +7439,6 @@ function viewFood() {
   }
   return h + foodAddSheet();
 }
-function foodWeekDetails(lw, wIso) {
-  if (!lw) return '';
-  let h = '<details class="wk"' + (S.wkOpen ? ' open' : '') + '><summary>This week\'s targets · ' + esc(DPLANS[dpKey()].name) + ' · ' + wShow(lw.kg) + ' (' + wSrc(lw) + ')</summary><div style="overflow-x:auto"><table class="hist"><thead><tr><th>Day</th><th>Type</th><th>Carbs</th><th>Protein</th><th>Fat</th><th>Fiber</th><th>kcal</th></tr></thead><tbody>' +
-    WK_ORDER.map(d => { const k = dayKind(wIso[d]), t = dayT(wIso[d], lw.kg); return '<tr' + (wIso[d] === S.foodDay ? ' class="on"' : '') + '><td>' + WEEKDAYS[d].slice(0, 3) + ' ' + shortUs(wIso[d]) + '</td><td>' + DAYTYPE[k].zh + '</td><td>' + Math.round(t.c) + '</td><td>' + Math.round(t.p) + '</td><td>' + Math.round(t.f) + '</td><td>' + Math.round(t.fib) + '</td><td>' + Math.round(t.kcal) + '</td></tr>'; }).join('') +
-    '</tbody></table></div><p class="wlegend"><i class="wl ok"></i>on target ±10% <i class="wl over"></i>over <i class="wl under"></i>under <span class="wl-note">(dots under the days: calories)</span></p>';
-  h += '<p class="hint">' + esc(DPLANS[dpKey()].name) + ' · ' + SOMA[somaKey()].en + ': ' + (DPLANS[dpKey()].cycle ? 'high, mid and low days' : 'training and rest days') + ' follow your week plan. Reference numbers from your diet guide, not medical or dietitian advice.</p></details>';
-  return h;
-}
 function foodFuture() { return !!S.foodDay && S.foodDay > todayIso(); }
 const FOOD_EDIT_ACTS = new Set(['fadd-open', 'f-est', 'fa-manual', 'fa-save', 'madj-open', 'madj-save', 'f-save', 'qf-pick', 'qf-open', 'f-clear', 'f-del', 'plan-one']);
 function fmt1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
@@ -7497,33 +7447,14 @@ function wSrc(lw) {
   if (lw.src === 'manual') return 'Typed ' + shortUs(lw.at || todayIso());
   return 'Renpho ' + shortUs(lw.iso);
 }
-function foodSetSheet(lw, kind, wd) {
+function foodSetSheet(lw) {
   if (!S.foodSetOpen) return '';
-  const it = (act, k, name, sub, on) => '<button class="sheet-it' + (on ? ' on' : '') + '" role="option" aria-selected="' + on + '" data-act="' + act + '"' + (k ? ' data-k="' + k + '"' : '') + '>' + (on ? '✓ ' : '') + esc(name) + (sub ? '<span class="pp-sub">' + esc(sub) + '</span>' : '') + '</button>';
   const head = t => '<div class="sheet-bg" data-act="fs-close"><div class="sheet" role="listbox" aria-label="' + t + '" data-act="noop"><div class="sheet-h"><b>' + t + '</b><button class="btn sm" data-act="fs-close">Close</button></div>';
   let x = '';
   if (S.foodSetOpen === 'w') {
-    const m = S.mh || mhInit(), u = wUnit(), hu = m.hu;
-    x = head('Weight and height') + '<div class="mh"><label class="mh-l" for="fkg">Weight</label><div class="row-acts fkgrow"><input id="fkg" class="tin" inputmode="decimal" autocomplete="off" value="' + esc(S.fkgDraft || '') + '" placeholder="' + (lw ? (u === 'lbs' ? (Math.round(lw.kg * LB * 10) / 10).toFixed(1) : fmt1(lw.kg)) : (u === 'lbs' ? 'e.g. 153' : 'e.g. 69.5')) + '" aria-label="Weight in ' + u + '">' +
-      '<div class="seg">' + ['kg', 'lbs'].map(v => '<button class="btn sm' + (v === u ? ' on' : '') + '" data-act="fu" data-k="' + v + '">' + v + '</button>').join('') + '</div></div>' +
-      '<p class="hint fsh-note">' + (lw ? 'Now <b>' + wShow(lw.kg) + '</b> · ' + wSrc(lw) + '. ' : '') + 'Your newest weight is used.</p>' +
-      '<div class="mh-row"><span class="mh-l">Height</span><div class="seg">' + [['cm', 'cm'], ['ft', 'ft · in']].map(([k, n]) => '<button class="btn sm' + (k === hu ? ' on' : '') + '" data-act="mh-hu" data-k="' + k + '">' + n + '</button>').join('') + '</div></div>' +
-      '<div class="mh-wh">' + (hu === 'cm' ? wheelHtml('mhCm', rng(140, 210), m.cm, 'Height in cm') + '<span class="mh-u">cm</span>'
-        : wheelHtml('mhFt', rng(4, 7), m.ft, 'Feet') + '<span class="mh-u">ft</span>' + wheelHtml('mhIn', rng(0, 11), m.inch, 'Inches') + '<span class="mh-u">in</span>') + '</div>' +
-      '<div class="mh-row"><span class="mh-l">Age</span><div class="seg">' + [['m', 'Male'], ['f', 'Female']].map(([k, n]) => '<button class="btn sm' + (k === m.sex ? ' on' : '') + '" data-act="mh-sex" data-k="' + k + '">' + n + '</button>').join('') + '</div></div>' +
-      '<div class="mh-wh">' + wheelHtml('mhAge', rng(14, 90), m.age, 'Age') + '<span class="mh-u">years</span></div>' +
-      '<p class="hint">Height, age and sex work out your resting burn for the Diet plan. Kept in your food Sheet.</p>' +
-      '<button class="btn primary mh-save" data-act="mh-save">Save</button></div></div></div>';
-  } else if (S.foodSetOpen === 'b') {
-    const sk = somaKey(), sp = SPLIT[sk], pc = v => Math.round(v * 100);
-    x = head('Body type') + '<div class="xp-opts so-opts" role="radiogroup" aria-label="Body type">' + Object.keys(SOMA).map(k => xpOpt('soma', k, k === sk, somaPic(k), SOMA[k].en.replace('morph', ''))).join('') + '</div>' +
-      '<div class="so-desc"><b>' + esc(SOMA[sk].en) + '</b><p>' + esc(SOMA_TXT[sk]) + '</p><small>' + (DPLANS[dpKey()].cycle ? 'Carb cycle: carbs ' + (SOMA[sk].carb + DPLANS[dpKey()].plus) + ' g per kg a day over the week, protein ' + CYC.prot + ' g/kg, fat ' + SOMA[sk].fat + ' g/kg.' : 'Carbs · protein · fat share of calories: ' + pc(sp[0]) + ' · ' + pc(sp[1]) + ' · ' + pc(sp[2]) + '. Your calories stay the same.') + '</small></div></div></div>';
-  } else if (S.foodSetOpen === 'c') {
-    const wk = autoCarbWeek(S.foodDay)[wd], one = kind !== wk;
-    const dn = (S.foodDay === todayIso() ? 'Today' : WEEKDAYS[wd]) + ', ' + shortUs(S.foodDay);
-    x = head('Carb day') + '<p class="hint fsh-note">' + dn + (one ? ': changed for this day only. From your workouts it would be a ' + esc(DAYTYPE[wk].name.toLowerCase()) + '.' : ': set from your workouts. A change here is for this day only.') + '</p><div class="sheet-list">' +
-      ['high', 'mid', 'low'].map(k => it('dtype', k, DAYTYPE[k].name, one && k === wk ? 'From workouts' : '', k === kind)).join('') + '</div>' +
-      (one ? '<div class="row-acts wkopen"><button class="btn" data-act="dtype" data-k="' + wk + '">Back to ' + esc(DAYTYPE[wk].name.toLowerCase()) + '</button></div>' : '') + '</div></div>';
+    const m = S.mh || mhInit(), u = wUnit(), now = lw ? (u === 'lbs' ? (Math.round(lw.kg * LB * 10) / 10).toFixed(1) : fmt1(lw.kg)) : u === 'lbs' ? 'e.g. 153' : 'e.g. 69.5';
+    x = head('Body metrics') + '<div class="mh"><div class="dp-rows"><div class="dp-row dq-s"><span><label for="fkg">Weight</label>' + (lw ? '<small>' + wSrc(lw) + '</small>' : '') + '</span><div class="fkgrow"><input id="fkg" class="tin" inputmode="decimal" autocomplete="off" value="' + esc(S.fkgDraft || '') + '" placeholder="' + now + '" aria-label="Weight in ' + u + '">' + mhPick('fu', [['kg', 'kg'], ['lbs', 'lbs']], u) + '</div></div>' +
+      mhRows(m) + '</div><button class="btn primary mh-save" data-act="mh-save">Save</button></div></div></div>';
   }
   return x;
 }
@@ -8058,6 +7989,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.5b.1', '12262026', 'Workout Lite and the full app. Food: two diet plans instead of three, Lose fat and Build muscle; Get fitter is now Build muscle. Every day has the same target, worked out from resting burn and the new Daily style (Sedentary, Regular, Heavy work). Lose fat is 20% under that, at most 500 kcal, and Build muscle is at that level. Fat is 25% of the calories. Food preference sets protein at 1.6 g (More carbs) or 2 g (More protein) per kg of body weight, and carbs are the rest. Days before the change keep their old targets. Guide: rewritten, shorter and with its sources. Get started asks for the daily style instead of the two questions about the body, and for birth year instead of age. Gender, height and birth year are one line each, with nothing picked in advance; they show as Body metrics on the Diet plan page, whose plan icons follow the gender. Removed: Get fitter, Body type, high, mid and low carb days, training and rest day targets, the Food row in My week overview, and the table of this week\'s targets.'],
   ['0.5a.2', '12262026', 'Workout Lite and the full app. Today: after a workout is saved, + Add exercise opens Add an exercise right away; before, it did nothing until Log more today was tapped. Home on short phones: Start workout is above Last workout and no longer covers it. Removed: nothing.'],
   ['0.5a.1', '12262026', 'Workout Lite and the full app. Exercises: every exercise on My own has an Edit button, in Library and in Add an exercise, for its name, favorite, body part, Push or Pull, and animation request; what to record can change until sets are logged. A new name is used everywhere: logged workouts in the Google Sheet, week plans, warm-ups, favorites and Progress. Delete exercise takes it out of the list, Progress and the week plans, after a question that names the plans; logged sets stay in the Google Sheet. All of this also works offline. New exercise: typing another name after picking a suggestion no longer keeps the body parts of that suggestion. Removed: nothing.'],
   ['0.5', '12252026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update for all devices together. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Last workout on Home shows the names of the most trained body parts, up to four; a tap still opens the summary. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Progress: the labels on the chart no longer overlap, and the newest weight is beside its point. Home: on short phones, Start workout no longer covers the last workout. Home: the food card shows calories and protein with larger numbers and the ring on the right; the cards sit closer together. Color themes: all eight are redrawn, light and dark, each with its own background on every page, one accent color that goes from pale to deep, and a bottom bar that belongs to the theme, with a thin line on top. Animal Crossing (mint and sky blue) takes the place of Forest + Mint. Style: Studio is now the only style, so there is no Style choice in Settings and setup any more. The color themes have new names: Go Blue (Navy + Gold), Stardust (Black + Gold), Ink (Black + Silver), Lucky Clouds (Crimson + Gold), Begonia (Blush), Afterglow (Soft ember) and M.R. Style (Blue + Purple). The picked color theme and light or dark stay as they were. Ink: flat ink and paper tones, also in the exercise pictures. Buttons such as Week, Month and vs before have a thin border. Stardust: a light moves slowly inside the gold on Home and Food. In dark mode, small sparks rise from the gold on Home, and the icons in the bottom bar and the menu wheel have the same gold. Speed: tabs open faster and can be tapped sooner, also after turning the wheel; the Progress chart animation takes much less work; the opening logo animation is shorter. Food rings and meters have a thin edge in the light look, so the empty part is easier to see. The tab wheel icons are dark in the light look. Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too. Google Drive: a warning shows when the Sheet is in the trash. Code tidy: code that was no longer used was removed. Warm-up or treadmill: a new first row in Cardio and in Search of Add an exercise, also without a plan. Timed exercises and the warm-up have the same page as the others: one time that can be set or counted by the timer, a Record time button and the square Finished tile. A day with only a warm-up is no longer lost when it was not saved. Long exercise names shrink to fit. The body weight question on pull-ups takes the place of the set card, so Finished stays on the screen. Feedback and animation requests are anonymous: no name or Gmail is sent. New exercise: Deadlift, Stiff-Leg Deadlift and Core Ab Isolator are suggested when the name is typed, in English, Chinese or Arabic, each with a moving picture, muscles and short instructions. Add an exercise: New exercise at the bottom of the left panel, and in Search when nothing matches. The new exercise goes into the list and into the workout of the day. Favorites: a new tab in Add an exercise, Library and Pick exercises with the starred exercises. In Add an exercise and Pick exercises, each picture has a star. My own: a new tab in the same three places with the exercises a person added under a name the app does not know; it shows once there is one. The words in the left panel are closer together. Home chart: thin lines mark the muscle growth sweet spot, from 10 sets a week to the edge; ? opens a short summary with its studies. Presses and push-ups also count for triceps, rows, pulldowns and pull-ups for biceps. The chart always reaches at least 20 sets a week. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface and theme appearance"], ["Bug fixes"]]],
@@ -8428,7 +8360,7 @@ function nuCreate() {
   let i = 0; const next = () => { if (!NU) return; if (i < steps.length) { S.setupBusy = 'new'; i++; render(); setTimeout(next, 700); return; }
     S.setupBusy = null; S.tab = 'home'; S.hmAnim = false; setSync('ok', 'Synced');
     /* Ver 0.3z.12: Get started opens straight away, so the empty Home does not flash for a second first */
-    if (!S.ob) { obStart(); if (S.ob) Object.assign(S.ob.a, { name: '', kg: '', goal: '', exp: '', build: '', trend: '' }); } render(); renderOb(); window.scrollTo(0, 0);
+    if (!S.ob) { obStart(); if (S.ob) Object.assign(S.ob.a, { name: '', kg: '', goal: '', exp: '' }); } render(); renderOb(); window.scrollTo(0, 0);
     setTimeout(() => { if (!NU) return;
       /* Ver 0.3z.6: after Get started closes (finished or quit), the sample data pop-up shows; closing it brings the Add to Home Screen guide */
       const w = setInterval(() => { if (!NU) { clearInterval(w); return; } if (!S.ob && !S.welcome) { clearInterval(w); setTimeout(() => { if (!NU) return; S.tab = 'home'; NU.obDone = true; S.smpTip = true; render(); }, 800); } }, 500); }, 900); };
@@ -9120,16 +9052,15 @@ function meDayInfo(iso) {
   return { iso, jd, d, pd, work, type: !ap ? 'No plan in use' : work ? pdLabel(pd) : 'Rest', carb: dayKind(iso) };
 }
 function viewMe() {
-  const lw = foodWeight(), ap = activePlan(), oba = store.get(K_OBA) || {}, so = SOMA[somaKey()], td = todayIso();
-  const gk = oba.goal || (store.get(K_SOMA) || ap || userName() ? 'fit' : ''), goal = (OB_TXT.goal.find(g => g[0] === gk) || [])[1] || 'Not set';
+  const lw = foodWeight(), ap = activePlan(), td = todayIso();
   const tile = (act, k, lab, val, sub, cls) => '<button class="me-tile' + (cls ? ' ' + cls : '') + '" data-act="' + act + '"' + (k ? ' data-k="' + k + '"' : '') + '><span class="lab">' + lab + '</span><b style="--n:' + Math.max(6, String(val).length) + '">' + esc(val) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</button>';
   let h = problemBox() + '<div class="me-hero"><div class="me-top"><button class="me-pic" data-act="icon-open" aria-label="Change your app icon"><img src="' + esc(iconSrc()) + '" alt=""><span class="me-pen">' + ME_PEN + '</span></button>' +
     '<button class="me-name" data-act="name-edit"><b>' + esc(shownName() || 'Add your name') + '</b><small>Tap to change your name</small></button></div>' +
     '<div class="me-tiles">' + tile('fs-open', 'w', 'Weight', lw ? wShow(lw.kg) : 'Not set', lw ? wSrc(lw).replace('7-day avg', '7d avg') : 'Tap to enter') +
-    '<div class="me-split">' + tile('fs-open', 'w', 'Height', heightCm() ? hShow(heightCm()) : 'Not set', '', 'half') + tile('fs-open', 'b', 'Body type', so.en, '', 'half') + '</div>' +
+    '<div class="me-split">' + tile('fs-open', 'w', 'Height', heightCm() ? hShow(heightCm()) : 'Not set', '', 'half') + tile('dp-open', '', 'Daily style', DSTYLES[dStyle()].name, '', 'half') + '</div>' +
     tile('dp-open', '', 'Diet plan', DPLANS[dpKey()].name, '', 'dp') + '</div></div>';
   h += meCal(ap, td);
-  if (S.foodSetOpen) h += foodSetSheet(lw, dayKind(td), new Date().getDay());
+  if (S.foodSetOpen) h += foodSetSheet(lw);
   if (S.meDay) h += meDaySheet();
   return h;
 }
@@ -9141,29 +9072,21 @@ function meIc(t) {
     '<g' + g(top) + '><circle cx="12" cy="4.4" r="1.9"/><path d="M12 7.3v5.9"/><path d="M12 8.6 9.6 8.4C8.2 7.4 6.6 7.6 6 9.2"/><path d="M6 9.2C5.2 8 5 6.6 5.6 5.4"/><circle cx="5.9" cy="4.6" r=".9"/><path d="M12 8.6l2.4-.2c1.4-1 3-.8 3.6.8"/><path d="M18 9.2c.8-1.2 1-2.6.4-3.8"/><circle cx="18.1" cy="4.6" r=".9"/></g>' +
     '<g' + g(bot) + '><path d="M12 13.7 9.2 21M12 13.7l2.8 7.3M8.2 21h2M13.8 21h2"/></g></svg>';
 }
-/* Ver 0.3w.5: My week shows only this week. Row labels Train / Food on the left; each day is a column with the date,
-   the workout (icon + name) and a food letter: + / − (Build muscle: more food on training days, less on rest days) or
-   H / M / L (carb cycle). A key in the same two rows, with the Repeat switch at its right (0.3w.7). */
+/* My week: only this week. Each day is a column with the date and the workout (icon + name), and a key with the Repeat switch at its right. */
 function meCal(ap, td) {
-  const mon = mondayOf(td), cyc = !!DPLANS[dpKey()].cycle;
+  const mon = mondayOf(td);
   const md = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   const days = [...Array(7)].map((_, i) => { const d = new Date(mon + 'T12:00:00'); d.setDate(d.getDate() + i); const iso = isoOf(d); return { d, iso, x: meDayInfo(iso) }; });
   const word = x => x.work ? (x.pd.type === 'Custom' ? 'Mix' : x.pd.type) : 'Rest';
-  const LET = cyc ? (I18N.lang === 'zh' ? { high: '高', mid: '中', low: '低' } : I18N.lang === 'ar' ? { high: 'ع', mid: 'و', low: 'م' } : { high: 'H', mid: 'M', low: 'L' }) : { train: '+', rest: '−' };
-  const KEY = cyc ? { high: 'High', mid: 'Mid', low: 'Low carb' } : { train: 'Training diet', rest: 'Regular diet' };
-  const FOODW = cyc ? { high: 'high carb', mid: 'mid carb', low: 'low carb' } : { train: 'training diet', rest: 'regular diet' };
-  const chip = k => '<em class="mw-f f-' + k + '">' + LET[k] + '</em>';
   let h = '<div class="sec-row sec-l"><p class="section-h">My week overview</p>' + (S.wp.plans.length ? '<label class="me-psel"><select id="mePlan" aria-label="Plan in use">' +
       S.wp.plans.map(p => '<option value="' + esc(p.id) + '"' + (p.active ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') + '<option value=""' + (ap ? '' : ' selected') + '>No plan</option><option value="__plans">Manage plans…</option></select><i aria-hidden="true"></i></label>'
       : '<button class="me-psel go" data-act="me-plans">Create a plan ›</button>') + '</div><div class="panel me-cal">' +
     '<div class="mc-top"><b>This week</b><small>' + md(days[0].d) + ' – ' + md(days[6].d) + '</small></div>' +
-    '<div class="mw-g"><div class="mw-labs" aria-hidden="true"><span class="mw-lh"></span><span class="mw-lt">Train</span><span class="mw-lf">Food</span></div>' +
+    '<div class="mw-g"><div class="mw-labs" aria-hidden="true"><span class="mw-lh"></span><span class="mw-lt">Train</span></div>' +
     days.map(o => '<button class="mw-c' + (o.iso === td ? ' td' : o.iso < td ? ' past' : '') + '" data-act="me-day" data-iso="' + o.iso + '" aria-label="' +
-      esc(WEEKDAYS[o.x.jd] + ' ' + md(o.d) + ': ' + o.x.type + ', ' + FOODW[o.x.carb]) + '"><span class="mw-h"><small>' + WEEKDAYS[o.x.jd].slice(0, 3) + '</small><i class="mc-n">' + o.d.getDate() + '</i></span>' +
-      '<span class="mw-t">' + meIc(o.x.work ? o.x.pd.type : 'Rest') + '<b' + (o.x.work ? '' : ' class="rest"') + '>' + esc(word(o.x)) + '</b></span>' +
-      '<span class="mw-fd">' + chip(o.x.carb) + '</span></button>').join('') + '</div>' +
-    '<div class="mw-key"><span class="mw-kv"><span>' + meIc('Upper') + 'Upper</span><span>' + meIc('Lower') + 'Lower</span><span>' + meIc('Custom') + 'Mix</span></span>' +
-    '<span class="mw-kv">' + Object.keys(LET).map(k => '<span>' + chip(k) + KEY[k] + '</span>').join('') + '</span>';
+      esc(WEEKDAYS[o.x.jd] + ' ' + md(o.d) + ': ' + o.x.type) + '"><span class="mw-h"><small>' + WEEKDAYS[o.x.jd].slice(0, 3) + '</small><i class="mc-n">' + o.d.getDate() + '</i></span>' +
+      '<span class="mw-t">' + meIc(o.x.work ? o.x.pd.type : 'Rest') + '<b' + (o.x.work ? '' : ' class="rest"') + '>' + esc(word(o.x)) + '</b></span></button>').join('') + '</div>' +
+    '<div class="mw-key"><span class="mw-kv"><span>' + meIc('Upper') + 'Upper</span><span>' + meIc('Lower') + 'Lower</span><span>' + meIc('Custom') + 'Mix</span></span>';
   if (ap) h += '<div class="wb-tg mw-ft"><button class="wb-tgb mw-rep' + (!ap.once ? ' on' : '') + '" data-act="me-rep" role="switch" aria-checked="' + !ap.once + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>Repeat</button></div>';
   h += '</div>';
   if (!ap) h += '<p class="hint">No week plan in use. Make one or turn on the switch of a plan below.</p>';
@@ -9187,9 +9110,7 @@ function meDaySheet() {
    day swaps them (the day under the card slides into the empty spot while dragging); dropping outside the row or tapping
    × removes the workout. Each change is a one-week override (K_WMOVE {iso: {pid, d}} read by planDay; d null = rest),
    applied at once as a draft: Undo / Redo / Cancel / Save under the row; leaving the calendar or closing the app = Cancel
-   (snapshot S.wkBase, also in localStorage K_WBASE). The weekly plan itself is changed on the Plans page. FOOD MOVES
-   WITH THE WORKOUT: on a carb cycle the two days swap letters and every other day keeps its own, pinned as one-day carb
-   picks (K_CDAY) where the automatic week would change it; those dates are listed in K_WMOVE._c. Tapping a day shows it
+   (snapshot S.wkBase, also in localStorage K_WBASE). The weekly plan itself is changed on the Plans page. Tapping a day shows it
    (saved record, or the planned workout for a coming day of this week). */
 let wkMv = { r: undefined, o: {} };
 function wkMoves() { const r = rawGet(K_WEEK.replace('carbweek', 'wkmove')); if (r !== wkMv.r) { let o = {}; try { o = r ? JSON.parse(r) : {}; } catch (e) { o = {}; } wkMv = { r, o: o && typeof o === 'object' ? o : {} }; } return wkMv.o; }
@@ -9221,18 +9142,8 @@ function calPlanned(iso) {
     (it.length ? '<div class="wd-list">' + it.map(n => '<div class="wd-it"><b>' + esc(bareName(n)) + '</b><span></span></div>').join('') + '</div>' : '') +
     '<p class="wd-sub">' + esc(DAYTYPE[dayKind(iso)].name) + '</p></section>';
 }
-function wkCarbs(dates) { const o = {}; dates.forEach(i => { o[i] = cycleKind(i); }); return o; }
-function wkPinCarbs(want, dates, mv) {
-  /* make each day of the week (past days too, so they never change) show want[iso]: drop our old pin, then pin again only where the automatic value differs */
-  const c = store.get(K_CDAY) || {}, mine = new Set(Array.isArray(mv._c) ? mv._c : []);
-  dates.forEach(i => { if (mine.has(i)) { delete c[i]; mine.delete(i); } });
-  store.set(K_CDAY, c);
-  dates.forEach(i => { if (!want[i]) return; const auto = cycleKind(i); if (auto !== want[i]) { c[i] = want[i]; mine.add(i); store.set(K_CDAY, c); } });
-  mv._c = [...mine];
-}
 function wkApply(a) {
   const ap = activePlan(); if (!a || !ap) return;
-  const dates = wkDates(), cyc = !!DPLANS[dpKey()].cycle, k0 = cyc ? wkCarbs(dates) : null;
   const A = wkCopy(planDay(ap, a.a)), B = a.b ? wkCopy(planDay(ap, a.b)) : null;
   const toA = a.k === 'skip' ? null : (wkWork(B) ? B : null), toB = a.k === 'skip' ? undefined : (wkWork(A) ? A : null);
   const mv = Object.assign({}, wkMoves());
@@ -9240,15 +9151,14 @@ function wkApply(a) {
     if (same) delete mv[iso]; else mv[iso] = { pid: ap.id, d }; };
   set(a.a, toA); if (a.b) set(a.b, toB);
   wkSetMoves(mv);
-  if (cyc) { const want = Object.assign({}, k0); if (a.k === 'skip') delete want[a.a]; else { want[a.a] = k0[a.b]; want[a.b] = k0[a.a]; } wkPinCarbs(want, dates, mv); wkSetMoves(mv); saveFoodSet(); }
   todayFollowPlan(); render();
 }
-/* undo / redo for this week's changes (session only); a snapshot = the week overrides (K_WMOVE) + one-day carb picks (K_CDAY) */
-function wkSnap() { return { mv: JSON.stringify(store.get(K_WMOVE) || {}), cd: JSON.stringify(store.get(K_CDAY) || {}) }; }
-function wkSame(a, b) { return a.mv === b.mv && a.cd === b.cd; }
+/* undo / redo for this week's changes (session only); a snapshot = the week overrides (K_WMOVE) */
+function wkSnap() { return { mv: JSON.stringify(store.get(K_WMOVE) || {}) }; }
+function wkSame(a, b) { return a.mv === b.mv; }
 function wkRec(fn) { const s0 = wkSnap(); fn(); const s1 = wkSnap(); if (!wkSame(s0, s1)) render(); }
 function wkRestore(s, quiet) {
-  store.set(K_WMOVE, JSON.parse(s.mv)); wkMv.r = undefined; store.set(K_CDAY, JSON.parse(s.cd));
+  store.set(K_WMOVE, JSON.parse(s.mv)); wkMv.r = undefined;
   saveFoodSet(); todayFollowPlan(); if (!quiet) render();
 }
 /* Ver 0.3z.21: card swap animation. fx = [{iso, r (old rect to come from), lift, pop}], run on the cells drawn after
@@ -10102,7 +10012,7 @@ try { document.fonts && document.fonts.ready.then(() => hmFitLater()); } catch (
 window.addEventListener('resize', () => { clearTimeout(window.__hfs); window.__hfs = setTimeout(hmFitScreen, 150); });
 function tabFresh() {
   ['lxDet', 'setPage', 'hmCal', 'hmCalSel', 'tidySel', 'foodSetOpen', 'meDay', 'wpDelAsk', 'phDelArm', 'iconSheet', 'wuPick', 'puEdit', 'qfEdit', 'wpEdit', 'wpDay', 'foodDay'].forEach(k => { S[k] = null; });
-  ['wkOpen', 'pickOpen', 'metricOpen', 'ppOpen', 'nameOpen', 'faOpen', 'addOpen', 'tidyOpen', 'probOpen', 'flogPage', 'fAddOpen', 'newExOpen', 'madjOpen', 'wpAsk', 'wbOpen', 'lxAllOpen', 'nxReq'].forEach(k => { S[k] = false; });
+  ['pickOpen', 'metricOpen', 'ppOpen', 'nameOpen', 'faOpen', 'addOpen', 'tidyOpen', 'probOpen', 'flogPage', 'fAddOpen', 'newExOpen', 'madjOpen', 'wpAsk', 'wbOpen', 'lxAllOpen', 'nxReq'].forEach(k => { S[k] = false; });
   S.azQ = ''; S.libQ = ''; S.lxFind = false; if (S.wb && S.wb.real) S.wb = null;
   { const d = chDef(); if (d.pick) { S.pick = d.pick; S.pickMine = false; } if (d.metric) { S.metric = d.metric; S.metricMine = false; } }
   try { if (Object.keys(store.get(K_SETOPEN) || {}).length) store.set(K_SETOPEN, {}); } catch (e) {}
@@ -10607,18 +10517,15 @@ const ACTIONS = {
   'dp-open'() { S.dpOpen = true; render(); },
   'dp-close'() { S.dpOpen = false; render(); },
   'dp-pick'(b) { const k = b.dataset.k; if (!DPLANS[k]) return; dpSet(k); render(); toast('Diet plan: ' + DPLANS[k].name + '. Targets updated.'); },
-  'dp-info'(b) { S.dpInfo = b.dataset.k; render(); },
-  'dp-info-close'() { S.dpInfo = null; render(); },
   'guide-open'() { S.guideOpen = true; render(); },
   'guide-close'() { S.guideOpen = false; render(); },
-  'mh-hu'(b) { const m = S.mh || mhInit(), i = $('#fkg'); S.fkgDraft = i ? i.value : ''; const cm = mhCm(m), t = Math.round(cm / 2.54); m.hu = b.dataset.k; m.cm = cm; m.ft = Math.floor(t / 12); m.inch = t % 12; render(); },
-  'mh-sex'(b) { const m = S.mh || mhInit(), i = $('#fkg'); S.fkgDraft = i ? i.value : ''; m.sex = b.dataset.k; render(); },
+  'mh-hu'(b) { mhSet(b); },
+  'mh-sex'(b) { mhSet(b); },
   'mh-save'() {
-    const m = S.mh || mhInit(), i = $('#fkg'), raw = String(i ? i.value : '').replace(',', '.').trim(); let msg = [];
-    if (raw) { let v = parseFloat(raw); if (wUnit() === 'lbs') v = v / LB; if (!(v >= 30 && v <= 250)) { toast('Type your weight in ' + wUnit() + (wUnit() === 'lbs' ? ', e.g. 153.' : ', e.g. 69.5.')); return; } setTypedKg(v); msg.push('weight ' + wShow(v)); }
-    const cm = mhCm(m); store.set(K_HT, cm); store.set(K_HUNIT, m.hu); store.set(K_BYEAR, new Date().getFullYear() - m.age); store.set(K_SEX, m.sex);
-    msg.push('height ' + hShow(cm), 'age ' + m.age);
-    S.fkgDraft = ''; S.foodSetOpen = null; S.mh = null; render(); saveFoodSet(); toast('Saved: ' + msg.join(', ') + '.');
+    const m = S.mh || mhInit(), i = $('#fkg'), raw = String(i ? i.value : '').replace(',', '.').trim();
+    if (raw) { let v = parseFloat(raw); if (wUnit() === 'lbs') v = v / LB; if (!(v >= 30 && v <= 250)) { toast('Type your weight in ' + wUnit() + (wUnit() === 'lbs' ? ', e.g. 153.' : ', e.g. 69.5.')); return; } setTypedKg(v); }
+    mhStore(m);
+    S.fkgDraft = ''; S.foodSetOpen = null; S.mh = null; render(); saveFoodSet(); toast('Body metrics saved.');
   },
   'home-go'(b, it, e, act) { if (b.dataset.k === 'food' && S.tab === 'home' && !S.hmCal && document.querySelector('.hm-food .fring')) { hmToFood(); return; } goTab(b.dataset.k, b); },
   'hm-cal'(b, it, e, act) { if (S.tab === 'home' && !S.hmCal && document.querySelector('.hm-lw2 .td-mus')) hmToCal(); else calOpen(null); },
@@ -10655,8 +10562,6 @@ const ACTIONS = {
   },
   'ob-open'(b, it, e, act) { S.nameOpen = false; renderNameSheet(); obStart(); },
   'ob-close'(b, it, e, act) { if (!store.get(K_ONB)) store.set(K_ONB, 'later'); S.ob = null; S.mh = null; renderOb(); toast('Skipped for now. Set up any time: Profile › Redo setup.'); },
-  'ob-hu'(b) { const m = S.mh || mhInit(), cm = mhCm(m), t = Math.round(cm / 2.54); m.hu = b.dataset.k; m.cm = cm; m.ft = Math.floor(t / 12); m.inch = t % 12; renderOb(); },
-  'ob-sex'(b) { (S.mh || mhInit()).sex = b.dataset.k; renderOb(); },
   'ob-skip'(b, it, e, act) {
     if (!S.ob) return; obKeep(); const st = obS()[S.ob.step], a = S.ob.a, i = S.ob.init;
     if (st === 'pic') a.icon = i.icon; if (st === 'name') a.name = i.name; if (st === 'weight') { a.kg = i.kg; a.unit = i.unit; }
@@ -10678,7 +10583,7 @@ const ACTIONS = {
   'wl-go'(b, it, e, act) { welcomeGo(); },
   'ob-pick'(b, it, e, act) { if (S.ob) { S.ob.a[b.dataset.k] = b.dataset.v; renderOb(); } },
   'ob-day'(b, it, e, act) { if (!S.ob) return; const d = S.ob.a.days, k = b.dataset.k, i = d.indexOf(k); if (i >= 0) d.splice(i, 1); else d.push(k);
-    if (S.ob.init.hasPlan && S.wp.plans.length < MAX_PLANS) S.ob.a.plan = !obSame(S.ob.a, 'days'); renderOb(); },
+    if (S.ob.init.hasPlan && S.wp.plans.length < MAX_PLANS) S.ob.a.plan = S.ob.a.days.slice().sort().join(',') !== S.ob.init.days; renderOb(); },
   'ob-unit'(b, it, e, act) { obKeep(); if (S.ob) { S.ob.a.unit = b.dataset.k; renderOb(); } },
   'ob-plan'(b, it, e, act) { if (S.ob) { S.ob.a.plan = !S.ob.a.plan; renderOb(); } },
   'nm-icon'(b, it, e, act) { S.nameOpen = false; renderNameSheet(); openIconSheet(); },
@@ -10693,15 +10598,9 @@ const ACTIONS = {
     btn.setAttribute('aria-label', 'Showing ' + d + ' days. Tap for ' + (d === 7 ? 30 : 7) + ' days.');
     setTimeout(go, 460); },
   'dock-home'(b, it, e, act) { if (S.tab === 'home' && S.hmCal) { S.hmCal = null; S.hmCalSel = null; S.mxCmp = true; render(); window.scrollTo(0, 0); pageAnim('back'); return; } goTab('home', b); },
-  'soma'(b, it, e, act) { store.set(K_SOMA, b.dataset.k); render(); saveFoodSet();     toast('Body type: ' + SOMA[b.dataset.k].en + '. Targets updated.'); },
+  'ds-pick'(b) { const k = b.dataset.k; foodPick({ style: k }); toast('Daily style: ' + DSTYLES[k].name + '. Targets updated.'); },
+  'dpf-pick'(b) { const k = b.dataset.k; foodPick({ pref: k }); toast('Food preference: ' + DPREFS[k].name + '. Targets updated.'); },
   'fu'(b, it, e, act) { { const i = $('#fkg'); S.fkgDraft = i ? i.value : ''; store.set(K_WUNIT, b.dataset.k); render(); saveFoodSet(); return; } },
-  'dtype'(b, it, e, act) {
-    {
-      const o = store.get(K_CDAY) || {}, k = b.dataset.k, wk = autoCarbWeek(S.foodDay)[new Date(S.foodDay + 'T12:00:00').getDay()];
-      if (k === wk) delete o[S.foodDay]; else o[S.foodDay] = k;
-      store.set(K_CDAY, o); S.foodSetOpen = null; render(); saveFoodSet();
-      toast(DAYTYPE[k].name + (k === wk ? ' (from your workouts).' : ' for this day only.')); return; }
-  },
   'fa-hide'(b, it, e, act) {
     S.faOpen = false; render();
   },
@@ -11741,7 +11640,6 @@ async function syncIcon() {
 }
 iconPreSync();
 applyPal();
-document.addEventListener('toggle', e => { const t = e.target; if (t && t.matches && t.matches('details.wk')) S.wkOpen = t.open; }, true);
 S.initState = 'wait'; S.email = store.get('wweb.email.v1') || ''; S.defName = nameFromEmail(S.email);
 const cache = store.get(K_CACHE);
 if (cache && cache.ex) {

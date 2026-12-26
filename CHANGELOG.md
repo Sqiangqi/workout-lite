@@ -2,6 +2,16 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5b.1 · 12/26/2026
+
+Workout Lite and the full app.
+- Food: two diet plans instead of three, Lose fat and Build muscle; Get fitter is now Build muscle. Every day has the same target, worked out from resting burn and the new Daily style (Sedentary, Regular, Heavy work).
+- Lose fat is 20% under that, at most 500 kcal, and Build muscle is at that level. Fat is 25% of the calories. Food preference sets protein at 1.6 g (More carbs) or 2 g (More protein) per kg of body weight, and carbs are the rest.
+- Days before the change keep their old targets.
+- Guide: rewritten, shorter and with its sources.
+- Get started asks for the daily style instead of the two questions about the body, and for birth year instead of age. Gender, height and birth year are one line each, with nothing picked in advance; they show as Body metrics on the Diet plan page, whose plan icons follow the gender.
+- Removed: Get fitter, Body type, high, mid and low carb days, training and rest day targets, the Food row in My week overview, and the table of this week's targets.
+
 ## 0.5a.2 · 12/26/2026
 
 Workout Lite and the full app.
