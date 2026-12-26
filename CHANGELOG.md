@@ -2,6 +2,16 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5a.1 · 12/26/2026
+
+Workout Lite and the full app.
+- Exercises: every exercise on My own has an Edit button, in Library and in Add an exercise, for its name, favorite, body part, Push or Pull, and animation request; what to record can change until sets are logged.
+- A new name is used everywhere: logged workouts in the Google Sheet, week plans, warm-ups, favorites and Progress.
+- Delete exercise takes it out of the list, Progress and the week plans, after a question that names the plans; logged sets stay in the Google Sheet.
+- All of this also works offline.
+- New exercise: typing another name after picking a suggestion no longer keeps the body parts of that suggestion.
+- Removed: nothing.
+
 ## 0.5 · 12/25/2026
 
 Workout Lite.
