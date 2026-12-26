@@ -2,7 +2,7 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
-## 0.5 · 12/22/2026
+## 0.5 · 12/25/2026
 
 Workout Lite.
 - Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online.
