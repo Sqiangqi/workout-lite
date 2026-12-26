@@ -2,6 +2,13 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5a.2 · 12/26/2026
+
+Workout Lite and the full app.
+- Today: after a workout is saved, + Add exercise opens Add an exercise right away; before, it did nothing until Log more today was tapped.
+- Home on short phones: Start workout is above Last workout and no longer covers it.
+- Removed: nothing.
+
 ## 0.5a.1 · 12/26/2026
 
 Workout Lite and the full app.
