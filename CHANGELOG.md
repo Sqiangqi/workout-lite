@@ -2,6 +2,13 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5b.2 · 12/26/2026
+
+Workout Lite and the full app.
+- Diet guide: the protein scale is now Too low (may lose muscle), Sweet spot (NIH range, 1.2 to 2.0 g per kg) and Overkill (but still healthy).
+- Two studies added: under 1 g per kg can cost muscle when losing weight, and high protein did not harm healthy kidneys. The note at the end says to ask a doctor first with kidney disease.
+- Removed: the labels Low for lifting and No clear gain.
+
 ## 0.5b.1 · 12/26/2026
 
 Workout Lite and the full app.
