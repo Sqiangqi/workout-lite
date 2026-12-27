@@ -2,6 +2,14 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5b.3 · 12/26/2026
+
+Workout Lite and the full app.
+- Food: foods picked for a day but not logged are removed once that day is over, also from earlier days. Logged food stays.
+- A food picked later for an earlier day stays until the end of the day it was picked.
+- Sample data: leaving it no longer copies the foods picked for today to another day.
+- Removed: the words kept until you log it.
+
 ## 0.5b.2 · 12/26/2026
 
 Workout Lite and the full app.
