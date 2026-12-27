@@ -2,6 +2,15 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5c.3 · 12/27/2026
+
+Workout Lite Pilot.
+- New here? See it with sample data is now a window with Try with sample data and Skip, shown once, instead of a card on Home, so Home looks the same before and after the first workout.
+- Pilot only: a new Body page with three cards for chosen measures, a graph and a day strip; hold a card to move it.
+- Add data on the Body page saves a weight, with body fat and muscle mass if known, also for earlier days, or reads a .csv file or a pasted table with every measure it knows.
+- Several readings on one day are shown as their average; it also works offline.
+- Removed: the sample data card on Home.
+
 ## 0.5c.2 · 12/27/2026
 
 Workout Lite and the full app.
