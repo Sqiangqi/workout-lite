@@ -2,6 +2,15 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5c.1 · 12/27/2026
+
+Workout Lite.
+- Settings has a new row, Try new features early: it switches to Workout Lite Pilot, where new features come first, with the same icon, sign-in and data.
+- A backup copy of the workout and food Sheets is saved to Google Drive before the first switch.
+- Back to the regular app, in the same place, switches back, also offline.
+- Feedback: now a row in Settings; the label at the top of every page is only in Pilot.
+- Removed: Feedback under About.
+
 ## 0.5b.3 · 12/26/2026
 
 Workout Lite and the full app.
@@ -450,7 +459,7 @@ Matches the full app: Get started guide for a new person, in this order: name, w
 
 ## 0.3r.7 · 11/20/2026
 
-Matches the full app: Until you choose a name, the app calls you by the first part of your Google sign-in email (for example shaoqiangqiang from shaoqiangqiang@gmail.com): Home, Profile, Settings and the name question start with it. It is not saved as your name.
+Matches the full app: Until you choose a name, the app calls you by the first part of your Google sign-in email: Home, Profile, Settings and the name question start with it. It is not saved as your name.
 
 ## 0.3r.6 · 11/20/2026
 
