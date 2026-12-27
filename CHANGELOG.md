@@ -2,6 +2,15 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5c.2 · 12/27/2026
+
+Workout Lite and the full app.
+- Food: a ! mark next to the daily calories on the Diet plan page opens Your calories, the formula step by step with the weight, height, age and gender from Body metrics.
+- Heavy work now counts 1.8 times the resting burn instead of 2, so its daily calories are lower; past days already saved keep their targets.
+- Daily style says not counting workouts.
+- Diet guide: Too low now says risk of losing muscle.
+- Removed: the words without workouts and may lose muscle.
+
 ## 0.5c.1 · 12/27/2026
 
 Workout Lite.
