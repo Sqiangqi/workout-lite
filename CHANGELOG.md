@@ -2,6 +2,16 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5c.6 · 12/28/2026
+
+Workout Lite and Pilot.
+- Home fits the screen again on the iPhone home-screen app: a page that fits no longer scrolls.
+- An open window or sheet no longer leaves a dark strip at the bottom of the screen or moves the page behind it.
+- New in Pilot opens lower, clear of the clock.
+- On taller iPhones the chart fills the space that was left above the bottom bar.
+- Try Pilot stays at the top right of Home, also after Pilot has been opened; Home in Pilot has a Regular app button there, beside a smaller Feedback icon. Both ask before switching.
+- Removed: nothing.
+
 ## 0.5c.5 · 12/28/2026
 
 Workout Lite.
