@@ -6114,8 +6114,8 @@ function vpApply() {
   if (cut < 4 || cut > 200) cut = 0;
   if (vpTyping()) return;
   VP.cut = cut; // (a quick-start snapshot can bring back an old --vp-cut, so a zero cut always clears it)
-  if (cut) { if (r.style.getPropertyValue('--vp-cut') !== cut + 'px') r.style.setProperty('--vp-cut', cut + 'px'); if (!r.classList.contains('vpcut')) r.classList.add('vpcut'); }
-  else { if (r.classList.contains('vpcut')) r.classList.remove('vpcut'); if (r.style.getPropertyValue('--vp-cut')) r.style.removeProperty('--vp-cut'); }
+  if (cut) { if (r.style.getPropertyValue('--vp-cut') !== cut + 'px') { r.style.setProperty('--vp-cut', cut + 'px'); pilotNotePlace(); } if (!r.classList.contains('vpcut')) r.classList.add('vpcut'); }
+  else { if (r.classList.contains('vpcut')) r.classList.remove('vpcut'); if (r.style.getPropertyValue('--vp-cut')) { r.style.removeProperty('--vp-cut'); pilotNotePlace(); } }
 }
 { const io = window.IntersectionObserver && new IntersectionObserver(en => { VP.e = en[en.length - 1]; vpApply(); }, { threshold: Array.from({ length: 41 }, (x, i) => i / 40) });
   const put = () => { if (!io || document.getElementById('vpProbe')) return; const p = document.createElement('div'); p.id = 'vpProbe'; p.setAttribute('aria-hidden', 'true');
@@ -9150,7 +9150,8 @@ function verNote() {
 const PILOT_NEW = [['New Body page', 'Weight, body fat and other body measures, each with a graph.', 'body'], ['Readings added by hand', 'Weight, body fat and muscle mass, for today or an earlier day.', 'add'], ['Import from a table', 'A .csv file or a copied table, such as from a scale app.', 'imp']];
 const K_PNOTE = 'wlite.pilotnew.v1'; /* removed when going back to the regular app */
 function pilotNote() {
-  if (!PILOT || !PILOT_NEW.length || store.get(K_PNOTE) || S.tab !== 'home' || S.hmCal || S.testMode || NU || S.ob || S.welcome || S.a2hs || T.end > Date.now() || document.querySelector('.sheet-bg')) return;
+  if (!PILOT || !PILOT_NEW.length || store.get(K_PNOTE) || S.tab !== 'home' || S.hmCal || S.testMode || NU || S.ob || S.welcome || S.a2hs || draftHasWork(S.draft) || T.end > Date.now() || document.body.classList.contains('wheel-on') || document.querySelector('.sheet-bg')) return;
+  if (!store.get(K_ONB) && !userName() && !activePlan()) return; /* the first questions come first */
   store.set(K_PNOTE, 1);
   document.body.insertAdjacentHTML('beforeend', '<div id="pnNote" class="sheet-bg wait" data-act="pn" data-k="x"><div class="vn" role="dialog" aria-modal="true" aria-labelledby="pnT" data-act="noop"><b id="pnT">New in Pilot</b><ol>' +
     PILOT_NEW.map(x => '<li><button data-act="pn" data-k="' + x[2] + '"><b>' + x[0] + '</b><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><p>' + x[1] + '</p></button></li>').join('') + '</ol><button class="btn primary" data-act="pn" data-k="x">OK</button></div>' +
@@ -11027,8 +11028,9 @@ function openWheel() {
   $('#wveil').hidden = false; document.body.classList.add('wheel-on'); wheelPlace();
 }
 function closeWheel() { clearTimeout(wheelTimer); wheelDrag = null; const v = $('#wveil'); if (v) v.hidden = true; document.body.classList.remove('wheel-on'); }
+let wheelTo = null; /* where the wheel stops */
 function wheelSnap(then) {
-  const step = 360 / wheelTabs.length, target = Math.round(wheelRot / step) * step, from = wheelRot, t0 = performance.now();
+  const step = 360 / wheelTabs.length, target = wheelTo === null ? Math.round(wheelRot / step) * step : wheelTo, from = wheelRot, t0 = performance.now(); wheelTo = null;
   (function tick(now) { const p = Math.min(1, (now - t0) / 160); wheelRot = from + (target - from) * (1 - Math.pow(1 - p, 3)); wheelPlace(); if (p < 1) requestAnimationFrame(tick); else if (then) then(); })(t0);
 }
 function wheelAngle(e) { const r = $('#tabWheel').getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; }
@@ -11044,7 +11046,7 @@ function wheelInit() {
       return;
     }
     { const n = wheelTabs.length, k = -wheelRot * n / 360; let b = null; /* let go on a grey tab: the nearest one that opens */
-      for (let j = Math.floor(k) - n; j <= k + n; j++) if (!NAV_OFF.includes(wheelTabs[((j % n) + n) % n][0]) && (b === null || Math.abs(j - k) < Math.abs(b - k))) b = j; wheelRot = -b * 360 / n; }
+      for (let j = Math.floor(k) - n; j <= k + n; j++) if (!NAV_OFF.includes(wheelTabs[((j % n) + n) % n][0]) && (b === null || Math.abs(j - k) < Math.abs(b - k))) b = j; wheelTo = -b * 360 / n; }
     wheelSnap(() => { wheelTimer = setTimeout(() => goTab(wheelTabs[wheelTop()][0], document.querySelector('#tabWheel .wb.top')), 200); });
   });
   w.addEventListener('pointercancel', () => { wheelDrag = null; wheelSnap(); });
