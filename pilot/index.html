@@ -9185,8 +9185,9 @@ function puMenu() { /* 按钮下方弹出的小菜单 */
   document.body.insertAdjacentHTML('beforeend', '<div id="puMenu" data-act="pu" data-k="x"><div role="menu" aria-label="Pilot user" style="top:' + (r.bottom + 8) + 'px;right:' + (document.documentElement.clientWidth - r.right) + 'px">' + it('new', 'What\'s new', '<path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>') +
     it('fb', 'Feedback', '<path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5h-1A1.5 1.5 0 0 1 3 16V7a1.5 1.5 0 0 1 1.5-1.5z"/>') + it('back', 'Back to regular', '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>') + '</div></div>');
 }
+let pnAt = 0; /* New in Pilot 出现的时间：刚出现的半秒内忽略点击，避免连点两下时误开页面 */
 function pilotNew() {
-  store.set(K_PNOTE, 1);
+  store.set(K_PNOTE, 1); pnAt = Date.now();
   document.body.insertAdjacentHTML('beforeend', '<div id="pnNote" class="sheet-bg wait" data-act="pn" data-k="x"><div class="vn" role="dialog" aria-modal="true" aria-labelledby="pnT" data-act="noop"><b id="pnT">New in Pilot</b><ol>' +
     PILOT_NEW.map(x => '<li><button data-act="pn" data-k="' + x[2] + '"><b>' + x[0] + '</b><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><p>' + x[1] + '</p></button></li>').join('') + '</ol><button class="btn primary" data-act="pn" data-k="x">OK</button></div>' +
     '<svg class="pn-ar" aria-hidden="true"></svg><b class="pn-b">Body</b><div class="twheel">' + wheelHtml(navList()) + '</div><button class="pn-go" data-act="pn" data-k="wheel" aria-label="Go to: open the tab wheel">' + $('#dockGo').innerHTML + '</button></div>');
@@ -11107,7 +11108,7 @@ const ACTIONS = {
   'smp-start'(b, it, e, act) { S.smpTip = false; const t = document.getElementById('smpTip'); if (t) t.remove(); if (smpOn()) return; if (NU) { toast('Test: in the app this turns on sample data.'); nuA2hs(); return; } if (S.testMode) { toast('Leave test mode first.'); return; } smpStart(); },
   'smp-end'(b, it, e, act) { smpEnd(); },
   'pu'(b) { const k = b.dataset.k; ['puMenu', 'puTour'].forEach(i => { const e = document.getElementById(i); if (e) e.remove(); }); if (k === 'open') puMenu(); else if (k === 'new') pilotNew(); else if (k === 'fb') ACTIONS['fb-open'](); else if (k === 'back') ACTIONS['pl-open'](); else pilotNote(); },
-  'pn'(b) { const k = b.dataset.k, w = document.getElementById('pnNote'); if (w) w.remove(); if (k === 'wheel') openWheel(); else if (k !== 'x') { goTab('body'); if (k === 'add') bdAdd(todayIso()); else if (k === 'imp') bdOpen({ v: 'imp' }); } },
+  'pn'(b) { if (Date.now() - pnAt < 500) return; const k = b.dataset.k, w = document.getElementById('pnNote'); if (w) w.remove(); if (k === 'wheel') openWheel(); else if (k !== 'x') { goTab('body'); if (k === 'add') bdAdd(todayIso()); else if (k === 'imp') bdOpen({ v: 'imp' }); } },
   'vn-x'() { store.set(K_VERNOTE, APP_VERSIONS.find(x => x[3])[0]); const w = document.getElementById('verNote'); if (w) w.remove(); },
   'smp-tip-x'(b, it, e, act) { S.smpTip = false; const t = document.getElementById('smpTip'); if (t) t.remove(); nuA2hs(); },
   ...WB_ACTIONS,
