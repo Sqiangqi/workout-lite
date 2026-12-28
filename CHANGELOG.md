@@ -6,7 +6,9 @@ Newest first. The full claude.ai app uses the same version numbers. Generated fr
 
 Workout Lite and Pilot.
 - Menu wheel: the ring no longer shows through the grey tabs.
-- Removed: nothing.
+- Pilot: one button at the top right of Home, Pilot user, opens a small menu with What's new, Feedback and Back to regular.
+- Pilot: a short tour shows the button once, before New in Pilot.
+- Removed: the separate Regular app button and Feedback icon on Pilot's Home; both are in the menu.
 
 ## 0.5c.6 · 12/28/2026
 
