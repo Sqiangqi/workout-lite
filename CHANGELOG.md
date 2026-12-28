@@ -2,6 +2,15 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5c.5 · 12/28/2026
+
+Workout Lite.
+- The menu wheel shows the same eight tabs as the full app; Body and Photos are grey here and do not open.
+- Home has a small Try Pilot button at the top right, which opens the same question as Try new features early in Settings; it goes away once Pilot has been opened on the phone.
+- New here? See it with sample data is now a window with Try with sample data and Skip, shown once, instead of a card on Home.
+- Settings: Delete all my data works again.
+- Removed: the sample data card on Home.
+
 ## 0.5c.4 · 12/27/2026
 
 Workout Lite Pilot.
