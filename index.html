@@ -606,7 +606,7 @@ details.wk summary { cursor: pointer; font-size: 12px; color: var(--muted); padd
 body.wheel-on .tabbar { display: none !important; }
 .wveil { position: fixed; inset: 0; z-index: 30; background: rgba(10, 18, 36, .6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); touch-action: none; }
 .twheel { position: absolute; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; touch-action: none; animation: wheelPop .22s cubic-bezier(.3, 1.4, .5, 1); }
-.twheel::before { content: ""; position: absolute; inset: 44px; border-radius: 50%; border: 1.5px dashed rgba(var(--gold-rgb), .55); }
+.twheel::before { content: ""; position: absolute; inset: 44px; border-radius: 50%; border: 1.5px dashed rgba(var(--gold-rgb), .55); -webkit-mask: var(--wm); mask: var(--wm); }
 .twheel::after { content: ""; position: absolute; left: 50%; top: -6px; width: 0; height: 0; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--gold); }
 @keyframes wheelPop { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .wb { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; padding: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .8); color: var(--brand); display: grid; place-items: center;
@@ -8641,6 +8641,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
+  ['0.5c.7', '12282026', 'Workout Lite and Pilot. Menu wheel: the ring no longer shows through the grey tabs. Removed: nothing.'],
   ['0.5c.6', '12282026', 'Workout Lite and Pilot. Home fits the screen again on the iPhone home-screen app: a page that fits no longer scrolls. An open window or sheet no longer leaves a dark strip at the bottom of the screen or moves the page behind it. New in Pilot opens lower, clear of the clock. On taller iPhones the chart fills the space that was left above the bottom bar. Try Pilot stays at the top right of Home, also after Pilot has been opened; Home in Pilot has a Regular app button there, beside a smaller Feedback icon. Both ask before switching. Removed: nothing.'],
   ['0.5c.5', '12282026', 'Workout Lite. The menu wheel shows the same eight tabs as the full app; Body and Photos are grey here and do not open. Home has a small Try Pilot button at the top right, which opens the same question as Try new features early in Settings; it goes away once Pilot has been opened on the phone. New here? See it with sample data is now a window with Try with sample data and Skip, shown once, instead of a card on Home. Settings: Delete all my data works again. Removed: the sample data card on Home.'],
   ['0.5c.4', '12272026', 'Workout Lite Pilot. The menu wheel shows the same eight tabs as the full app; a tab that is not available is grey and does not open. New in Pilot, a window shown after switching to Pilot, lists what Pilot has that the regular app does not; a tap on a line opens that page, and an arrow shows Body on the menu wheel. Removed: nothing.'],
@@ -9170,7 +9171,7 @@ function pilotNotePlace() { // the wheel takes the room between the list and the
   const H = V.offsetHeight, z = Math.min(230, D - T - H - 44), sc = z / 270, on = z >= 120 && r.width > 0; [W, L, M, A].forEach(e => { e.style.display = on ? '' : 'none'; }); N.classList.remove('wait');
   if (!on) { V.style.top = T + Math.max(12, (innerHeight - T - H) / 2) + 'px'; return; }
   V.style.top = T + Math.max(12, Math.min((D - T - H - z - 12) / 2, 40)) + 'px';
-  const cx = innerWidth / 2, cy = D - 8 - z / 2, bs = [...N.querySelectorAll('.wb')]; W.style.left = cx + 'px'; W.style.top = cy - 150 + 'px'; W.style.transform = 'scale(' + sc + ')';
+  const cx = innerWidth / 2, cy = D - 8 - z / 2, bs = [...N.querySelectorAll('.wb')]; W.style.left = cx + 'px'; W.style.top = cy - 150 + 'px'; W.style.transform = 'scale(' + sc + ')'; wheelGap(W, navList(), 0, -1);
   let bx = 0, by = 0; bs.forEach((b, i) => { const a = i * 2 * Math.PI / bs.length - Math.PI / 2, x = WHEEL_R * Math.cos(a), y = WHEEL_R * Math.sin(a), nw = b.classList.contains('new'); b.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (nw ? 1.24 : 1) + ')'; if (nw) { bx = cx + x * sc; by = cy + y * sc; } });
   M.style.cssText += ';left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
   const R = 31 * sc + 5, mx = r.left + r.width / 2, my = r.top + r.height / 2 - 20, e2 = [bx + (R + 1) * .96, by + (R + 1) * .28], ll = e2[0] + 36, ly = by + (R - 5) * .62; L.style.left = ll + 'px'; L.style.top = ly - L.offsetHeight / 2 + 'px';
@@ -11031,7 +11032,11 @@ function wheelPlace() {
   const ti = wheelTop(), step = 360 / wheelTabs.length;
   document.querySelectorAll('#tabWheel .wb').forEach((b, i) => { const a = (i * step + wheelRot - 90) * Math.PI / 180, on = i === ti;
     b.style.transform = 'translate(' + (WHEEL_R * Math.cos(a)).toFixed(1) + 'px,' + (WHEEL_R * Math.sin(a)).toFixed(1) + 'px) scale(' + (on ? 1.32 : 1) + ')'; b.classList.toggle('top', on); });
-  $('#wName').textContent = wheelTabs[ti][1]; if (gi.on) giDraw();
+  wheelGap($('#tabWheel'), wheelTabs, wheelRot, ti); $('#wName').textContent = wheelTabs[ti][1]; if (gi.on) giDraw();
+}
+function wheelGap(w, tabs, rot, ti) { /* Ver 0.5c.7 (user): the ring stops at the edge of a grey tab, which is see-through */
+  const st = 360 / tabs.length, off = tabs.map((t, i) => i).filter(i => NAV_OFF.includes(tabs[i][0])); if (!off.length) return;
+  w.style.setProperty('--wm', 'conic-gradient(from ' + ((off[0] - .5) * st + rot).toFixed(2) + 'deg, ' + off.map(i => { const a = (i - off[0] + .5) * st, h = 360 / Math.PI * Math.asin(25 * (i === ti ? 1.32 : 1) / 2 / WHEEL_R), p = x => x.toFixed(2) + 'deg'; return '#000 ' + p(a - h) + ', #0000 ' + p(a - h) + ' ' + p(a + h) + ', #000 ' + p(a + h); }).join(', ') + ')');
 }
 function wheelHtml(tabs) { return tabs.map((t, i) => '<button class="wb' + (NAV_OFF.includes(t[0]) ? ' off" aria-disabled="true' : '') + '" data-i="' + i + '" aria-label="' + t[1] + '">' + navIcon(t[0], 24) + '</button>').join('') + '<button class="whub" aria-label="Home">' + navIcon('home', 26) + '<span>Home</span></button>'; }
 function openWheel() {

@@ -2,6 +2,12 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5c.7 · 12/28/2026
+
+Workout Lite and Pilot.
+- Menu wheel: the ring no longer shows through the grey tabs.
+- Removed: nothing.
+
 ## 0.5c.6 · 12/28/2026
 
 Workout Lite and Pilot.
