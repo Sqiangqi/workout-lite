@@ -2,6 +2,13 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5c.4 · 12/27/2026
+
+Workout Lite Pilot.
+- The menu wheel shows the same eight tabs as the full app; a tab that is not available is grey and does not open.
+- New in Pilot, a window shown after switching to Pilot, lists what Pilot has that the regular app does not; a tap on a line opens that page, and an arrow shows Body on the menu wheel.
+- Removed: nothing.
+
 ## 0.5c.3 · 12/27/2026
 
 Workout Lite Pilot.
