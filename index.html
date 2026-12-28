@@ -606,7 +606,7 @@ details.wk summary { cursor: pointer; font-size: 12px; color: var(--muted); padd
 body.wheel-on .tabbar { display: none !important; }
 .wveil { position: fixed; inset: 0; z-index: 30; background: rgba(10, 18, 36, .6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); touch-action: none; }
 .twheel { position: absolute; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; touch-action: none; animation: wheelPop .22s cubic-bezier(.3, 1.4, .5, 1); }
-.twheel::before { content: ""; position: absolute; inset: 44px; border-radius: 50%; border: 1.5px dashed rgba(var(--gold-rgb), .55); -webkit-mask: var(--wm); mask: var(--wm); transform: rotate(var(--wr, 0deg)); will-change: transform; }
+.twheel > i { position: absolute; inset: 44px; border-radius: 50%; border: 1.5px dashed rgba(var(--gold-rgb), .55); will-change: transform; }
 .twheel::after { content: ""; position: absolute; left: 50%; top: -6px; width: 0; height: 0; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--gold); }
 @keyframes wheelPop { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .wb { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; padding: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .8); color: var(--brand); display: grid; place-items: center;
@@ -10653,7 +10653,7 @@ function giInit() {
   const id = [...Array(gi.N).keys()], h = document.createElement('div'); h.setAttribute('aria-hidden', 'true'); h.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
   h.innerHTML = '<svg width="0" height="0"><defs>' + id.map(i => '<linearGradient id="gi' + i + '" gradientUnits="userSpaceOnUse" x1="4" y1="21" x2="20" y2="3">' + [...Array(gi.M + 1).keys()].map(j => '<stop offset="' + (j / gi.M).toFixed(3) + '" stop-color="#d6b978"/>').join('') + '</linearGradient>').join('') + '</defs></svg><style>' +
     id.map(i => { const r = ':root[data-pal="bgold"][data-theme="dark"] svg[data-gi="' + i + '"]', u = 'url(#gi' + i + ') #d6b978'; return r + '[stroke="currentColor"],' + r + ' [stroke="currentColor"]{stroke:' + u + '}' + r + ' [fill="currentColor"]{fill:' + u + '}'; }).join('') +
-    ':root[data-pal="bgold"][data-theme="dark"] .twheel .wb.top{border-color:transparent}:root[data-pal="bgold"][data-theme="dark"] .whub{border-color:#dcc79b}:root[data-pal="bgold"][data-theme="dark"] .twheel::after{border-top-color:#dcc79b}:root[data-pal="bgold"][data-theme="dark"] .twheel::before{border-color:rgba(220,199,155,.5)}</style>';
+    ':root[data-pal="bgold"][data-theme="dark"] .twheel .wb.top{border-color:transparent}:root[data-pal="bgold"][data-theme="dark"] .whub{border-color:#dcc79b}:root[data-pal="bgold"][data-theme="dark"] .twheel::after{border-top-color:#dcc79b}:root[data-pal="bgold"][data-theme="dark"] .twheel>i{border-color:rgba(220,199,155,.5)}</style>';
   document.body.appendChild(h); gi.d = id.map(i => [...h.querySelectorAll('#gi' + i + ' stop')]);
 }
 const giOk = () => document.documentElement.getAttribute('data-pal') === 'bgold' && document.documentElement.getAttribute('data-theme') === 'dark';
@@ -11035,11 +11035,11 @@ function wheelPlace() {
   wheelGap($('#tabWheel'), wheelTabs, wheelRot, ti); $('#wName').textContent = wheelTabs[ti][1]; if (gi.on) giDraw();
 }
 function wheelGap(w, tabs, rot, ti) { /* Ver 0.5c.7 (user): the ring stops at the edge of a grey tab, which is see-through. The ring turns with the wheel, so a drag does not redraw it; only a change of the top tab does */
-  const st = 360 / tabs.length, off = tabs.map((t, i) => i).filter(i => NAV_OFF.includes(tabs[i][0])); if (!off.length) return;
-  w.style.setProperty('--wr', rot.toFixed(2) + 'deg'); if (w._ti === ti) return; w._ti = ti;
-  w.style.setProperty('--wm', 'conic-gradient(from ' + ((off[0] - .5) * st).toFixed(2) + 'deg, ' + off.map(i => { const a = (i - off[0] + .5) * st, h = 360 / Math.PI * Math.asin(25 * (i === ti ? 1.32 : 1) / 2 / WHEEL_R), p = x => x.toFixed(2) + 'deg'; return '#000 ' + p(a - h) + ', #0000 ' + p(a - h) + ' ' + p(a + h) + ', #000 ' + p(a + h); }).join(', ') + ')');
+  const R = w.querySelector('i'), st = 360 / tabs.length, off = tabs.map((t, i) => i).filter(i => NAV_OFF.includes(tabs[i][0])); if (!off.length) return;
+  R.style.transform = 'rotate(' + rot.toFixed(2) + 'deg)'; if (R._ti === ti) return; R._ti = ti;
+  R.style.webkitMask = R.style.mask = 'conic-gradient(from ' + ((off[0] - .5) * st).toFixed(2) + 'deg, ' + off.map(i => { const a = (i - off[0] + .5) * st, h = 360 / Math.PI * Math.asin(25 * (i === ti ? 1.32 : 1) / 2 / WHEEL_R), p = x => x.toFixed(2) + 'deg'; return '#000 ' + p(a - h) + ', #0000 ' + p(a - h) + ' ' + p(a + h) + ', #000 ' + p(a + h); }).join(', ') + ')';
 }
-function wheelHtml(tabs) { return tabs.map((t, i) => '<button class="wb' + (NAV_OFF.includes(t[0]) ? ' off" aria-disabled="true' : '') + '" data-i="' + i + '" aria-label="' + t[1] + '">' + navIcon(t[0], 24) + '</button>').join('') + '<button class="whub" aria-label="Home">' + navIcon('home', 26) + '<span>Home</span></button>'; }
+function wheelHtml(tabs) { return '<i></i>' + tabs.map((t, i) => '<button class="wb' + (NAV_OFF.includes(t[0]) ? ' off" aria-disabled="true' : '') + '" data-i="' + i + '" aria-label="' + t[1] + '">' + navIcon(t[0], 24) + '</button>').join('') + '<button class="whub" aria-label="Home">' + navIcon('home', 26) + '<span>Home</span></button>'; }
 function openWheel() {
   wheelTabs = navList(); wheelRot = 0;
   $('#tabWheel').innerHTML = wheelHtml(wheelTabs);
