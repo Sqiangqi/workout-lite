@@ -2854,6 +2854,30 @@ body.home .hm-food .hm-ring > .fring.mkr, body.home .hm-food .hm-rings.hm-fr > .
 :root[data-style="studio"][data-style][data-style][data-style][data-theme][data-pal="steel"][data-theme="dark"] body.home .hm-start svg { background: #dedbd4; color: #161617; fill: #161617; } :root[data-style="studio"][data-style][data-style][data-style][data-theme][data-pal="steel"][data-theme="dark"] body.home .hm-start:not(.soft) svg { background: #1c1c1e; color: #f0eeea; fill: #f0eeea; }
 :root[data-style="studio"][data-style][data-style][data-style][data-theme][data-pal="steel"]:not([data-theme="dark"]) body.home .hm-start svg { background: #2b2b2d; color: #ffffff; fill: #ffffff; }
 :root[data-style="studio"][data-style][data-style][data-style][data-theme][data-pal="steel"] .hm-start.soft > svg { opacity: 1; }
+/* Start workout 按钮（用户 2026-12-29）：玻璃质感，细边框和反光都画在卡片内，大小不变。训练日还没练完时，两点光从对角出发，沿边缘顺时针移动；只移动位置，不重绘，不画到卡片外面 */
+:root[data-pal] .hm-start { --dgs: linear-gradient(transparent, transparent); --dgx: inset 0 0 0 .8px rgb(0 0 0 / .12), inset 0 1.5px 0 #ffffff, var(--hs); --dgf: linear-gradient(180deg, rgb(255 255 255 / .97), rgb(247 247 249 / .94)); --dgc: 201 150 58; --dgh: 176 122 30; --dgw: 236 200 130; }
+:root[data-pal][data-theme="dark"] .hm-start { --dgs: radial-gradient(120% 90% at 50% -30%, rgb(255 255 255 / .17), rgb(255 255 255 / .05) 60%, rgb(255 255 255 / 0) 61%); --dgx: inset 0 0 0 .8px rgb(255 255 255 / .15), inset 0 1px .5px rgb(255 255 255 / .2), inset 0 -1px .5px rgb(255 255 255 / .07); --dgf: var(--hc); }
+:root[data-pal="bgold"][data-theme="dark"] .hm-start { --dgf: linear-gradient(180deg, rgb(56 56 61 / .97), rgb(31 31 34 / .97)); --dgc: 255 232 188; --dgh: 255 253 246; --dgw: 246 243 238; }
+:root[data-pal="forest"] .hm-start { --dgc: 76 195 180; --dgh: 58 156 196; --dgw: 143 227 182; }
+:root[data-pal="navy"] .hm-start { --dgc: 217 176 106; --dgh: 169 122 60; --dgw: 240 216 164; }
+:root[data-pal="ember"] .hm-start { --dgc: 236 134 72; --dgh: 207 95 42; --dgw: 251 196 148; }
+:root[data-pal="blush"] .hm-start { --dgc: 238 151 174; --dgh: 214 108 139; --dgw: 251 201 213; }
+:root[data-pal="crimson"] .hm-start { --dgc: 217 172 84; --dgh: 169 117 39; --dgw: 242 216 150; }
+:root[data-pal="violet"] .hm-start { --dgc: 125 128 234; --dgh: 124 82 204; --dgw: 132 166 245; }
+:root[data-pal="forest"][data-theme="dark"] .hm-start { --dgc: 185 241 212; --dgh: 246 253 249; --dgw: 227 249 238; }
+:root[data-pal="navy"][data-theme="dark"] .hm-start { --dgc: 246 232 200; --dgh: 254 252 248; --dgw: 251 246 233; }
+:root[data-pal="ember"][data-theme="dark"] .hm-start { --dgc: 255 214 178; --dgh: 255 250 245; --dgw: 255 239 224; }
+:root[data-pal="blush"][data-theme="dark"] .hm-start { --dgc: 254 232 236; --dgh: 255 252 252; --dgw: 254 246 248; }
+:root[data-pal="crimson"][data-theme="dark"] .hm-start { --dgc: 248 232 190; --dgh: 254 252 246; --dgw: 252 246 229; }
+:root[data-pal="violet"][data-theme="dark"] .hm-start { --dgc: 196 214 255; --dgh: 247 250 255; --dgw: 231 238 255; }
+/* 水墨主题：深色时按钮是纸色，光用墨色；浅色时按钮是墨色，光用白色 */
+:root[data-pal="steel"][data-theme="dark"] .hm-start:not(.soft) { --dgs: linear-gradient(transparent, transparent); --dgx: inset 0 0 0 .8px rgb(0 0 0 / .2), inset 0 1.5px 0 rgb(255 255 255 / .75); --dgf: linear-gradient(180deg, #e6e3dc, #d3d0c8); --dgc: 74 73 70; --dgh: 18 18 19; --dgw: 255 255 255; }
+:root[data-pal="steel"]:not([data-theme="dark"]) .hm-start:not(.soft) { --dgs: radial-gradient(120% 90% at 50% -30%, rgb(255 255 255 / .17), rgb(255 255 255 / .05) 60%, rgb(255 255 255 / 0) 61%); --dgx: inset 0 0 0 .8px rgb(255 255 255 / .15), inset 0 1px .5px rgb(255 255 255 / .2), inset 0 -1px .5px rgb(255 255 255 / .07); --dgf: linear-gradient(180deg, #38383a, #242426); --dgc: 232 230 224; --dgh: 255 255 255; --dgw: 246 244 240; }
+:root[data-style="studio"][data-style][data-style][data-style][data-theme][data-pal] body.home .hm-start.hm-start.hm-start { background: var(--dgs), var(--dgf); box-shadow: var(--dgx) !important; }
+.dgl { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; opacity: .5; }
+.dgl i { position: absolute; left: 0; top: 0; width: 240px; height: 130px; margin: -65px -120px; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--dgw) / .34), rgb(var(--dgw) / .22) 28%, rgb(var(--dgw) / .09) 58%, rgb(var(--dgw) / .02) 84%, rgb(var(--dgw) / 0)); }
+.dgl.e { opacity: .8; padding: .8px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.dgl.e i { width: 110px; height: 110px; margin: -55px; background: radial-gradient(closest-side, rgb(var(--dgh)) 0 7%, rgb(var(--dgc) / .7) 17%, rgb(var(--dgc) / .26) 38%, rgb(var(--dgc) / .07) 68%, rgb(var(--dgc) / 0)); }
 :root[data-style="studio"][data-style][data-style][data-style][data-theme][data-pal="steel"][data-theme="dark"] .pc:not(.new) { background: var(--surface); box-shadow: none; }
 :root[data-style="studio"][data-style][data-style][data-style][data-theme][data-pal="steel"][data-theme="dark"] .pc-ks div { background: #29292b; }
 :root[data-style="studio"][data-style][data-style][data-style][data-theme][data-pal="steel"][data-theme="dark"] .pc small { color: var(--muted); }
@@ -8664,7 +8688,7 @@ async function addExercise() {
 // 使用相同版本号的 claude.ai 应用中。只有该应用才有的更新在那里加后缀：0.4b.18-app.1。
 // 仓库中的 CHANGELOG.md 由此列表生成（Settings 中有链接）：条目改变时要重新生成。
 const APP_VERSIONS = [
-  ['0.5c.8', '12282026', 'Workout Lite and Pilot. Home keeps its size while it opens: the chart no longer gets shorter, and the cards below it no longer move up, when the exercise pictures arrive on the Start workout button. The button shows them from the first moment, from a small copy, instead of a line of text first. Removed: nothing.'],
+  ['0.5c.8', '12292026', 'Workout Lite and Pilot. Home keeps its size while it opens: the chart no longer gets shorter, and the cards below it no longer move up, when the exercise pictures arrive on the Start workout button. The button shows them from the first moment, from a small copy, instead of a line of text first. Home: the Start workout button looks like glass, with a thin border, and on a day with a planned workout two small lights move around its edge until the workout is done. They stand still with Reduce Motion. Removed: nothing.'],
   ['0.5c.7', '12282026', 'Workout Lite and Pilot. Menu wheel: the ring no longer shows through the grey tabs. Pilot: one button at the top right of Home, Pilot user, opens a small menu with What\'s new, Feedback and Back to regular. A short tour shows the button once, before New in Pilot. Removed: the separate Regular app button and Feedback icon on Pilot\'s Home; both are in the menu.'],
   ['0.5c.6', '12282026', 'Workout Lite and Pilot. Home fits the screen again on the iPhone home-screen app: a page that fits no longer scrolls. An open window or sheet no longer leaves a dark strip at the bottom of the screen or moves the page behind it. New in Pilot opens lower, clear of the clock. On taller iPhones the chart fills the space that was left above the bottom bar. Try Pilot stays at the top right of Home, also after Pilot has been opened; Home in Pilot has a Regular app button there, beside a smaller Feedback icon. Both ask before switching. Removed: nothing.'],
   ['0.5c.5', '12282026', 'Workout Lite. The menu wheel shows the same eight tabs as the full app; Body and Photos are grey here and do not open. Home has a small Try Pilot button at the top right, which opens the same question as Try new features early in Settings; it goes away once Pilot has been opened on the phone. New here? See it with sample data is now a window with Try with sample data and Skip, shown once, instead of a card on Home. Settings: Delete all my data works again. Removed: the sample data card on Home.'],
@@ -10640,7 +10664,37 @@ function gltTick(n) {
       w = el.glt = gltAdd(el); if (w) gltDraw(w); }); }
   gltLast = n; if (left) setTimeout(() => requestAnimationFrame(gltTick), 60); else gltOn = false;
 }
-function gltGo() { spk.look = 0; spkGo(); giGo(); if (gltOn) return; gltOn = true; gltLast = performance.now(); requestAnimationFrame(gltTick); }
+/* 训练日的光（用户 2026-12-29）：dglPath 给出按钮边缘一圈的等距点，从左上角起顺时针 */
+let dglT = 0, dglOff = 0;
+const dglStill = matchMedia('(prefers-reduced-motion: reduce)');
+function dglPath(w, h, r) {
+  r = Math.min(r, w / 2, h / 2); const a = w - 2 * r, b = h - 2 * r, q = Math.PI * r / 2, P = 2 * (a + b) + 4 * q, N = 96, out = [];
+  const at = s => { s = (s + P) % P;
+    for (let d = 0; d < 4; d++) { const l = d % 2 ? b : a;
+      if (s <= l) return [[r + s, 0], [w, r + s], [w - r - s, h], [0, h - r - s]][d]; s -= l;
+      if (s <= q) { const t = s / r + (d - 1) * Math.PI / 2; return [(d < 2 ? w - r : r) + r * Math.cos(t), (d === 1 || d === 2 ? h - r : r) + r * Math.sin(t)]; } s -= q; }
+    return [r, 0]; };
+  for (let i = 0; i <= N; i++) out.push(at(i / N * P - q / 2));
+  return out;
+}
+function dglGo() {
+  const gs = document.querySelectorAll('.hm-start .dgl'); if (!gs.length) return;
+  const rest = document.body.classList.contains('wheel-on') || document.documentElement.classList.contains('sheetpin'), now = document.timeline.currentTime || 0; /* 转盘或面板打开时，后面的光停住 */
+  if (rest && !dglOff) dglOff = now; else if (!rest && dglOff) { dglT += now - dglOff; dglOff = 0; }
+  gs.forEach(g => {
+    const w = g.offsetWidth, h = g.offsetHeight, k = [w, h, dglStill.matches].join(); if (!w) return;
+    if (g._k !== k) { g._k = k; const p = dglPath(w, h, parseFloat(getComputedStyle(g).borderTopLeftRadius) || 0), n = p.length - 1;
+      [...g.children].forEach((e, j) => { if (e._a) e._a.cancel(); e._a = null;
+        const f = []; for (let i = 0; i <= n; i++) { const [x, y] = p[(i + j * n / 2) % n]; f.push({ transform: 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)' }); }
+        e.style.transform = f[0].transform; if (dglStill.matches || !e.animate) return; /* 减少动态效果：光停在对角 */
+        e._a = e.animate(f, { duration: 8000, iterations: Infinity }); }); }
+    [...g.children].forEach(e => { const a = e._a; if (!a) return;
+      if (rest) { if (a.playState !== 'paused') { a.pause(); a.currentTime = dglOff - dglT; } } else if (a.playState === 'paused' || a.startTime !== dglT) { a.play(); a.startTime = dglT; } }); }); /* 所有的光用同一个时间起点：页面重画后不跳回起点 */
+}
+window.addEventListener('resize', dglGo);
+dglStill.addEventListener('change', dglGo);
+{ const o = new MutationObserver(dglGo), f = { attributes: true, attributeFilter: ['class'] }; o.observe(document.body, f); o.observe(document.documentElement, f); }
+function gltGo() { spk.look = 0; spkGo(); giGo(); dglGo(); if (gltOn) return; gltOn = true; gltLast = performance.now(); requestAnimationFrame(gltTick); }
 window.addEventListener('scroll', () => { gltHold = performance.now() + 180; }, { passive: true, capture: true });
 window.addEventListener('resize', gltGo);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) gltGo(); });
@@ -11068,7 +11122,7 @@ function viewHome() {
   let dty = '';
   if (planOn()) { const ap = activePlan(), dd = ap ? planDay(ap, today) : null; dty = dd ? pdLabel(dd) : 'No plan today'; }
   const soft = !wdn && !cont && !n && label === 'Start workout';
-  return h + '<button class="hm-start' + (soft ? ' soft' : '') + '" data-act="home-go" data-k="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span class="hm-st-t"><span class="hm-st-l">' + label + '</span>' + (dty || nTxt ? '<span class="hm-st-sub">' + (dty ? '<small>' + esc(dty) + '</small>' : '') + (nTxt ? '<small class="hm-st-n">' + pics + (pics ? '<span class="sr">' + nTxt + '</span>' : nTxt) + '</small>' : '') + '</span>' : '') + '</span>' + pb + '</button>';
+  return h + '<button class="hm-start' + (soft ? ' soft' : '') + '" data-act="home-go" data-k="today">' + (n && (cont || label === 'Start workout') ? '<span class="dgl" aria-hidden="true"><i></i><i></i></span><span class="dgl e" aria-hidden="true"><i></i><i></i></span>' : '') + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span class="hm-st-t"><span class="hm-st-l">' + label + '</span>' + (dty || nTxt ? '<span class="hm-st-sub">' + (dty ? '<small>' + esc(dty) + '</small>' : '') + (nTxt ? '<small class="hm-st-n">' + pics + (pics ? '<span class="sr">' + nTxt + '</span>' : nTxt) + '</small>' : '') + '</span>' : '') + '</span>' + pb + '</button>';
 }
 const WHEEL_R = 106;
 let wheelRot = 0, wheelDrag = null, wheelTimer = 0, wheelEat = 0, wheelTabs = [];

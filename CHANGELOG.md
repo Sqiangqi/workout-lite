@@ -2,10 +2,11 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
-## 0.5c.8 · 12/28/2026
+## 0.5c.8 · 12/29/2026
 
 Workout Lite and Pilot.
 - Home keeps its size while it opens: the chart no longer gets shorter, and the cards below it no longer move up, when the exercise pictures arrive on the Start workout button. The button shows them from the first moment, from a small copy, instead of a line of text first.
+- Home: the Start workout button looks like glass, with a thin border, and on a day with a planned workout two small lights move around its edge until the workout is done. They stand still with Reduce Motion.
 - Removed: nothing.
 
 ## 0.5c.7 · 12/28/2026
