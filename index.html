@@ -6791,7 +6791,7 @@ const EX_IMG = {};
 const EX_PICS_URL = (PILOT ? 'pilot/' : '') + 'expics.json?v=8'; /* v8 (0.5): Stiff-Leg Deadlift and Core Ab Isolator */ /* v7 (0.4b.5): 11 pictures fixed after the angle check */ /* v6 (0.4b): Incline Bench Rear Delt Raise redrawn, seated pictures' feet on the floor, Arnold Press backrest */
 let EX_SCHEM = null, EX_ANIM = null, exPicsMiss = false, exPicsP = null;
 const PIC0 = {};
-function exPicsSet(d) { EX_SCHEM = d.schem || {}; EX_ANIM = d.anim || {}; try { EX_KEYS_LC = null; } catch (e) {} }
+function exPicsSet(d) { EX_SCHEM = d.schem || {}; EX_ANIM = d.anim || {}; stpLater(); try { EX_KEYS_LC = null; } catch (e) {} }
 function exPicsFetch() {
   if (EX_ANIM || exPicsP) return;
   const el = document.getElementById('exPicData');
@@ -6801,8 +6801,23 @@ function exPicsFetch() {
     .catch(() => { exPicsP = null; });
 }
 function exPicsLoad() { if (EX_ANIM) return true; exPicsFetch(); if (EX_ANIM) return true; exPicsMiss = true; return false; }
-function exSchem() { exPicsLoad(); return EX_SCHEM || PIC0; }
-function exAnim() { exPicsLoad(); return EX_ANIM || PIC0; }
+function exSchem() { exPicsLoad(); return EX_SCHEM || stpGet().schem; }
+function exAnim() { exPicsLoad(); return EX_ANIM || stpGet().anim; }
+/* Start workout 按钮上的小图：在手机上保存一份（今天起 7 天计划里会显示的那几张），图片文件下载完之前就用它，打开时按钮不再变化 */
+const K_STP = 'wlite.stpics.v1'; let stpT = 0, stpC = null, stpN = [];
+function stpGet() {
+  if (stpC) return stpC;
+  const d = store.get(K_STP); if (!d) return { anim: PIC0, schem: PIC0 };
+  stpC = { anim: {}, schem: {} }; for (const k in d) stpC[Array.isArray(d[k]) ? 'anim' : 'schem'][k] = d[k];
+  return stpC;
+}
+function stpLater(names) { if (names) stpN = names; clearTimeout(stpT); stpT = setTimeout(stpKeep, 1000); }
+function stpKeep() {
+  if (NU || !EX_ANIM || !S.exercises.length) return; const o = {}; let n = 0;
+  for (let i = -1; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() + i); const l = dayOrder(i < 0 ? stpN : planNames(isoOf(d))); /* -1：现在按钮上的动作 */
+    for (const x of l.slice(0, l.length > 4 ? 3 : 4)) { const k = exKey(x), c = exKeyCI(x), v = EX_ANIM[c] || EX_SCHEM[c]; if (!v || o[k]) continue; n += JSON.stringify(v).length; if (n > 80000) break; o[k] = v; } }
+  if (n && JSON.stringify(o) !== JSON.stringify(store.get(K_STP))) store.set(K_STP, o);
+}
 const schemCache = {};
 function schemUri(k) { const s = exSchem()[k]; if (!s) return ''; return schemCache[k] || (schemCache[k] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s).replace(/'/g, '%27')); }
 function exKey(name) { return bareName(name).replace(/\s*\(.*\)$/, '').trim(); }
@@ -8649,7 +8664,7 @@ async function addExercise() {
 // 使用相同版本号的 claude.ai 应用中。只有该应用才有的更新在那里加后缀：0.4b.18-app.1。
 // 仓库中的 CHANGELOG.md 由此列表生成（Settings 中有链接）：条目改变时要重新生成。
 const APP_VERSIONS = [
-  ['0.5c.8', '12282026', 'Workout Lite and Pilot. Home keeps its size while it opens: the chart no longer gets shorter, and the cards below it no longer move up, when the exercise pictures arrive on the Start workout button. The button shows empty circles in their place until then. Removed: nothing.'],
+  ['0.5c.8', '12282026', 'Workout Lite and Pilot. Home keeps its size while it opens: the chart no longer gets shorter, and the cards below it no longer move up, when the exercise pictures arrive on the Start workout button. The button shows them from the first moment, from a small copy, instead of a line of text first. Removed: nothing.'],
   ['0.5c.7', '12282026', 'Workout Lite and Pilot. Menu wheel: the ring no longer shows through the grey tabs. Pilot: one button at the top right of Home, Pilot user, opens a small menu with What\'s new, Feedback and Back to regular. A short tour shows the button once, before New in Pilot. Removed: the separate Regular app button and Feedback icon on Pilot\'s Home; both are in the menu.'],
   ['0.5c.6', '12282026', 'Workout Lite and Pilot. Home fits the screen again on the iPhone home-screen app: a page that fits no longer scrolls. An open window or sheet no longer leaves a dark strip at the bottom of the screen or moves the page behind it. New in Pilot opens lower, clear of the clock. On taller iPhones the chart fills the space that was left above the bottom bar. Try Pilot stays at the top right of Home, also after Pilot has been opened; Home in Pilot has a Regular app button there, beside a smaller Feedback icon. Both ask before switching. Removed: nothing.'],
   ['0.5c.5', '12282026', 'Workout Lite. The menu wheel shows the same eight tabs as the full app; Body and Photos are grey here and do not open. Home has a small Try Pilot button at the top right, which opens the same question as Try new features early in Settings; it goes away once Pilot has been opened on the phone. New here? See it with sample data is now a window with Try with sample data and Skip, shown once, instead of a card on Home. Settings: Delete all my data works again. Removed: the sample data card on Home.'],
@@ -11048,7 +11063,7 @@ function viewHome() {
   const label = wdn ? 'Workout done ✓' : S.draft && S.draft.date === today && S.draft.done ? 'Workout saved ✓' : all && draftHasWork(S.draft) ? 'Continue workout' : 'Start workout';
   const nTxt = wdn && wdN ? wdN + ' exercise' + (wdN === 1 ? '' : 's') : n ? n + ' exercise' + (n === 1 ? '' : 's') + ' planned' : '';
   const cont = label === 'Continue workout', wi = cont ? all.filter(x => !isWu(x)) : [], dnS = cont ? new Set(wi.filter(x => x.done).map(x => x.name)) : null;
-  const pn = (all ? all.map(x => x.name) : planNames(today)).filter(Boolean), pics = pn.length ? hmStPics(pn, dnS) : '';
+  const pn = (all ? all.map(x => x.name) : planNames(today)).filter(Boolean), pics = pn.length ? hmStPics(pn, dnS) : ''; stpLater(pn);
   const pb = cont && wi.length && dnS.size ? '<span class="hm-st-pb" style="--p:' + Math.round(100 * dnS.size / wi.length) + '%" role="img" aria-label="' + dnS.size + ' of ' + wi.length + ' exercises done"></span>' : '';
   let dty = '';
   if (planOn()) { const ap = activePlan(), dd = ap ? planDay(ap, today) : null; dty = dd ? pdLabel(dd) : 'No plan today'; }
