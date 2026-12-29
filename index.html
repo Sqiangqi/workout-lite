@@ -1657,7 +1657,7 @@ html:not(.fb-off).smp-on .lt { padding-right: 34px; } html.smp-on body.home #day
 @keyframes mxIn { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 #view.still .mx-area { animation: none; }
 @media (prefers-reduced-motion: reduce) { .mx-area { animation: none; } }
-body.home main .wrap { padding-bottom: calc(var(--tabbar-h) + 20px - var(--hm-cut, 0px)); }
+body.home main .wrap { padding-bottom: calc(var(--tabbar-h) + 26px - var(--hm-cut, 0px)); }
 .hm-rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
 .hm-ring { display: grid; justify-items: center; gap: 1px; text-align: center; min-width: 0; background: none; border: 0; padding: 0; color: var(--ink); font: inherit; }
 .hm-rbg { fill: none; stroke: var(--line); stroke-width: 9; }
@@ -1678,7 +1678,7 @@ body.home main .wrap { padding-bottom: calc(var(--tabbar-h) + 20px - var(--hm-cu
 @media (prefers-reduced-motion: reduce) { .hm-rings.anim .hm-tk, .hm-rings.anim .hm-blk { animation: none; opacity: 1; } .hm-rings.anim .hm-burst line { animation: none; } .hm-rings.anim .hm-chk { animation: none; stroke-dashoffset: 0; } }
 .hm-ring b { font-family: var(--font-display); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .hm-ring span { font-size: 11px; line-height: 1.25; color: var(--muted); }
-.hm-start { position: sticky; bottom: calc(var(--tabbar-h) + 10px); z-index: 3; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 2px; padding: 14px 12px; border: 0; border-radius: 12px; background: var(--gold); color: var(--gold-ink); font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.hm-start { position: sticky; bottom: calc(var(--tabbar-h) + 16px); z-index: 3; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 2px; padding: 14px 12px; border: 0; border-radius: 12px; background: var(--gold); color: var(--gold-ink); font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
 .hm-start svg { width: 18px; height: 18px; flex: none; }
 .hm-start:active { transform: scale(.98); }
 /* Ver 0.4b.7: Home cards. Food card (rings + bars) and workout card (week ring + last workout); one tap target each */
@@ -1791,7 +1791,7 @@ body.home .mx-sum { font-size: 13px; } .mx-h .mx-sum { text-align: start; }
   body.home .hm-food { padding-block: 9px; } body.home .hm-wk { padding-block: 7px; }
   body.home .mx-card { padding-block: 6px 4px; }
   body.home .hm-wk > .hm-rings.hm-wr > .hm-ring:first-child svg { width: 62px; }
-  body.home .hm-start { margin-top: 0; bottom: calc(var(--tabbar-h) + 6px); }
+  body.home .hm-start { margin-top: 0; bottom: calc(var(--tabbar-h) + 12px); }
 }
 .nm-sheet .fld { display: grid; color: var(--muted); }
 .nm-sheet input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 17px; font-family: inherit; }
@@ -2312,7 +2312,7 @@ body.home .hm-rings > .hm-ring:not(:first-child) span { align-self: start; }
 :root[data-style] .hm-start { grid-template-columns: minmax(46px, 1fr) minmax(0, auto) minmax(0, 1fr); }
 :root[data-style] .hm-start .hm-st-t { min-width: 0; }
 .hm-st-sub { min-width: 0; } .hm-st-sub small { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-:root { --qbg-a: 22%; --dock-pad: max(30px, calc(env(safe-area-inset-bottom, 0px) + 8px)); --tabbar-h: calc(54px + var(--dock-pad)); --soft-c: var(--pal-b, var(--brand)); --font-num: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; --card-sh: 0 1px 2px rgba(15, 29, 46, .05), 0 4px 16px rgba(15, 29, 46, .07); }
+:root { --qbg-a: 22%; --dock-pad: max(30px, calc(env(safe-area-inset-bottom, 0px) + 8px)); --tabbar-h: calc(48px + var(--dock-pad)); /* 底栏上边缘下移 6px（用户 2026-12-29），首页按钮位置不变，间距变大 */ --soft-c: var(--pal-b, var(--brand)); --font-num: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; --card-sh: 0 1px 2px rgba(15, 29, 46, .05), 0 4px 16px rgba(15, 29, 46, .07); }
 :root[data-theme="dark"] { --qbg-a: 38%; --soft-c: var(--pal-g, var(--gold)); --card-sh: 0 1px 0 rgba(255, 255, 255, .04) inset; }
 :root[data-style][data-style][data-theme="dark"][data-theme="dark"] { --bg: var(--pg-d, #000000); --line: color-mix(in srgb, var(--pg-d, #000000) 60%, #4a4a4e); --surface: color-mix(in srgb, var(--pg-d, #000000) 74%, #4a4a50); }
 :root[data-style] :is(.card:not(.open), .panel:not(.ap-page), .tile, .chartbox, .flog, .hm-rings, .hm-food, .hm-wk, .ios-card, .me-link) { border-color: transparent; }
@@ -2857,19 +2857,19 @@ body.home .hm-food .hm-ring > .fring.mkr, body.home .hm-food .hm-rings.hm-fr > .
 /* Start workout 按钮（用户 2026-12-29）：玻璃质感，细边框和反光都画在卡片内，大小不变。训练日还没练完时，两点光从对角出发，沿边缘顺时针移动；只移动位置，不重绘，不画到卡片外面 */
 :root[data-pal] .hm-start { --dgs: linear-gradient(transparent, transparent); --dgx: inset 0 0 0 .8px rgb(0 0 0 / .12), inset 0 1.5px 0 #ffffff, var(--hs); --dgf: linear-gradient(180deg, rgb(255 255 255 / .97), rgb(247 247 249 / .94)); --dgc: 201 150 58; --dgh: 176 122 30; --dgw: 236 200 130; }
 :root[data-pal][data-theme="dark"] .hm-start { --dgs: radial-gradient(120% 90% at 50% -30%, rgb(255 255 255 / .17), rgb(255 255 255 / .05) 60%, rgb(255 255 255 / 0) 61%); --dgx: inset 0 0 0 .8px rgb(255 255 255 / .15), inset 0 1px .5px rgb(255 255 255 / .2), inset 0 -1px .5px rgb(255 255 255 / .07); --dgf: var(--hc); }
-:root[data-pal="bgold"][data-theme="dark"] .hm-start { --dgf: linear-gradient(180deg, rgb(56 56 61 / .97), rgb(31 31 34 / .97)); --dgc: 255 232 188; --dgh: 255 253 246; --dgw: 246 243 238; }
-:root[data-pal="forest"] .hm-start { --dgc: 76 195 180; --dgh: 58 156 196; --dgw: 143 227 182; }
+:root[data-pal="bgold"][data-theme="dark"] .hm-start { --dgf: linear-gradient(180deg, rgb(56 56 61 / .97), rgb(31 31 34 / .97)); --dgc: 240 200 118; --dgh: 255 240 204; --dgw: 246 228 190; }
+:root[data-pal="forest"] .hm-start { --dgc: 85 191 226; --dgh: 37 150 196; --dgw: 164 220 236; }
 :root[data-pal="navy"] .hm-start { --dgc: 217 176 106; --dgh: 169 122 60; --dgw: 240 216 164; }
 :root[data-pal="ember"] .hm-start { --dgc: 236 134 72; --dgh: 207 95 42; --dgw: 251 196 148; }
 :root[data-pal="blush"] .hm-start { --dgc: 238 151 174; --dgh: 214 108 139; --dgw: 251 201 213; }
 :root[data-pal="crimson"] .hm-start { --dgc: 217 172 84; --dgh: 169 117 39; --dgw: 242 216 150; }
 :root[data-pal="violet"] .hm-start { --dgc: 125 128 234; --dgh: 124 82 204; --dgw: 132 166 245; }
-:root[data-pal="forest"][data-theme="dark"] .hm-start { --dgc: 185 241 212; --dgh: 246 253 249; --dgw: 227 249 238; }
-:root[data-pal="navy"][data-theme="dark"] .hm-start { --dgc: 246 232 200; --dgh: 254 252 248; --dgw: 251 246 233; }
-:root[data-pal="ember"][data-theme="dark"] .hm-start { --dgc: 255 214 178; --dgh: 255 250 245; --dgw: 255 239 224; }
-:root[data-pal="blush"][data-theme="dark"] .hm-start { --dgc: 254 232 236; --dgh: 255 252 252; --dgw: 254 246 248; }
-:root[data-pal="crimson"][data-theme="dark"] .hm-start { --dgc: 248 232 190; --dgh: 254 252 246; --dgw: 252 246 229; }
-:root[data-pal="violet"][data-theme="dark"] .hm-start { --dgc: 196 214 255; --dgh: 247 250 255; --dgw: 231 238 255; }
+:root[data-pal="forest"][data-theme="dark"] .hm-start { --dgc: 108 200 236; --dgh: 214 239 246; --dgw: 178 225 239; }
+:root[data-pal="navy"][data-theme="dark"] .hm-start { --dgc: 232 191 116; --dgh: 250 241 222; --dgw: 245 229 193; }
+:root[data-pal="ember"][data-theme="dark"] .hm-start { --dgc: 255 154 88; --dgh: 255 231 209; --dgw: 255 209 167; }
+:root[data-pal="blush"][data-theme="dark"] .hm-start { --dgc: 255 159 184; --dgh: 254 241 244; --dgw: 253 229 234; }
+:root[data-pal="crimson"][data-theme="dark"] .hm-start { --dgc: 236 192 99; --dgh: 250 241 216; --dgw: 246 229 182; }
+:root[data-pal="violet"][data-theme="dark"] .hm-start { --dgc: 167 156 255; --dgh: 219 230 255; --dgw: 188 208 255; }
 /* 水墨主题：深色时按钮是纸色，光用墨色；浅色时按钮是墨色，光用白色 */
 :root[data-pal="steel"][data-theme="dark"] .hm-start:not(.soft) { --dgs: linear-gradient(transparent, transparent); --dgx: inset 0 0 0 .8px rgb(0 0 0 / .2), inset 0 1.5px 0 rgb(255 255 255 / .75); --dgf: linear-gradient(180deg, #e6e3dc, #d3d0c8); --dgc: 74 73 70; --dgh: 18 18 19; --dgw: 255 255 255; }
 :root[data-pal="steel"]:not([data-theme="dark"]) .hm-start:not(.soft) { --dgs: radial-gradient(120% 90% at 50% -30%, rgb(255 255 255 / .17), rgb(255 255 255 / .05) 60%, rgb(255 255 255 / 0) 61%); --dgx: inset 0 0 0 .8px rgb(255 255 255 / .15), inset 0 1px .5px rgb(255 255 255 / .2), inset 0 -1px .5px rgb(255 255 255 / .07); --dgf: linear-gradient(180deg, #38383a, #242426); --dgc: 232 230 224; --dgh: 255 255 255; --dgw: 246 244 240; }
@@ -8688,7 +8688,7 @@ async function addExercise() {
 // 使用相同版本号的 claude.ai 应用中。只有该应用才有的更新在那里加后缀：0.4b.18-app.1。
 // 仓库中的 CHANGELOG.md 由此列表生成（Settings 中有链接）：条目改变时要重新生成。
 const APP_VERSIONS = [
-  ['0.5c.8', '12292026', 'Workout Lite and Pilot. Home keeps its size while it opens: the chart no longer gets shorter, and the cards below it no longer move up, when the exercise pictures arrive on the Start workout button. The button shows them from the first moment, from a small copy, instead of a line of text first. Home: the Start workout button looks like glass, with a thin border, and on a day with a planned workout two small lights move around its edge until the workout is done. They stand still with Reduce Motion. Removed: nothing.'],
+  ['0.5c.8', '12292026', 'Workout Lite and Pilot. Home keeps its size while it opens: the chart no longer gets shorter, and the cards below it no longer move up, when the exercise pictures arrive on the Start workout button. The button shows them from the first moment, from a small copy, instead of a line of text first. Home: the Start workout button looks like glass, with a thin border, and on a day with a planned workout two small lights move around its edge until the workout is done. They stand still with Reduce Motion. The top edge of the bottom bar is a little lower on every page, with more room under Start workout. Removed: nothing.'],
   ['0.5c.7', '12282026', 'Workout Lite and Pilot. Menu wheel: the ring no longer shows through the grey tabs. Pilot: one button at the top right of Home, Pilot user, opens a small menu with What\'s new, Feedback and Back to regular. A short tour shows the button once, before New in Pilot. Removed: the separate Regular app button and Feedback icon on Pilot\'s Home; both are in the menu.'],
   ['0.5c.6', '12282026', 'Workout Lite and Pilot. Home fits the screen again on the iPhone home-screen app: a page that fits no longer scrolls. An open window or sheet no longer leaves a dark strip at the bottom of the screen or moves the page behind it. New in Pilot opens lower, clear of the clock. On taller iPhones the chart fills the space that was left above the bottom bar. Try Pilot stays at the top right of Home, also after Pilot has been opened; Home in Pilot has a Regular app button there, beside a smaller Feedback icon. Both ask before switching. Removed: nothing.'],
   ['0.5c.5', '12282026', 'Workout Lite. The menu wheel shows the same eight tabs as the full app; Body and Photos are grey here and do not open. Home has a small Try Pilot button at the top right, which opens the same question as Try new features early in Settings; it goes away once Pilot has been opened on the phone. New here? See it with sample data is now a window with Try with sample data and Skip, shown once, instead of a card on Home. Settings: Delete all my data works again. Removed: the sample data card on Home.'],
@@ -10787,7 +10787,7 @@ function hmFitScreen() {
     /* Ver 0.4b.7: count the real gap above Start and its sticky offset, so Start never sits on the workout card */
     const g = (parseFloat(getComputedStyle(st.parentElement).rowGap) || 12) + (parseFloat(getComputedStyle(st).marginTop) || 0);
     const W = st.parentElement, p = st.previousElementSibling; /* Ver 0.5c.6: from the header down, so a page still sliding in is measured at its final place */
-    return $('header.top').getBoundingClientRect().bottom + p.offsetTop - (p.offsetParent === W ? 0 : W.offsetTop) + p.offsetHeight + up + g + st.offsetHeight + 10 - dock.getBoundingClientRect().top; };
+    return $('header.top').getBoundingClientRect().bottom + p.offsetTop - (p.offsetParent === W ? 0 : W.offsetTop) + p.offsetHeight + up + g + st.offsetHeight + 16 - dock.getBoundingClientRect().top; };
   for (let k = 0; svg && k < 4; k++) {
     const o = over(); if (o <= 1) break;
     const r = svg.getBoundingClientRect(); if (!r.width || !r.height) break;
