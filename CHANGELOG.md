@@ -2,6 +2,13 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5c.10 · 12/29/2026
+
+Workout Lite and Pilot.
+- Pages that fit on the screen, such as Start workout, no longer scroll: the space for the home bar of the phone was counted twice.
+- The round Add food button is slightly smaller and no longer touches the top line of the bottom bar.
+- Removed: nothing.
+
 ## 0.5c.9 · 12/29/2026
 
 Workout Lite and Pilot.
