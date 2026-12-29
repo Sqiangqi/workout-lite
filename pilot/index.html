@@ -3012,12 +3012,18 @@ body.home .hm-food .hm-ring > .fring.mkr, body.home .hm-food .hm-rings.hm-fr > .
 const CLIENT_ID = '204009939710-8pkq8j1fhmiegsq4u1t3inu3g6gbl106.apps.googleusercontent.com';
 const SCOPES = 'openid email https://www.googleapis.com/auth/drive.file';
 const SCOPE_SHEETS = 'https://www.googleapis.com/auth/spreadsheets', K_FULL = 'wweb.full.v1';
-const K_TOK = 'wweb.token.v1', K_EMAIL = 'wweb.email.v1', K_CFG = 'wweb.cfg.v1', K_BOUNCE = 'wweb.bounce.v1', K_STATE = 'wweb.state.v1', K_SWITCH = 'wweb.switch.v1';
+const K_TOK = 'wweb.token.v1', K_EMAIL = 'wweb.email.v1', K_CFG = 'wweb.cfg.v1', K_BOUNCE = 'wweb.bounce.v1', K_STATE = 'wweb.state.v1', K_SWITCH = 'wweb.switch.v1', K_ACCT = 'wweb.acct.v1';
 const ls = {
   get(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  set(k, v) { if (gone()) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
+/* 退出或切换账号会更新 K_ACCT。用"返回"回到的旧页面，或另一个标签页，若仍是之前的账号，就不再写入或上传，并重新加载 */
+let ACCT, dead = false;
+function gone() {
+  if (!dead && ACCT !== undefined) { const a = ls.get(K_ACCT); if (a && a !== ACCT) { dead = true; setTimeout(() => location.reload(), 0); } }
+  return dead;
+}
 const APP_NAME = 'Workout Lite';
 const UNITS = ['lbs', 'mins', 'seconds', 'reps'];
 const CATS = ['push', 'pull', 'legs', 'core & cardio'];
@@ -3159,33 +3165,33 @@ function takeTokenFromUrl() {
   const p = new URLSearchParams(location.hash.slice(1));
   if (!p.get('access_token') && !p.get('error')) return null;
   history.replaceState(null, '', location.pathname + location.search);
-  const want = ls.get(K_STATE), sw = ls.get(K_SWITCH); ls.del(K_STATE); ls.del(K_SWITCH);
+  const want = ls.get(K_STATE), sw = ls.get(K_SWITCH) || {}; ls.del(K_STATE); ls.del(K_SWITCH);
   if (p.get('error')) return { error: p.get('error') };
   if (!want || p.get('state') !== want) return { error: 'state_mismatch' };
-  if (sw && sw === want) { // 切换账号：Google 返回新账号后，才清除手机上旧账号的数据；还有记录等待上传时保留旧账号
-    if ((ls.get('wlite.outbox.v1') || []).length) return { error: 'switch_waiting' };
+  if (sw.state === want) { // 切换账号：Google 返回新账号后，才清除手机上旧账号的数据；还有记录等待上传，或离开时又输入了组，则保留旧账号
+    if ((ls.get('wlite.outbox.v1') || []).length || JSON.stringify((ls.get('wlite.draft.v1') || {}).items) !== sw.draft) return { error: 'switch_waiting' };
     signOut();
   }
   const tok = { t: p.get('access_token'), exp: Date.now() + (Number(p.get('expires_in')) || 3600) * 1000, sc: p.get('scope') || '' };
   ls.set(K_TOK, tok);
   return tok;
 }
-function token() { const t = ls.get(K_TOK); return t && t.exp > Date.now() + 30000 ? t.t : null; }
+function token() { if (gone()) return null; const t = ls.get(K_TOK); return t && t.exp > Date.now() + 30000 ? t.t : null; }
 function minutesLeft() { const t = ls.get(K_TOK); return t ? (t.exp - Date.now()) / 60000 : 0; }
 /* Ver 0.4b.18: the page only leaves for Google when the internet answers; offline, it used to leave the app for an error page */
 /* Ver 0.5: silent = when the app opens: Google renews without showing any page of its own, or refuses. Resolves false without internet */
 let leaving = false, refused = false, touched = false;
-window.addEventListener('pageshow', e => { if (e.persisted) { leaving = false; window.__away = 0; } }); // 从 Google 页面返回，但没有登录
+window.addEventListener('pageshow', e => { if (e.persisted) { leaving = false; window.__away = 0; gone(); } }); // 从 Google 页面返回，但没有登录
 window.addEventListener('pointerdown', () => { touched = true; }, true);
 function hasCopy() { try { return !!(ls.get(K_EMAIL) && localStorage.getItem('wlite.cache.v1')); } catch (e) { return false; } }
 async function signIn(silent, pick) { // pick：让用户在 Google 页面选择账号（切换账号）
-  if (leaving) return; leaving = true; touched = false; const t0 = Date.now(); if (silent) window.__away = t0 + 1500; /* 加载画面：尝试连接时最多显示这么久 */
+  if (leaving) return; leaving = true; touched = false; const t0 = Date.now(), draft = JSON.stringify((ls.get('wlite.draft.v1') || {}).items); if (silent) window.__away = t0 + 1500; /* 加载画面：尝试连接时最多显示这么久 */
   if (silent) ls.set(K_BOUNCE, Date.now());
   try { if (navigator.onLine === false) throw 0; await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }); }
   catch (e) { leaving = false; window.__away = 0; if (silent) ls.del(K_BOUNCE); if (!hasCopy()) showGate('No internet connection. Your unsaved sets are kept. Try again when you are back online.'); return false; }
   if (silent && touched && Date.now() - t0 > 1500 && hasCopy()) { leaving = false; window.__away = 0; ls.del(K_BOUNCE); return false; } // 连接较慢，而用户已开始使用：现在不做
   const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
-  ls.set(K_STATE, state); if (pick) ls.set(K_SWITCH, state); else ls.del(K_SWITCH);
+  ls.set(K_STATE, state); if (pick) ls.set(K_SWITCH, { state, draft }); else ls.del(K_SWITCH);
   const q = new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: redirectUri(), response_type: 'token', scope: SCOPES + (ls.get(K_FULL) && !pick ? ' ' + SCOPE_SHEETS : ''),
     include_granted_scopes: 'true', state: state });
   const email = !pick && ls.get(K_EMAIL); if (email) q.set('login_hint', email); else if (!silent) q.set('prompt', 'select_account');
@@ -3194,8 +3200,9 @@ async function signIn(silent, pick) { // pick：让用户在 Google 页面选择
   __pl.ok(); // 跳转到 Google 不算 Pilot 启动失败
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + q.toString());
 }
-const KEEP_ON_SIGNOUT = ['wlite.pilotnew.v1', 'wlite.piltour.v1', 'wlite.theme.v1', 'wlite.pal.v1', 'wlite.setopen.v1', 'wlite.range.v1', 'wlite.showbw.v2', 'wlite.timer.v1', 'wlite.donut.v1', 'wlite.plan.v1'];
+const KEEP_ON_SIGNOUT = [K_ACCT, 'qsapp.lang.v1', 'wlite.pilotnew.v1', 'wlite.piltour.v1', 'wlite.theme.v1', 'wlite.pal.v1', 'wlite.setopen.v1', 'wlite.range.v1', 'wlite.showbw.v2', 'wlite.timer.v1', 'wlite.donut.v1', 'wlite.plan.v1'];
 function signOut() {
+  ls.set(K_ACCT, Date.now());
   try {
     const ks = []; for (let i = 0; i < localStorage.length; i++) ks.push(localStorage.key(i));
     ks.forEach(k => { if (/^(wweb|wlite|qsapp)\./.test(k) && KEEP_ON_SIGNOUT.indexOf(k) < 0) localStorage.removeItem(k); });
@@ -3753,8 +3760,9 @@ function runner() {
 }
 window.google = window.google || {};
 window.google.script = { get run() { return runner(); } };
-window.__wweb = { signIn, signOut, token, refused: () => refused && !token(), sheets: sheetsCall, starterFoods: STARTER_FOODS, starterEx: STARTER_EXERCISES };
-const got = takeTokenFromUrl();
+window.__wweb = { gone, signIn, signOut, token, refused: () => refused && !token(), sheets: sheetsCall, starterFoods: STARTER_FOODS, starterEx: STARTER_EXERCISES };
+const got = takeTokenFromUrl(); ACCT = ls.get(K_ACCT); window.__wweb.waiting = !!got && got.error === 'switch_waiting';
+window.addEventListener('storage', gone); document.addEventListener('visibilitychange', gone);
 if (token() && !hasScope('drive.file')) ls.del(K_TOK);
 /* Ver 0.5: the Google pass (about an hour) is renewed only when the app opens, or is opened again after half an hour away. If it runs
    out while the app is in use, nothing happens on screen: entries stay on this phone and go up the next time the app opens */
@@ -4097,8 +4105,8 @@ I18N.load({"Your Google Sheet is in the trash in Google Drive and will be delete
 I18N.load({"Your Google Sheet is in the trash in Google Drive and will be deleted after 30 days. Restore it there to keep your data.": "جدول Google الخاص بك في سلة المهملات في Google Drive وسيُحذف بعد 30 يومًا. استعِده من هناك للاحتفاظ ببياناتك."}, 'ar');
 I18N.load({"Light effects": "灯光效果", "Aura": "流光", "Moving lights and sparks. Off makes the app lighter to run.": "移动的光和火花。关闭后应用运行更轻快。", "Patch # is live": "补丁 # 已上线", "Offline use": "离线使用", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "无网络时可记录训练和饮食，恢复连接后同步至 Google 表格。", "Improved interface and theme appearance": "界面和配色外观改进", "Bug fixes": "问题修复", "OK": "确定"});
 I18N.load({"Light effects": "تأثيرات الضوء", "Aura": "هالة", "Moving lights and sparks. Off makes the app lighter to run.": "أضواء متحركة وشرارات. إيقافها يجعل التطبيق أخف.", "Patch # is live": "التحديث # متاح الآن", "Offline use": "الاستخدام دون إنترنت", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "يمكن تسجيل التمارين والطعام دون إنترنت، وتتم المزامنة مع جداول بيانات Google بعد عودة الاتصال.", "Improved interface and theme appearance": "تحسين الواجهة ومظهر السمات", "Bug fixes": "إصلاح الأخطاء", "OK": "موافق"}, 'ar');
-I18N.load({"Use a different Sheet": "换用其他表格", "Tap again to switch Sheet": "再点一次更换表格", "Tap again to switch": "再点一次更换", "Not set up yet: open the Food tab to create one or use one you have.": "还没有设置：打开饮食标签页，新建一个表格或使用已有的表格。", "This deletes the \"*\" folder in your Google Drive, with your workout log and food Sheets in it, and erases everything this app keeps on this phone: your settings, plans, look and any unsaved sets.": "这会删除 Google Drive 里的“*”文件夹，包括其中的训练记录和饮食表格，并清除应用保存在这部手机上的所有内容：设置、计划、外观和未保存的组。", "My login info": "我的登录信息", "Switch account": "切换账号", "Log out": "退出登录", "Tap again to log out": "再点一次退出登录", "Log out anyway": "仍然退出登录", "Sign in and upload": "登录并上传", "Your latest entries are only on this phone. Connect to the internet, then try again. Logging out now erases them.": "最近的记录只在这部手机上。请连接网络后再试。现在退出登录会清除这些记录。", "Your latest entries are only on this phone, and the Google sign-in has ended. Sign in to upload them first. Logging out now erases them.": "最近的记录只在这部手机上，而且 Google 登录已过期。请先登录以上传这些记录。现在退出登录会清除这些记录。", "Your latest entries could not be uploaded. Logging out now erases them.": "最近的记录未能上传。现在退出登录会清除这些记录。", "Saved to": "保存到", "Export as CSV": "导出 CSV", "Export body readings": "导出身体数据", "Reload from the Sheets": "从表格重新加载", "To change the exercise list or the order, edit the Exercises tab in the workout Sheet, then tap Reload.": "要修改动作列表或顺序，请编辑训练表格的 Exercises 标签页，然后点重新加载。", "Using a different Sheet only changes where this app saves; nothing in the old Sheet is deleted. Unsaved sets are cleared.": "换用其他表格只会改变应用保存的位置，旧表格里的内容不会被删除。未保存的组会被清除。", "Not all entries have been read from your Sheet yet. Try again in a moment, with internet.": "表格里的记录还没有全部读取。请联网后稍等片刻再试。", "Nothing to export yet.": "还没有可导出的内容。"});
-I18N.load({"Use a different Sheet": "استخدام جدول آخر", "Tap again to switch Sheet": "اضغط مرة أخرى لتبديل الجدول", "Tap again to switch": "اضغط مرة أخرى للتبديل", "Not set up yet: open the Food tab to create one or use one you have.": "لم يُضبط بعد: افتح تبويب الطعام لإنشاء جدول أو استخدام جدول لديك.", "My login info": "معلومات تسجيل الدخول", "Switch account": "تبديل الحساب", "Log out": "تسجيل الخروج", "Tap again to log out": "اضغط مرة أخرى لتسجيل الخروج", "Log out anyway": "تسجيل الخروج على أي حال", "Sign in and upload": "تسجيل الدخول والرفع", "Your latest entries are only on this phone. Connect to the internet, then try again. Logging out now erases them.": "إدخالاتك الأخيرة موجودة على هذا الهاتف فقط. اتصل بالإنترنت ثم حاول مرة أخرى. تسجيل الخروج الآن يمسحها.", "Your latest entries are only on this phone, and the Google sign-in has ended. Sign in to upload them first. Logging out now erases them.": "إدخالاتك الأخيرة موجودة على هذا الهاتف فقط، وقد انتهى تسجيل الدخول إلى Google. سجّل الدخول لرفعها أولًا. تسجيل الخروج الآن يمسحها.", "Your latest entries could not be uploaded. Logging out now erases them.": "تعذّر رفع إدخالاتك الأخيرة. تسجيل الخروج الآن يمسحها.", "Saved to": "تُحفظ في", "Export as CSV": "تصدير بصيغة CSV", "Export body readings": "تصدير قراءات الجسم", "Reload from the Sheets": "إعادة التحميل من الجداول", "To change the exercise list or the order, edit the Exercises tab in the workout Sheet, then tap Reload.": "لتغيير قائمة التمارين أو ترتيبها، عدّل تبويب Exercises في جدول التمارين، ثم اضغط إعادة التحميل.", "Using a different Sheet only changes where this app saves; nothing in the old Sheet is deleted. Unsaved sets are cleared.": "استخدام جدول آخر يغيّر مكان الحفظ فقط، ولا يُحذف شيء من الجدول القديم. تُمسح المجموعات غير المحفوظة.", "Not all entries have been read from your Sheet yet. Try again in a moment, with internet.": "لم تُقرأ كل الإدخالات من جدولك بعد. حاول مرة أخرى بعد قليل مع وجود الإنترنت.", "Nothing to export yet.": "لا يوجد ما يمكن تصديره بعد."}, 'ar');
+I18N.load({"Account not switched: some entries are not uploaded yet. Tap Switch account again.": "账号未切换：还有记录没有上传。请再点一次切换账号。", "Use a different Sheet": "换用其他表格", "Tap again to switch Sheet": "再点一次更换表格", "Tap again to switch": "再点一次更换", "Not set up yet: open the Food tab to create one or use one you have.": "还没有设置：打开饮食标签页，新建一个表格或使用已有的表格。", "This deletes the \"*\" folder in your Google Drive, with your workout log and food Sheets in it, and erases everything this app keeps on this phone: your settings, plans, look and any unsaved sets.": "这会删除 Google Drive 里的“*”文件夹，包括其中的训练记录和饮食表格，并清除应用保存在这部手机上的所有内容：设置、计划、外观和未保存的组。", "My login info": "我的登录信息", "Switch account": "切换账号", "Log out": "退出登录", "Tap again to log out": "再点一次退出登录", "Log out anyway": "仍然退出登录", "Sign in and upload": "登录并上传", "Your latest entries are only on this phone. Connect to the internet, then try again. Logging out now erases them.": "最近的记录只在这部手机上。请连接网络后再试。现在退出登录会清除这些记录。", "Your latest entries are only on this phone, and the Google sign-in has ended. Sign in to upload them first. Logging out now erases them.": "最近的记录只在这部手机上，而且 Google 登录已过期。请先登录以上传这些记录。现在退出登录会清除这些记录。", "Your latest entries could not be uploaded. Logging out now erases them.": "最近的记录未能上传。现在退出登录会清除这些记录。", "Saved to": "保存到", "Export as CSV": "导出 CSV", "Export body readings": "导出身体数据", "Reload from the Sheets": "从表格重新加载", "To change the exercise list or the order, edit the Exercises tab in the workout Sheet, then tap Reload.": "要修改动作列表或顺序，请编辑训练表格的 Exercises 标签页，然后点重新加载。", "Using a different Sheet only changes where this app saves; nothing in the old Sheet is deleted. Unsaved sets are cleared.": "换用其他表格只会改变应用保存的位置，旧表格里的内容不会被删除。未保存的组会被清除。", "Not all entries have been read from your Sheet yet. Try again in a moment, with internet.": "表格里的记录还没有全部读取。请联网后稍等片刻再试。", "Nothing to export yet.": "还没有可导出的内容。"});
+I18N.load({"Account not switched: some entries are not uploaded yet. Tap Switch account again.": "لم يتم تبديل الحساب: بعض الإدخالات لم تُرفع بعد. اضغط تبديل الحساب مرة أخرى.", "Use a different Sheet": "استخدام جدول آخر", "Tap again to switch Sheet": "اضغط مرة أخرى لتبديل الجدول", "Tap again to switch": "اضغط مرة أخرى للتبديل", "Not set up yet: open the Food tab to create one or use one you have.": "لم يُضبط بعد: افتح تبويب الطعام لإنشاء جدول أو استخدام جدول لديك.", "My login info": "معلومات تسجيل الدخول", "Switch account": "تبديل الحساب", "Log out": "تسجيل الخروج", "Tap again to log out": "اضغط مرة أخرى لتسجيل الخروج", "Log out anyway": "تسجيل الخروج على أي حال", "Sign in and upload": "تسجيل الدخول والرفع", "Your latest entries are only on this phone. Connect to the internet, then try again. Logging out now erases them.": "إدخالاتك الأخيرة موجودة على هذا الهاتف فقط. اتصل بالإنترنت ثم حاول مرة أخرى. تسجيل الخروج الآن يمسحها.", "Your latest entries are only on this phone, and the Google sign-in has ended. Sign in to upload them first. Logging out now erases them.": "إدخالاتك الأخيرة موجودة على هذا الهاتف فقط، وقد انتهى تسجيل الدخول إلى Google. سجّل الدخول لرفعها أولًا. تسجيل الخروج الآن يمسحها.", "Your latest entries could not be uploaded. Logging out now erases them.": "تعذّر رفع إدخالاتك الأخيرة. تسجيل الخروج الآن يمسحها.", "Saved to": "تُحفظ في", "Export as CSV": "تصدير بصيغة CSV", "Export body readings": "تصدير قراءات الجسم", "Reload from the Sheets": "إعادة التحميل من الجداول", "To change the exercise list or the order, edit the Exercises tab in the workout Sheet, then tap Reload.": "لتغيير قائمة التمارين أو ترتيبها، عدّل تبويب Exercises في جدول التمارين، ثم اضغط إعادة التحميل.", "Using a different Sheet only changes where this app saves; nothing in the old Sheet is deleted. Unsaved sets are cleared.": "استخدام جدول آخر يغيّر مكان الحفظ فقط، ولا يُحذف شيء من الجدول القديم. تُمسح المجموعات غير المحفوظة.", "Not all entries have been read from your Sheet yet. Try again in a moment, with internet.": "لم تُقرأ كل الإدخالات من جدولك بعد. حاول مرة أخرى بعد قليل مع وجود الإنترنت.", "Nothing to export yet.": "لا يوجد ما يمكن تصديره بعد."}, 'ar');
 /* Ver 0.3v.21 (user 2026-11-30: right after opening the app, the food box in Add food ignored the first swipes for a couple of
    seconds): touch handlers that can block a scroll (passive: false) used to sit on the whole document, so on the iPhone EVERY
    scroll had to wait for the app to answer first, and while the app was busy loading the Sheet the swipe stalled or was lost.
@@ -4176,7 +4184,7 @@ const MEM = {};
 const SESS = {}, LOST = { keys: [], at: 0 };
 function lsGet(k) {
   let v = null; try { v = localStorage.getItem(k); } catch (e) { v = null; }
-  if (v == null && SESS[k] != null) { v = SESS[k]; if (LOST.keys.indexOf(k) < 0) LOST.keys.push(k); LOST.at = Date.now();
+  if (v == null && SESS[k] != null && !window.__wweb.gone()) { v = SESS[k]; if (LOST.keys.indexOf(k) < 0) LOST.keys.push(k); LOST.at = Date.now();
     try { localStorage.setItem(k, v); localStorage.setItem('wlite.lostlog.v1', JSON.stringify({ at: LOST.at, keys: LOST.keys })); } catch (e) {} }
   if (v != null) SESS[k] = v;
   return v;
@@ -4195,9 +4203,9 @@ function lookPut(lk) {
 }
 const store = {
   get(k) { if (k in MEM) return MEM[k]; try { const v = lsGet(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
-  set(k, v) { if (NU) { MEM[k] = v; return; }
+  set(k, v) { if (NU || window.__wweb.gone()) { MEM[k] = v; return; }
     const t = JSON.stringify(v); if (LOOK_KEYS.includes(k) && !lookRestoring && rawGet(k) !== t) lookStamp(); SESS[k] = t; try { localStorage.setItem(k, t); delete MEM[k]; } catch (e) { MEM[k] = v; } if (appSync.on && !appSync.quiet && SYNC_KEYS.includes(k)) saveFoodSet(); },
-  del(k) { if (NU) { MEM[k] = null; return; }
+  del(k) { if (NU || window.__wweb.gone()) { MEM[k] = null; return; }
     if (LOOK_KEYS.includes(k) && !lookRestoring && rawGet(k) != null) lookStamp(); delete MEM[k]; delete SESS[k]; try { localStorage.removeItem(k); } catch (e) {} if (SYNC_KEYS.includes(k) && !appSync.quiet) fsDel.add(k); if (appSync.on && !appSync.quiet && SYNC_KEYS.includes(k)) saveFoodSet(); }
 };
 const hsnapSig = t => { let x = 5381; for (let i = 0; i < t.length; i++) x = (x * 33 + t.charCodeAt(i)) | 0; return t.length + ':' + x; };
@@ -4981,7 +4989,7 @@ function applyData(d, since) {
   setData(d.ex, d.ar, since);
   setTimeout(() => pullFix(d.url || d.title || ''), 0); // Ver 0.3x.10: also on app start (api_init), not only on a Sheet re-read
   S.sheetUrl = d.url; S.sheetTitle = d.title; S.sheetTab = d.tab;
-  S.loadedAt = Date.now();
+  S.loadedAt = Date.now(); S.logState = 'ok';
   store.set(K_CACHE, { ex: d.ex, ar: d.ar, at: S.loadedAt, sheet: CFG && CFG.sheetId, url: d.url, title: d.title, tab: d.tab });
 }
 /* Ver 0.3x.8: Negative Pull-Up and Australian Pull-Up are part of everyone's list, as in the full app. A list made before they
@@ -5010,7 +5018,7 @@ async function readSheet() {
     S.problem = null;
     setSync('ok', 'Synced ' + timeShort(S.loadedAt));
   } catch (err) {
-    const t = codeText(err);
+    const t = codeText(err); S.logState = 'err';
     if (S.loadedAt && netErr(err)) toast(t.text);
     else S.problem = { text: t.text + (S.loadedAt ? ' Showing the copy from ' + timeShort(S.loadedAt) + '.' : ''), retry: t.retry };
     setSync('err', '');
@@ -5069,7 +5077,7 @@ function splashOff() {
   if (window.__away > Date.now()) { setTimeout(splashOff, 150); return; } /* 跳转到 Google 并返回期间：加载画面保持显示 */
   if (window.__boot && window.__boot.was != null && !store.get(K_THEME) && window.__boot.was !== sysDark() && Date.now() < (S.lookHeld = S.lookHeld || Date.now() + 600)) { setTimeout(splashOff, 100); return; } /* Auto：手机可能先报告浅色，片刻后才报告深色 */
   if (!store.get(K_THEME) && !LOOK_PV && sysDark() !== (document.documentElement.getAttribute('data-theme') === 'dark')) { applyTheme(); render(); }
-  splashUp = false; setTimeout(() => { pilotNote(); verNote(); }, 500); setTimeout(() => { if (S.tab !== 'food') exPicsFetch(); }, 900); // Ver 0.3v.13: no picture download while on Food; Today / Library load them when shown
+  splashUp = false; setTimeout(() => { pilotNote(); verNote(); }, 500); if (window.__wweb.waiting) setTimeout(() => toast('Account not switched: some entries are not uploaded yet. Tap Switch account again.'), 900); setTimeout(() => { if (S.tab !== 'food') exPicsFetch(); }, 900); // Ver 0.3v.13: no picture download while on Food; Today / Library load them when shown
   const d = document.getElementById('splash'); if (!d) { setTimeout(hmStart, 480); return; }
   const mk = d.querySelector('.sp-mark'), im = d.querySelector('#splashLogo'), lg = document.querySelector('img.logo'), lr = lg && lg.getBoundingClientRect();
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6004,14 +6012,14 @@ async function acLeave(want) {
   if (want === 'out') acOut(); else acGoogle(true);
 }
 function acOut() {
-  gs('api_signOut').then(() => { appSync.quiet = true; [MEM, SESS].forEach(o => Object.keys(o).forEach(k => delete o[k])); }).catch(e => toast(codeText(e).text));
+  gs('api_signOut').catch(e => toast(codeText(e).text));
 }
 function acGoogle(pick) { window.__wweb.signIn(false, pick).then(r => { if (r === false) toast('No internet connection. Try again when you are back online.'); }); }
 function acSection() {
   const a = S.ac || {}, why = { off: 'Your latest entries are only on this phone. Connect to the internet, then try again. Logging out now erases them.',
     pass: 'Your latest entries are only on this phone, and the Google sign-in has ended. Sign in to upload them first. Logging out now erases them.',
     no: 'Your latest entries could not be uploaded. Logging out now erases them.' }[a.left];
-  return '<p class="section-h">My login info</p><div class="panel"><p>' + (S.email ? 'Signed in as <b>' + esc(S.email) + '</b>' : 'Signed in with Google') + '</p>' +
+  return '<div class="sec-row sec-l"><p class="section-h">My login info</p></div><div class="panel"><p>' + (S.email ? 'Signed in as <b>' + esc(S.email) + '</b>' : 'Signed in with Google') + '</p>' +
     (why ? '<div class="notice err" role="alert"><div>' + why + '</div></div>' : '') + '<div class="row-acts">' +
     (S.saving ? '<button class="btn" disabled>Saving…</button>' : why ? '<button class="btn primary" data-act="' + (a.left === 'pass' ? 'ac-signin">Sign in and upload' : 'ac-again">Try again') + '</button><button class="btn danger" data-act="ac-anyway">Log out anyway</button>'
       : '<button class="btn" data-act="ac-switch">Switch account</button><button class="btn' + (a.arm ? ' danger' : '') + '" data-act="ac-out">' + (a.arm ? 'Tap again to log out' : 'Log out') + '</button>') + '</div>' +
@@ -6026,8 +6034,8 @@ const CSV = {
 };
 async function csvOut(k) {
   if (netStop()) return;
-  if ((k === 'food' && S.foodState !== 'ok') || (k === 'body' && S.bodyState !== 'ok')) { // 手机上的副本只有最近 90 天的饮食，所以先等表格读完
-    toast('Not all entries have been read from your Sheet yet. Try again in a moment, with internet.'); if (window.__wweb.token()) (k === 'food' ? readFood : readBody)(); return; }
+  if (S[{ workouts: 'log', food: 'food', body: 'body' }[k] + 'State'] !== 'ok') { // 手机上的副本可能不全（饮食只有最近 90 天），所以先等表格读完
+    toast('Not all entries have been read from your Sheet yet. Try again in a moment, with internet.'); if (window.__wweb.token()) (k === 'food' ? readFood : k === 'body' ? readBody : S.mcp ? readSheet : connect)(); return; }
   const rows = CSV[k](); if (rows.length < 2) { toast('Nothing to export yet.'); return; }
   const cell = v => { v = v == null ? '' : String(v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   const f = new File(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')], 'Workout Lite ' + k + ' ' + todayIso() + '.csv', { type: 'text/csv' });
@@ -10630,7 +10638,7 @@ function snapSoon() {
   clearTimeout(snapT);
   snapT = setTimeout(() => {
     if (S.tab === 'home' && (document.querySelector('.bp-win.mv') || !S.hmAnim || performance.now() < (S.hmBusy || 0))) { snapSoon(); return; }
-    if ((NU && !NU.sample) || S.problem || S.tab !== 'home' || S.ob || LOOK_PV || document.body.classList.contains('wheel-on')) return;
+    if ((NU && !NU.sample) || window.__wweb.gone() || S.problem || S.tab !== 'home' || S.ob || LOOK_PV || document.body.classList.contains('wheel-on')) return;
     const r = document.documentElement, attr = {};
     ['data-theme', 'data-pal'].forEach(a => { const x = r.getAttribute(a); if (x) attr[a] = x; });
     try { const th = store.get(K_THEME); localStorage.setItem(K_SNAP, JSON.stringify({ at: Date.now(), lang: I18N.lang, auto: !th || th === 'auto', attr, css: r.getAttribute('style') || '', body: document.body.className,
