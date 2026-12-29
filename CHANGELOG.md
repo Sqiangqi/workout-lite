@@ -2,6 +2,13 @@
 
 Newest first. The full claude.ai app uses the same version numbers. Generated from `APP_VERSIONS` in `index.html`.
 
+## 0.5c.9 · 12/29/2026
+
+Workout Lite and Pilot.
+- Settings: the workout Sheet and the food Sheet share one page, Your Sheets, with an Export as CSV button for each; Pilot also exports body readings. The file has every entry and is saved or sent from the share menu of the phone, or downloaded on a computer. No further Google access is needed.
+- Profile: My login info at the bottom has Switch account, Log out and Delete all my data; Google account in Settings and Delete all my data in About moved there. Switch account opens the account choice of Google directly, and closing it keeps the first account signed in. Entries not uploaded yet are uploaded first; if that fails, the app says why and stays signed in.
+- Removed: the separate Settings pages for the workout Sheet, the food Sheet and the Google account.
+
 ## 0.5c.8 · 12/29/2026
 
 Workout Lite and Pilot.
