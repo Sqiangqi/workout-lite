@@ -6,7 +6,7 @@ Newest first. The full claude.ai app uses the same version numbers. Generated fr
 
 Workout Lite and Pilot.
 - Home keeps its size while it opens: the chart no longer gets shorter, and the cards below it no longer move up, when the exercise pictures arrive on the Start workout button. The button shows them from the first moment, from a small copy, instead of a line of text first.
-- Home: the Start workout button looks like glass, with a thin border, and on a day with a planned workout two small lights move around its edge until the workout is done. They stand still with Reduce Motion. The top edge of the bottom bar is a little lower on every page, with more room under Start workout.
+- Home: the Start workout button looks like glass, with a thin border, and on a day with a planned workout two small lights move around its edge until the workout is done. They stand still with Reduce Motion. The bottom bar is lower on every page, with more room under Start workout. The numbers on the food card no longer touch the line below them. Settings › Appearance: Light effects turns the moving lights and sparks off and on.
 - Removed: nothing.
 
 ## 0.5c.7 · 12/28/2026

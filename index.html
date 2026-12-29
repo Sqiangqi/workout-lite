@@ -940,7 +940,7 @@ html.sheetpin { overscroll-behavior: none; }
    could shift the whole app so the bottom bar sat half below the screen) */
 html.framed, html.framed body { overscroll-behavior-y: none; }
 /* Ver 0.3v.22: bottom of the app cut off by the screen: lift the bar and sheets by --vp-cut (set from #vpProbe) */
-html.vpcut { --dock-pad: calc(max(30px, calc(env(safe-area-inset-bottom, 0px) + 8px)) + var(--vp-cut, 0px)); }
+html.vpcut { --dock-pad: calc(max(24px, calc(env(safe-area-inset-bottom, 0px) + 2px)) + var(--vp-cut, 0px)); }
 html.vpcut:not(.sheet-kb) .sheet-bg { bottom: var(--vp-cut, 0px); }
 html.vpcut :is(.twheel, .wname, .mt, .wk-bin) { margin-bottom: var(--vp-cut, 0px); }
 .wp-grps { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -1657,7 +1657,7 @@ html:not(.fb-off).smp-on .lt { padding-right: 34px; } html.smp-on body.home #day
 @keyframes mxIn { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 #view.still .mx-area { animation: none; }
 @media (prefers-reduced-motion: reduce) { .mx-area { animation: none; } }
-body.home main .wrap { padding-bottom: calc(var(--tabbar-h) + 26px - var(--hm-cut, 0px)); }
+body.home main .wrap { padding-bottom: calc(var(--tabbar-h) + 32px - var(--hm-cut, 0px)); }
 .hm-rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
 .hm-ring { display: grid; justify-items: center; gap: 1px; text-align: center; min-width: 0; background: none; border: 0; padding: 0; color: var(--ink); font: inherit; }
 .hm-rbg { fill: none; stroke: var(--line); stroke-width: 9; }
@@ -1678,7 +1678,7 @@ body.home main .wrap { padding-bottom: calc(var(--tabbar-h) + 26px - var(--hm-cu
 @media (prefers-reduced-motion: reduce) { .hm-rings.anim .hm-tk, .hm-rings.anim .hm-blk { animation: none; opacity: 1; } .hm-rings.anim .hm-burst line { animation: none; } .hm-rings.anim .hm-chk { animation: none; stroke-dashoffset: 0; } }
 .hm-ring b { font-family: var(--font-display); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .hm-ring span { font-size: 11px; line-height: 1.25; color: var(--muted); }
-.hm-start { position: sticky; bottom: calc(var(--tabbar-h) + 16px); z-index: 3; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 2px; padding: 14px 12px; border: 0; border-radius: 12px; background: var(--gold); color: var(--gold-ink); font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.hm-start { position: sticky; bottom: calc(var(--tabbar-h) + 22px); z-index: 3; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 2px; padding: 14px 12px; border: 0; border-radius: 12px; background: var(--gold); color: var(--gold-ink); font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
 .hm-start svg { width: 18px; height: 18px; flex: none; }
 .hm-start:active { transform: scale(.98); }
 /* Ver 0.4b.7: Home cards. Food card (rings + bars) and workout card (week ring + last workout); one tap target each */
@@ -1791,7 +1791,7 @@ body.home .mx-sum { font-size: 13px; } .mx-h .mx-sum { text-align: start; }
   body.home .hm-food { padding-block: 9px; } body.home .hm-wk { padding-block: 7px; }
   body.home .mx-card { padding-block: 6px 4px; }
   body.home .hm-wk > .hm-rings.hm-wr > .hm-ring:first-child svg { width: 62px; }
-  body.home .hm-start { margin-top: 0; bottom: calc(var(--tabbar-h) + 12px); }
+  body.home .hm-start { margin-top: 0; bottom: calc(var(--tabbar-h) + 18px); }
 }
 .nm-sheet .fld { display: grid; color: var(--muted); }
 .nm-sheet input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 17px; font-family: inherit; }
@@ -2312,7 +2312,7 @@ body.home .hm-rings > .hm-ring:not(:first-child) span { align-self: start; }
 :root[data-style] .hm-start { grid-template-columns: minmax(46px, 1fr) minmax(0, auto) minmax(0, 1fr); }
 :root[data-style] .hm-start .hm-st-t { min-width: 0; }
 .hm-st-sub { min-width: 0; } .hm-st-sub small { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-:root { --qbg-a: 22%; --dock-pad: max(30px, calc(env(safe-area-inset-bottom, 0px) + 8px)); --tabbar-h: calc(48px + var(--dock-pad)); /* 底栏上边缘下移 6px（用户 2026-12-29），首页按钮位置不变，间距变大 */ --soft-c: var(--pal-b, var(--brand)); --font-num: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; --card-sh: 0 1px 2px rgba(15, 29, 46, .05), 0 4px 16px rgba(15, 29, 46, .07); }
+:root { --qbg-a: 22%; --dock-pad: max(24px, calc(env(safe-area-inset-bottom, 0px) + 2px)); --tabbar-h: calc(48px + var(--dock-pad)); /* 底栏上边缘下移 12px：高度少 6px，图标下移 6px（用户 2026-12-29），首页按钮位置不变，间距变大 */ --soft-c: var(--pal-b, var(--brand)); --font-num: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; --card-sh: 0 1px 2px rgba(15, 29, 46, .05), 0 4px 16px rgba(15, 29, 46, .07); }
 :root[data-theme="dark"] { --qbg-a: 38%; --soft-c: var(--pal-g, var(--gold)); --card-sh: 0 1px 0 rgba(255, 255, 255, .04) inset; }
 :root[data-style][data-style][data-theme="dark"][data-theme="dark"] { --bg: var(--pg-d, #000000); --line: color-mix(in srgb, var(--pg-d, #000000) 60%, #4a4a4e); --surface: color-mix(in srgb, var(--pg-d, #000000) 74%, #4a4a50); }
 :root[data-style] :is(.card:not(.open), .panel:not(.ap-page), .tile, .chartbox, .flog, .hm-rings, .hm-food, .hm-wk, .ios-card, .me-link) { border-color: transparent; }
@@ -2603,7 +2603,7 @@ body.home .hm-food { padding: 11px 14px 12px; gap: 6px; }
 body.home .hm-food .hm-rings.hm-fr { column-gap: 22px; }
 body.home .hm-food .hm-rings.hm-fr > .hm-ring { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto; column-gap: 6px; }
 .hm-fl { grid-column: 1; grid-row: 1; font-style: normal; font-size: 14px; line-height: 1.2; font-weight: 600; color: var(--ink); }
-body.home .hm-food .hm-rings.hm-fr > .hm-ring b { grid-column: 1; grid-row: 2; font-size: 29px; line-height: 1.1; font-weight: 500; white-space: nowrap; }
+body.home .hm-food .hm-rings.hm-fr > .hm-ring b { grid-column: 1; grid-row: 2; position: relative; top: -3px; /* 数字上移 3px，g 的下半部分不再碰到下面一行；卡片大小不变 */ font-size: 29px; line-height: 1.1; font-weight: 500; white-space: nowrap; }
 body.home .hm-food .hm-rings.hm-fr > .hm-ring > span:last-child { grid-column: 1; grid-row: 3; font-size: 12px; white-space: nowrap; }
 body.home .hm-food .hm-ring > .fring.mkr, body.home .hm-food .hm-rings.hm-fr > .hm-ring > svg { grid-column: 2; grid-row: 1 / 4; width: min(50px, 12.5vw); }
 @media (max-height: 720px) { /* 较短的手机：主页无需滚动即可放下 */
@@ -2874,6 +2874,7 @@ body.home .hm-food .hm-ring > .fring.mkr, body.home .hm-food .hm-rings.hm-fr > .
 :root[data-pal="steel"][data-theme="dark"] .hm-start:not(.soft) { --dgs: linear-gradient(transparent, transparent); --dgx: inset 0 0 0 .8px rgb(0 0 0 / .2), inset 0 1.5px 0 rgb(255 255 255 / .75); --dgf: linear-gradient(180deg, #e6e3dc, #d3d0c8); --dgc: 74 73 70; --dgh: 18 18 19; --dgw: 255 255 255; }
 :root[data-pal="steel"]:not([data-theme="dark"]) .hm-start:not(.soft) { --dgs: radial-gradient(120% 90% at 50% -30%, rgb(255 255 255 / .17), rgb(255 255 255 / .05) 60%, rgb(255 255 255 / 0) 61%); --dgx: inset 0 0 0 .8px rgb(255 255 255 / .15), inset 0 1px .5px rgb(255 255 255 / .2), inset 0 -1px .5px rgb(255 255 255 / .07); --dgf: linear-gradient(180deg, #38383a, #242426); --dgc: 232 230 224; --dgh: 255 255 255; --dgw: 246 244 240; }
 :root[data-style="studio"][data-style][data-style][data-style][data-theme][data-pal] body.home .hm-start.hm-start.hm-start { background: var(--dgs), var(--dgf); box-shadow: var(--dgx) !important; }
+.fx-c { padding: 12px 14px; } .fx-c small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
 .dgl { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; opacity: .5; }
 .dgl i { position: absolute; left: 0; top: 0; width: 240px; height: 130px; margin: -65px -120px; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--dgw) / .34), rgb(var(--dgw) / .22) 28%, rgb(var(--dgw) / .09) 58%, rgb(var(--dgw) / .02) 84%, rgb(var(--dgw) / 0)); }
 .dgl.e { opacity: .8; padding: .8px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
@@ -4090,8 +4091,8 @@ I18N.load({"# exercises": "# 个动作", "# exercise": "# 个动作", "Change re
 I18N.load({"Change rest time": "تغيير وقت الراحة", "Rest time": "وقت الراحة", "Start rest #": "ابدأ الراحة #", "My week overview. Opens the calendar, where this week's workouts can be moved": "نظرة عامة على أسبوعي. يفتح التقويم، حيث يمكن نقل تمارين هذا الأسبوع"}, 'ar');
 I18N.load({"Your Google Sheet is in the trash in Google Drive and will be deleted after 30 days. Restore it there to keep your data.": "你的 Google 表格在 Google 云端硬盘的回收站里，30 天后会被删除。请在那里恢复它，以保留你的数据。"});
 I18N.load({"Your Google Sheet is in the trash in Google Drive and will be deleted after 30 days. Restore it there to keep your data.": "جدول Google الخاص بك في سلة المهملات في Google Drive وسيُحذف بعد 30 يومًا. استعِده من هناك للاحتفاظ ببياناتك."}, 'ar');
-I18N.load({"Patch # is live": "补丁 # 已上线", "Offline use": "离线使用", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "无网络时可记录训练和饮食，恢复连接后同步至 Google 表格。", "Improved interface and theme appearance": "界面和配色外观改进", "Bug fixes": "问题修复", "OK": "确定"});
-I18N.load({"Patch # is live": "التحديث # متاح الآن", "Offline use": "الاستخدام دون إنترنت", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "يمكن تسجيل التمارين والطعام دون إنترنت، وتتم المزامنة مع جداول بيانات Google بعد عودة الاتصال.", "Improved interface and theme appearance": "تحسين الواجهة ومظهر السمات", "Bug fixes": "إصلاح الأخطاء", "OK": "موافق"}, 'ar');
+I18N.load({"Light effects": "灯光效果", "Moving lights and sparks": "移动的光和火花", "Off makes the app lighter to run.": "关闭后应用运行更轻快。", "Patch # is live": "补丁 # 已上线", "Offline use": "离线使用", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "无网络时可记录训练和饮食，恢复连接后同步至 Google 表格。", "Improved interface and theme appearance": "界面和配色外观改进", "Bug fixes": "问题修复", "OK": "确定"});
+I18N.load({"Light effects": "تأثيرات الضوء", "Moving lights and sparks": "أضواء متحركة وشرارات", "Off makes the app lighter to run.": "إيقافها يجعل التطبيق أخف.", "Patch # is live": "التحديث # متاح الآن", "Offline use": "الاستخدام دون إنترنت", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "يمكن تسجيل التمارين والطعام دون إنترنت، وتتم المزامنة مع جداول بيانات Google بعد عودة الاتصال.", "Improved interface and theme appearance": "تحسين الواجهة ومظهر السمات", "Bug fixes": "إصلاح الأخطاء", "OK": "موافق"}, 'ar');
 /* Ver 0.3v.21 (user 2026-11-30: right after opening the app, the food box in Add food ignored the first swipes for a couple of
    seconds): touch handlers that can block a scroll (passive: false) used to sit on the whole document, so on the iPhone EVERY
    scroll had to wait for the app to answer first, and while the app was busy loading the Sheet the swipe stalled or was lost.
@@ -4161,7 +4162,7 @@ function metricLabel(h) { return h.replace(/\s*Percentage/, '').replace(/\((.*)\
 function metricUnit(h) { const m = /\(([^)]*)\)$/.exec(h); return m ? m[1] : ''; }
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SYNC_KEYS = ['wlite.vernote.v1', 'wlite.rest.v1', 'wlite.dphist.v1', 'wlite.pullbw.v1', 'wlite.height.v1', 'wlite.hunit.v1', 'wlite.byear.v1', 'wlite.sex.v1', 'wlite.cooldown.v1', 'wlite.lookat.v1', 'wlite.chdef.v1', 'wlite.picok.v1', 'wlite.iconpre.v1', 'wlite.warmup.v1', 'wlite.name.v1', 'wlite.onboard.v1', 'wlite.obanswers.v1', 'wlite.bodytab.v1', 'wlite.bodyunit.v1', 'wlite.pal.v1', 'wlite.theme.v1',
+const SYNC_KEYS = ['wlite.vernote.v1', 'wlite.fx.v1', 'wlite.rest.v1', 'wlite.dphist.v1', 'wlite.pullbw.v1', 'wlite.height.v1', 'wlite.hunit.v1', 'wlite.byear.v1', 'wlite.sex.v1', 'wlite.cooldown.v1', 'wlite.lookat.v1', 'wlite.chdef.v1', 'wlite.picok.v1', 'wlite.iconpre.v1', 'wlite.warmup.v1', 'wlite.name.v1', 'wlite.onboard.v1', 'wlite.obanswers.v1', 'wlite.bodytab.v1', 'wlite.bodyunit.v1', 'wlite.pal.v1', 'wlite.theme.v1',
   'wlite.anim.v1', 'wlite.wmode.v1', 'wlite.showbw.v2', 'wlite.range.v1', 'wlite.plan.v1', 'wlite.donut.v1', 'wlite.mxdays.v1', 'wlite.tidyhide.v2', 'wlite.fplan.v1', 'wlite.milestones.v1', 'wlite.wkmove.v1', 'wlite.exgone.v1'];
 var appSync = { on: false, quiet: false };
 var fsApp = {}, fsDel = new Set(), fsTry = 0, fsErr = null;
@@ -8688,7 +8689,7 @@ async function addExercise() {
 // 使用相同版本号的 claude.ai 应用中。只有该应用才有的更新在那里加后缀：0.4b.18-app.1。
 // 仓库中的 CHANGELOG.md 由此列表生成（Settings 中有链接）：条目改变时要重新生成。
 const APP_VERSIONS = [
-  ['0.5c.8', '12292026', 'Workout Lite and Pilot. Home keeps its size while it opens: the chart no longer gets shorter, and the cards below it no longer move up, when the exercise pictures arrive on the Start workout button. The button shows them from the first moment, from a small copy, instead of a line of text first. Home: the Start workout button looks like glass, with a thin border, and on a day with a planned workout two small lights move around its edge until the workout is done. They stand still with Reduce Motion. The top edge of the bottom bar is a little lower on every page, with more room under Start workout. Removed: nothing.'],
+  ['0.5c.8', '12292026', 'Workout Lite and Pilot. Home keeps its size while it opens: the chart no longer gets shorter, and the cards below it no longer move up, when the exercise pictures arrive on the Start workout button. The button shows them from the first moment, from a small copy, instead of a line of text first. Home: the Start workout button looks like glass, with a thin border, and on a day with a planned workout two small lights move around its edge until the workout is done. They stand still with Reduce Motion. The bottom bar is lower on every page, with more room under Start workout. The numbers on the food card no longer touch the line below them. Settings › Appearance: Light effects turns the moving lights and sparks off and on. Removed: nothing.'],
   ['0.5c.7', '12282026', 'Workout Lite and Pilot. Menu wheel: the ring no longer shows through the grey tabs. Pilot: one button at the top right of Home, Pilot user, opens a small menu with What\'s new, Feedback and Back to regular. A short tour shows the button once, before New in Pilot. Removed: the separate Regular app button and Feedback icon on Pilot\'s Home; both are in the menu.'],
   ['0.5c.6', '12282026', 'Workout Lite and Pilot. Home fits the screen again on the iPhone home-screen app: a page that fits no longer scrolls. An open window or sheet no longer leaves a dark strip at the bottom of the screen or moves the page behind it. New in Pilot opens lower, clear of the clock. On taller iPhones the chart fills the space that was left above the bottom bar. Try Pilot stays at the top right of Home, also after Pilot has been opened; Home in Pilot has a Regular app button there, beside a smaller Feedback icon. Both ask before switching. Removed: nothing.'],
   ['0.5c.5', '12282026', 'Workout Lite. The menu wheel shows the same eight tabs as the full app; Body and Photos are grey here and do not open. Home has a small Try Pilot button at the top right, which opens the same question as Try new features early in Settings; it goes away once Pilot has been opened on the phone. New here? See it with sample data is now a window with Try with sample data and Skip, shown once, instead of a card on Home. Settings: Delete all my data works again. Removed: the sample data card on Home.'],
@@ -10609,6 +10610,10 @@ function snapSoon() {
   }, 1500);
 }
 /* Ver 0.5: Black + Gold: a light moves slowly inside the solid gold. Nothing is drawn outside the gold, so it stays clean. About 16 small redraws a second; it rests while scrolling and when the app is not on screen, and stands still with Reduce Motion */
+/* 灯光效果开关（Settings › Appearance，用户 2026-12-29）：关闭时没有移动的光和火花，金色保持静止 */
+const K_FX = 'wlite.fx.v1', fxOn = () => store.get(K_FX) !== 0;
+let fxOff = false;
+const fxStill = () => fxOff || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GLT = { strength: 4, speed: 8 }; /* 每项 0-10 */
 let gltT = 0, gltLast = 0, gltOn = false, gltHold = 0;
 const GLT_C = { dark: [[180, 143, 80], [255, 245, 218]], light: [[190, 141, 54], [255, 231, 168]] };
@@ -10655,7 +10660,7 @@ function gltDraw({ c, g, l, t, q, x }) {
 }
 function gltTick(n) {
   if (document.hidden || (S.tab !== 'home' && S.tab !== 'food') || document.documentElement.getAttribute('data-pal') !== 'bgold') { gltOn = false; return; }
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = n < gltHold || S.hmJ || n < (S.hmBusy || 0); let left = !still || wait;
+  const still = fxStill(), wait = n < gltHold || S.hmJ || n < (S.hmBusy || 0); let left = !still || wait;
   if (!wait) { if (!still) gltT += Math.min(.15, Math.max(0, n - gltLast) / 1000);
     document.querySelectorAll('.hm-food .fring:not(.over) svg, .hm-wk .hm-ring svg, .hm-start svg, .mx-card svg, .fsum .fring:not(.over) svg').forEach(el => {
       let w = el.glt; const e = el.getBoundingClientRect(), b = w && w.c.isConnected && w.c.parentNode === el.parentNode && w.c.getBoundingClientRect();
@@ -10694,7 +10699,7 @@ function dglGo() {
 window.addEventListener('resize', dglGo);
 dglStill.addEventListener('change', dglGo);
 { const o = new MutationObserver(dglGo), f = { attributes: true, attributeFilter: ['class'] }; o.observe(document.body, f); o.observe(document.documentElement, f); }
-function gltGo() { spk.look = 0; spkGo(); giGo(); dglGo(); if (gltOn) return; gltOn = true; gltLast = performance.now(); requestAnimationFrame(gltTick); }
+function gltGo() { fxOff = !fxOn(); spk.look = 0; spkGo(); giGo(); dglGo(); if (gltOn) return; gltOn = true; gltLast = performance.now(); requestAnimationFrame(gltTick); }
 window.addEventListener('scroll', () => { gltHold = performance.now() + 180; }, { passive: true, capture: true });
 window.addEventListener('resize', gltGo);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) gltGo(); });
@@ -10724,7 +10729,7 @@ function spkNew(s) {
 const spkAt = (p, u) => { const e = 1 - (1 - u) * (1 - u) * .5 - (1 - u) * .5, out = 7 * (1 - Math.exp(-4 * u)); return [p.x + p.nx * out + p.side * p.far * e + p.wa * u * Math.sin(p.w + p.wf * p.t), p.y + p.ny * out * .6 - p.far * e]; };
 function spkClear() { const { x, q } = spk; x.setTransform(q, 0, 0, q, 0, 0); for (const [a, b, c, d] of spk.box) x.clearRect(a, b, c, d); spk.box = []; }
 function spkTick(n) {
-  const ok = !document.hidden && S.tab === 'home' && giOk() && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ok = !document.hidden && S.tab === 'home' && giOk() && !fxStill();
   if (!ok) { if (spk.c) { spk.c.remove(); spk.c = null; spk.W = 0; } spk.live = []; spk.on = false; return; }
   requestAnimationFrame(spkTick);
   if (n - spk.last < 30) return; const dt = Math.min(.1, (n - spk.last) / 1000); spk.last = n;
@@ -10770,7 +10775,7 @@ function giDraw() {
 function giTick(n) {
   if (document.hidden || !giOk()) { gi.on = false; return; }
   const W = document.body.classList.contains('wheel-on'), wait = !W && n < gltHold; if (W) gltHold = Math.max(gltHold, n + 120); /* 转盘打开时后面的页面是模糊的：其光亮和火花暂停 */
-  if (!wait) { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) gi.T += Math.min(.15, Math.max(0, n - gi.last) / 1000); giDraw(); }
+  if (!wait) { if (!fxStill()) gi.T += Math.min(.15, Math.max(0, n - gi.last) / 1000); giDraw(); }
   gi.last = n; setTimeout(() => requestAnimationFrame(giTick), 60);
 }
 function giGo() { if (gi.on || !giOk()) return; if (!gi.d) giInit(); gi.on = true; gi.last = performance.now(); requestAnimationFrame(giTick); }
@@ -10787,7 +10792,7 @@ function hmFitScreen() {
     /* Ver 0.4b.7: count the real gap above Start and its sticky offset, so Start never sits on the workout card */
     const g = (parseFloat(getComputedStyle(st.parentElement).rowGap) || 12) + (parseFloat(getComputedStyle(st).marginTop) || 0);
     const W = st.parentElement, p = st.previousElementSibling; /* Ver 0.5c.6: from the header down, so a page still sliding in is measured at its final place */
-    return $('header.top').getBoundingClientRect().bottom + p.offsetTop - (p.offsetParent === W ? 0 : W.offsetTop) + p.offsetHeight + up + g + st.offsetHeight + 16 - dock.getBoundingClientRect().top; };
+    return $('header.top').getBoundingClientRect().bottom + p.offsetTop - (p.offsetParent === W ? 0 : W.offsetTop) + p.offsetHeight + up + g + st.offsetHeight + 22 - dock.getBoundingClientRect().top; };
   for (let k = 0; svg && k < 4; k++) {
     const o = over(); if (o <= 1) break;
     const r = svg.getBoundingClientRect(); if (!r.width || !r.height) break;
@@ -11122,7 +11127,7 @@ function viewHome() {
   let dty = '';
   if (planOn()) { const ap = activePlan(), dd = ap ? planDay(ap, today) : null; dty = dd ? pdLabel(dd) : 'No plan today'; }
   const soft = !wdn && !cont && !n && label === 'Start workout';
-  return h + '<button class="hm-start' + (soft ? ' soft' : '') + '" data-act="home-go" data-k="today">' + (n && (cont || label === 'Start workout') ? '<span class="dgl" aria-hidden="true"><i></i><i></i></span><span class="dgl e" aria-hidden="true"><i></i><i></i></span>' : '') + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span class="hm-st-t"><span class="hm-st-l">' + label + '</span>' + (dty || nTxt ? '<span class="hm-st-sub">' + (dty ? '<small>' + esc(dty) + '</small>' : '') + (nTxt ? '<small class="hm-st-n">' + pics + (pics ? '<span class="sr">' + nTxt + '</span>' : nTxt) + '</small>' : '') + '</span>' : '') + '</span>' + pb + '</button>';
+  return h + '<button class="hm-start' + (soft ? ' soft' : '') + '" data-act="home-go" data-k="today">' + (n && fxOn() && (cont || label === 'Start workout') ? '<span class="dgl" aria-hidden="true"><i></i><i></i></span><span class="dgl e" aria-hidden="true"><i></i><i></i></span>' : '') + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span class="hm-st-t"><span class="hm-st-l">' + label + '</span>' + (dty || nTxt ? '<span class="hm-st-sub">' + (dty ? '<small>' + esc(dty) + '</small>' : '') + (nTxt ? '<small class="hm-st-n">' + pics + (pics ? '<span class="sr">' + nTxt + '</span>' : nTxt) + '</small>' : '') + '</span>' : '') + '</span>' + pb + '</button>';
 }
 const WHEEL_R = 106;
 let wheelRot = 0, wheelDrag = null, wheelTimer = 0, wheelEat = 0, wheelTabs = [];
@@ -11722,6 +11727,7 @@ document.addEventListener('change', e => {
   if (el.id === 'phDate' && S.pending) { S.pending.date = el.value || todayIso(); return; }
   if (el.id === 'planSw') { setPlanOn(el.checked); return; }
   if (el.id === 'wpName') { const p = planById(S.wpEdit); if (!p) return; const v = el.value.trim().replace(/\s+/g, ' ').slice(0, 40) || 'Untitled'; if (v === p.name) return; p.name = v; p.updated = stampNow(); render(); savePlans(); return; }
+  if (el.id === 'apFx') { store.set(K_FX, el.checked ? 1 : 0); gltGo(); return; }
   if (el.id === 'wpWarm') { const p = planById(S.wpEdit); if (!p) return; p.warm = el.checked; Object.values(p.days).forEach(d => { if (d.type !== 'Rest') { d.wu = el.checked; d.cd = el.checked; } }); p.updated = stampNow(); if (p.active) todayFollowPlan(); render(); savePlans(); return; }
   if (el.id === 'iconIn' && el.files && el.files[0]) { uploadIcon(el.files[0]); return; }
   if (el.id === 'themeAutoSw') { const on = el.checked, cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; themeSwap(() => { if (on) store.del(K_THEME); else store.set(K_THEME, cur); applyTheme(); render(); }, swKnob(el)); return; }
@@ -12367,7 +12373,8 @@ function appearanceExtra() {
   return '<div class="sec-row"><p class="section-h">Appearance</p><span class="sec-side">' + esc((auto ? 'Auto' : dark ? 'Dark' : 'Light') + ' · ' + short(cur)) + '</span></div><div class="panel ap-page">' +
     '<p class="ios-h">Light or dark</p><div class="ios-card"><div class="xp-opts" role="radiogroup" aria-label="Light or dark">' +
     [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Auto']].map(([k, n]) => xpOpt('mode', k, auto ? k === 'auto' : k !== 'auto' && (k === 'dark') === dark, phonePv(k === 'dark', cur.b, cur.g, k === 'auto'), n)).join('') + '</div></div>' +
-    '<p class="ios-h pal-h">Color theme <b>' + esc(cur.n) + '</b></p><div class="ios-card">' + palDots(cur.k, 'pal') + '</div></div>';
+    '<p class="ios-h pal-h">Color theme <b>' + esc(cur.n) + '</b></p><div class="ios-card">' + palDots(cur.k, 'pal') + '</div>' +
+    '<p class="ios-h">Light effects</p><div class="ios-card fx-c"><label class="switch"><span>Moving lights and sparks<small>Off makes the app lighter to run.</small></span><input type="checkbox" role="switch" id="apFx"' + (fxOn() ? ' checked' : '') + '><i aria-hidden="true"></i></label></div></div>';
 }
 function openIconSheet() {
   if (!S.mcp) { toast('Still connecting to Google Drive. Try again in a moment.'); return; }
