@@ -4841,7 +4841,8 @@ function wdLine(g) {
   return g.rows.map(x => { const r = splitReps(x[3], far); return (x[1] === '' ? '–' : x[1]) + ' lbs' + (r.length ? ' × ' + r.join('/') : ''); }).join(', ');
 }
 function todayDone() {
-  const d = S.draft, t = todayIso(); if (!d || d.date !== t || draftHasWork(d) || S.moreDate === t || (d.done && d.items.length)) return false; // 动作已全部完成：保存之后添加的
+  const d = S.draft, t = todayIso(); if (!d) return archiveDayOn(t).length > 0; /* 刚打开、草稿还没建立时：看已保存的记录，按钮不会先显示 Start workout 再变 */
+  if (d.date !== t || draftHasWork(d) || S.moreDate === t || (d.done && d.items.length)) return false; // 动作已全部完成：保存之后添加的
   return !!((d.done && !d.items.length) || archiveDayOn(t).length);
 }
 function calDays() { const set = new Set(); (S.history || new Map()).forEach(rows => rows.forEach(r => { if (r.iso) set.add(r.iso); }));
@@ -8648,6 +8649,7 @@ async function addExercise() {
 // 使用相同版本号的 claude.ai 应用中。只有该应用才有的更新在那里加后缀：0.4b.18-app.1。
 // 仓库中的 CHANGELOG.md 由此列表生成（Settings 中有链接）：条目改变时要重新生成。
 const APP_VERSIONS = [
+  ['0.5c.8', '12282026', 'Workout Lite and Pilot. Home keeps its size while it opens: the chart no longer gets shorter, and the cards below it no longer move up, when the exercise pictures arrive on the Start workout button. The button shows empty circles in their place until then. Removed: nothing.'],
   ['0.5c.7', '12282026', 'Workout Lite and Pilot. Menu wheel: the ring no longer shows through the grey tabs. Pilot: one button at the top right of Home, Pilot user, opens a small menu with What\'s new, Feedback and Back to regular. A short tour shows the button once, before New in Pilot. Removed: the separate Regular app button and Feedback icon on Pilot\'s Home; both are in the menu.'],
   ['0.5c.6', '12282026', 'Workout Lite and Pilot. Home fits the screen again on the iPhone home-screen app: a page that fits no longer scrolls. An open window or sheet no longer leaves a dark strip at the bottom of the screen or moves the page behind it. New in Pilot opens lower, clear of the clock. On taller iPhones the chart fills the space that was left above the bottom bar. Try Pilot stays at the top right of Home, also after Pilot has been opened; Home in Pilot has a Regular app button there, beside a smaller Feedback icon. Both ask before switching. Removed: nothing.'],
   ['0.5c.5', '12282026', 'Workout Lite. The menu wheel shows the same eight tabs as the full app; Body and Photos are grey here and do not open. Home has a small Try Pilot button at the top right, which opens the same question as Try new features early in Settings; it goes away once Pilot has been opened on the phone. New here? See it with sample data is now a window with Try with sample data and Skip, shown once, instead of a card on Home. Settings: Delete all my data works again. Removed: the sample data card on Home.'],
@@ -10941,7 +10943,7 @@ function hmStart() {
 function hmNum(x) { return Math.round(x).toLocaleString('en-US'); }
 function hmStPics(names, dn) {
   names = dayOrder(names);
-  const one = n => { const k = exKeyCI(n), own = EX_IMG[k], mv = !own && exAnim()[k] ? animSvg(k) : '', u = own || picTone(mv || schemUri(k)), c = (own || mv ? 'own' : '') + (dn && dn.has(n) ? ' dn' : ''); return u ? '<i' + (c ? ' class="' + c.trim() + '"' : '') + ' style="background-image:url(&quot;' + esc(u) + '&quot;)"></i>' : ''; };
+  const one = n => { const k = exKeyCI(n), own = EX_IMG[k], mv = !own && exAnim()[k] ? animSvg(k) : '', u = own || picTone(mv || schemUri(k)), c = (own || mv ? 'own' : '') + (dn && dn.has(n) ? ' dn' : ''); return u || (!EX_ANIM && !exOwn({ name: n })) ? '<i' + (c ? ' class="' + c.trim() + '"' : '') + (u ? ' style="background-image:url(&quot;' + esc(u) + '&quot;)"' : '') + '></i>' : ''; }; /* 图片还在下载时先画空圆占位，按钮高度不变，图表不会缩小 */
   const shown = names.slice(0, names.length > 4 ? 3 : 4).map(one).join('');
   return shown ? '<span class="hm-st-pics" aria-hidden="true">' + shown + (names.length > 4 ? '<i class="more">+' + (names.length - 3) + '</i>' : '') + '</span>' : '';
 }
